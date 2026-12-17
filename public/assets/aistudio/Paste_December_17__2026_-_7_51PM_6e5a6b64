@@ -1,0 +1,573 @@
+# PRD Mestre — Portal Editorial e Comparativo `guiadositio.com.br`
+
+## 1. Visão Geral do Produto
+Construir um portal estático de alta performance, autoridade técnica e transparência editorial chamado **Guia do Sítio** (`https://guiadositio.com.br`), voltado para proprietários e gestores de sítios, chácaras e pequenas/médias propriedades rurais no Brasil.
+
+O site combina:
+- **Guias de compra, comparativos e análises técnicas** de equipamentos rurais.
+- **Gestão centralizada de links de afiliados do Mercado Livre** via arquivo estruturado (`/src/data/links.json`), com suporte a links de categoria/busca e links de produtos específicos.
+- **Engenharia de SEO técnico, SEO Local/Regional (Brasil/Sul/interior rural), AEO (Answer Engine Optimization), GEO (Generative Engine Optimization) e SXO (Search Experience Optimization)** para ranquear no Google, Bing e motores de resposta/IA.
+- **Arquitetura de 4 pilares** desde a versão 1 para permitir teste real de performance, engajamento e conversão entre frentes.
+
+---
+
+## 2. Identidade Editorial, Autoridade (E-E-A-T) e Regras de Veracidade
+- **Marca / Portal:** Guia do Sítio (`guiadositio.com.br`)
+- **Assinatura Editorial / Autor:** **Cláudio Ribeiro**, jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do **Guia do Sítio**.
+- **Páginas obrigatórias de confiança e transparência:**
+  - `/sobre/` — Apresenta o projeto, o domínio `guiadositio.com.br`, a atuação de **Cláudio Ribeiro** (jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio) e o modelo de monetização por afiliados do Mercado Livre.
+  - `/como-avaliamos/` — Explica de forma clara e objetiva a metodologia editorial.
+
+### Regras Inegociáveis de Veracidade e Transparência (ZERO Simulação)
+1. **Nunca simular testes físicos não realizados:** Não escrever *"testamos no campo"*, *"ligamos na propriedade"*, *"medi com decibelímetro/trena"* ou qualquer afirmação que implique teste presencial/laboratorial se isso não ocorreu.
+2. **Critério real de análise:** Toda avaliação, comparativo ou recomendação deve basear-se exclusivamente em:
+   - **Especificações e fichas técnicas reais** declaradas pelo fabricante/vendedor (cilindrada, potência em HP/CV/W, capacidade em litros/metros, tensão, autonomia, peso, motorização 2T/4T, bateria, etc.).
+   - **Padrões e queixas recorrentes de compradores verificados** (ex.: dificuldades de partida a frio, vazamento em conexões/vedação, peso excessivo em uso prolongado, disponibilidade de peças/assistência, ruído ou vibração relatada por usuários), sempre redigidas com linguagem cautelosa e verificável (ex.: *"entre os pontos citados com frequência por compradores..."*).
+3. **Nunca inventar dados:** Não inventar preços exatos que mudam diariamente, notas fictícias de laboratório, certificações não confirmadas ou estatísticas fabricadas. Quando mencionar faixa de preço ou comissão/oferta, manter foco em critérios de escolha e direcionar ao link atualizado no Mercado Livre.
+4. **Divulgação de afiliados:** Incluir aviso claro de que o site participa do programa de afiliados do Mercado Livre e pode receber comissão por compras qualificadas sem custo adicional ao comprador. Todos os links de afiliado devem ter `rel="nofollow sponsored"` e `target="_blank"`.
+
+---
+
+## 3. Arquitetura de 4 Pilares (Rotas e Navegação)
+O site deve ser estruturado com **4 pilares principais**, navegáveis a partir da Home, menu principal, cards de pilar e páginas dedicadas:
+
+1. **Manutenção** (`/manutencao/`)
+   - Roçadeiras a gasolina, motosserras a gasolina e cortadores/tratores de grama.
+2. **Pulverização** (`/pulverizacao/`)
+   - Pulverizadores costais manuais, elétricos/a bateria e manuais de compressão prévia.
+3. **Água / Irrigação** (`/agua-irrigacao/`)
+   - Bombas pressurizadoras e bombas submersas / submersíveis.
+4. **Cerca / Energia** (`/cerca-energia/`)
+   - Eletrificadores/centrais de cerca elétrica e geradores / estações de energia.
+
+Além das páginas de pilar, criar:
+- **Páginas de guias/comparativos iniciais** cobrindo os produtos cadastrados em `/src/data/links.json` em cada um dos 4 pilares.
+- **Página `/links/` ou hub de consulta rápida** (se fizer sentido na navegação/rodapé) e páginas `/sobre/` e `/como-avaliamos/`.
+
+---
+
+## 4. Identidade Visual e Design System (SXO & Alta Legibilidade)
+- **Fundo principal:** Off-white quente `#FAFAF7`
+- **Cor primária (autoridade / marca):** Verde pinheiro `#1E4D2B`
+- **Cor de destaque / conversão (CTAs, badges, destaques técnicos):** Terracota queimada `#C85A17`
+- **Superfície secundária / box de destaque suave:** Creme quente `#FEF6EE`
+- **Tipografia:**
+  - Títulos/headings: `Plus Jakarta Sans` (ou `Inter`, pesos 600–800)
+  - Corpo/texto técnico: `Inter` (pesos 400–600), com leitura confortável em mobile e desktop (`line-height` generoso, contraste alto).
+- **Diretriz de UI / SXO:**
+  - Interface limpa, técnica, editorial e sem poluição visual de "banner agressivo".
+  - Mobile-first real: tabelas comparativas responsivas (sem quebrar layout no celular), botões de ação claros e acessíveis ao toque, carregamento rápido e zero layout shift (`CLS` próximo de zero).
+  - Espaço reservado para a logo oficial em `/public/logo.png` (ou SVG/PNG), com fallback tipográfico elegante caso a imagem ainda não tenha sido substituída.
+
+---
+
+## 5. Stack Técnica e Deploy (GitHub + Cloudflare Pages)
+- **Repositório alvo:** `agenciabora33-hub/guia-do-sitio` (branch `main`).
+- **Hospedagem / CDN:** **Cloudflare Pages** servindo build estático (`dist/` ou `out/` conforme o framework escolhido — preferir **Astro** ou **Vite + React/SSG** configurado para saída 100% estática limpa, sem dependência de servidor Node em produção).
+- **Domínio canônico:** `https://guiadositio.com.br`
+- **Arquivos obrigatórios em `public/`:**
+  - `public/robots.txt` (permitindo Googlebot, Bingbot e crawlers relevantes, apontando para `https://guiadositio.com.br/sitemap.xml`)
+  - `public/sitemap.xml` (gerado/atualizado com todas as rotas do site)
+  - `public/llms.txt` (resumo estruturado do portal, assinatura de Cláudio Ribeiro, 4 pilares, metodologia e rotas principais para motores de resposta e IA)
+  - `public/_redirects` e `public/_headers` (configurados para Cloudflare Pages, com cache adequado para assets estáticos e cabeçalhos de segurança básicos).
+
+---
+
+## 6. SEO, AEO, GEO e Dados Estruturados (Schema.org)
+- **Meta tags completas** em todas as páginas: `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:title`, `og:description`, `og:type`, `og:url`) e idioma `pt-BR`.
+- **JSON-LD (`application/ld+json`)** válido e coerente com o conteúdo real:
+  - `Organization` / `WebSite` no site (`https://guiadositio.com.br`).
+  - `Person` para **Cláudio Ribeiro** (jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio).
+  - `Article` / `TechArticle` / `ItemList` nas páginas de guias e comparativos, e `FAQPage` apenas quando houver perguntas e respostas reais exibidas visivelmente na página.
+- **AEO / GEO:** Respostas diretas e objetivas logo no início das seções (ex.: *"Para quem é indicado"*, *"O que conferir na ficha técnica"*, *"Pontos de atenção nas avaliações de compradores"*), listas escaneáveis e tabelas técnicas comparativas que facilitem citação precisa por buscadores e IAs.
+
+---
+
+## 7. Gestão Centralizada de Links (`/src/data/links.json`)
+Todos os links de afiliado do Mercado Livre devem ficar centralizados em `/src/data/links.json` (e consumidos por componentes reutilizáveis, nunca espalhados soltos em vários arquivos).
+
+Cada item em `/src/data/links.json` deve conter, no mínimo:
+- `id` (slug único)
+- `pillar` (`manutencao` | `pulverizacao` | `agua-irrigacao` | `cerca-energia`)
+- `category` (subcategoria, ex.: `rocadeiras-gasolina`, `motosserras-gasolina`, `cortadores-grama`, `pulverizadores`, `bombas-pressurizadoras`, `bombas-submersas`, `cerca-eletrica`, `geradores-energia`)
+- `type` (`category` | `product`)
+- `name` (nome exato do produto ou link geral)
+- `url` (URL exata do Mercado Livre)
+- `commissionHint` (percentual indicado na planilha como referência interna/operacional, ex.: `"20%"`, sem prometer comissão ou preço fixo ao leitor)
+
+### Dados Iniciais do `/src/data/links.json` (Extraídos da Planilha Oficial)
+```json
+{
+  "affiliateProgram": "Mercado Livre",
+  "relAttribute": "nofollow sponsored",
+  "items": [
+    {
+      "id": "geral-rocadeiras-gasolina",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "category",
+      "name": "Link geral de roçadeiras a gasolina",
+      "url": "[https://meli.la/1xggEvP](https://meli.la/1xggEvP)",
+      "commissionHint": null
+    },
+    {
+      "id": "rocadeira-2t-gasolina-aparador-motopoda",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "product",
+      "name": "Roçadeira 2 Tempos A Gasolina Aparador + Motopoda",
+      "url": "[https://meli.la/16M6krM](https://meli.la/16M6krM)",
+      "commissionHint": "20%"
+    },
+    {
+      "id": "rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "product",
+      "name": "Roçadeira Gasolina 75cc 3.6hp Knakasaki + Motopoda",
+      "url": "[https://meli.la/258fLDV](https://meli.la/258fLDV)",
+      "commissionHint": "21%"
+    },
+    {
+      "id": "rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "product",
+      "name": "Roçadeira Nakasaki 2t 78cc 3,8hp Profissional Gasolina",
+      "url": "[https://meli.la/2CoFDy9](https://meli.la/2CoFDy9)",
+      "commissionHint": "17%"
+    },
+    {
+      "id": "rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "product",
+      "name": "Roçadeira A Gasolina 52cc Lateral 4 Em 1 Capacidade De 1200ml 1450w Com Acessórios Mestri M-402",
+      "url": "[https://meli.la/2HNuimR](https://meli.la/2HNuimR)",
+      "commissionHint": "16%"
+    },
+    {
+      "id": "rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "product",
+      "name": "Roçadeira Fortg FG9130 43cc Semi-Profissional 2T Motor a Gasolina",
+      "url": "[https://meli.la/14Sg84S](https://meli.la/14Sg84S)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools",
+      "pillar": "manutencao",
+      "category": "rocadeiras-gasolina",
+      "type": "product",
+      "name": "Roçadeira Lateral A Gasolina 4 Em 1 52cc Capacidade de 1200ml 9500 Rpm Com Acessórios The Black Tools",
+      "url": "[https://meli.la/1EfJTwo](https://meli.la/1EfJTwo)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "geral-motosserras-gasolina",
+      "pillar": "manutencao",
+      "category": "motosserras-gasolina",
+      "type": "category",
+      "name": "Link geral de motoserras a gasolina",
+      "url": "[https://meli.la/2K8uhgg](https://meli.la/2K8uhgg)",
+      "commissionHint": null
+    },
+    {
+      "id": "motosserra-gasolina-stihl-ms-162",
+      "pillar": "manutencao",
+      "category": "motosserras-gasolina",
+      "type": "product",
+      "name": "Motosserra A Gasolina Stihl Ms 162",
+      "url": "[https://meli.la/2BdoHXe](https://meli.la/2BdoHXe)",
+      "commissionHint": "16%"
+    },
+    {
+      "id": "motosserra-toyama-tcs58h-18snb-gasolina-branco",
+      "pillar": "manutencao",
+      "category": "motosserras-gasolina",
+      "type": "product",
+      "name": "Motosserra Toyama Tcs58h-18snb A Gasolina Cor Branco",
+      "url": "[https://meli.la/17p1ScW](https://meli.la/17p1ScW)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "motosserra-gasolina-profissional-52cc-20pol-3-0hp-mestri",
+      "pillar": "manutencao",
+      "category": "motosserras-gasolina",
+      "type": "product",
+      "name": "Motosserra A Gasolina Profissional 52cc 20 Polegadas 3.0hp/2.2kw Potente Corta Arvores Mestri",
+      "url": "[https://meli.la/1SXEWks](https://meli.la/1SXEWks)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "motosserra-husqvarna-120-35cc-gasolina-sabre-14pol",
+      "pillar": "manutencao",
+      "category": "motosserras-gasolina",
+      "type": "product",
+      "name": "Motosserra Husqvarna 120 35cc Gasolina Sabre 14 Pol 1,93cv Para Poda Corte De Lenha E Pequenas Propriedades Laranja Preto",
+      "url": "[https://meli.la/1gnddoo](https://meli.la/1gnddoo)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "motosserra-husqvarna-61-61-5cc-3-9hp-gasolina-sabre-18pol",
+      "pillar": "manutencao",
+      "category": "motosserras-gasolina",
+      "type": "product",
+      "name": "Motosserra Husqvarna 61 61,5cc 3,9hp Gasolina Profissional Sabre 18 Pol Laranja",
+      "url": "[https://meli.la/2vLJw4g](https://meli.la/2vLJw4g)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "geral-pulverizadores",
+      "pillar": "pulverizacao",
+      "category": "pulverizadores",
+      "type": "category",
+      "name": "LINK GERAL DE PULVERIZADORES",
+      "url": "[https://meli.la/2ff1XSK](https://meli.la/2ff1XSK)",
+      "commissionHint": null
+    },
+    {
+      "id": "pulverizador-costal-vila-12l-compressao-previa-manual-laranja",
+      "pillar": "pulverizacao",
+      "category": "pulverizadores",
+      "type": "product",
+      "name": "Pulverizador Costal Vila 12L Compressão Prévia Manual Laranja",
+      "url": "[https://meli.la/1DLSau3](https://meli.la/1DLSau3)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "pulverizador-eletrico-costal-brudden-ss20b-20l-12v",
+      "pillar": "pulverizacao",
+      "category": "pulverizadores",
+      "type": "product",
+      "name": "Pulverizador Elétrico Costal Brudden SS20B 20L Cor Amarelo Com Bateria Recarregável 12V",
+      "url": "[https://meli.la/21neRTD](https://meli.la/21neRTD)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "pulverizador-costal-bomba-maquina-20l-bpm200e-the-black-tools",
+      "pillar": "pulverizacao",
+      "category": "pulverizadores",
+      "type": "product",
+      "name": "Pulverizador Costal Bomba Máquina Passar Veneno Agricola Manual 20 Litros Cor Amarelo Bpm200e The Black Tools",
+      "url": "[https://meli.la/2B6F4ZG](https://meli.la/2B6F4ZG)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "pulverizador-manual-2l-compressao-previa-vonder-amarelo",
+      "pillar": "pulverizacao",
+      "category": "pulverizadores",
+      "type": "product",
+      "name": "Pulverizador Manual 2 Litros, Compressão Prévia, Vonder Cor Amarelo",
+      "url": "[https://meli.la/2Lwiqdw](https://meli.la/2Lwiqdw)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "pulverizador-eletrico-10l-jardim-agricultura-plus-lotus",
+      "pillar": "pulverizacao",
+      "category": "pulverizadores",
+      "type": "product",
+      "name": "Pulverizador Elétrico 10l Jardim E Agricultura Plus Lotus",
+      "url": "[https://meli.la/2vLMBSQ](https://meli.la/2vLMBSQ)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "geral-bombas-dagua",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "category",
+      "name": "LINK GERAL DE BOMBAS DÁGUA",
+      "url": "[https://meli.la/14JZg1G](https://meli.la/14JZg1G)",
+      "commissionHint": null
+    },
+    {
+      "id": "bomba-pressurizadora-1-2cv-pressostato-vonder",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "product",
+      "name": "Bomba Pressurizadora De 1/2cv Com Pressostato Vonder",
+      "url": "[https://meli.la/14yQTNW](https://meli.la/14yQTNW)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "bomba-pressurizadora-jst-p300-220v-320w",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "product",
+      "name": "Bomba Pressurizadora JST P300 220V Compacta Silenciosa 320W",
+      "url": "[https://meli.la/2eVscKF](https://meli.la/2eVscKF)",
+      "commissionHint": "20%"
+    },
+    {
+      "id": "bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v1",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "product",
+      "name": "Bomba De Água Pressurizadora 120w 1600l/h silenciosa água quente e fria para torneiras e chuveiros bomba de pressao da agua - Tssaper TBFL120",
+      "url": "[https://meli.la/18CwJbp](https://meli.la/18CwJbp)",
+      "commissionHint": "17%"
+    },
+    {
+      "id": "mini-bomba-hidraulica-120w-komeco-220v-tp-40-g4",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "product",
+      "name": "Mini Bomba Hidraulica Automatico Potencia 120w Redutor Para 1/2 Pressurizadora Sistema Solar Aquecedores De Passagem Água Quente 90c Komeco 220v Tp 40 G4",
+      "url": "[https://meli.la/24vAFZh](https://meli.la/24vAFZh)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "bomba-pressurizadora-agua-foxlux-360w-220v-3600lh-12mca",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "product",
+      "name": "Bomba Pressurizadora de Água Foxlux 360W 220V 3600L/h 12mca",
+      "url": "[https://meli.la/1ymcZNU](https://meli.la/1ymcZNU)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v2",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-pressurizadoras",
+      "type": "product",
+      "name": "Bomba de Água Pressurizadora 120W 1600L/h silenciosa quente e fria para torneiras e chuveiros Tssaper TBFL120",
+      "url": "[https://meli.la/1qNrmJf](https://meli.la/1qNrmJf)",
+      "commissionHint": "18%"
+    },
+    {
+      "id": "geral-bombas-submersas",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-submersas",
+      "type": "category",
+      "name": "LINK GERAL DE BOMBAS SUBMERSAS",
+      "url": "[https://meli.la/27MP2fZ](https://meli.la/27MP2fZ)",
+      "commissionHint": null
+    },
+    {
+      "id": "bomba-submersa-caneta-jst2-2-5-1-4hp-50l-32m-monofasica-jst",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-submersas",
+      "type": "product",
+      "name": "Bomba Submersa Caneta JST2 2,5\" 1/4HP 50L 32m Monofásica JST",
+      "url": "[https://meli.la/18M3Qi7](https://meli.la/18M3Qi7)",
+      "commissionHint": "20%"
+    },
+    {
+      "id": "bomba-submersivel-tohwpef-agua-limpa-suja-1200w-boia",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-submersas",
+      "type": "product",
+      "name": "Bomba Submersível TOHWPEF para Água Limpa e Suja, 1200W com Boia Automática",
+      "url": "[https://meli.la/11skA5y](https://meli.la/11skA5y)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "bomba-submersa-meg-2100-poco-320w-aco-inox-3-4",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-submersas",
+      "type": "product",
+      "name": "Bomba Submersa Meg 2100 Poço Água 320w Paraf. Aço Inox 3/4 .",
+      "url": "[https://meli.la/2bD9AGo](https://meli.la/2bD9AGo)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "bomba-agua-submersa-megbombas-2100-parafusos-aco-inox",
+      "pillar": "agua-irrigacao",
+      "category": "bombas-submersas",
+      "type": "product",
+      "name": "Bomba De Água Submersa Megbombas 2100 Com Parafusos Em Aço Inox",
+      "url": "[https://meli.la/33Z2Dhy](https://meli.la/33Z2Dhy)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "geral-gerador-gasolina",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "category",
+      "name": "LINK GERAL GERADOR A GASOLINA",
+      "url": "[https://meli.la/19LrN7M](https://meli.la/19LrN7M)",
+      "commissionHint": null
+    },
+    {
+      "id": "estacao-energia-premium-30-v2-bluetti-solar-320wh-600w-127v",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "product",
+      "name": "Estação Energia Premium 30 V2 Bluetti Gerador Solar Portátil 320wh 600w 127v",
+      "url": "[https://meli.la/2B45xci](https://meli.la/2B45xci)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "product",
+      "name": "Gerador Portátil Toyama Tg3100cxr Bivolt 3.1 Kw Monofásico",
+      "url": "[https://meli.la/1C8xRfR](https://meli.la/1C8xRfR)",
+      "commissionHint": "20%"
+    },
+    {
+      "id": "gerador-inteligente-24v-1800w-caminhao-motorhome",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "product",
+      "name": "Gerador Inteligente 24v 1800w Caminhão Motorhome",
+      "url": "[https://meli.la/2yaA3Es](https://meli.la/2yaA3Es)",
+      "commissionHint": "17%"
+    },
+    {
+      "id": "gerador-energia-3-75kva-3000w-partida-eletrica",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "product",
+      "name": "Gerador De Energia 3,75kva 3000w Partida Eletrica",
+      "url": "[https://meli.la/1WKFw1w](https://meli.la/1WKFw1w)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-avr-115v-230v",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "product",
+      "name": "Gerador Portátil Toyama TG3100CXR Bivolt 3,1kW Gasolina AVR 115V/230V",
+      "url": "[https://meli.la/1BJTnJ2](https://meli.la/1BJTnJ2)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "gerador-gasolina-toyama-tg950th-110-850w-monofasico",
+      "pillar": "cerca-energia",
+      "category": "geradores-energia",
+      "type": "product",
+      "name": "Gerador Gasolina Toyama TG950TH-110 850W Monofásico",
+      "url": "[https://meli.la/1KWRwEe](https://meli.la/1KWRwEe)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "geral-cerca-eletrica",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "category",
+      "name": "LINK GERAL DE CERCA ELÉTRICA",
+      "url": "[https://meli.la/2xXpM2Q](https://meli.la/2xXpM2Q)",
+      "commissionHint": null
+    },
+    {
+      "id": "eletrificador-cerca-eletrica-rural-38km-sentinela",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "product",
+      "name": "Eletrificador Cerca Elétrica Rural 38km Sentinela automaticamente",
+      "url": "[https://meli.la/28xQkh2](https://meli.la/28xQkh2)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "eletrificador-cerca-eletrica-gado-30km-ppcr",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "product",
+      "name": "Eletrificador Cerca Eletrica Gado Aparelho Choque 30km Ppcr",
+      "url": "[https://meli.la/1UxppQF](https://meli.la/1UxppQF)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "eletrificador-solar-cerca-eletrica-rural-50km-bateria",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "product",
+      "name": "Eletrificador Solar Cerca Elétrica Rural 50km Com Bateria",
+      "url": "[https://meli.la/2UH88e8](https://meli.la/2UH88e8)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "eletrificador-cerca-eletrica-rural-fortek-ef400-2-2km",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "product",
+      "name": "Eletrificador De Cerca Elétrica Rural Fortek Ef400 2.2km",
+      "url": "[https://meli.la/1Cv5yEw](https://meli.la/1Cv5yEw)",
+      "commissionHint": "20%"
+    },
+    {
+      "id": "central-cerca-eletrica-ecr-18-plus-jfl-bateria-12v-branco",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "product",
+      "name": "Central Para Cerca Elétrica Ecr-18 Plus Jfl Com Bateria 12v Cor Branco",
+      "url": "[https://meli.la/1B4T5bY](https://meli.la/1B4T5bY)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "aparelho-choque-eletrificador-cerca-eletrica-fortek-40km",
+      "pillar": "cerca-energia",
+      "category": "cerca-eletrica",
+      "type": "product",
+      "name": "Aparelho de Choque Eletrificador Cerca Elétrica Fortek 40km 127/220V",
+      "url": "[https://meli.la/2WUTag7](https://meli.la/2WUTag7)",
+      "commissionHint": "20%"
+    },
+    {
+      "id": "geral-carrinhos-cortadores-grama",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "category",
+      "name": "LINK MGERAL DE CARRINHOS CORTADORES DE GRAMA",
+      "url": "[https://meli.la/1HFXXV4](https://meli.la/1HFXXV4)",
+      "commissionHint": null
+    },
+    {
+      "id": "cortador-grama-gasolina-trapp-lf-600rm-6-5hp-4t-48cm",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "product",
+      "name": "Cortador de Grama a Gasolina Trapp LF 600RM 6,5HP Motor 4 Tempos Corte 48cm Saída Lateral Rodas Traseiras Grandes 12 Polegadas 9 Alturas Cabo Dobrável Para Jardim Gramado Áreas Verdes",
+      "url": "[https://meli.la/1bcwb1u](https://meli.la/1bcwb1u)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "cortador-grama-toyama-7-5hp-tracao-eletrica-tlm560trmse-75xp",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "product",
+      "name": "Cortador de Grama Toyama 7.5HP Tração Elétrica TLM560TRMSE-75XP cor preto",
+      "url": "[https://meli.la/2aBzyPQ](https://meli.la/2aBzyPQ)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "cortador-grama-gasolina-4hp-4t-recolhedor-tekna-t430g40r",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "product",
+      "name": "Cortador De Grama A Gasolina 4 Hp 4t Com Recolhedor Tekna T430G40R",
+      "url": "[https://meli.la/2Ft4yrf](https://meli.la/2Ft4yrf)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "cortador-grama-gasolina-6-5cv-196cc-4t-lf600g-trapp-verde",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "product",
+      "name": "Cortador Grama Gasolina 6,5cv 196cc 4 Tempos Lf600g Trapp Cor Verde",
+      "url": "[https://meli.la/214CzCC](https://meli.la/214CzCC)",
+      "commissionHint": "12%"
+    },
+    {
+      "id": "carrinho-cortar-grama-gasolina-22pol-6-5hp-tracionado-vonder",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "product",
+      "name": "Carrinho Cortar Grama Gasolina 22'' 6,5hp Tracionado Vonder",
+      "url": "[https://meli.la/1v5g25H](https://meli.la/1v5g25H)",
+      "commissionHint": "16%"
+    },
+    {
+      "id": "trator-cortador-grama-107cm-gasolina-dirigivel-17hp-tekna",
+      "pillar": "manutencao",
+      "category": "cortadores-grama",
+      "type": "product",
+      "name": "Trator Cortador de Grama 107cm Gasolina Dirigível 17hp Tekna",
+      "url": "[https://meli.la/31LtVCF](https://meli.la/31LtVCF)",
+      "commissionHint": "12%"
+    }
+  ]
+}

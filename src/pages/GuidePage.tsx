@@ -1,0 +1,294 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { AffiliateLink } from '../components/AffiliateLink';
+import { GUIDES_BY_CATEGORY } from '../data/guides';
+import {
+  PILLARS,
+  getAffiliateItemById,
+  getCategoryGeneralLink,
+  type CategoryId,
+} from '../utils/links';
+
+interface GuidePageProps {
+  category: CategoryId;
+  onNavigate: (path: string) => void;
+}
+
+export function GuidePage({ category, onNavigate }: GuidePageProps) {
+  const guide = GUIDES_BY_CATEGORY[category];
+  const pillar = PILLARS.find((p) => p.id === guide.pillar)!;
+  const generalLink = getCategoryGeneralLink(category);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  return (
+    <article className="mx-auto max-w-5xl min-w-0 px-4 py-10 sm:px-6 lg:py-12 space-y-12">
+      {/* Breadcrumb */}
+      <nav aria-label="Caminho de navegação" className="text-xs text-[#57544D] flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="hover:text-[#1E4D2B] underline underline-offset-4"
+        >
+          Início
+        </a>
+        <span aria-hidden="true">/</span>
+        <a
+          href={pillar.path}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(pillar.path);
+          }}
+          className="hover:text-[#1E4D2B] underline underline-offset-4"
+        >
+          {pillar.shortTitle}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span className="text-[#1C1B18] font-medium">{guide.shortTitle}</span>
+      </nav>
+
+      {/* Header */}
+      <header className="space-y-4 border-b border-[#E6E2D8] pb-8">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#57544D]">
+          <span className="font-semibold text-[#1E4D2B]">{pillar.shortTitle}</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Por{' '}
+            <a
+              href="/sobre/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sobre/');
+              }}
+              className="underline underline-offset-4 hover:text-[#1C1B18]"
+            >
+              Cláudio Ribeiro
+            </a>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="tabular-nums">Atualizado em {guide.updatedAt}</span>
+        </div>
+
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl">
+          {guide.title}
+        </h1>
+
+        <p className="max-w-3xl text-base leading-relaxed text-[#57544D]">
+          {guide.metaDescription}
+        </p>
+      </header>
+
+      {/* AEO Direct Answer */}
+      <section
+        aria-labelledby="direct-answer-heading"
+        className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] p-6 space-y-4"
+      >
+        <h2
+          id="direct-answer-heading"
+          className="font-display text-lg font-bold text-[#1E4D2B]"
+        >
+          Para quem é indicado e resumo técnico
+        </h2>
+        <p className="text-base leading-relaxed text-[#1C1B18]">{guide.directAnswer}</p>
+        <ul className="space-y-2 border-t border-[#E6E2D8] pt-4 text-sm text-[#3D3A34] list-disc pl-5">
+          {guide.idealFor.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <AffiliateDisclosure onNavigate={onNavigate} compact />
+
+      {/* Checklist: O que conferir na ficha técnica */}
+      <section aria-labelledby="checklist-heading" className="space-y-5">
+        <h2 id="checklist-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+          O que conferir na ficha técnica antes de comprar
+        </h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {guide.specChecklist.map((point, index) => (
+            <div
+              key={point.label}
+              className="rounded-xl border border-[#E6E2D8] bg-white p-5 space-y-2"
+            >
+              <p className="font-mono text-xs text-[#C85A17]">0{index + 1}.</p>
+              <h3 className="font-display text-base font-bold text-[#1C1B18]">{point.label}</h3>
+              <p className="text-sm leading-relaxed text-[#57544D]">{point.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Comparative Table */}
+      <section aria-labelledby="comparison-table-heading" className="space-y-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2
+              id="comparison-table-heading"
+              className="font-display text-2xl font-bold text-[#1C1B18]"
+            >
+              Tabela comparativa de especificações declaradas
+            </h2>
+            <p className="text-sm text-[#57544D]">
+              Dados organizados conforme especificação publicada pelo fabricante e vendedor.
+            </p>
+          </div>
+          {generalLink && (
+            <AffiliateLink
+              item={generalLink}
+              label="Ver categoria no Mercado Livre"
+              variant="secondary"
+            />
+          )}
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white">
+          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-[#E6E2D8] bg-[#FEF6EE] text-xs font-semibold text-[#1C1B18]">
+                <th className="px-4 py-3">Modelo</th>
+                {guide.tableColumns.map((col) => (
+                  <th key={col.key} className="px-4 py-3">
+                    {col.label}
+                  </th>
+                ))}
+                <th className="px-4 py-3 text-right">Mercado Livre</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E6E2D8]">
+              {guide.products.map((prod) => {
+                const linkItem = getAffiliateItemById(prod.linkId);
+                if (!linkItem) return null;
+                return (
+                  <tr key={prod.linkId} className="hover:bg-[#FAFAF7]">
+                    <td className="px-4 py-3.5 font-semibold text-[#1C1B18]">
+                      {prod.shortName}
+                    </td>
+                    {guide.tableColumns.map((col) => (
+                      <td key={col.key} className="px-4 py-3.5 text-[#57544D] tabular-nums">
+                        {prod.declaredSpecs[col.key] ?? 'Conforme anúncio'}
+                      </td>
+                    ))}
+                    <td className="px-4 py-3.5 text-right">
+                      <AffiliateLink item={linkItem} label="Ver oferta" variant="primary" />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Product Breakdown Cards */}
+      <section aria-labelledby="products-detail-heading" className="space-y-5">
+        <h2
+          id="products-detail-heading"
+          className="font-display text-2xl font-bold text-[#1C1B18]"
+        >
+          Análise individual dos modelos catalogados
+        </h2>
+
+        <div className="grid gap-5 md:grid-cols-2 min-w-0">
+          {guide.products.map((prod) => {
+            const linkItem = getAffiliateItemById(prod.linkId);
+            if (!linkItem) return null;
+            return (
+              <article
+                key={prod.linkId}
+                className="min-w-0 flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6 space-y-4"
+              >
+                <div className="space-y-3">
+                  <p className="text-xs text-[#57544D]">
+                    {guide.shortTitle} · Perfil: {prod.idealProfile}
+                  </p>
+                  <h3 className="font-display text-lg font-bold text-[#1C1B18]">
+                    {linkItem.name}
+                  </h3>
+
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-y border-[#E6E2D8] py-3 text-xs">
+                    {guide.tableColumns.map((col) => (
+                      <div key={col.key}>
+                        <dt className="text-[#57544D]">{col.label}</dt>
+                        <dd className="font-medium text-[#1C1B18] tabular-nums">
+                          {prod.declaredSpecs[col.key]}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="text-sm leading-relaxed text-[#3D3A34]">{prod.buyerNotes}</p>
+                </div>
+
+                <div className="pt-2">
+                  <AffiliateLink
+                    item={linkItem}
+                    label="Consultar no Mercado Livre"
+                    variant="primary"
+                    className="w-full"
+                  />
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Buyer Patterns */}
+      <section
+        aria-labelledby="buyer-patterns-heading"
+        className="rounded-xl border border-[#E6E2D8] bg-white p-6 space-y-4"
+      >
+        <h2
+          id="buyer-patterns-heading"
+          className="font-display text-2xl font-bold text-[#1C1B18]"
+        >
+          Pontos de atenção nas avaliações de compradores
+        </h2>
+        <ul className="space-y-3 text-sm leading-relaxed text-[#3D3A34] list-disc pl-5">
+          {guide.buyerPatterns.map((pattern) => (
+            <li key={pattern}>{pattern}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* FAQ Section */}
+      {guide.faqs.length > 0 && (
+        <section aria-labelledby="faq-heading" className="space-y-4">
+          <h2 id="faq-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+            Perguntas frequentes sobre {guide.shortTitle.toLowerCase()}
+          </h2>
+          <div className="divide-y divide-[#E6E2D8] rounded-xl border border-[#E6E2D8] bg-white">
+            {guide.faqs.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={faq.question}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-semibold text-[#1C1B18] hover:bg-[#FAFAF7] min-h-[48px]"
+                  >
+                    <span>{faq.question}</span>
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0 text-[#57544D]" aria-hidden="true" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 text-sm leading-relaxed text-[#3D3A34]">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}

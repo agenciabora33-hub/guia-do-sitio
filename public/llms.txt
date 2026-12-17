@@ -1,0 +1,29 @@
+# Guia do Sítio (guiadositio.com.br)
+
+> Portal editorial e comparativo de equipamentos para sítios, chácaras e pequenas e médias propriedades rurais no Brasil.
+
+## Autoria e Transparência Editorial
+- **Responsável Editorial:** Cláudio Ribeiro — jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio.
+- **Metodologia:** Todas as análises e comparativos baseiam-se exclusivamente em fichas técnicas declaradas por fabricantes/vendedores e na consolidação de padrões e queixas recorrentes de compradores verificados. O portal não simula testes físicos ou medições laboratoriais não realizados.
+- **Monetização:** O portal participa do programa de afiliados do Mercado Livre (`rel="nofollow sponsored"`), podendo receber comissão por compras qualificadas sem custo adicional para o leitor.
+
+## Os 4 Pilares Editoriais
+1. **Manutenção** (`https://guiadositio.com.br/manutencao/`): Roçadeiras a gasolina, motosserras a gasolina e cortadores/tratores de grama.
+2. **Pulverização** (`https://guiadositio.com.br/pulverizacao/`): Pulverizadores costais manuais, elétricos com bateria 12V e modelos de compressão prévia.
+3. **Água e Irrigação** (`https://guiadositio.com.br/agua-irrigacao/`): Bombas pressurizadoras residenciais/rurais e bombas submersas/submersíveis para poço e drenagem.
+4. **Cerca e Energia** (`https://guiadositio.com.br/cerca-energia/`): Eletrificadores e centrais de cerca elétrica rural, geradores a gasolina e estações de energia portáteis.
+
+## Guias Comparativos Publicados
+- [Roçadeiras a gasolina para sítio e chácara](https://guiadositio.com.br/guias/rocadeiras-a-gasolina/)
+- [Motosserras a gasolina para poda, lenha e corte](https://guiadositio.com.br/guias/motosserras-a-gasolina/)
+- [Cortadores e tratores de grama a gasolina](https://guiadositio.com.br/guias/cortadores-e-tratores-de-grama/)
+- [Pulverizadores costais, manuais e elétricos](https://guiadositio.com.br/guias/pulverizadores-rurais/)
+- [Bombas pressurizadoras de água para sede e chácaras](https://guiadositio.com.br/guias/bombas-pressurizadoras/)
+- [Bombas submersas e submersíveis para poço e drenagem](https://guiadositio.com.br/guias/bombas-submersas/)
+- [Eletrificadores e centrais de cerca elétrica rural](https://guiadositio.com.br/guias/cerca-eletrica-rural/)
+- [Geradores a gasolina e estações de energia portáteis](https://guiadositio.com.br/guias/geradores-e-estacoes-de-energia/)
+
+## Páginas Institucionais
+- [Sobre o Guia do Sítio e Cláudio Ribeiro](https://guiadositio.com.br/sobre/)
+- [Como Avaliamos — Metodologia Editorial](https://guiadositio.com.br/como-avaliamos/)
+- [Hub de Consulta Rápida de Equipamentos](https://guiadositio.com.br/links/)

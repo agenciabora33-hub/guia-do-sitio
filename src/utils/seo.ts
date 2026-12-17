@@ -1,0 +1,221 @@
+import { PILLARS, type PillarId } from './links';
+import { buildCanonicalUrl, type AppRoute } from './routing';
+import { GUIDES_BY_CATEGORY } from '../data/guides';
+
+export interface RouteSeoMeta {
+  title: string;
+  description: string;
+  canonical: string;
+  ogType: 'website' | 'article';
+  jsonLd: Record<string, unknown>[];
+}
+
+export const EDITORIAL_AUTHOR_PERSON = {
+  '@type': 'Person',
+  '@id': 'https://guiadositio.com.br/sobre/#claudio-ribeiro',
+  name: 'Cláudio Ribeiro',
+  jobTitle: 'Jornalista, publicitário e criador de conteúdo autônomo',
+  description:
+    'Jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio.',
+  affiliation: {
+    '@type': 'Organization',
+    '@id': 'https://guiadositio.com.br/#organization',
+    name: 'Guia do Sítio',
+    url: 'https://guiadositio.com.br/',
+  },
+};
+
+export const SITE_ORGANIZATION = {
+  '@type': 'Organization',
+  '@id': 'https://guiadositio.com.br/#organization',
+  name: 'Guia do Sítio',
+  url: 'https://guiadositio.com.br/',
+  logo: 'https://guiadositio.com.br/assets/aistudio/guia_do_sitio_logo_377a8b46.jpg',
+  description:
+    'Portal editorial e comparativo independente voltado para proprietários e gestores de sítios, chácaras e propriedades rurais no Brasil.',
+};
+
+export const SITE_WEBSITE = {
+  '@type': 'WebSite',
+  '@id': 'https://guiadositio.com.br/#website',
+  url: 'https://guiadositio.com.br/',
+  name: 'Guia do Sítio',
+  inLanguage: 'pt-BR',
+  publisher: {
+    '@id': 'https://guiadositio.com.br/#organization',
+  },
+};
+
+function getPillarById(pillarId: PillarId) {
+  return PILLARS.find((p) => p.id === pillarId)!;
+}
+
+export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
+  const canonical = buildCanonicalUrl(route.path);
+
+  if (route.kind === 'home') {
+    return {
+      title: 'Guia do Sítio — Comparativos Técnicos e Guias de Compra Rural',
+      description:
+        'Guias de compra e comparativos técnicos para sítios e chácaras no Brasil. Análises baseadas em fichas técnicas declaradas e relatos recorrentes de compradores.',
+      canonical,
+      ogType: 'website',
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+        { '@context': 'https://schema.org', ...EDITORIAL_AUTHOR_PERSON },
+      ],
+    };
+  }
+
+  if (route.kind === 'pillar') {
+    const pillar = getPillarById(route.pillar);
+    return {
+      title: `${pillar.title} | Guia do Sítio`,
+      description: pillar.description,
+      canonical,
+      ogType: 'website',
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: pillar.title,
+          description: pillar.description,
+          url: canonical,
+          inLanguage: 'pt-BR',
+          isPartOf: { '@id': 'https://guiadositio.com.br/#website' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            { '@type': 'ListItem', position: 2, name: pillar.shortTitle, item: canonical },
+          ],
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'guide') {
+    const guide = GUIDES_BY_CATEGORY[route.category];
+    const pillar = getPillarById(guide.pillar);
+    const jsonLd: Record<string, unknown>[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: guide.title,
+        description: guide.metaDescription,
+        url: canonical,
+        inLanguage: 'pt-BR',
+        datePublished: guide.publishedAt,
+        dateModified: guide.updatedAt,
+        author: EDITORIAL_AUTHOR_PERSON,
+        publisher: SITE_ORGANIZATION,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: `Modelos comparados: ${guide.shortTitle}`,
+        itemListElement: guide.products.map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.shortName,
+          url: canonical,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+          { '@type': 'ListItem', position: 2, name: pillar.shortTitle, item: buildCanonicalUrl(pillar.path) },
+          { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: canonical },
+        ],
+      },
+    ];
+
+    if (guide.faqs.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
+    return {
+      title: `${guide.title} | Guia do Sítio`,
+      description: guide.metaDescription,
+      canonical,
+      ogType: 'article',
+      jsonLd,
+    };
+  }
+
+  if (route.kind === 'links') {
+    return {
+      title: 'Central de Links e Consulta Rápida | Guia do Sítio',
+      description:
+        'Consulte e filtre todos os equipamentos rurais catalogados no Guia do Sítio com links diretos para o Mercado Livre nos 4 pilares editoriais.',
+      canonical,
+      ogType: 'website',
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+      ],
+    };
+  }
+
+  if (route.kind === 'sobre') {
+    return {
+      title: 'Sobre o Guia do Sítio e Cláudio Ribeiro | Guia do Sítio',
+      description:
+        'Conheça o propósito editorial do Guia do Sítio, a atuação de Cláudio Ribeiro e nossa política transparente de afiliados do Mercado Livre.',
+      canonical,
+      ogType: 'website',
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...EDITORIAL_AUTHOR_PERSON },
+      ],
+    };
+  }
+
+  if (route.kind === 'como-avaliamos') {
+    return {
+      title: 'Como Avaliamos os Equipamentos | Guia do Sítio',
+      description:
+        'Entenda nossa metodologia editorial transparente: leitura rigorosa de fichas técnicas declaradas e análise de padrões recorrentes de compradores verificados.',
+      canonical,
+      ogType: 'article',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: 'Como Avaliamos os Equipamentos no Guia do Sítio',
+          description:
+            'Metodologia baseada em especificações técnicas declaradas e padrões de avaliação de compradores reais, sem testes simulados.',
+          url: canonical,
+          inLanguage: 'pt-BR',
+          author: EDITORIAL_AUTHOR_PERSON,
+          publisher: SITE_ORGANIZATION,
+        },
+      ],
+    };
+  }
+
+  return {
+    title: 'Página não encontrada | Guia do Sítio',
+    description: 'A rota solicitada não foi encontrada no Guia do Sítio.',
+    canonical,
+    ogType: 'website',
+    jsonLd: [{ '@context': 'https://schema.org', ...SITE_ORGANIZATION }],
+  };
+}
