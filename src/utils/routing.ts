@@ -1,4 +1,4 @@
-import { GUIDE_SLUGS, type CategoryId, type PillarId } from './links';
+import { GUIDE_SLUGS, type CategoryId, type PillarId } from './links.ts';
 
 export type AppRoute =
   | { kind: 'home'; path: '/' }

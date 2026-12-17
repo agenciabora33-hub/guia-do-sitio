@@ -1,1 +1,5 @@
-/*  /index.html  200
+# Guia do Sítio — Cloudflare Pages / Workers Assets
+# Todas as rotas estáticas (/manutencao/, /pulverizacao/, /agua-irrigacao/,
+# /cerca-energia/, /guias/<slug>/, /links/, /sobre/, /como-avaliamos/)
+# são pré-geradas em dist/<rota>/index.html durante o build, além de dist/404.html.
+# Não utilize regra curinga /* /index.html 200 aqui para evitar o loop [code: 100324].

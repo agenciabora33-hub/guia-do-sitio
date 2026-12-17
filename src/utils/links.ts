@@ -1,4 +1,4 @@
-import rawCatalog from '../data/links.json';
+import rawCatalog from '../data/links.json' with { type: 'json' };
 
 export type PillarId =
   | 'manutencao'

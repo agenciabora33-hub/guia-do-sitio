@@ -1,19 +1,19 @@
-import type { CategoryId, PillarId } from '../utils/links';
-import type { TechnicalGuide } from './guideTypes';
+import type { CategoryId, PillarId } from '../utils/links.ts';
+import type { TechnicalGuide } from './guideTypes.ts';
 import {
   CORTADORES_GUIDE,
   MOTOSSERRAS_GUIDE,
   PULVERIZADORES_GUIDE,
   ROCADEIRAS_GUIDE,
-} from './guidesPart1';
+} from './guidesPart1.ts';
 import {
   BOMBAS_PRESSURIZADORAS_GUIDE,
   BOMBAS_SUBMERSAS_GUIDE,
   CERCA_ELETRICA_GUIDE,
   GERADORES_GUIDE,
-} from './guidesPart2';
+} from './guidesPart2.ts';
 
-export type { GuideFaq, ProductGuideEntry, TechnicalGuide } from './guideTypes';
+export type { GuideFaq, ProductGuideEntry, TechnicalGuide } from './guideTypes.ts';
 
 export const ALL_GUIDES: TechnicalGuide[] = [
   ROCADEIRAS_GUIDE,

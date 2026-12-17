@@ -19,8 +19,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -34,16 +34,16 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
           const rootHtmlPath = path.join(distDir, 'index.html');
           if (!fs.existsSync(rootHtmlPath)) {
             return;
           }
           const templateHtml = fs.readFileSync(rootHtmlPath, 'utf-8');
-          const {resolveRoute} = await import('./src/utils/routing');
-          const {getRouteSeoMeta} = await import('./src/utils/seo');
-          const {ALL_GUIDES} = await import('./src/data/guides');
-          const {PILLARS} = await import('./src/utils/links');
+          const {resolveRoute} = await import('./src/utils/routing.ts');
+          const {getRouteSeoMeta} = await import('./src/utils/seo.ts');
+          const {ALL_GUIDES} = await import('./src/data/guides.ts');
+          const {PILLARS} = await import('./src/utils/links.ts');
 
           const routesToEmit = [
             '/',
@@ -57,14 +57,14 @@ export default defineConfig(() => {
           const escapeHtmlAttr = (val: string) =>
             val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-          for (const routePath of routesToEmit) {
+          const renderRouteHtml = (routePath: string) => {
             const route = resolveRoute(routePath);
             const seo = getRouteSeoMeta(route);
             const jsonLdBlock = seo.jsonLd
               .map((schema) => `    <script type="application/ld+json">${JSON.stringify(schema)}</script>`)
               .join('\n');
 
-            let html = templateHtml
+            return templateHtml
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtmlAttr(seo.title)}</title>`)
               .replace(
                 /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
@@ -99,7 +99,10 @@ export default defineConfig(() => {
                 `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`
               )
               .replace('</head>', `${jsonLdBlock}\n  </head>`);
+          };
 
+          for (const routePath of routesToEmit) {
+            const html = renderRouteHtml(routePath);
             if (routePath === '/') {
               fs.writeFileSync(rootHtmlPath, html, 'utf-8');
             } else {
@@ -108,6 +111,8 @@ export default defineConfig(() => {
               fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
             }
           }
+
+          fs.writeFileSync(path.join(distDir, '404.html'), renderRouteHtml('/404/'), 'utf-8');
         },
       },
     ],
@@ -119,7 +124,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

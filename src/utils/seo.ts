@@ -1,6 +1,6 @@
-import { PILLARS, type PillarId } from './links';
-import { buildCanonicalUrl, type AppRoute } from './routing';
-import { GUIDES_BY_CATEGORY } from '../data/guides';
+import { PILLARS, type PillarId } from './links.ts';
+import { buildCanonicalUrl, type AppRoute } from './routing.ts';
+import { GUIDES_BY_CATEGORY } from '../data/guides.ts';
 
 export interface RouteSeoMeta {
   title: string;
