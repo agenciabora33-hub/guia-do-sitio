@@ -1,5 +1,6 @@
 import { PILLARS, type PillarId } from './links.ts';
-import { buildCanonicalUrl, type AppRoute } from './routing.ts';
+import { buildCanonicalUrl, getGuidePath, type AppRoute } from './routing.ts';
+import { ARTICLES_BY_SLUG } from '../data/articles.ts';
 import { GUIDES_BY_CATEGORY } from '../data/guides.ts';
 
 export interface RouteSeoMeta {
@@ -154,6 +155,77 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: `${guide.title} | Guia do Sítio`,
       description: guide.metaDescription,
+      canonical,
+      ogType: 'article',
+      jsonLd,
+    };
+  }
+
+  if (route.kind === 'article') {
+    const article = ARTICLES_BY_SLUG[route.slug];
+    const guide = GUIDES_BY_CATEGORY[article.category];
+    const pillar = getPillarById(article.pillar);
+    const guideCanonical = buildCanonicalUrl(getGuidePath(article.category));
+
+    const jsonLd: Record<string, unknown>[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.metaDescription,
+        url: canonical,
+        inLanguage: 'pt-BR',
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt,
+        author: EDITORIAL_AUTHOR_PERSON,
+        publisher: SITE_ORGANIZATION,
+        isPartOf: {
+          '@type': 'TechArticle',
+          name: guide.title,
+          url: guideCanonical,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+          { '@type': 'ListItem', position: 2, name: pillar.shortTitle, item: buildCanonicalUrl(pillar.path) },
+          { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: guideCanonical },
+          { '@type': 'ListItem', position: 4, name: article.shortTitle, item: canonical },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: `Alternativas comparadas com ${article.shortTitle}`,
+        itemListElement: guide.products.slice(0, 4).map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.shortName,
+          url: guideCanonical,
+        })),
+      },
+    ];
+
+    if (article.faqs.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: article.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
+    return {
+      title: `${article.title} | Guia do Sítio`,
+      description: article.metaDescription,
       canonical,
       ogType: 'article',
       jsonLd,

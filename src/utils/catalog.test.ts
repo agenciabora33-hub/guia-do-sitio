@@ -12,8 +12,15 @@ import {
   getPillarStats,
   type CategoryId,
 } from './links.ts';
+import { ALL_ARTICLES, getArticleByLinkId } from '../data/articles.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
-import { buildCanonicalUrl, getGuidePath, normalizePath, resolveRoute } from './routing.ts';
+import {
+  buildCanonicalUrl,
+  getArticlePath,
+  getGuidePath,
+  normalizePath,
+  resolveRoute,
+} from './routing.ts';
 import { getRouteSeoMeta } from './seo.ts';
 
 test('links.json contains all 52 items with clean https://meli.la URLs and unique IDs', () => {
@@ -66,6 +73,42 @@ test('every product in links.json is covered in technical guides with scenarios 
   }
 });
 
+test('all 8 priority items (>= 18%) have dedicated articles without exposing commission percentages', () => {
+  const priorityItems = getAllAffiliateItems().filter((item) => {
+    if (!item.commissionHint) return false;
+    const pct = parseFloat(item.commissionHint.replace('%', ''));
+    return pct >= 18;
+  });
+
+  assert.equal(priorityItems.length, 8);
+  assert.equal(ALL_ARTICLES.length, 8);
+
+  const forbiddenCommissionStrings = ['18%', '20%', '21%', 'comissão'];
+
+  for (const item of priorityItems) {
+    const article = getArticleByLinkId(item.id);
+    assert.ok(article, `Missing dedicated article for priority linkId ${item.id}`);
+
+    const routePath = getArticlePath(article.slug);
+    const resolved = resolveRoute(routePath);
+    assert.equal(resolved.kind, 'article');
+
+    const seo = getRouteSeoMeta(resolved);
+    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'Article'));
+    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
+    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'ItemList'));
+    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+
+    const serializedArticle = `${JSON.stringify(article)} ${JSON.stringify(seo)}`.toLowerCase();
+    for (const forbidden of forbiddenCommissionStrings) {
+      assert.ok(
+        !serializedArticle.includes(forbidden),
+        `Commission detail "${forbidden}" leaked in article ${article.slug}`
+      );
+    }
+  }
+});
+
 test('filterAffiliateItems filters by pillar, type, and accent-insensitive query', () => {
   const manutencaoProducts = filterAffiliateItems({ pillar: 'manutencao', type: 'product' });
   assert.equal(manutencaoProducts.length, 17);
@@ -78,7 +121,7 @@ test('filterAffiliateItems filters by pillar, type, and accent-insensitive query
   assert.equal(bruddenSearch[0].pillar, 'pulverizacao');
 });
 
-test('routing normalizes paths and resolves all pillars, guides, and institutional pages', () => {
+test('routing normalizes paths and resolves all pillars, guides, articles, and institutional pages', () => {
   assert.equal(normalizePath('/manutencao'), '/manutencao/');
   assert.equal(normalizePath('/'), '/');
 
@@ -93,6 +136,11 @@ test('routing normalizes paths and resolves all pillars, guides, and institution
     assert.equal(r.kind, 'guide');
   }
 
+  for (const article of ALL_ARTICLES) {
+    const r = resolveRoute(getArticlePath(article.slug));
+    assert.equal(r.kind, 'article');
+  }
+
   assert.equal(resolveRoute('/sobre').kind, 'sobre');
   assert.equal(resolveRoute('/como-avaliamos/').kind, 'como-avaliamos');
   assert.equal(resolveRoute('/links').kind, 'links');
@@ -100,7 +148,7 @@ test('routing normalizes paths and resolves all pillars, guides, and institution
   assert.equal(buildCanonicalUrl('/sobre'), 'https://guiadositio.com.br/sobre/');
 });
 
-test('SEO metadata and guides follow non-simulation rules and include Cláudio Ribeiro attribution', () => {
+test('SEO metadata, guides, and articles follow non-simulation rules and include Cláudio Ribeiro attribution', () => {
   const homeSeo = getRouteSeoMeta({ kind: 'home', path: '/' });
   assert.equal(homeSeo.canonical, 'https://guiadositio.com.br/');
   assert.ok(JSON.stringify(homeSeo.jsonLd).includes('Cláudio Ribeiro'));
@@ -123,5 +171,12 @@ test('SEO metadata and guides follow non-simulation rules and include Cláudio R
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'TechArticle'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'ItemList'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+  }
+
+  for (const article of ALL_ARTICLES) {
+    const serialized = JSON.stringify(article).toLowerCase();
+    for (const phrase of forbiddenPhrases) {
+      assert.ok(!serialized.includes(phrase), `Forbidden phrase "${phrase}" found in article ${article.slug}`);
+    }
   }
 });

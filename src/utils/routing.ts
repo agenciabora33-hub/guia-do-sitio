@@ -1,9 +1,11 @@
 import { GUIDE_SLUGS, type CategoryId, type PillarId } from './links.ts';
+import { ARTICLES_BY_SLUG } from '../data/articles.ts';
 
 export type AppRoute =
   | { kind: 'home'; path: '/' }
   | { kind: 'pillar'; pillar: PillarId; path: string }
   | { kind: 'guide'; slug: string; category: CategoryId; path: string }
+  | { kind: 'article'; slug: string; path: string }
   | { kind: 'links'; path: '/links/' }
   | { kind: 'sobre'; path: '/sobre/' }
   | { kind: 'como-avaliamos'; path: '/como-avaliamos/' }
@@ -46,6 +48,13 @@ export function resolveRoute(pathname: string): AppRoute {
     }
   }
 
+  if (path.startsWith('/artigos/')) {
+    const slug = path.slice('/artigos/'.length, -1);
+    if (ARTICLES_BY_SLUG[slug]) {
+      return { kind: 'article', slug, path };
+    }
+  }
+
   return { kind: 'not-found', path };
 }
 
@@ -56,4 +65,8 @@ export function buildCanonicalUrl(pathname: string): string {
 
 export function getGuidePath(category: CategoryId): string {
   return `/guias/${GUIDE_SLUGS[category]}/`;
+}
+
+export function getArticlePath(slug: string): string {
+  return `/artigos/${slug}/`;
 }

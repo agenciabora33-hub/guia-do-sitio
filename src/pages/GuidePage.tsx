@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
+import { getArticleByLinkId } from '../data/articles';
 import { GUIDES_BY_CATEGORY } from '../data/guides';
 import {
   PILLARS,
@@ -10,6 +11,7 @@ import {
   getCategoryStats,
   type CategoryId,
 } from '../utils/links';
+import { getArticlePath } from '../utils/routing';
 
 interface GuidePageProps {
   category: CategoryId;
@@ -201,10 +203,24 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
               {guide.products.map((prod) => {
                 const linkItem = getAffiliateItemById(prod.linkId);
                 if (!linkItem) return null;
+                const linkedArticle = getArticleByLinkId(prod.linkId);
                 return (
                   <tr key={prod.linkId} className="hover:bg-[#FAFAF7]">
                     <td className="px-4 py-3.5 font-semibold text-[#1C1B18]">
-                      {prod.shortName}
+                      {linkedArticle ? (
+                        <a
+                          href={getArticlePath(linkedArticle.slug)}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(getArticlePath(linkedArticle.slug));
+                          }}
+                          className="text-[#1E4D2B] hover:text-[#C85A17] underline underline-offset-4"
+                        >
+                          {prod.shortName}
+                        </a>
+                      ) : (
+                        prod.shortName
+                      )}
                     </td>
                     {guide.tableColumns.map((col) => (
                       <td key={col.key} className="px-4 py-3.5 text-[#57544D] tabular-nums">
@@ -223,6 +239,19 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
             </tbody>
           </table>
         </div>
+
+        {generalLink && (
+          <p className="text-xs text-[#57544D]">
+            Alternativa caso algum anúncio específico esteja indisponível:{' '}
+            <AffiliateLink
+              item={generalLink}
+              label={`ver seleção geral de ${guide.shortTitle.toLowerCase()} no Mercado Livre`}
+              variant="subtle"
+              className="text-xs"
+            />
+            .
+          </p>
+        )}
       </section>
 
       {/* Product Breakdown Cards */}
@@ -238,6 +267,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
           {guide.products.map((prod, idx) => {
             const linkItem = getAffiliateItemById(prod.linkId);
             if (!linkItem) return null;
+            const linkedArticle = getArticleByLinkId(prod.linkId);
             return (
               <article
                 key={prod.linkId}
@@ -271,13 +301,25 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
                   </p>
                 </div>
 
-                <div className="pt-1">
+                <div className="space-y-2.5 pt-1">
                   <AffiliateLink
                     item={linkItem}
                     label="Consultar no Mercado Livre"
                     variant="primary"
                     className="w-full"
                   />
+                  {linkedArticle && (
+                    <a
+                      href={getArticlePath(linkedArticle.slug)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(getArticlePath(linkedArticle.slug));
+                      }}
+                      className="block text-center text-xs font-semibold text-[#1E4D2B] underline underline-offset-4 hover:text-[#C85A17] py-1"
+                    >
+                      Ler artigo dedicado sobre este modelo →
+                    </a>
+                  )}
                 </div>
               </article>
             );

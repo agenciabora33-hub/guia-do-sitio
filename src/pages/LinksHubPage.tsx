@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
+import { getArticleByLinkId } from '../data/articles';
 import {
   CATEGORY_LABELS,
   PILLARS,
@@ -11,7 +12,7 @@ import {
   type AffiliateItemType,
   type PillarId,
 } from '../utils/links';
-import { getGuidePath } from '../utils/routing';
+import { getArticlePath, getGuidePath } from '../utils/routing';
 
 interface LinksHubPageProps {
   onNavigate: (path: string) => void;
@@ -188,13 +189,16 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
               {filteredItems.map((item) => {
                 const pillarMeta = PILLARS.find((p) => p.id === item.pillar)!;
                 const guidePath = getGuidePath(item.category);
+                const article = getArticleByLinkId(item.id);
                 return (
                   <tr key={item.id} className="hover:bg-[#FAFAF7]">
                     <td className="px-4 py-3.5">
                       <p className="font-medium text-[#1C1B18]">{getCleanDisplayName(item)}</p>
                       <p className="text-xs text-[#57544D]">
                         {CATEGORY_LABELS[item.category]} ·{' '}
-                        {item.type === 'category' ? 'Link geral de categoria' : 'Produto específico'}
+                        {item.type === 'category'
+                          ? 'Link geral de categoria (alternativa/fallback)'
+                          : 'Produto específico'}
                       </p>
                     </td>
                     <td className="px-4 py-3.5 text-[#57544D] whitespace-nowrap">
@@ -210,16 +214,30 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
                       </a>
                     </td>
                     <td className="px-4 py-3.5 whitespace-nowrap">
-                      <a
-                        href={guidePath}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(guidePath);
-                        }}
-                        className="text-[#1E4D2B] font-medium hover:text-[#C85A17] underline underline-offset-4"
-                      >
-                        Ver comparativo
-                      </a>
+                      <div className="flex flex-col gap-1">
+                        <a
+                          href={guidePath}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(guidePath);
+                          }}
+                          className="text-[#1E4D2B] font-medium hover:text-[#C85A17] underline underline-offset-4"
+                        >
+                          Ver comparativo
+                        </a>
+                        {article && (
+                          <a
+                            href={getArticlePath(article.slug)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(getArticlePath(article.slug));
+                            }}
+                            className="text-xs text-[#C85A17] font-medium hover:text-[#A64810] underline underline-offset-4"
+                          >
+                            Ler artigo do modelo
+                          </a>
+                        )}
+                      </div>
                     </td>
                     <td className="px-4 py-3.5 text-right">
                       <AffiliateLink

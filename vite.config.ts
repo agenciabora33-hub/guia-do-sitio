@@ -42,6 +42,7 @@ export default defineConfig(() => {
           const templateHtml = fs.readFileSync(rootHtmlPath, 'utf-8');
           const {resolveRoute} = await import('./src/utils/routing.ts');
           const {getRouteSeoMeta} = await import('./src/utils/seo.ts');
+          const {ALL_ARTICLES} = await import('./src/data/articles.ts');
           const {ALL_GUIDES} = await import('./src/data/guides.ts');
           const {PILLARS} = await import('./src/utils/links.ts');
 
@@ -49,6 +50,7 @@ export default defineConfig(() => {
             '/',
             ...PILLARS.map((p) => p.path),
             ...ALL_GUIDES.map((g) => `/guias/${g.slug}/`),
+            ...ALL_ARTICLES.map((a) => `/artigos/${a.slug}/`),
             '/links/',
             '/sobre/',
             '/como-avaliamos/',

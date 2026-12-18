@@ -69,6 +69,7 @@ function FallbackIcon({ imageKey }: { imageKey: EditorialImageKey }) {
 interface EditorialImageProps {
   imageKey: EditorialImageKey;
   showCaption?: boolean;
+  fillHeight?: boolean;
   className?: string;
   imageClassName?: string;
 }
@@ -76,6 +77,7 @@ interface EditorialImageProps {
 export function EditorialImage({
   imageKey,
   showCaption = true,
+  fillHeight = false,
   className = '',
   imageClassName = '',
 }: EditorialImageProps) {
@@ -84,7 +86,11 @@ export function EditorialImage({
 
   return (
     <figure className={`overflow-hidden ${className}`}>
-      <div className={`relative w-full overflow-hidden bg-[#EBE6DF] ${meta.aspectClass}`}>
+      <div
+        className={`relative w-full overflow-hidden bg-[#EBE6DF] ${meta.aspectClass} ${
+          fillHeight ? 'flex-1 lg:aspect-auto lg:min-h-[300px]' : ''
+        }`}
+      >
         {failed ? (
           <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#FEF6EE] via-[#F4EFE4] to-[#E6E2D8] p-6 text-center">
             <FallbackIcon imageKey={imageKey} />

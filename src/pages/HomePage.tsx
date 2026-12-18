@@ -1,73 +1,50 @@
 import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { AffiliateLink } from '../components/AffiliateLink';
 import { EditorialImage } from '../components/EditorialImage';
+import { ALL_ARTICLES } from '../data/articles';
 import { ALL_GUIDES, getGuidesByPillar } from '../data/guides';
 import {
+  CATEGORY_LABELS,
   PILLARS,
+  getAffiliateItemById,
   getCatalogStats,
   getPillarStats,
 } from '../utils/links';
-import { getGuidePath } from '../utils/routing';
+import { getArticlePath, getGuidePath } from '../utils/routing';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-const PROPERTY_SCENARIOS = [
-  {
-    profile: 'Chácara até 1 hectare com capim alto e árvores no pomar',
-    guideCategory: 'rocadeiras-gasolina' as const,
-    focus: 'Roçadeiras 43cc a 52cc 2T ou kits 4 em 1',
-    watchOut: 'Conferir mistura 2T correta, cinto duplo e aperto do eixo bipartido.',
-  },
-  {
-    profile: 'Horta, pomar cítrico ou aceiros que exigem pulverização frequente',
-    guideCategory: 'pulverizadores' as const,
-    focus: 'Costais 20 L manuais ou elétricos com bateria 12V',
-    watchOut: 'Tanque de 20 L cheio soma ~20 kg; nunca misturar herbicida e adubo no mesmo reservatório.',
-  },
-  {
-    profile: 'Casa sede com baixa pressão de água ou captação em poço',
-    guideCategory: 'bombas-pressurizadoras' as const,
-    focus: 'Pressurizadoras 120W–360W pós-caixa ou bombas caneta/poço',
-    watchOut: 'Checar tensão 127V vs. 220V e diferença entre fluxostato e pressostato.',
-  },
-  {
-    profile: 'Piquetes longe da rede ou quedas de luz afetando freezer e internet',
-    guideCategory: 'geradores-energia' as const,
-    focus: 'Eletrificadores 30–50 km / Solar e geradores 3,1 kW AVR ou estação portátil',
-    watchOut: 'Dimensionar aterramento da cerca e folga de pico de partida para compressores.',
-  },
-];
-
 export function HomePage({ onNavigate }: HomePageProps) {
   const stats = getCatalogStats();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14 space-y-16">
-      {/* Editorial Hero + Full-Width Catalog Strip */}
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14 space-y-14">
+      {/* Direct Editorial Hero + Full-Width Catalog Strip */}
       <section aria-labelledby="hero-heading" className="space-y-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#57544D]">
               <span className="font-semibold text-[#1E4D2B]">Guia do Sítio</span>
               <span aria-hidden="true">·</span>
-              <span>Publicação Técnica Rural</span>
+              <span>Equipamentos Rurais</span>
               <span aria-hidden="true">·</span>
               <span>Por Cláudio Ribeiro</span>
             </div>
 
             <h1
               id="hero-heading"
-              className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl lg:text-[2.75rem] leading-[1.12]"
+              className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl lg:text-[2.65rem] leading-[1.12]"
             >
-              Comparativos técnicos para equipar seu sítio com critério real
+              Comparativos práticos para escolher equipamentos de sítio e chácara
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#57544D] sm:text-lg">
-              Analisamos roçadeiras, motosserras, cortadores de grama, pulverizadores, bombas
-              d’água, cercas elétricas e geradores cruzando fichas técnicas declaradas e padrões
-              recorrentes de compradores verificados no Mercado Livre.
+              Analisamos roçadeiras, motosserras, cortadores, pulverizadores, bombas d’água, cercas
+              elétricas e geradores a partir das especificações declaradas e relatos recorrentes de
+              compradores no Mercado Livre — sem simular testes de campo.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -83,24 +60,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
+                href="#featured-articles-heading"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById('featured-articles-heading')
+                    ?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center rounded-lg border border-[#1E4D2B] bg-white px-5 py-3 text-sm font-semibold text-[#1E4D2B] transition-colors duration-150 hover:bg-[#1E4D2B] hover:text-white whitespace-nowrap shrink-0 min-h-[44px]"
+              >
+                Análises por modelo ({ALL_ARTICLES.length})
+              </a>
+              <a
                 href="/links/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/links/');
                 }}
-                className="inline-flex items-center justify-center rounded-lg border border-[#1E4D2B] bg-white px-5 py-3 text-sm font-semibold text-[#1E4D2B] transition-colors duration-150 hover:bg-[#1E4D2B] hover:text-white whitespace-nowrap shrink-0 min-h-[44px]"
-              >
-                Ver catálogo ({stats.totalLinks} links)
-              </a>
-              <a
-                href="/como-avaliamos/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/como-avaliamos/');
-                }}
                 className="text-sm font-medium text-[#57544D] underline underline-offset-4 hover:text-[#1E4D2B] px-2 py-2 whitespace-nowrap shrink-0"
               >
-                Como avaliamos
+                Todos os {stats.totalLinks} links
               </a>
             </div>
           </div>
@@ -108,13 +87,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="lg:col-span-6 flex">
             <EditorialImage
               imageKey="overview"
+              fillHeight
               className="w-full flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
               imageClassName="lg:h-full"
             />
           </div>
         </div>
 
-        {/* Full-Width 4-Column Catalog Strip */}
+        {/* Clean 4-Column Catalog Strip */}
         <div
           data-testid="catalog-stats-strip"
           className="grid grid-cols-2 gap-4 rounded-xl border border-[#E6E2D8] bg-white p-5 sm:grid-cols-4 sm:gap-6"
@@ -123,22 +103,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <p className="font-mono text-2xl font-medium text-[#1E4D2B] tabular-nums">
               {stats.totalPillars}
             </p>
-            <p className="text-xs font-semibold text-[#1C1B18]">Pilares operacionais</p>
-            <p className="text-xs text-[#57544D]">Manutenção, manejo, água e energia</p>
+            <p className="text-xs font-semibold text-[#1C1B18]">Pilares rurais</p>
+            <p className="text-xs text-[#57544D]">Manutenção, pulverização, água e energia</p>
           </div>
           <div className="space-y-1">
             <p className="font-mono text-2xl font-medium text-[#1E4D2B] tabular-nums">
               {ALL_GUIDES.length}
             </p>
             <p className="text-xs font-semibold text-[#1C1B18]">Guias comparativos</p>
-            <p className="text-xs text-[#57544D]">Tabelas técnicas e alertas de uso</p>
+            <p className="text-xs text-[#57544D]">Dúvidas diretas de compra por categoria</p>
           </div>
           <div className="space-y-1">
             <p className="font-mono text-2xl font-medium text-[#1E4D2B] tabular-nums">
-              {stats.totalProducts}
+              {ALL_ARTICLES.length}
             </p>
-            <p className="text-xs font-semibold text-[#1C1B18]">Modelos específicos</p>
-            <p className="text-xs text-[#57544D]">Fichas declaradas lado a lado</p>
+            <p className="text-xs font-semibold text-[#1C1B18]">Artigos por modelo</p>
+            <p className="text-xs text-[#57544D]">Análises focadas em buscas específicas</p>
           </div>
           <div className="space-y-1">
             <p className="font-mono text-2xl font-medium text-[#C85A17] tabular-nums">
@@ -146,13 +126,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
             <p className="text-xs font-semibold text-[#1C1B18]">Links no Mercado Livre</p>
             <p className="text-xs text-[#57544D]">
-              {stats.totalProducts} produtos + {stats.totalCategories} catálogos gerais
+              {stats.totalProducts} modelos + {stats.totalCategories} categorias gerais
             </p>
           </div>
         </div>
       </section>
 
-      <AffiliateDisclosure onNavigate={onNavigate} />
+      <AffiliateDisclosure onNavigate={onNavigate} compact />
 
       {/* 4 Pillars Editorial Grid */}
       <section aria-labelledby="pillars-heading" className="space-y-6">
@@ -165,8 +145,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Os {stats.totalPillars} pilares do Guia do Sítio
             </h2>
             <p className="mt-1 text-sm text-[#57544D]">
-              Acesse a frente de trabalho da propriedade para comparar modelos e conferir catálogos
-              no Mercado Livre.
+              Escolha a frente da propriedade para ver os modelos comparados e os links gerais de
+              contingência no Mercado Livre.
             </p>
           </div>
           <a
@@ -177,7 +157,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             }}
             className="text-sm font-medium text-[#C85A17] hover:text-[#A64810] underline underline-offset-4 whitespace-nowrap shrink-0"
           >
-            Abrir índice de {stats.totalLinks} links
+            Consultar índice completo ({stats.totalLinks})
           </a>
         </div>
 
@@ -201,7 +181,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </span>
                       <span className="tabular-nums">
                         {pillarStats.productCount} modelos · {pillarStats.categoryCount}{' '}
-                        {pillarStats.categoryCount === 1 ? 'catálogo geral' : 'catálogos gerais'}
+                        {pillarStats.categoryCount === 1 ? 'categoria geral' : 'categorias gerais'}
                       </span>
                     </div>
 
@@ -221,7 +201,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <p className="text-sm leading-relaxed text-[#57544D]">{pillar.description}</p>
                     </div>
 
-                    {/* Direct Guide Access inside Pillar */}
                     <ul className="divide-y divide-[#E6E2D8] border-t border-[#E6E2D8] pt-1 text-sm">
                       {pillarGuides.map((guide) => {
                         const guidePath = getGuidePath(guide.category);
@@ -269,74 +248,87 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Decision Matrix by Rural Property Profile */}
-      <section aria-labelledby="decision-matrix-heading" className="space-y-6">
+      {/* Featured Specific Product Articles (8 priority organic articles) */}
+      <section aria-labelledby="featured-articles-heading" className="space-y-6">
         <div className="border-b border-[#E6E2D8] pb-4">
           <h2
-            id="decision-matrix-heading"
+            id="featured-articles-heading"
             className="font-display text-2xl font-bold text-[#1C1B18] sm:text-3xl"
           >
-            Qual equipamento priorizar conforme a rotina do sítio
+            Artigos específicos em destaque
           </h2>
           <p className="mt-1 text-sm text-[#57544D]">
-            Cruzamento rápido entre porte da propriedade, categoria recomendada e principal ponto
-            de atenção antes de fechar compra.
+            Análises dedicadas por modelo e aplicação no campo — ficha técnica declarada, quando
+            faz sentido escolher e pontos de atenção antes da compra.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white">
-          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-[#E6E2D8] bg-[#FEF6EE] text-xs font-semibold text-[#1C1B18]">
-                <th className="px-5 py-3.5">Situação na propriedade</th>
-                <th className="px-5 py-3.5">Linha técnica indicada</th>
-                <th className="px-5 py-3.5">O que checar antes de comprar</th>
-                <th className="px-5 py-3.5 text-right">Comparativo</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E6E2D8]">
-              {PROPERTY_SCENARIOS.map((row) => {
-                const guidePath = getGuidePath(row.guideCategory);
-                return (
-                  <tr key={row.profile} className="hover:bg-[#FAFAF7]">
-                    <td className="px-5 py-4 font-medium text-[#1C1B18] max-w-xs">
-                      {row.profile}
-                    </td>
-                    <td className="px-5 py-4 text-[#1E4D2B] font-medium">{row.focus}</td>
-                    <td className="px-5 py-4 text-[#57544D] max-w-sm">{row.watchOut}</td>
-                    <td className="px-5 py-4 text-right whitespace-nowrap">
-                      <a
-                        href={guidePath}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(guidePath);
-                        }}
-                        className="inline-flex items-center gap-1 font-semibold text-[#C85A17] hover:text-[#A64810] underline underline-offset-4"
-                      >
-                        <span>Abrir guia</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="grid gap-5 md:grid-cols-2">
+          {ALL_ARTICLES.map((article, idx) => {
+            const articlePath = getArticlePath(article.slug);
+            const item = getAffiliateItemById(article.linkId);
+            return (
+              <article
+                key={article.slug}
+                className="flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6 space-y-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#57544D]">
+                    <span className="font-mono text-[#C85A17]">0{idx + 1}.</span>
+                    <span className="font-medium text-[#1E4D2B]">
+                      {CATEGORY_LABELS[article.category]}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#1C1B18]">
+                    <a
+                      href={articlePath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(articlePath);
+                      }}
+                      className="hover:text-[#C85A17]"
+                    >
+                      {article.title}
+                    </a>
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#57544D] line-clamp-3">
+                    {article.directAnswer}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E2D8] pt-4">
+                  <a
+                    href={articlePath}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(articlePath);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4D2B] hover:text-[#C85A17]"
+                  >
+                    <span>Ler análise do modelo</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  {item && (
+                    <AffiliateLink item={item} label="Ver no Mercado Livre" variant="subtle" />
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* Guides Index */}
+      {/* Guides Index aligned to Search Intent */}
       <section aria-labelledby="guides-heading" className="space-y-6">
         <div className="border-b border-[#E6E2D8] pb-4">
           <h2
             id="guides-heading"
             className="font-display text-2xl font-bold text-[#1C1B18] sm:text-3xl"
           >
-            Todos os {ALL_GUIDES.length} guias comparativos publicados
+            Guias comparativos por categoria ({ALL_GUIDES.length} guias)
           </h2>
           <p className="mt-1 text-sm text-[#57544D]">
-            Cada guia reúne resposta direta de indicação, cenários de uso, tabela técnica e alertas
-            baseados em relatos recorrentes de compradores.
+            Comparações diretas lado a lado para dúvidas de compra do dia a dia rural.
           </p>
         </div>
 
@@ -355,7 +347,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{guide.products.length} modelos comparados</span>
                     <span aria-hidden="true">·</span>
-                    <span>{guide.scenarios.length} cenários rurais</span>
+                    <span className="tabular-nums">{guide.scenarios.length} cenários de uso</span>
                   </div>
                   <h3 className="font-display text-lg font-bold text-[#1C1B18]">
                     <a
@@ -380,7 +372,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   }}
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E6E2D8] bg-[#FAFAF7] px-4 py-2 text-sm font-medium text-[#1C1B18] hover:border-[#1E4D2B] hover:text-[#1E4D2B] whitespace-nowrap shrink-0 min-h-[40px]"
                 >
-                  <span>Ler comparativo</span>
+                  <span>Abrir guia</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -418,9 +410,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 O conteúdo do Guia do Sítio é assinado por{' '}
                 <strong className="font-semibold text-[#1C1B18]">Cláudio Ribeiro</strong>,
                 jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe
-                editorial do portal. Não inventamos notas de laboratório nem afirmamos testes
-                físicos que não foram executados: trabalhamos com leitura técnica das especificações
-                oficiais e mapeamento transparente de relatos de quem já comprou.
+                editorial do portal. Não inventamos medições de laboratório nem afirmamos testes
+                físicos não executados: trabalhamos com leitura técnica de especificações declaradas
+                e relatos recorrentes de compradores.
               </p>
             </div>
           </div>
@@ -443,7 +435,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               }}
               className="inline-flex items-center justify-center rounded-lg border border-[#1E4D2B] bg-white px-4 py-2.5 text-sm font-medium text-[#1E4D2B] hover:bg-[#1E4D2B] hover:text-white whitespace-nowrap min-h-[44px]"
             >
-              Ler política de avaliação
+              Ler metodologia editorial
             </a>
           </div>
         </div>

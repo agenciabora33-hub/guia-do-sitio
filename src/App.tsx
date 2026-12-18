@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { HeadManager } from './components/HeadManager';
 import { Header } from './components/Header';
 import { AboutPage } from './pages/AboutPage';
+import { ArticlePage } from './pages/ArticlePage';
 import { GuidePage } from './pages/GuidePage';
 import { HomePage } from './pages/HomePage';
 import { LinksHubPage } from './pages/LinksHubPage';
@@ -52,6 +53,9 @@ export default function App() {
         )}
         {route.kind === 'guide' && (
           <GuidePage category={route.category} onNavigate={navigate} />
+        )}
+        {route.kind === 'article' && (
+          <ArticlePage slug={route.slug} onNavigate={navigate} />
         )}
         {route.kind === 'links' && <LinksHubPage onNavigate={navigate} />}
         {route.kind === 'sobre' && <AboutPage onNavigate={navigate} />}

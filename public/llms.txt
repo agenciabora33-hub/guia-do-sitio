@@ -4,7 +4,7 @@
 
 ## Autoria, Cobertura e Transparência Editorial
 - **Responsável Editorial:** Cláudio Ribeiro — jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio.
-- **Inventário Atualizado:** 4 pilares operacionais, 8 guias comparativos técnicos e 52 links verificados no Mercado Livre (44 modelos específicos + 8 links gerais de categoria).
+- **Inventário Atualizado:** 4 pilares operacionais, 8 guias comparativos técnicos, 8 artigos específicos por modelo e 52 links verificados no Mercado Livre (44 modelos específicos + 8 links gerais de categoria usados também como alternativa/fallback).
 - **Metodologia:** Todas as análises, tabelas e cenários de escolha baseiam-se exclusivamente em fichas técnicas declaradas por fabricantes/vendedores e na consolidação de padrões e queixas recorrentes de compradores verificados. O portal nunca simula testes físicos ou medições laboratoriais não realizados.
 - **Monetização:** O portal participa do programa de afiliados do Mercado Livre (`rel="nofollow sponsored"`, `target="_blank"`), podendo receber comissão por compras qualificadas sem custo adicional para o leitor.
 
@@ -13,6 +13,16 @@
 2. **Pulverização** (`https://guiadositio.com.br/pulverizacao/`): 5 modelos + 1 catálogo geral (6 links) — Pulverizadores costais manuais, elétricos com bateria 12V e modelos de compressão prévia.
 3. **Água e Irrigação** (`https://guiadositio.com.br/agua-irrigacao/`): 10 modelos + 2 catálogos gerais (12 links) — Bombas pressurizadoras residenciais/rurais e bombas submersas/submersíveis para poço e drenagem.
 4. **Cerca e Energia** (`https://guiadositio.com.br/cerca-energia/`): 12 modelos + 2 catálogos gerais (14 links) — Eletrificadores e centrais de cerca elétrica rural, geradores a gasolina e estações de energia portáteis.
+
+## Artigos Específicos por Modelo
+- [Roçadeira Knakasaki 75cc 3,6 HP com Motopoda](https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/)
+- [Roçadeira 2 Tempos Aparador + Motopoda](https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/)
+- [Bomba Pressurizadora JST P300 220V 320W](https://guiadositio.com.br/artigos/bomba-pressurizadora-jst-p300-320w/)
+- [Bomba Pressurizadora Tssaper TBFL120 120W 1600L/h](https://guiadositio.com.br/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/)
+- [Bomba Submersa Caneta JST2 2,5" 1/4HP](https://guiadositio.com.br/artigos/bomba-submersa-caneta-jst2-1-4hp/)
+- [Gerador Portátil Toyama TG3100CXR 3,1 kW Bivolt](https://guiadositio.com.br/artigos/gerador-toyama-tg3100cxr-3-1kw/)
+- [Eletrificador Rural Fortek EF400 2,2 km](https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-ef400-2-2km/)
+- [Eletrificador de Cerca Elétrica Fortek 40 km 127/220V](https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-40km/)
 
 ## Guias Comparativos Publicados
 - [Roçadeiras a gasolina para sítio e chácara (6 modelos)](https://guiadositio.com.br/guias/rocadeiras-a-gasolina/)

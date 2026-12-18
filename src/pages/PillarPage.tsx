@@ -2,15 +2,17 @@ import { ArrowRight } from 'lucide-react';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { EditorialImage } from '../components/EditorialImage';
+import { getArticleByLinkId, getArticlesByPillar } from '../data/articles';
 import { getGuidesByPillar } from '../data/guides';
 import {
+  CATEGORY_LABELS,
   PILLARS,
   getAffiliateItemById,
   getCategoryGeneralLink,
   getPillarStats,
   type PillarId,
 } from '../utils/links';
-import { getGuidePath } from '../utils/routing';
+import { getArticlePath, getGuidePath } from '../utils/routing';
 
 interface PillarPageProps {
   pillarId: PillarId;
@@ -106,6 +108,7 @@ const PILLAR_DECISION_SUMMARY: Record<
 export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
   const pillar = PILLARS.find((p) => p.id === pillarId)!;
   const guides = getGuidesByPillar(pillarId);
+  const pillarArticles = getArticlesByPillar(pillarId);
   const pillarStats = getPillarStats(pillarId);
   const decisionSummary = PILLAR_DECISION_SUMMARY[pillarId];
 
@@ -167,6 +170,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
         <div className="lg:col-span-6 flex">
           <EditorialImage
             imageKey={pillar.id}
+            fillHeight
             className="w-full flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
             imageClassName="lg:h-full"
           />
@@ -246,24 +250,31 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 border-t border-[#E6E2D8] pt-4">
-                  <a
-                    href={guidePath}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(guidePath);
-                    }}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E4D2B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15381F] whitespace-nowrap min-h-[40px]"
-                  >
-                    <span>Abrir comparativo completo</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                <div className="space-y-3 border-t border-[#E6E2D8] pt-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={guidePath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(guidePath);
+                      }}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E4D2B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15381F] whitespace-nowrap min-h-[40px]"
+                    >
+                      <span>Abrir comparativo completo</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
                   {generalLink && (
-                    <AffiliateLink
-                      item={generalLink}
-                      label="Catálogo no Mercado Livre"
-                      variant="secondary"
-                    />
+                    <p className="text-xs text-[#57544D]">
+                      Alternativa se algum link específico sair do ar:{' '}
+                      <AffiliateLink
+                        item={generalLink}
+                        label={`categoria geral de ${guide.shortTitle.toLowerCase()}`}
+                        variant="subtle"
+                        className="text-xs"
+                      />
+                      .
+                    </p>
                   )}
                 </div>
               </article>
@@ -271,6 +282,64 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
           })}
         </div>
       </section>
+
+      {pillarArticles.length > 0 && (
+        <section aria-labelledby="pillar-articles-heading" className="space-y-4">
+          <div>
+            <h2
+              id="pillar-articles-heading"
+              className="font-display text-2xl font-bold text-[#1C1B18]"
+            >
+              Análises dedicadas por modelo em {pillar.shortTitle}
+            </h2>
+            <p className="mt-1 text-sm text-[#57544D]">
+              Artigos específicos respondendo quando cada equipamento faz sentido na rotina do
+              sítio.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {pillarArticles.map((article) => {
+              const articlePath = getArticlePath(article.slug);
+              return (
+                <article
+                  key={article.slug}
+                  className="flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-5 space-y-3"
+                >
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-medium text-[#1E4D2B]">
+                      {CATEGORY_LABELS[article.category]}
+                    </p>
+                    <h3 className="font-display text-lg font-bold text-[#1C1B18]">
+                      <a
+                        href={articlePath}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(articlePath);
+                        }}
+                        className="hover:text-[#C85A17]"
+                      >
+                        {article.title}
+                      </a>
+                    </h3>
+                    <p className="text-sm text-[#57544D] line-clamp-2">{article.directAnswer}</p>
+                  </div>
+                  <a
+                    href={articlePath}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(articlePath);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C85A17] hover:text-[#A64810]"
+                  >
+                    <span>Ler análise do modelo</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Consolidated Product Comparison Table for this Pillar */}
       <section aria-labelledby="pillar-products-heading" className="space-y-4">
@@ -310,10 +379,25 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                     .filter(Boolean)
                     .join(' · ');
 
+                  const linkedArticle = getArticleByLinkId(prod.linkId);
+
                   return (
                     <tr key={prod.linkId} className="hover:bg-[#FAFAF7]">
                       <td className="px-4 py-3.5 font-semibold text-[#1C1B18]">
-                        {prod.shortName}
+                        {linkedArticle ? (
+                          <a
+                            href={getArticlePath(linkedArticle.slug)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(getArticlePath(linkedArticle.slug));
+                            }}
+                            className="text-[#1E4D2B] hover:text-[#C85A17] underline underline-offset-4"
+                          >
+                            {prod.shortName}
+                          </a>
+                        ) : (
+                          prod.shortName
+                        )}
                       </td>
                       <td className="px-4 py-3.5 text-[#57544D] whitespace-nowrap">
                         <a
@@ -342,6 +426,27 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
               )}
             </tbody>
           </table>
+        </div>
+
+        <div className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] px-5 py-4 text-xs text-[#3D3A34] space-y-1.5">
+          <p className="font-semibold text-[#1C1B18]">
+            Alternativa caso algum anúncio individual esteja indisponível:
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {guides.map((guide) => {
+              const generalLink = getCategoryGeneralLink(guide.category);
+              if (!generalLink) return null;
+              return (
+                <AffiliateLink
+                  key={generalLink.id}
+                  item={generalLink}
+                  label={`Ver catálogo geral de ${guide.shortTitle.toLowerCase()}`}
+                  variant="subtle"
+                  className="text-xs"
+                />
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
