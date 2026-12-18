@@ -21,36 +21,49 @@ interface YosakaMotopodaArticlePageProps {
   onNavigate: (path: string) => void;
 }
 
-function BlockedProductImageSlot({ compact = false }: { compact?: boolean }) {
+const YOSAKA_PRODUCT_IMAGE =
+  '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp';
+
+function ProductImageFrame({ compact = false }: { compact?: boolean }) {
+  const [imageError, setImageError] = useState(false);
+
+  if (imageError) {
+    return (
+      <figure
+        data-image-state="fallback"
+        className={`aspect-[4/3] w-full rounded-xl border border-[#D6CFC2] bg-[#F4F1E8] flex flex-col items-center justify-center text-center ${
+          compact ? 'p-4' : 'p-4 sm:p-6'
+        }`}
+      >
+        <div
+          className={`rounded-full border border-[#D6CFC2] bg-[#FAFAF7] flex items-center justify-center text-[#57544D] ${
+            compact ? 'h-10 w-10 mb-2' : 'h-11 w-11 mb-3'
+          }`}
+        >
+          <ImageOff className={compact ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden="true" />
+        </div>
+        <p className={`font-display font-bold text-[#1C1B18] ${compact ? 'text-xs' : 'text-sm'}`}>
+          Kit Roçadeira 2T + Motopoda Yosaka 63cc
+        </p>
+      </figure>
+    );
+  }
+
   return (
     <figure
-      data-image-state="blocked"
-      className={`aspect-[4/3] w-full rounded-xl border border-[#D6CFC2] bg-[#F4F1E8] flex flex-col items-center justify-center text-center ${
-        compact ? 'p-4' : 'p-4 sm:p-6'
+      className={`aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E6E2D8] bg-white flex items-center justify-center ${
+        compact ? 'p-2' : 'p-3'
       }`}
     >
-      <div
-        className={`rounded-full border border-[#D6CFC2] bg-[#FAFAF7] flex items-center justify-center text-[#57544D] ${
-          compact ? 'h-10 w-10 mb-2' : 'h-11 w-11 mb-3'
-        }`}
-      >
-        <ImageOff className={compact ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden="true" />
-      </div>
-      <p
-        className={`font-display font-bold text-[#1C1B18] ${
-          compact ? 'text-xs' : 'text-sm'
-        }`}
-      >
-        {compact
-          ? 'Foto oficial aguardando autorização'
-          : 'Imagem do produto em estado bloqueado'}
-      </p>
-      {!compact && (
-        <figcaption className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#57544D]">
-          Sem foto publicada para respeitar direitos autorais de imagens de vendedores no
-          Programa de Afiliados do Mercado Livre. Consulte as fotos reais no anúncio oficial.
-        </figcaption>
-      )}
+      <img
+        src={YOSAKA_PRODUCT_IMAGE}
+        alt="Roçadeira 2 tempos a gasolina com haste bipartida, ponteira de motopoda acoplável, lâminas, carretel de nylon e acessórios do anúncio"
+        width={1200}
+        height={1200}
+        referrerPolicy="no-referrer"
+        onError={() => setImageError(true)}
+        className="h-full w-full object-contain"
+      />
     </figure>
   );
 }
@@ -149,10 +162,10 @@ export function YosakaMotopodaArticlePage({ onNavigate }: YosakaMotopodaArticleP
       >
         <div className="grid gap-5 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5 space-y-1.5">
-            <BlockedProductImageSlot />
+            <ProductImageFrame />
             <p className="text-xs text-[#57544D]">
-              Modelo analisado: <strong className="text-[#1C1B18]">Yosaka 63cc 2T</strong>{' '}
-              (kit com aparador + motopoda acoplável)
+              Modelo analisado: <strong className="text-[#1C1B18]">Yosaka 63cc 2T</strong> · Imagem
+              divulgada no anúncio do Mercado Livre
             </p>
           </div>
 
@@ -723,7 +736,7 @@ export function YosakaMotopodaArticlePage({ onNavigate }: YosakaMotopodaArticleP
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="w-full sm:w-48 shrink-0">
-            <BlockedProductImageSlot compact />
+            <ProductImageFrame compact />
           </div>
 
           <div className="flex-1 space-y-3">

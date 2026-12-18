@@ -178,6 +178,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const seoTitle = isYosakaArticle
       ? 'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
       : `${article.title} | Guia do Sítio`;
+    const seoImage = isYosakaArticle
+      ? 'https://guiadositio.com.br/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp'
+      : DEFAULT_OG_IMAGE;
 
     const jsonLd: Record<string, unknown>[] = [
       {
@@ -186,6 +189,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         headline: article.title,
         description: article.metaDescription,
         url: canonical,
+        image: seoImage,
         inLanguage: 'pt-BR',
         datePublished: article.publishedAt,
         dateModified: article.updatedAt,
@@ -259,7 +263,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description: article.metaDescription,
       canonical,
       ogType: 'article',
-      image: DEFAULT_OG_IMAGE,
+      image: seoImage,
       jsonLd,
     };
   }

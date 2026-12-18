@@ -123,6 +123,10 @@ test('Yosaka 63cc article SEO, links, and 7 FAQs meet Section 3 and Section 6 re
     'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
   );
   assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/');
+  assert.equal(
+    seo.image,
+    'https://guiadositio.com.br/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp'
+  );
   assert.ok(seo.description.includes('249 avaliações'));
   assert.ok(seo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
   assert.ok(seo.jsonLd.some((s) => s['@type'] === 'Article'));
