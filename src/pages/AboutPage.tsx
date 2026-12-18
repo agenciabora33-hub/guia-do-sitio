@@ -1,10 +1,14 @@
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { ALL_GUIDES } from '../data/guides';
+import { getCatalogStats } from '../utils/links';
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
 }
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
+  const stats = getCatalogStats();
+
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-14 space-y-10">
       <nav aria-label="Caminho de navegação" className="text-xs text-[#57544D] flex items-center gap-2">
@@ -45,9 +49,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </p>
         <p>
           O <strong className="font-semibold text-[#1C1B18]">Guia do Sítio</strong> organiza essas
-          escolhas em quatro frentes essenciais — Manutenção, Pulverização, Água e Irrigação, e
-          Cerca e Energia — reunindo especificações declaradas e pontos reais observados por
-          compradores para evitar compras subdimensionadas.
+          escolhas em {stats.totalPillars} frentes essenciais — Manutenção, Pulverização, Água e
+          Irrigação, e Cerca e Energia — cobrindo atualmente {ALL_GUIDES.length} guias comparativos,{' '}
+          {stats.totalProducts} modelos específicos e {stats.totalCategories} catálogos gerais (
+          {stats.totalLinks} links verificados no Mercado Livre) para evitar compras
+          subdimensionadas.
         </p>
       </section>
 

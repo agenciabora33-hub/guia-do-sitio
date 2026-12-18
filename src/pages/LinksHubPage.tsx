@@ -6,6 +6,7 @@ import {
   CATEGORY_LABELS,
   PILLARS,
   filterAffiliateItems,
+  getCatalogStats,
   getCleanDisplayName,
   type AffiliateItemType,
   type PillarId,
@@ -20,6 +21,7 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
   const [selectedPillar, setSelectedPillar] = useState<PillarId | 'all'>('all');
   const [selectedType, setSelectedType] = useState<AffiliateItemType | 'all'>('all');
   const [query, setQuery] = useState('');
+  const stats = getCatalogStats();
 
   const filteredItems = useMemo(
     () =>
@@ -34,13 +36,17 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12 space-y-8">
       <header className="space-y-3 border-b border-[#E6E2D8] pb-6">
-        <p className="text-xs font-medium text-[#C85A17]">Índice centralizado · Mercado Livre</p>
+        <p className="text-xs font-medium text-[#C85A17]">
+          Índice centralizado · {stats.totalLinks} links no Mercado Livre ({stats.totalProducts}{' '}
+          modelos + {stats.totalCategories} catálogos gerais)
+        </p>
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl">
           Central de Consulta Rápida de Equipamentos
         </h1>
         <p className="max-w-3xl text-base text-[#57544D]">
-          Consulte todos os equipamentos e links gerais de categoria catalogados nos 4 pilares do
-          Guia do Sítio. Use os filtros para localizar um modelo ou abrir o respectivo guia técnico.
+          Consulte todos os equipamentos e links gerais de categoria catalogados nos{' '}
+          {stats.totalPillars} pilares do Guia do Sítio. Use os filtros para localizar um modelo ou
+          abrir o respectivo guia técnico.
         </p>
       </header>
 
@@ -139,7 +145,7 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
 
         <div className="flex items-center justify-between border-t border-[#E6E2D8] pt-3 text-xs text-[#57544D]">
           <span className="tabular-nums" data-testid="links-count">
-            Exibindo {filteredItems.length} itens encontrados
+            Exibindo {filteredItems.length} de {stats.totalLinks} itens catalogados
           </span>
           {(selectedPillar !== 'all' || selectedType !== 'all' || query !== '') && (
             <button

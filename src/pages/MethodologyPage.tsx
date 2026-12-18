@@ -6,7 +6,7 @@ interface MethodologyPageProps {
   onNavigate: (path: string) => void;
 }
 
-const METHODOLOGY_FAQS = [
+export const METHODOLOGY_FAQS = [
   {
     question: 'O Guia do Sítio realiza testes físicos de campo ou de laboratório?',
     answer:

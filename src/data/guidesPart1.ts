@@ -1,4 +1,4 @@
-import type { TechnicalGuide } from './guideTypes';
+import type { TechnicalGuide } from './guideTypes.ts';
 
 export const ROCADEIRAS_GUIDE: TechnicalGuide = {
   category: 'rocadeiras-gasolina',
@@ -16,6 +16,23 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
     'Limpeza de aceiros, entorno de cercas, pomares e barrancos onde o carrinho não alcança.',
     'Propriedades que também precisam de poda alta eventual com haste acoplável (kits 4 em 1 ou motopoda).',
     'Gestores de chácaras sem rede elétrica próxima ao ponto de roçada.',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Chácara até 1 hectare com manutenção mensal de gramado e cercas',
+      recommendedChoice: 'Roçadeira lateral 43cc 2T (ex.: Fortg FG9130)',
+      avoidIf: 'Se você precisa derrubar rebrota lenhosa grossa ou trabalhar o dia todo em pasto fechado.',
+    },
+    {
+      propertyProfile: 'Sítio produtivo com pomar que exige roçada e poda eventual de galhos',
+      recommendedChoice: 'Kits 52cc 4 em 1 ou modelos com motopoda acoplável (tanque 1200 ml)',
+      avoidIf: 'Se o operador não quiser montar/lubrificar haste bipartida ou já possuir motosserra dedicada.',
+    },
+    {
+      propertyProfile: 'Pasto sujo, braquiária alta e limpeza contínua de divisas',
+      recommendedChoice: 'Motores de maior cilindrada declarada (75cc a 78cc com lâmina metálica)',
+      avoidIf: 'Se o foco for apenas acabamento delicado ao redor de canteiros e jardins da sede.',
+    },
   ],
   specChecklist: [
     {
@@ -58,6 +75,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores costumam valorizar a versatilidade do conjunto com motopoda, observando a importância de seguir o manual na montagem da haste.',
+      attentionPoint: 'Conferir lubrificação da corrente da motopoda e aperto da haste bipartida antes de operar.',
     },
     {
       linkId: 'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda',
@@ -71,6 +89,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos recorrentes destacam força elevada para capim denso, mas pedem atenção ao peso total e ao uso de cinto confortável.',
+      attentionPoint: 'Conjunto mais pesado em jornadas longas; exige colete bem ajustado e mistura 2T correta.',
     },
     {
       linkId: 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina',
@@ -84,6 +103,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Entre os comentários frequentes, usuários ressaltam boa entrega de torque e recomendam conferir aperto e mistura 2T rigorosa.',
+      attentionPoint: 'Requer revisão inicial de parafusos e consumo mais alto compatível com a cilindrada declarada.',
     },
     {
       linkId: 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402',
@@ -97,6 +117,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários citam o tanque de 1200 ml como prático para reduzir paradas e recomendam revisar a lubrificação da ponteira na montagem.',
+      attentionPoint: 'Lubrificar a caixa de engrenagens na primeira montagem e conferir o encaixe de cada implemento.',
     },
     {
       linkId: 'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina',
@@ -110,6 +131,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores apontam bom equilíbrio entre peso e consumo para roçadas rotineiras em terrenos médios.',
+      attentionPoint: 'Para mato lenhoso ou uso diário intenso, modelos 52cc ou superiores dão mais folga de torque.',
     },
     {
       linkId: 'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools',
@@ -123,6 +145,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações costumam mencionar bom custo por implemento incluso, reforçando o cuidado no alinhamento do eixo bipartido.',
+      attentionPoint: 'Carretel original de fábrica costuma ser básico; considere fio de nylon reforçado.',
     },
   ],
   faqs: [
@@ -155,6 +178,23 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
     'Poda de árvores frutíferas e limpeza de árvores caídas após chuvas e ventos.',
     'Corte de lenha para fogão a lenha, forno ou aquecimento no sítio.',
     'Desdobro e manejo de madeira em propriedades com demanda recorrente.',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Chácara com pomar e lenha eventual para fogão ou lareira',
+      recommendedChoice: 'Motosserra leve de entrada (Stihl MS 162 ou Husqvarna 120 35cc / sabre 14")',
+      avoidIf: 'Se o objetivo frequente for derrubar ou desdobrar toras grossas acima de 35 cm.',
+    },
+    {
+      propertyProfile: 'Sítio com limpeza de árvores caídas e mourões médios',
+      recommendedChoice: 'Faixa de 52cc a 58cc com sabre de 18" a 20" (Toyama TCS58H ou Mestri 52cc)',
+      avoidIf: 'Se o operador prioriza máquina leve para podas em altura ou uso esporádico.',
+    },
+    {
+      propertyProfile: 'Manejo florestal intenso e madeira dura em fazenda',
+      recommendedChoice: 'Motosserra robusta acima de 60cc (Husqvarna 61 61,5cc 3,9HP)',
+      avoidIf: 'Se o uso for apenas jardinagem doméstica, onde o peso elevado cansa rapidamente.',
+    },
   ],
   specChecklist: [
     {
@@ -197,6 +237,7 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores destacam a confiabilidade da rede autorizada Stihl e a ergonomia favorável para cortes ocasionais.',
+      attentionPoint: 'Exige registro/LPU no IBAMA e mistura fresca gasolina + óleo 2T na proporção do manual.',
     },
     {
       linkId: 'motosserra-husqvarna-120-35cc-gasolina-sabre-14pol',
@@ -210,6 +251,7 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos frequentes apontam bom controle em cortes de lenha e galhos, destacando peso contido para uso no sítio.',
+      attentionPoint: 'Sabre de 14" focado em poda e lenha fina; toras muito largas exigem cortes em duas etapas.',
     },
     {
       linkId: 'motosserra-toyama-tcs58h-18snb-gasolina-branco',
@@ -223,6 +265,7 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Entre os pontos citados por compradores estão a potência para toras médias e a necessidade de regulagem inicial cuidadosa.',
+      attentionPoint: 'Verificar tensão da corrente após os primeiros cortes e manter óleo lubrificante sempre abastecido.',
     },
     {
       linkId: 'motosserra-gasolina-profissional-52cc-20pol-3-0hp-mestri',
@@ -236,6 +279,7 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários citam o sabre de 20" como diferencial para troncos largos e reforçam a conferência de tensão da corrente.',
+      attentionPoint: 'Sabre longo de 20" exige mais atenção a contragolpe (kickback) e afiação regular da corrente.',
     },
     {
       linkId: 'motosserra-husqvarna-61-61-5cc-3-9hp-gasolina-sabre-18pol',
@@ -249,6 +293,7 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações recorrentes apontam robustez estrutural para jornadas longas, exigindo preparo físico pelo maior peso.',
+      attentionPoint: 'Equipamento pesado para podas leves; ideal para quem realmente maneja madeira grossa com frequência.',
     },
   ],
   faqs: [
@@ -281,6 +326,23 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
     'Manutenção visual de jardins extensos em volta da sede, piscina e áreas de lazer do sítio.',
     'Terrenos com desnível leve onde modelos com tração nas rodas facilitam a condução.',
     'Grandes gramados acima de meio hectare (opção de trator cortador dirigível).',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Jardim plano ao redor da sede (até 1.000 m²) buscando zero aparas no chão',
+      recommendedChoice: 'Carrinho 4T de 4 HP com cesto recolhedor (Tekna T430G40R)',
+      avoidIf: 'Se a grama costuma crescer muito alta entre cortes, pois entope o recolhedor rápido.',
+    },
+    {
+      propertyProfile: 'Chácara de 1.500 m² a 4.000 m² com leve declive ou gramado rústico',
+      recommendedChoice: 'Carrinhos 6,5 HP a 7,5 HP com rodas grandes ou tração própria (Trapp / Vonder / Toyama)',
+      avoidIf: 'Se o terreno tiver muitas pedras soltas, tocos baixos ou buracos fundos.',
+    },
+    {
+      propertyProfile: 'Campo aberto, haras ou parque gramado acima de 5.000 m²',
+      recommendedChoice: 'Trator cortador dirigível de 107 cm e 17 HP (Tekna)',
+      avoidIf: 'Se houver obstáculos estreitos ou canteiros apertados onde o raio de giro não passa.',
+    },
   ],
   specChecklist: [
     {
@@ -323,6 +385,7 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores valorizam o recolhedor para acabamento limpo próximo à casa, lembrando de evitar grama encharcada.',
+      attentionPoint: 'Conferir e abastecer óleo 4T no cárter antes da partida; cesto exige esvaziamento frequente.',
     },
     {
       linkId: 'cortador-grama-gasolina-trapp-lf-600rm-6-5hp-4t-48cm',
@@ -336,6 +399,7 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos recorrentes destacam as rodas traseiras de 12" e os 9 ajustes de altura como práticos em piso rural.',
+      attentionPoint: 'Modelo de empurre manual; em rampas longas exige mais esforço que carrinhos tracionados.',
     },
     {
       linkId: 'cortador-grama-gasolina-6-5cv-196cc-4t-lf600g-trapp-verde',
@@ -349,6 +413,7 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários costumam citar facilidade de reposição de peças Trapp e recomendam conferir o nível de óleo antes da partida.',
+      attentionPoint: 'Costuma ser entregue sem óleo no cárter; ler manual do motor 4T antes de dar a partida.',
     },
     {
       linkId: 'carrinho-cortar-grama-gasolina-22pol-6-5hp-tracionado-vonder',
@@ -362,6 +427,7 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores apontam ganho real de conforto com a tração própria em áreas amplas e rampas suaves.',
+      attentionPoint: 'Checar óleo 4T e manter a correia da tração livre de acúmulo de aparas úmidas.',
     },
     {
       linkId: 'cortador-grama-toyama-7-5hp-tracao-eletrica-tlm560trmse-75xp',
@@ -375,6 +441,7 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações destacam a potência de 7,5 HP e a comodidade da tração para jornadas mais longas.',
+      attentionPoint: 'Manter bateria de partida carregada em períodos sem uso e checar óleo antes do primeiro giro.',
     },
     {
       linkId: 'trator-cortador-grama-107cm-gasolina-dirigivel-17hp-tekna',
@@ -388,6 +455,7 @@ export const CORTADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores ressaltam a produtividade da plataforma de 107 cm, observando a necessidade de acesso amplo e terreno livre de pedras.',
+      attentionPoint: 'Exige garagem coberta e terreno previamente limpo de tocos e pedras para preservar os eixos.',
     },
   ],
   faqs: [
@@ -420,6 +488,23 @@ export const PULVERIZADORES_GUIDE: TechnicalGuide = {
     'Aplicação de defensivos, adubação foliar e caldas naturais em hortas, pomares e jardins.',
     'Controle localizado de plantas daninhas em pastos e aceiros de cerca.',
     'Sanitização de instalações rurais (galinheiros, currais e baias).',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Horta doméstica, estufa pequena e vasos ao redor da casa',
+      recommendedChoice: 'Compressão prévia portátil de 2 L (Vonder) sem peso nas costas',
+      avoidIf: 'Se precisar cobrir dezenas de árvores frutíferas ou faixas de cerca inteiras.',
+    },
+    {
+      propertyProfile: 'Pomar pequeno ou uso esporádico buscando menor peso cheio',
+      recommendedChoice: 'Modelos intermediários de 10 L a 12 L (Lotus Plus 10L ou Vila 12L)',
+      avoidIf: 'Se o rendimento exigir autonomia de 20 L por abastecimento no campo.',
+    },
+    {
+      propertyProfile: 'Aplicação recorrente em pomar, pasto e cultivo produtivo (20 L)',
+      recommendedChoice: 'Costal elétrico 12V (Brudden SS20B) ou costal manual 20 L (The Black Tools)',
+      avoidIf: 'Se usar herbicida e adubo foliar no mesmo tanque — mantenha equipamentos separados.',
+    },
   ],
   specChecklist: [
     {
@@ -462,6 +547,7 @@ export const PULVERIZADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores elogiam a praticidade para pequenos canteiros e recomendam liberar a pressão antes de abrir o reservatório.',
+      attentionPoint: 'Aliviar a válvula de pressão antes de desrosquear o bocal após o uso.',
     },
     {
       linkId: 'pulverizador-eletrico-10l-jardim-agricultura-plus-lotus',
@@ -475,6 +561,7 @@ export const PULVERIZADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários citam o volume de 10 L como alternativa mais leve em comparação aos tanques de 20 L.',
+      attentionPoint: 'Enxaguar bomba e bicos com água limpa ao final de cada turno para evitar entupimentos.',
     },
     {
       linkId: 'pulverizador-costal-vila-12l-compressao-previa-manual-laranja',
@@ -488,6 +575,7 @@ export const PULVERIZADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações costumam apontar equilíbrio de peso para uso eventual, pedindo atenção à vedação da tampa.',
+      attentionPoint: 'Conferir anéis de vedação (o-rings) e aperto da mangueira com água antes de colocar calda.',
     },
     {
       linkId: 'pulverizador-costal-bomba-maquina-20l-bpm200e-the-black-tools',
@@ -501,6 +589,7 @@ export const PULVERIZADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Entre os relatos frequentes, compradores citam boa capacidade por abastecimento e a importância de ajustar bem as alças.',
+      attentionPoint: 'Tanque cheio pesa ~20 kg e exige bombeamento contínuo na alavanca durante a aplicação.',
     },
     {
       linkId: 'pulverizador-eletrico-costal-brudden-ss20b-20l-12v',
@@ -514,6 +603,7 @@ export const PULVERIZADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores destacam a pressão constante e a economia de esforço nos braços, além da facilidade de encontrar peças Brudden.',
+      attentionPoint: 'Evitar deixar a bateria 12V descarregada por meses sem recarga de manutenção.',
     },
   ],
   faqs: [

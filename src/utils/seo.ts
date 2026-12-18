@@ -184,6 +184,14 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       jsonLd: [
         { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
         { '@context': 'https://schema.org', ...EDITORIAL_AUTHOR_PERSON },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            { '@type': 'ListItem', position: 2, name: 'Sobre', item: canonical },
+          ],
+        },
       ],
     };
   }
@@ -206,6 +214,36 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           inLanguage: 'pt-BR',
           author: EDITORIAL_AUTHOR_PERSON,
           publisher: SITE_ORGANIZATION,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'O Guia do Sítio realiza testes físicos de campo ou de laboratório?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Não. Assumimos o compromisso estrito de nunca simular testes presenciais ou medições instrumentais não realizadas. Todas as análises decorrem do cruzamento de fichas técnicas oficiais e padrões de avaliação de compradores verificados.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Por que os comparativos não exibem notas numéricas ou preços fixos?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Notas numéricas arbitrárias costumam dar falsa sensação de medição laboratorial. Da mesma forma, preços e fretes no Mercado Livre mudam diariamente conforme região e vendedor; preferimos orientar pelos critérios técnicos e direcionar ao anúncio atualizado.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'A comissão de afiliado altera a recomendação editorial?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Não. Os links de afiliado existem para viabilizar a manutenção gratuita do portal, mas os comparativos destacam limitações reais relatadas por compradores (como peso excessivo, necessidade de ajuste de carburação ou exigência de tensão 220V) independentemente do modelo.',
+              },
+            },
+          ],
         },
       ],
     };

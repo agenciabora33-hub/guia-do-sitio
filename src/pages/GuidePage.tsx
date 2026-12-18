@@ -7,6 +7,7 @@ import {
   PILLARS,
   getAffiliateItemById,
   getCategoryGeneralLink,
+  getCategoryStats,
   type CategoryId,
 } from '../utils/links';
 
@@ -19,6 +20,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
   const guide = GUIDES_BY_CATEGORY[category];
   const pillar = PILLARS.find((p) => p.id === guide.pillar)!;
   const generalLink = getCategoryGeneralLink(category);
+  const categoryStats = getCategoryStats(category);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
@@ -50,7 +52,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         <span className="text-[#1C1B18] font-medium">{guide.shortTitle}</span>
       </nav>
 
-      {/* Header */}
+      {/* Editorial Header */}
       <header className="space-y-4 border-b border-[#E6E2D8] pb-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#57544D]">
           <span className="font-semibold text-[#1E4D2B]">{pillar.shortTitle}</span>
@@ -69,6 +71,8 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
             </a>
           </span>
           <span aria-hidden="true">·</span>
+          <span className="tabular-nums">{categoryStats.productCount} modelos comparados</span>
+          <span aria-hidden="true">·</span>
           <span className="tabular-nums">Atualizado em {guide.updatedAt}</span>
         </div>
 
@@ -81,7 +85,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         </p>
       </header>
 
-      {/* AEO Direct Answer */}
+      {/* AEO Executive Answer */}
       <section
         aria-labelledby="direct-answer-heading"
         className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] p-6 space-y-4"
@@ -90,7 +94,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
           id="direct-answer-heading"
           className="font-display text-lg font-bold text-[#1E4D2B]"
         >
-          Para quem é indicado e resumo técnico
+          Para quem é cada tipo e resumo técnico direto
         </h2>
         <p className="text-base leading-relaxed text-[#1C1B18]">{guide.directAnswer}</p>
         <ul className="space-y-2 border-t border-[#E6E2D8] pt-4 text-sm text-[#3D3A34] list-disc pl-5">
@@ -102,10 +106,45 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
 
       <AffiliateDisclosure onNavigate={onNavigate} compact />
 
+      {/* Practical Rural Scenarios */}
+      <section aria-labelledby="scenarios-heading" className="space-y-5">
+        <div>
+          <h2 id="scenarios-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+            Qual escolher conforme o cenário da propriedade
+          </h2>
+          <p className="mt-1 text-sm text-[#57544D]">
+            Orientação prática de enquadramento para evitar compra subdimensionada ou superdimensionada.
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {guide.scenarios.map((item, idx) => (
+            <div
+              key={item.propertyProfile}
+              className="flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-5 space-y-4"
+            >
+              <div className="space-y-2.5">
+                <p className="font-mono text-xs text-[#1E4D2B]">Cenário 0{idx + 1}</p>
+                <h3 className="font-display text-base font-bold text-[#1C1B18]">
+                  {item.propertyProfile}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#1E4D2B] font-medium">
+                  Priorizar: {item.recommendedChoice}
+                </p>
+              </div>
+              <p className="border-t border-[#E6E2D8] pt-3 text-xs leading-relaxed text-[#57544D]">
+                <strong className="font-semibold text-[#C85A17]">Quando evitar:</strong>{' '}
+                {item.avoidIf}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Checklist: O que conferir na ficha técnica */}
       <section aria-labelledby="checklist-heading" className="space-y-5">
         <h2 id="checklist-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
-          O que conferir na ficha técnica antes de comprar
+          Critérios decisivos na ficha técnica antes de comprar
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {guide.specChecklist.map((point, index) => (
@@ -123,7 +162,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
 
       {/* Comparative Table */}
       <section aria-labelledby="comparison-table-heading" className="space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2
               id="comparison-table-heading"
@@ -145,7 +184,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white">
-          <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[#E6E2D8] bg-[#FEF6EE] text-xs font-semibold text-[#1C1B18]">
                 <th className="px-4 py-3">Modelo</th>
@@ -154,6 +193,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
                     {col.label}
                   </th>
                 ))}
+                <th className="px-4 py-3">Atenção principal</th>
                 <th className="px-4 py-3 text-right">Mercado Livre</th>
               </tr>
             </thead>
@@ -171,7 +211,10 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
                         {prod.declaredSpecs[col.key] ?? 'Conforme anúncio'}
                       </td>
                     ))}
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-4 py-3.5 text-xs text-[#57544D] max-w-[220px]">
+                      {prod.attentionPoint}
+                    </td>
+                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
                       <AffiliateLink item={linkItem} label="Ver oferta" variant="primary" />
                     </td>
                   </tr>
@@ -188,11 +231,11 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
           id="products-detail-heading"
           className="font-display text-2xl font-bold text-[#1C1B18]"
         >
-          Análise individual dos modelos catalogados
+          Análise individual dos {categoryStats.productCount} modelos catalogados
         </h2>
 
         <div className="grid gap-5 md:grid-cols-2 min-w-0">
-          {guide.products.map((prod) => {
+          {guide.products.map((prod, idx) => {
             const linkItem = getAffiliateItemById(prod.linkId);
             if (!linkItem) return null;
             return (
@@ -201,9 +244,10 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
                 className="min-w-0 flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6 space-y-4"
               >
                 <div className="space-y-3">
-                  <p className="text-xs text-[#57544D]">
-                    {guide.shortTitle} · Perfil: {prod.idealProfile}
-                  </p>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#57544D]">
+                    <span className="font-mono text-[#1E4D2B]">0{idx + 1}.</span>
+                    <span className="text-right">{prod.idealProfile}</span>
+                  </div>
                   <h3 className="font-display text-lg font-bold text-[#1C1B18]">
                     {linkItem.name}
                   </h3>
@@ -220,9 +264,14 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
                   </dl>
 
                   <p className="text-sm leading-relaxed text-[#3D3A34]">{prod.buyerNotes}</p>
+
+                  <p className="rounded-lg bg-[#FEF6EE] border border-[#E6E2D8] px-3.5 py-2.5 text-xs leading-relaxed text-[#3D3A34]">
+                    <strong className="font-semibold text-[#C85A17]">Ponto de atenção:</strong>{' '}
+                    {prod.attentionPoint}
+                  </p>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <AffiliateLink
                     item={linkItem}
                     label="Consultar no Mercado Livre"
@@ -245,7 +294,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
           id="buyer-patterns-heading"
           className="font-display text-2xl font-bold text-[#1C1B18]"
         >
-          Pontos de atenção nas avaliações de compradores
+          Pontos de atenção recorrentes nas avaliações de compradores
         </h2>
         <ul className="space-y-3 text-sm leading-relaxed text-[#3D3A34] list-disc pl-5">
           {guide.buyerPatterns.map((pattern) => (

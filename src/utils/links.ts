@@ -111,6 +111,47 @@ export const GUIDE_SLUGS: Record<CategoryId, string> = {
 
 export const AFFILIATE_CATALOG: AffiliateCatalog = rawCatalog as AffiliateCatalog;
 
+export interface CatalogStats {
+  totalLinks: number;
+  totalProducts: number;
+  totalCategories: number;
+  totalPillars: number;
+}
+
+export function getCatalogStats(): CatalogStats {
+  const totalLinks = AFFILIATE_CATALOG.items.length;
+  const totalProducts = AFFILIATE_CATALOG.items.filter((i) => i.type === 'product').length;
+  const totalCategories = AFFILIATE_CATALOG.items.filter((i) => i.type === 'category').length;
+  return {
+    totalLinks,
+    totalProducts,
+    totalCategories,
+    totalPillars: PILLARS.length,
+  };
+}
+
+export function getPillarStats(pillar: PillarId) {
+  const items = getItemsByPillar(pillar);
+  const productCount = items.filter((i) => i.type === 'product').length;
+  const categoryCount = items.filter((i) => i.type === 'category').length;
+  return {
+    productCount,
+    categoryCount,
+    totalCount: items.length,
+  };
+}
+
+export function getCategoryStats(category: CategoryId) {
+  const items = getItemsByCategory(category);
+  const productCount = items.filter((i) => i.type === 'product').length;
+  const categoryCount = items.filter((i) => i.type === 'category').length;
+  return {
+    productCount,
+    categoryCount,
+    totalCount: items.length,
+  };
+}
+
 export function getAllAffiliateItems(): AffiliateItem[] {
   return AFFILIATE_CATALOG.items;
 }

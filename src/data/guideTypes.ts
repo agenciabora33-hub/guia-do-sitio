@@ -1,4 +1,4 @@
-import type { CategoryId, PillarId } from '../utils/links';
+import type { CategoryId, PillarId } from '../utils/links.ts';
 
 export interface ProductGuideEntry {
   linkId: string;
@@ -6,11 +6,18 @@ export interface ProductGuideEntry {
   idealProfile: string;
   declaredSpecs: Record<string, string>;
   buyerNotes: string;
+  attentionPoint: string;
 }
 
 export interface GuideFaq {
   question: string;
   answer: string;
+}
+
+export interface RuralScenario {
+  propertyProfile: string;
+  recommendedChoice: string;
+  avoidIf: string;
 }
 
 export interface TechnicalGuide {
@@ -24,6 +31,7 @@ export interface TechnicalGuide {
   updatedAt: string;
   directAnswer: string;
   idealFor: string[];
+  scenarios: RuralScenario[];
   specChecklist: { label: string; detail: string }[];
   buyerPatterns: string[];
   tableColumns: { key: string; label: string }[];

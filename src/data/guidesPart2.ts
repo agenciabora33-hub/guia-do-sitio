@@ -1,4 +1,4 @@
-import type { TechnicalGuide } from './guideTypes';
+import type { TechnicalGuide } from './guideTypes.ts';
 
 export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
   category: 'bombas-pressurizadoras',
@@ -16,6 +16,23 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
     'Chuveiros, aquecedores a gás/solar e torneiras da sede com baixa pressão por gravidade.',
     'Sistemas de água quente e fria onde o modelo suporte temperatura elevada (ex.: Komeco 90°C).',
     'Pontos de uso que exigem acionamento automático ao abrir o registro.',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Banheiro único ou aquecedor a gás com caixa d’água logo acima da laje',
+      recommendedChoice: 'Pressurizadora silenciosa de 120 W com fluxostato (Tssaper TBFL120 ou Komeco TP 40 G4)',
+      avoidIf: 'Se a caixa estiver abaixo do nível do chuveiro sem vazão mínima para disparar o fluxostato.',
+    },
+    {
+      propertyProfile: 'Casa de sítio com 2 ou mais banheiros e torneiras usadas ao mesmo tempo',
+      recommendedChoice: 'Modelos intermediários de 320 W a 360 W (JST P300 ou Foxlux 360W)',
+      avoidIf: 'Se a rede elétrica da sede for exclusivamente 127V e o modelo escolhido operar só em 220V.',
+    },
+    {
+      propertyProfile: 'Sede ampla com lavagem externa e necessidade de rede sempre pressurizada',
+      recommendedChoice: 'Bomba 1/2 CV com pressostato integrado (Vonder)',
+      avoidIf: 'Se a tubulação tiver goteiras ou caixas acopladas com microvazamento, que disparam a bomba.',
+    },
   ],
   specChecklist: [
     {
@@ -58,6 +75,7 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores destacam operação silenciosa e instalação simples logo abaixo da caixa d’água.',
+      attentionPoint: 'Exige pequeno desnível/vazão natural da caixa para acionar o fluxostato; confirmar tensão no anúncio.',
     },
     {
       linkId: 'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v2',
@@ -71,6 +89,7 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Permite conferir disponibilidade de frete, voltagem e garantia entre vendedores do mesmo modelo.',
+      attentionPoint: 'Não succiona água de cisterna baixa; trabalha afogada após a saída da caixa d’água.',
     },
     {
       linkId: 'mini-bomba-hidraulica-120w-komeco-220v-tp-40-g4',
@@ -84,6 +103,7 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos recorrentes apontam compatibilidade confiável com aquecedores solares e de passagem em 220V.',
+      attentionPoint: 'Modelo 220V exclusivo; verificar tensão disponível no quadro elétrico antes da compra.',
     },
     {
       linkId: 'bomba-pressurizadora-jst-p300-220v-320w',
@@ -97,6 +117,7 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários costumam buscar essa faixa de 320 W quando modelos de 120 W não suprem dois chuveiros juntos.',
+      attentionPoint: 'Exige rede elétrica 220V e válvulas de retenção revisadas conforme orientação hidráulica.',
     },
     {
       linkId: 'bomba-pressurizadora-agua-foxlux-360w-220v-3600lh-12mca',
@@ -110,6 +131,7 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores ressaltam a vazão declarada de 3.600 L/h como suficiente para abastecimento doméstico amplo.',
+      attentionPoint: 'Conferir diâmetro da tubulação e alimentação 220V para aproveitar a vazão sem cavitação.',
     },
     {
       linkId: 'bomba-pressurizadora-1-2cv-pressostato-vonder',
@@ -123,6 +145,7 @@ export const BOMBAS_PRESSURIZADORAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações lembram que sistemas com pressostato exigem tubulação sem microvazamentos para evitar acionamentos em vazio.',
+      attentionPoint: 'Qualquer registro gotejando ou boia mal vedada fará o pressostato armar repetidamente.',
     },
   ],
   faqs: [
@@ -155,6 +178,23 @@ export const BOMBAS_SUBMERSAS_GUIDE: TechnicalGuide = {
     'Captação de água em poço semiartesiano estreito (bomba caneta).',
     'Transferência de água limpa de poço caipira ou cisterna para caixa elevada.',
     'Drenagem de cisternas, fossas de água pluvial, lagos ou áreas alagadas com boia de nível.',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Poço tubular estreito (3" ou mais) com elevação até 32 m',
+      recommendedChoice: 'Bomba submersa tipo caneta 2,5" 1/4 HP (JST2)',
+      avoidIf: 'Se o poço tiver excesso de areia em suspensão sem decantação prévia.',
+    },
+    {
+      propertyProfile: 'Poço caipira ou cisterna de água limpa até ~20 m de desnível',
+      recommendedChoice: 'Bomba submersa vibratória de 320 W com parafusos inox (Meg 2100)',
+      avoidIf: 'Se encostar no fundo arenoso — mantenha sempre suspensa por corda acima do lodo.',
+    },
+    {
+      propertyProfile: 'Esgotamento de enxurrada, tanque, lago ou água com detritos leves',
+      recommendedChoice: 'Bomba submersível de drenagem 1200 W com boia automática (TOHWPEF)',
+      avoidIf: 'Se precisar jogar água a grandes alturas (alta MCA); ela privilegia volume em baixa altura.',
+    },
   ],
   specChecklist: [
     {
@@ -197,6 +237,7 @@ export const BOMBAS_SUBMERSAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores destacam o encaixe em poços de menor diâmetro e reforçam o dimensionamento correto do cabo submerso.',
+      attentionPoint: 'Não tolera areia grossa nem funcionar a seco; instalar proteção elétrica adequada no campo.',
     },
     {
       linkId: 'bomba-submersivel-tohwpef-agua-limpa-suja-1200w-boia',
@@ -210,6 +251,7 @@ export const BOMBAS_SUBMERSAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos recorrentes valorizam a boia automática de desligamento e lembram de manter o compartimento livre para o curso da boia.',
+      attentionPoint: 'A boia de nível precisa de espaço livre no poço/tanque para não enroscar e desligar corretamente.',
     },
     {
       linkId: 'bomba-submersa-meg-2100-poco-320w-aco-inox-3-4',
@@ -223,6 +265,7 @@ export const BOMBAS_SUBMERSAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários citam os parafusos em aço inox como ponto positivo contra ferrugem e recomendam evitar toque da carcaça na parede do poço.',
+      attentionPoint: 'Suspender com corda de segurança (nunca pelo cabo elétrico) e centralizada longe das paredes.',
     },
     {
       linkId: 'bomba-agua-submersa-megbombas-2100-parafusos-aco-inox',
@@ -236,6 +279,7 @@ export const BOMBAS_SUBMERSAS_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Útil para comparar voltagem (127V/220V), kit de instalação e condições de entrega no Mercado Livre.',
+      attentionPoint: 'Confirmar se a voltagem selecionada (127V ou 220V) bate com o padrão da propriedade.',
     },
   ],
   faqs: [
@@ -268,6 +312,23 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
     'Divisão de piquetes de pastagem rotacionada para bovinos, equinos ou ovinos.',
     'Proteção de lavouras e hortas contra invasão de animais.',
     'Monitoramento perimetral da casa sede com central de cerca elétrica com sirene/bateria.',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Horta, pomar ou piquete curto perto da rede elétrica (até 2 km)',
+      recommendedChoice: 'Eletrificador compacto Fortek EF400 2,2 km',
+      avoidIf: 'Se houver muita vegetação encostando no fio ou necessidade de expandir divisões de pasto.',
+    },
+    {
+      propertyProfile: 'Divisão de pastagens de gado ou piquetes afastados sem tomada próxima',
+      recommendedChoice: 'Eletrificadores de 30 km a 40 km ou modelo Solar 50 km com bateria integrada',
+      avoidIf: 'Se tentar ligar sem conjunto adequado de hastes de aterramento no solo.',
+    },
+    {
+      propertyProfile: 'Segurança perimetral dos muros e portões da casa sede',
+      recommendedChoice: 'Central JFL ECR-18 Plus com bateria 12V e sirene',
+      avoidIf: 'Se a intenção for conter gado em pastagem — centrais prediais não foram feitas para manejo rural.',
+    },
   ],
   specChecklist: [
     {
@@ -310,6 +371,7 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores apontam bom funcionamento em cercas curtas e limpas, com custo acessível.',
+      attentionPoint: 'Exige linha bem isolada e livre de mato tocando no arame para manter a tensão do pulso.',
     },
     {
       linkId: 'eletrificador-cerca-eletrica-gado-30km-ppcr',
@@ -323,6 +385,7 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários citam boa resposta na contenção de bovinos quando o aterramento segue o mínimo recomendado pelo fabricante.',
+      attentionPoint: 'Aterramento deficiente em solo seco derruba o choque mesmo com 30 km nominais.',
     },
     {
       linkId: 'eletrificador-cerca-eletrica-rural-38km-sentinela',
@@ -336,6 +399,7 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos recorrentes destacam a praticidade do ajuste automático e recomendam uso de para-raios na linha rural.',
+      attentionPoint: 'Instalar desviador de raios (para-raios) e protetor na rede rural sujeita a descargas elétricas.',
     },
     {
       linkId: 'aparelho-choque-eletrificador-cerca-eletrica-fortek-40km',
@@ -349,6 +413,7 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações ressaltam boa intensidade de pulso e reforçam atenção à capina sob o fio inferior.',
+      attentionPoint: 'Conferir posição da chave seletora 127/220V (quando manual) antes de energizar.',
     },
     {
       linkId: 'eletrificador-solar-cerca-eletrica-rural-50km-bateria',
@@ -362,6 +427,7 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores elogiam a autonomia em piquetes distantes, lembrando de limpar o painel solar periodicamente.',
+      attentionPoint: 'Instalar placa solar livre de sombra de árvores e limpar poeira para manter carga noturna.',
     },
     {
       linkId: 'central-cerca-eletrica-ecr-18-plus-jfl-bateria-12v-branco',
@@ -375,6 +441,7 @@ export const CERCA_ELETRICA_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários destacam confiabilidade da marca JFL e a autonomia garantida pela bateria 12V durante quedas de energia.',
+      attentionPoint: 'Modelo de alarme predial para sede; não utilizar para contenção de gado ou cercas extensas.',
     },
   ],
   faqs: [
@@ -407,6 +474,23 @@ export const GERADORES_GUIDE: TechnicalGuide = {
     'Contingência em regiões rurais com quedas frequentes de energia após temporais.',
     'Alimentação de ferramentas elétricas em pontos da propriedade sem rede elétrica.',
     'Backup silencioso para internet via satélite, iluminação LED e eletrônicos na sede.',
+  ],
+  scenarios: [
+    {
+      propertyProfile: 'Manter roteador Starlink/internet, notebook e luz LED dentro da casa',
+      recommendedChoice: 'Estação portátil silenciosa Bluetti 320Wh 600W 127V',
+      avoidIf: 'Se precisar sustentar freezer grande, chuveiro elétrico ou bomba d’água por muitas horas.',
+    },
+    {
+      propertyProfile: 'Iluminação básica ou ferramentas leves longe da rede (orçamento enxuto)',
+      recommendedChoice: 'Gerador compacto 850W 2T (Toyama TG950TH-110)',
+      avoidIf: 'Se a carga tiver motores de geladeira ou equipamentos que exijam tensão 220V.',
+    },
+    {
+      propertyProfile: 'Segurar geladeira, freezer e iluminação da sede durante apagões longos',
+      recommendedChoice: 'Gerador 4T na faixa de 3,0 kW a 3,1 kW com AVR (Toyama TG3100CXR ou Partida Elétrica)',
+      avoidIf: 'Se pretender instalar em área fechada — geradores a gasolina exigem local aberto e ventilado.',
+    },
   ],
   specChecklist: [
     {
@@ -449,6 +533,7 @@ export const GERADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores ressaltam o silêncio total dentro da sede e a praticidade para manter roteador e eletrônicos ativos.',
+      attentionPoint: 'Potência contínua limitada a 600 W e saída 127V; não suporta equipamentos térmicos pesados.',
     },
     {
       linkId: 'gerador-gasolina-toyama-tg950th-110-850w-monofasico',
@@ -462,6 +547,7 @@ export const GERADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Relatos frequentes reforçam que se trata de gerador leve para cargas baixas, exigindo mistura 2T e não indicado para motores pesados.',
+      attentionPoint: 'Motor 2T (exige óleo na gasolina), saída apenas 110V e não toca compressores grandes.',
     },
     {
       linkId: 'gerador-inteligente-24v-1800w-caminhao-motorhome',
@@ -475,6 +561,7 @@ export const GERADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Compradores apontam necessidade de verificar compatibilidade elétrica com sistemas 24V antes da instalação.',
+      attentionPoint: 'Voltado a sistemas 24V DC/bancos de baterias; não é gerador AC 127/220V convencional.',
     },
     {
       linkId: 'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico',
@@ -488,6 +575,7 @@ export const GERADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Usuários destacam estabilidade para eletrodomésticos essenciais da sede e facilidade de manutenção preventiva.',
+      attentionPoint: 'Abastecer óleo 4T antes de ligar e nunca operar em ambientes sem ventilação externa.',
     },
     {
       linkId: 'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-avr-115v-230v',
@@ -501,6 +589,7 @@ export const GERADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Permite comparar condições de entrega e garantia do TG3100CXR AVR entre lojistas.',
+      attentionPoint: 'Conferir posição da chave seletora 115V/230V antes de conectar qualquer aparelho.',
     },
     {
       linkId: 'gerador-energia-3-75kva-3000w-partida-eletrica',
@@ -514,6 +603,7 @@ export const GERADORES_GUIDE: TechnicalGuide = {
       },
       buyerNotes:
         'Avaliações valorizam a partida elétrica para evitar esforço no retrátil em acionamentos noturnos ou sob chuva.',
+      attentionPoint: 'Verificar carga da bateria de partida e fazer troca de óleo após o amaciamento inicial.',
     },
   ],
   faqs: [
