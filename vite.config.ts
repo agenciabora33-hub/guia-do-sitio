@@ -93,12 +93,20 @@ export default defineConfig(() => {
                 `<meta property="og:url" content="${escapeHtmlAttr(seo.canonical)}" />`
               )
               .replace(
+                /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+                `<meta property="og:image" content="${escapeHtmlAttr(seo.image)}" />`
+              )
+              .replace(
                 /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
                 `<meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />`
               )
               .replace(
                 /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
                 `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`
+              )
+              .replace(
+                /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+                `<meta name="twitter:image" content="${escapeHtmlAttr(seo.image)}" />`
               )
               .replace('</head>', `${jsonLdBlock}\n  </head>`);
           };

@@ -25,7 +25,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E2D8] bg-[#FAFAF7]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-2 sm:px-6">
         {/* Zone 1: Single-line Brand wordmark */}
         <a
           href="/"
@@ -63,7 +63,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action + mobile drawer button */}
+        {/* Zone 3: 1 secondary catalog link + mobile drawer button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="/links/"
@@ -71,7 +71,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLinkClick('/links/');
             }}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#1E4D2B] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#15381F] whitespace-nowrap shrink-0 min-h-[40px]"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-[#D6CFC2] bg-white px-3.5 py-1.5 text-sm font-medium text-[#1E4D2B] transition-colors duration-150 hover:border-[#1E4D2B] hover:bg-[#FEF6EE] whitespace-nowrap shrink-0 min-h-[38px]"
           >
             Catálogo de Links
           </a>

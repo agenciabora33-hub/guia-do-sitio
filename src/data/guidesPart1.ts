@@ -65,17 +65,17 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
   products: [
     {
       linkId: 'rocadeira-2t-gasolina-aparador-motopoda',
-      shortName: 'Roçadeira 2T Aparador + Motopoda',
+      shortName: 'Yosaka 2T 63cc Aparador + Motopoda',
       idealProfile: 'Uso misto em chácara com roçada leve e poda alta ocasional.',
       declaredSpecs: {
-        motor: '2 Tempos a gasolina',
-        potencia: 'Conforme ficha do vendedor',
-        tanque: 'Lateral com haste acoplável',
-        aplicacao: 'Kit com aparador e motopoda',
+        motor: '63cc (vs. 75 cc div.) · 2T',
+        potencia: '3 hp (etiq. 3.5HP) · 12.000 rpm',
+        tanque: '1,1 L / 1,2 L · 8,7 kg',
+        aplicacao: 'Kit Yosaka com aparador + motopoda',
       },
       buyerNotes:
-        'Compradores costumam valorizar a versatilidade do conjunto com motopoda, observando a importância de seguir o manual na montagem da haste.',
-      attentionPoint: 'Conferir lubrificação da corrente da motopoda e aperto da haste bipartida antes de operar.',
+        'Com média de 4,3 de 5 em 249 avaliações (coleta 18/12/2026), compradores valorizam a versatilidade do conjunto e reforçam a conferência de aperto e mistura 25:1 (40 ml/L).',
+      attentionPoint: 'Conferir divergências de ficha (63cc vs. 75 cc), mistura 25:1, lubrificação da corrente e aperto da haste bipartida antes de operar.',
     },
     {
       linkId: 'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda',

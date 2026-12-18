@@ -8,8 +8,12 @@ export interface RouteSeoMeta {
   description: string;
   canonical: string;
   ogType: 'website' | 'article';
+  image: string;
   jsonLd: Record<string, unknown>[];
 }
+
+export const DEFAULT_OG_IMAGE =
+  'https://guiadositio.com.br/assets/aistudio/guia_do_sitio_logo_377a8b46.jpg';
 
 export const EDITORIAL_AUTHOR_PERSON = {
   '@type': 'Person',
@@ -61,6 +65,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         'Guias de compra e comparativos técnicos para sítios e chácaras no Brasil. Análises baseadas em fichas técnicas declaradas e relatos recorrentes de compradores.',
       canonical,
       ogType: 'website',
+      image: DEFAULT_OG_IMAGE,
       jsonLd: [
         { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
         { '@context': 'https://schema.org', ...SITE_WEBSITE },
@@ -76,6 +81,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description: pillar.description,
       canonical,
       ogType: 'website',
+      image: DEFAULT_OG_IMAGE,
       jsonLd: [
         { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
         {
@@ -157,6 +163,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description: guide.metaDescription,
       canonical,
       ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
       jsonLd,
     };
   }
@@ -166,6 +173,11 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const guide = GUIDES_BY_CATEGORY[article.category];
     const pillar = getPillarById(article.pillar);
     const guideCanonical = buildCanonicalUrl(getGuidePath(article.category));
+    const isYosakaArticle = route.slug === 'rocadeira-2t-aparador-motopoda';
+
+    const seoTitle = isYosakaArticle
+      ? 'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
+      : `${article.title} | Guia do Sítio`;
 
     const jsonLd: Record<string, unknown>[] = [
       {
@@ -188,14 +200,33 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
-          { '@type': 'ListItem', position: 2, name: pillar.shortTitle, item: buildCanonicalUrl(pillar.path) },
-          { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: guideCanonical },
-          { '@type': 'ListItem', position: 4, name: article.shortTitle, item: canonical },
-        ],
+        itemListElement: isYosakaArticle
+          ? [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: pillar.shortTitle,
+                item: buildCanonicalUrl(pillar.path),
+              },
+              { '@type': 'ListItem', position: 3, name: article.shortTitle, item: canonical },
+            ]
+          : [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: pillar.shortTitle,
+                item: buildCanonicalUrl(pillar.path),
+              },
+              { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: guideCanonical },
+              { '@type': 'ListItem', position: 4, name: article.shortTitle, item: canonical },
+            ],
       },
-      {
+    ];
+
+    if (!isYosakaArticle) {
+      jsonLd.push({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: `Alternativas comparadas com ${article.shortTitle}`,
@@ -205,8 +236,8 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           name: product.shortName,
           url: guideCanonical,
         })),
-      },
-    ];
+      });
+    }
 
     if (article.faqs.length > 0) {
       jsonLd.push({
@@ -224,10 +255,11 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     }
 
     return {
-      title: `${article.title} | Guia do Sítio`,
+      title: seoTitle,
       description: article.metaDescription,
       canonical,
       ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
       jsonLd,
     };
   }
@@ -239,6 +271,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         'Consulte e filtre todos os equipamentos rurais catalogados no Guia do Sítio com links diretos para o Mercado Livre nos 4 pilares editoriais.',
       canonical,
       ogType: 'website',
+      image: DEFAULT_OG_IMAGE,
       jsonLd: [
         { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
         { '@context': 'https://schema.org', ...SITE_WEBSITE },
@@ -253,6 +286,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         'Conheça o propósito editorial do Guia do Sítio, a atuação de Cláudio Ribeiro e nossa política transparente de afiliados do Mercado Livre.',
       canonical,
       ogType: 'website',
+      image: DEFAULT_OG_IMAGE,
       jsonLd: [
         { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
         { '@context': 'https://schema.org', ...EDITORIAL_AUTHOR_PERSON },
@@ -275,6 +309,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         'Entenda nossa metodologia editorial transparente: leitura rigorosa de fichas técnicas declaradas e análise de padrões recorrentes de compradores verificados.',
       canonical,
       ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -326,6 +361,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     description: 'A rota solicitada não foi encontrada no Guia do Sítio.',
     canonical,
     ogType: 'website',
+    image: DEFAULT_OG_IMAGE,
     jsonLd: [{ '@context': 'https://schema.org', ...SITE_ORGANIZATION }],
   };
 }

@@ -96,8 +96,12 @@ test('all 8 priority items (>= 18%) have dedicated articles without exposing com
     const seo = getRouteSeoMeta(resolved);
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'Article'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
-    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'ItemList'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+    assert.ok(!seo.jsonLd.some((s) => s['@type'] === 'Product'));
+
+    if (article.slug !== 'rocadeira-2t-aparador-motopoda') {
+      assert.ok(seo.jsonLd.some((s) => s['@type'] === 'ItemList'));
+    }
 
     const serializedArticle = `${JSON.stringify(article)} ${JSON.stringify(seo)}`.toLowerCase();
     for (const forbidden of forbiddenCommissionStrings) {
@@ -107,6 +111,38 @@ test('all 8 priority items (>= 18%) have dedicated articles without exposing com
       );
     }
   }
+});
+
+test('Yosaka 63cc article SEO, links, and 7 FAQs meet Section 3 and Section 6 requirements', () => {
+  const yosakaRoute = resolveRoute('/artigos/rocadeira-2t-aparador-motopoda/');
+  assert.equal(yosakaRoute.kind, 'article');
+  const seo = getRouteSeoMeta(yosakaRoute);
+
+  assert.equal(
+    seo.title,
+    'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
+  );
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/');
+  assert.ok(seo.description.includes('249 avaliações'));
+  assert.ok(seo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
+  assert.ok(seo.jsonLd.some((s) => s['@type'] === 'Article'));
+  assert.ok(seo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+  assert.ok(!seo.jsonLd.some((s) => s['@type'] === 'Product'));
+
+  const faqSchema = seo.jsonLd.find((s) => s['@type'] === 'FAQPage') as {
+    mainEntity: Array<{ name: string }>;
+  };
+  assert.equal(faqSchema.mainEntity.length, 7);
+
+  const primary = getAllAffiliateItems().find(
+    (item) => item.id === 'rocadeira-2t-gasolina-aparador-motopoda'
+  );
+  const fallback = getCategoryGeneralLink('rocadeiras-gasolina');
+  assert.equal(primary?.url, 'https://meli.la/16M6krM');
+  assert.equal(fallback?.url, 'https://meli.la/1xggEvP');
+
+  const allUrls = getAllAffiliateItems().map((i) => i.url);
+  assert.ok(!allUrls.some((u) => u.includes('1Z1eA1T') || u.includes('2v1GzCq')));
 });
 
 test('filterAffiliateItems filters by pillar, type, and accent-insensitive query', () => {

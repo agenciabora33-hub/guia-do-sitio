@@ -90,52 +90,72 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'rocadeira-2t-aparador-motopoda',
     pillar: 'manutencao',
     category: 'rocadeiras-gasolina',
-    title: 'Roçadeira 2 Tempos Aparador + Motopoda: Quando o Kit Multifuncional Compensa',
-    shortTitle: 'Roçadeira 2T Aparador + Motopoda',
-    searchIntent: 'roçadeira 2 tempos a gasolina aparador e motopoda vale a pena',
+    title: 'Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc: quando o kit compensa',
+    shortTitle: 'Roçadeira 2T Aparador + Motopoda Yosaka 63cc',
+    searchIntent: 'roçadeira 2 tempos a gasolina aparador e motopoda yosaka 63cc vale a pena',
     metaDescription:
-      'Análise técnica da Roçadeira 2 Tempos a Gasolina Aparador + Motopoda para chácaras: versatilidade do eixo bipartido, cuidados na montagem e limites de uso.',
+      'Análise técnica da Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc no Mercado Livre: ficha com divergências, resumo de 249 avaliações e quando o kit compensa.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
+    updatedAt: '2026-12-18',
     directAnswer:
-      'Este conjunto 2 tempos com aparador e motopoda é indicado para proprietários de chácaras pequenas e médias que querem resolver manutenção mensal de mato e podas eventuais de árvores frutíferas sem investir em duas máquinas separadas. O foco é versatilidade prática, desde que o usuário respeite a montagem correta da haste bipartida.',
+      'O kit Yosaka 63cc entrega versatilidade para quem precisa roçar mato ao redor de cercas e fazer podas eventuais no pomar com um único motor. Compensa em chácaras de uso mensal, desde que o comprador confira as divergências de ficha na entrega e monte a haste bipartida com aperto e mistura 25:1 rigorosos.',
     idealScenarios: [
-      'Chácaras até 1,5 hectare com necessidade alternada de roçada em torno de cercas e poda leve.',
-      'Proprietários que preferem economizar espaço no galpão usando um único motor para duas frentes.',
-      'Limpeza periódica de galhos invasores em estradas internas e pomares domésticos.',
+      'Chácaras e sítios até ~1,5 hectare com roçada periódica ao redor de cercas e poda eventual de galhos.',
+      'Proprietários que preferem economizar espaço no galpão mantendo um único motor 2T em uso regular.',
+      'Limpeza periódica de aceiros e galhos baixos em pomares domésticos com pausa entre turnos.',
     ],
     avoidScenarios: [
-      'Uso florestal intenso ou corte diário de madeira espessa.',
-      'Operadores que não querem lidar com troca e ajuste de implementos no eixo bipartido.',
+      'Uso florestal diário, pasto fechado contínuo ou derrubada frequente de madeira grossa.',
+      'Quem busca ficha técnica 100% homogênea e rede autorizada local padronizada.',
     ],
     declaredSpecs: [
-      { label: 'Motorização', value: '2 Tempos a gasolina' },
-      { label: 'Implementos principais', value: 'Conjunto roçadeira/aparador + motopoda' },
-      { label: 'Haste', value: 'Eixo bipartido acoplável para transporte e troca' },
-      { label: 'Alimentação', value: 'Mistura gasolina + óleo 2T refrigerado a ar' },
+      { label: 'Marca / Cilindrada', value: 'Yosaka · 63cc (ficha) vs. 75 cc (título — divergência)' },
+      { label: 'Potência declarada', value: '3 hp (ficha) vs. etiqueta 3.5HP (divergência)' },
+      { label: 'Rotação / Peso / Tanque', value: '12.000 rpm · 8,7 kg · 1,1 L vs. 1,2 L' },
+      { label: 'Mistura recomendada', value: '25:1 (40 ml de óleo 2T por litro de gasolina)' },
     ],
     buyerInsights: [
-      'Compradores valorizam o ganho de praticidade ao combinar roçada de chão e poda elevada no mesmo equipamento.',
-      'Avaliações recorrentes apontam que verificar o alinhamento do pino trava na junção da haste evita vibração excessiva e desgaste do eixo cardã.',
-      'Usuários frequentemente sugerem aplicar graxa específica na caixa de transmissão (ponteira) periodicamente após as primeiras horas de uso.',
+      'Compradores valorizam o custo de reunir roçadeira, lâmina e motopoda em um conjunto único com eixo bipartido fácil de transportar.',
+      'Avaliações apontam que conferir aperto da haste bipartida, mistura 25:1 (40 ml/L) e lubrificação da ponteira antes de ligar evita folgas e vibração excessiva.',
+      'Registros críticos (15 comentários de 1 estrela e 6 de 2 estrelas) concentram-se em dificuldade na partida inicial, ajuste de afogador/carburação ou peças faltantes na conferência da caixa.',
     ],
     attentionPoint:
-      'Antes de operar a motopoda pela primeira vez, verifique o abastecimento do óleo de corrente e certifique-se de que a trava da haste bipartida está totalmente encaixada.',
+      'Confira divergências de ficha (63cc vs. 75 cc, 3 hp vs. 3.5HP e tanque 1,1 L vs. 1,2 L) e valide todos os acessórios na entrega antes de abastecer.',
     faqs: [
       {
-        question: 'Roçadeira 2 tempos com eixo bipartido perde resistência?',
+        question: 'A motopoda vem no kit?',
         answer:
-          'O eixo bipartido facilita o transporte no porta-malas e permite acoplar a motopoda. Para manter a durabilidade, é essencial manter o acoplamento bem apertado e não forçar o sabre em madeira grossa além da capacidade do conjunto.',
+          'Sim, o anúncio principal oferece o conjunto multifuncional com roçadeira lateral e acessório acoplável de motopoda no eixo bipartido. Como vendedores do Mercado Livre podem alternar variações de kit no mesmo catálogo, confirme na seleção ativa do carrinho que o sabre e a corrente da motopoda constam nos itens inclusos.',
       },
       {
-        question: 'Como evitar falha na partida depois de semanas parada no sítio?',
+        question: 'Qual a mistura de óleo na gasolina?',
         answer:
-          'Nunca deixe gasolina velha no tanque ou carburador por mais de 30 dias. Ao encerrar a jornada de manutenção, esgote o resto de mistura ou funcione o motor até secar o carburador.',
+          'A proporção indicada na ficha é 25:1 — o equivalente a 40 ml de óleo 2 tempos específico para motores refrigerados a ar para cada 1 litro de gasolina comum. Nunca utilize óleo 4 tempos ou de motor náutico, e prepare apenas a quantidade que pretende usar em até duas semanas.',
       },
       {
-        question: 'Preciso comprar fio de nylon reforçado à parte?',
+        question: 'O arnês (cinto de sustentação) vem incluso?',
         answer:
-          'Muitos compradores relatam que o fio original do carretel é fino para capim rústico; ter um rolo de nylon quadrado ou mais espesso (2,4 mm a 3,0 mm, conforme o cabeçote) evita paradas frequentes.',
+          'Anúncios desse kit costumam citar alça ou cinto de sustentação básico, mas o modelo exato (cinto simples de um ombro ou colete duplo acolchoado) não está padronizado nem detalhado com clareza antes da compra. Em equipamentos com 8,7 kg declarados, um cinto duplo faz diferença real no conforto lombar.',
+      },
+      {
+        question: 'Qual a garantia desse equipamento?',
+        answer:
+          'A garantia legal no Brasil é de 90 dias para bens duráveis, além da política de devolução de até 30 dias do Mercado Livre após o recebimento caso falte alguma peça ou haja avaria. Como a rede de assistência da marca varia conforme a região, guarde a nota fiscal emitida pelo vendedor.',
+      },
+      {
+        question: 'Ela serve para mato alto e capim fechado?',
+        answer:
+          'Sim, para limpeza periódica de braquiária, capim-colonião e aceiros em chácaras de até 1,5 hectare utilizando a lâmina metálica e respeitando pausas de resfriamento. Já para derrubada contínua de rebrota lenhosa grossa ou jornadas diárias em pasto muito fechado, uma roçadeira dedicada sem haste bipartida tende a entregar menor vibração.',
+      },
+      {
+        question: 'Por que a cilindrada aparece como 63cc e 75 cc no mesmo anúncio?',
+        answer:
+          'O anúncio apresenta divergência entre campos: a ficha técnica estruturada registra 63cc e 3 hp (com tanque de 1,1 L), enquanto partes do título/variação citam 75 cc, uma foto de etiqueta exibe 3.5HP e a descrição menciona 1,2 L. Na prática de compra, considere o conjunto como um motor 2T intermediário/forte da faixa de 63cc e confira a plaqueta recebida dentro do prazo de devolução.',
+      },
+      {
+        question: 'O que conferir assim que a entrega chegar?',
+        answer:
+          'Antes de colocar gasolina no tanque, confira todos os volumes recebidos (motor, haste bipartida, carretel, lâmina e conjunto da motopoda), verifique se o pino trava da haste encaixa sem folga, cheque o aperto de parafusos externos e registre fotos da caixa caso precise acionar troca na janela de 30 dias.',
       },
     ],
   },

@@ -11,6 +11,7 @@ import {
   getCategoryGeneralLink,
 } from '../utils/links';
 import { getArticlePath, getGuidePath } from '../utils/routing';
+import { YosakaMotopodaArticlePage } from './YosakaMotopodaArticlePage';
 
 interface ArticlePageProps {
   slug: string;
@@ -18,8 +19,13 @@ interface ArticlePageProps {
 }
 
 export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
-  const article = ARTICLES_BY_SLUG[slug];
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  if (slug === 'rocadeira-2t-aparador-motopoda') {
+    return <YosakaMotopodaArticlePage onNavigate={onNavigate} />;
+  }
+
+  const article = ARTICLES_BY_SLUG[slug];
 
   if (!article) return null;
 

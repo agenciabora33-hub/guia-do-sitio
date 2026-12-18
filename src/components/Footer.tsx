@@ -7,8 +7,8 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="mt-20 border-t border-[#E6E2D8] bg-[#1E4D2B] text-[#FAFAF7]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <footer className="mt-10 border-t border-[#E6E2D8] bg-[#1E4D2B] text-[#FAFAF7]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
             <a
@@ -99,10 +99,10 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/15 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#D6CFC2]">
+        <div className="mt-8 border-t border-white/15 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#D6CFC2]">
           <p>
-            Participamos do Programa de Afiliados do Mercado Livre. Links externos usam{' '}
-            <code className="font-mono text-white/90">rel="nofollow sponsored"</code>.
+            Participamos do Programa de Afiliados do Mercado Livre. Os links de oferta direcionam ao
+            site do vendedor sem custo adicional ao comprador.
           </p>
           <p>guiadositio.com.br · Brasil</p>
         </div>

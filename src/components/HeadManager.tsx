@@ -42,6 +42,10 @@ export function HeadManager({ route }: HeadManagerProps) {
       property: 'og:url',
       content: seo.canonical,
     });
+    upsertMeta('meta[property="og:image"]', {
+      property: 'og:image',
+      content: seo.image,
+    });
     upsertMeta('meta[name="twitter:title"]', {
       name: 'twitter:title',
       content: seo.title,
@@ -49,6 +53,10 @@ export function HeadManager({ route }: HeadManagerProps) {
     upsertMeta('meta[name="twitter:description"]', {
       name: 'twitter:description',
       content: seo.description,
+    });
+    upsertMeta('meta[name="twitter:image"]', {
+      name: 'twitter:image',
+      content: seo.image,
     });
 
     let canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
