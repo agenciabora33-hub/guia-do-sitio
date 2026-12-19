@@ -23,19 +23,20 @@ export function LogoMark({ inverted = false }: LogoMarkProps) {
     <span
       className={`inline-flex items-center justify-center overflow-hidden shrink-0 ${
         inverted
-          ? 'h-10 w-[196px] rounded-md bg-[#FAFAF7] px-2'
-          : 'h-9 w-[178px]'
+          ? 'h-12 w-[172px] rounded-md bg-[#F8F7F2] px-2'
+          : 'h-11 w-[156px]'
       }`}
     >
       <img
         src="/assets/aistudio/guia_do_sitio_logo_377a8b46.jpg"
         alt="Guia do Sítio"
-        width={178}
-        height={36}
+        width={1376}
+        height={768}
+        decoding="sync"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`h-full w-full object-cover object-center scale-[1.24] ${
-          inverted ? '' : 'brightness-[1.03] contrast-[1.03] mix-blend-multiply'
+        className={`h-[116px] w-[208px] max-w-none shrink-0 ${
+          inverted ? '' : 'brightness-[1.04] contrast-[1.04] mix-blend-multiply'
         }`}
       />
     </span>

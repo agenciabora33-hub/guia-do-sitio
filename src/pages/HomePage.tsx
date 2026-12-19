@@ -79,7 +79,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="lg:col-span-6">
             <EditorialImage
               imageKey="overview"
-              fillHeight
+              showCaption={false}
               className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
             />
           </div>

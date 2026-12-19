@@ -28,7 +28,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E2D8] bg-[#FAFAF7]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-[62px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex min-h-[62px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         {/* Zone 1: Brand wordmark */}
         <a
           href="/"
@@ -36,7 +36,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             e.preventDefault();
             handleLinkClick('/');
           }}
-          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md shrink-0"
+          className="ml-0 py-2 inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md shrink-0"
         >
           <LogoMark />
         </a>
