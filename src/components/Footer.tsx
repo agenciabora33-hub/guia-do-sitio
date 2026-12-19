@@ -45,7 +45,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(pillar.path);
                     }}
-                    className="hover:text-white hover:underline underline-offset-4"
+                    className="inline-flex items-center min-h-[36px] hover:text-white hover:underline underline-offset-4"
                   >
                     {pillar.title}
                   </a>
@@ -56,7 +56,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-sm font-semibold text-white">
-              Transparência e Consulta
+              Transparência e Institucional
             </h2>
             <ul className="space-y-2 text-sm text-[#E6E2D8]">
               <li>
@@ -66,7 +66,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/sobre/');
                   }}
-                  className="hover:text-white hover:underline underline-offset-4"
+                  className="inline-flex items-center min-h-[36px] hover:text-white hover:underline underline-offset-4"
                 >
                   Sobre o Guia do Sítio
                 </a>
@@ -78,7 +78,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/como-avaliamos/');
                   }}
-                  className="hover:text-white hover:underline underline-offset-4"
+                  className="inline-flex items-center min-h-[36px] hover:text-white hover:underline underline-offset-4"
                 >
                   Como Avaliamos
                 </a>
@@ -90,9 +90,41 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/links/');
                   }}
-                  className="hover:text-white hover:underline underline-offset-4"
+                  className="inline-flex items-center min-h-[36px] hover:text-white hover:underline underline-offset-4"
                 >
-                  Central de Links
+                  Catálogo de Links
+                </a>
+              </li>
+              <li className="pt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#D6CFC2]">
+                <a
+                  href="/sobre/#privacidade"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/sobre/');
+                  }}
+                  className="hover:text-white underline underline-offset-4"
+                >
+                  Privacidade
+                </a>
+                <a
+                  href="/sobre/#termos"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/sobre/');
+                  }}
+                  className="hover:text-white underline underline-offset-4"
+                >
+                  Termos de uso
+                </a>
+                <a
+                  href="/sobre/#contato"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/sobre/');
+                  }}
+                  className="hover:text-white underline underline-offset-4"
+                >
+                  Contato
                 </a>
               </li>
             </ul>
@@ -101,10 +133,11 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-8 border-t border-white/15 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#D6CFC2]">
           <p>
-            Participamos do Programa de Afiliados do Mercado Livre. Os links de oferta direcionam ao
-            site do vendedor sem custo adicional ao comprador.
+            Participamos do Programa de Afiliados do Mercado Livre. Os links de oferta usam{' '}
+            <code>rel=&quot;nofollow sponsored&quot;</code> e não alteram o preço pago pelo
+            comprador.
           </p>
-          <p>guiadositio.com.br · Brasil</p>
+          <p className="whitespace-nowrap">© 2026 Guia do Sítio · guiadositio.com.br</p>
         </div>
       </div>
     </footer>

@@ -1,40 +1,28 @@
 # Guia do Sítio (guiadositio.com.br)
 
-> Portal editorial e comparativo de equipamentos para sítios, chácaras e pequenas e médias propriedades rurais no Brasil.
+> Portal editorial e comparativo para proprietários e gestores de sítios, chácaras e pequenas propriedades rurais no Brasil.
+> Responsável editorial: Cláudio Ribeiro (jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio).
+> Base catalogada: 41 modelos únicos (44 ofertas de produto e 8 catálogos gerais, totalizando 52 links no Mercado Livre).
+> Divulgação de afiliados: participamos do Programa de Afiliados do Mercado Livre e podemos receber remuneração por compras qualificadas, sem custo adicional ao comprador. Links de oferta usam rel="nofollow sponsored".
 
-## Autoria, Cobertura e Transparência Editorial
-- **Responsável Editorial:** Cláudio Ribeiro — jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio.
-- **Inventário Atualizado:** 4 pilares operacionais, 8 guias comparativos técnicos, 8 artigos específicos por modelo e 52 links verificados no Mercado Livre (44 modelos específicos + 8 links gerais de categoria usados também como alternativa/fallback).
-- **Metodologia:** Todas as análises, tabelas e cenários de escolha baseiam-se exclusivamente em fichas técnicas declaradas por fabricantes/vendedores e na consolidação de padrões e queixas recorrentes de compradores verificados. O portal nunca simula testes físicos ou medições laboratoriais não realizados.
-- **Monetização:** O portal participa do programa de afiliados do Mercado Livre (`rel="nofollow sponsored"`, `target="_blank"`), podendo receber comissão por compras qualificadas sem custo adicional para o leitor.
+## Metodologia e Veracidade
+- Analisamos exclusivamente especificações técnicas declaradas, faixas de preço arredondadas com data de coleta, reputação do vendedor e amostras lidas de avaliações públicas de compradores.
+- Nunca simulamos testes presenciais de campo ou medições instrumentais não realizadas.
+- Modelos ou guias com coleta em andamento permanecem marcados com `noindex, follow` até a conclusão da verificação completa.
 
-## Os 4 Pilares Editoriais
-1. **Manutenção** (`https://guiadositio.com.br/manutencao/`): 17 modelos + 3 catálogos gerais (20 links) — Roçadeiras a gasolina, motosserras a gasolina e cortadores/tratores de grama.
-2. **Pulverização** (`https://guiadositio.com.br/pulverizacao/`): 5 modelos + 1 catálogo geral (6 links) — Pulverizadores costais manuais, elétricos com bateria 12V e modelos de compressão prévia.
-3. **Água e Irrigação** (`https://guiadositio.com.br/agua-irrigacao/`): 10 modelos + 2 catálogos gerais (12 links) — Bombas pressurizadoras residenciais/rurais e bombas submersas/submersíveis para poço e drenagem.
-4. **Cerca e Energia** (`https://guiadositio.com.br/cerca-energia/`): 12 modelos + 2 catálogos gerais (14 links) — Eletrificadores e centrais de cerca elétrica rural, geradores a gasolina e estações de energia portáteis.
+## Páginas Institucionais
+- Início: https://guiadositio.com.br/
+- Sobre o Guia do Sítio e Cláudio Ribeiro: https://guiadositio.com.br/sobre/
+- Como Avaliamos (Metodologia): https://guiadositio.com.br/como-avaliamos/
 
-## Artigos Específicos por Modelo
-- [Roçadeira Knakasaki 75cc 3,6 HP com Motopoda](https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/)
-- [Roçadeira 2 Tempos Aparador + Motopoda](https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/)
-- [Bomba Pressurizadora JST P300 220V 320W](https://guiadositio.com.br/artigos/bomba-pressurizadora-jst-p300-320w/)
-- [Bomba Pressurizadora Tssaper TBFL120 120W 1600L/h](https://guiadositio.com.br/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/)
-- [Bomba Submersa Caneta JST2 2,5" 1/4HP](https://guiadositio.com.br/artigos/bomba-submersa-caneta-jst2-1-4hp/)
-- [Gerador Portátil Toyama TG3100CXR 3,1 kW Bivolt](https://guiadositio.com.br/artigos/gerador-toyama-tg3100cxr-3-1kw/)
-- [Eletrificador Rural Fortek EF400 2,2 km](https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-ef400-2-2km/)
-- [Eletrificador de Cerca Elétrica Fortek 40 km 127/220V](https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-40km/)
+## 4 Pilares Editoriais Indexados
+- Manutenção de Terreno e Pomar: https://guiadositio.com.br/manutencao/ — Roçadeiras a gasolina, motosserras e cortadores ou tratores de grama comparados por cilindrada, motorização 2T/4T, ergonomia e critérios de recebimento.
+- Pulverização e Manejo Agrícola: https://guiadositio.com.br/pulverizacao/ — Pulverizadores de compressão prévia (2 L a 12 L), costais manuais de 20 L e elétricos com bateria 12V organizados por porte da horta, pomar e pasto.
+- Água e Irrigação no Sítio: https://guiadositio.com.br/agua-irrigacao/ — Bombas pressurizadoras para a sede rural e bombas submersas ou submersíveis para poço e drenagem comparadas por vazão (L/h), altura manométrica (mca) e tensão.
+- Cerca e Energia Rural: https://guiadositio.com.br/cerca-energia/ — Eletrificadores de cerca elétrica rural, geradores a gasolina e estações de energia portáteis avaliados por alcance, energia por pulso (Joules), potência nominal e partidas.
 
-## Guias Comparativos Publicados
-- [Roçadeiras a gasolina para sítio e chácara (6 modelos)](https://guiadositio.com.br/guias/rocadeiras-a-gasolina/)
-- [Motosserras a gasolina para poda, lenha e corte (5 modelos)](https://guiadositio.com.br/guias/motosserras-a-gasolina/)
-- [Cortadores e tratores de grama a gasolina (6 modelos)](https://guiadositio.com.br/guias/cortadores-e-tratores-de-grama/)
-- [Pulverizadores costais, manuais e elétricos (5 modelos)](https://guiadositio.com.br/guias/pulverizadores-rurais/)
-- [Bombas pressurizadoras de água para sede e chácaras (6 modelos)](https://guiadositio.com.br/guias/bombas-pressurizadoras/)
-- [Bombas submersas e submersíveis para poço e drenagem (4 modelos)](https://guiadositio.com.br/guias/bombas-submersas/)
-- [Eletrificadores e centrais de cerca elétrica rural (6 modelos)](https://guiadositio.com.br/guias/cerca-eletrica-rural/)
-- [Geradores a gasolina e estações de energia portáteis (6 modelos)](https://guiadositio.com.br/guias/geradores-e-estacoes-de-energia/)
+## Análises Completas por Modelo Indexadas
+- Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc: quando o kit compensa?: https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/
 
-## Páginas Institucionais e Consulta
-- [Sobre o Guia do Sítio e Cláudio Ribeiro](https://guiadositio.com.br/sobre/)
-- [Como Avaliamos — Metodologia Editorial](https://guiadositio.com.br/como-avaliamos/)
-- [Hub de Consulta Rápida de Equipamentos (52 links)](https://guiadositio.com.br/links/)
+## Guias Comparativos Indexados
+- Guias comparativos estão em revisão detalhada de ficha, faixas de preço datadas e avaliações verificadas antes da abertura para indexação.

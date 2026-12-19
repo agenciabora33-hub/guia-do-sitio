@@ -1,13 +1,24 @@
 import type { CategoryId, PillarId } from '../utils/links.ts';
+import { YOSAKA_63CC_ARTICLE } from './yosaka63ccArticle.ts';
 
 export interface ArticleSpecItem {
   label: string;
   value: string;
+  meaning: string;
+  isDivergent?: boolean;
+  note?: string;
 }
 
 export interface ArticleFaq {
   question: string;
   answer: string;
+}
+
+export interface ArticleSentimentBlock {
+  kind: 'positivo' | 'atencao' | 'critico';
+  label: string;
+  subtitle: string;
+  summary: string;
 }
 
 export interface PriorityArticle {
@@ -17,145 +28,158 @@ export interface PriorityArticle {
   category: CategoryId;
   title: string;
   shortTitle: string;
+  subtitle: string;
   searchIntent: string;
   metaDescription: string;
   publishedAt: string;
   updatedAt: string;
-  directAnswer: string;
-  idealScenarios: string[];
-  avoidScenarios: string[];
+  publishedAtBr: string;
+  updatedAtBr: string;
+  heroVerdict: string;
+  heroHighlights: { label: string; text: string }[];
+  quickVerdictParagraphs: string[];
   declaredSpecs: ArticleSpecItem[];
-  buyerInsights: string[];
-  attentionPoint: string;
+  includedItems: string[];
+  unconfirmedItems: string[];
+  adAnalysisParagraphs: string[];
+  unclearAlertPoints: string[];
+  buyerSentiment: ArticleSentimentBlock[];
+  worthItList: string[];
+  notWorthItList: string[];
+  receiptChecklist: string[];
+  closingVerdict: string;
   faqs: ArticleFaq[];
 }
 
 export const ALL_ARTICLES: PriorityArticle[] = [
+  YOSAKA_63CC_ARTICLE,
   {
     linkId: 'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda',
     slug: 'rocadeira-knakasaki-75cc-motopoda',
     pillar: 'manutencao',
     category: 'rocadeiras-gasolina',
-    title: 'Roçadeira Knakasaki 75cc 3,6 HP com Motopoda: Vale a Pena para Sítio e Pasto?',
+    title: 'Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: vale a pena para sítio e pasto?',
     shortTitle: 'Roçadeira Knakasaki 75cc + Motopoda',
+    subtitle:
+      'Levantamento técnico preliminar com 659 avaliações registradas e alertas sobre motopoda faltante e divergências de peso/modelo — pesquisa de preço e loja pendente.',
     searchIntent: 'roçadeira gasolina 75cc knakasaki motopoda para sítio e pasto',
     metaDescription:
-      'Análise técnica da Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: especificações declaradas, uso em capim alto e poda de galhos no sítio.',
-    publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'A Knakasaki 75cc 3,6 HP com kit motopoda faz sentido para quem precisa enfrentar capim fechado, braquiária alta e galhos baixos de pomar em um único conjunto motorizado. Em comparação com modelos de 43cc, entrega maior reserva de força declarada para lâmina metálica, exigindo em contrapartida cinto bem ajustado pelo peso maior da máquina.',
-    idealScenarios: [
-      'Limpeza de pasto sujo, braquiária alta e bordas de cerca em chácaras e sítios.',
-      'Propriedades com pomar que demandam poda eventual de galhos baixos sem comprar motosserra separada.',
-      'Operações com lâmina de três pontas ou disco em vegetação mais densa.',
-    ],
-    avoidScenarios: [
-      'Se você busca apenas acabamento leve de gramado residencial pequeno ao redor da casa.',
-      'Se o operador tem restrição lombar para jornadas longas com conjunto de maior cilindrada e acessório acoplável.',
-    ],
-    declaredSpecs: [
-      { label: 'Cilindrada declarada', value: '75cc (motor 2 tempos a gasolina)' },
-      { label: 'Potência anunciada', value: '3,6 HP' },
-      { label: 'Configuração', value: 'Roçadeira lateral + haste de motopoda' },
-      { label: 'Combustível', value: 'Gasolina comum + óleo 2T (proporção do manual)' },
-    ],
-    buyerInsights: [
-      'Compradores costumam ressaltar a força do motor em capim alto e rebrota densa quando a carburação e a mistura 2T estão corretamente reguladas.',
-      'Relatos frequentes destacam a utilidade prática do acessório de motopoda para podas pontuais, desde que a corrente receba lubrificação adequada antes do corte.',
-      'Usuários recomendam conferir o aperto de todos os parafusos da haste bipartida e do guidão antes do primeiro dia de serviço pesado.',
-    ],
-    attentionPoint:
-      'Conjunto mais pesado que roçadeiras de 43cc em jornadas longas; ajuste o colete/cinto duplo nos dois ombros e confira a mistura 2T antes de ligar.',
-    faqs: [
-      {
-        question: 'A motopoda da Knakasaki 75cc substitui uma motosserra tradicional?',
-        answer:
-          'Ela atende muito bem podas altas e galhos de diâmetro moderado em pomar e bordas de cerca, mas não substitui uma motosserra dedicada para derrubada de árvores ou corte contínuo de toras grossas.',
-      },
-      {
-        question: 'Qual óleo usar na roçadeira 75cc 2 tempos?',
-        answer:
-          'Utilize exclusivamente óleo 2 tempos específico para motores refrigerados a ar (nunca óleo de motor náutico ou 4 tempos), seguindo exatamente a proporção de mistura informada no manual que acompanha o kit.',
-      },
-      {
-        question: 'Posso usar lâmina metálica e fio de nylon nesse modelo?',
-        answer:
-          'Sim. Roçadeiras laterais desse porte operam com carretel de nylon para grama próxima a cercas e obstáculos e com lâmina metálica para capim alto e vegetação fibrosa.',
-      },
-    ],
-  },
-  {
-    linkId: 'rocadeira-2t-gasolina-aparador-motopoda',
-    slug: 'rocadeira-2t-aparador-motopoda',
-    pillar: 'manutencao',
-    category: 'rocadeiras-gasolina',
-    title: 'Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc: quando o kit compensa',
-    shortTitle: 'Roçadeira 2T Aparador + Motopoda Yosaka 63cc',
-    searchIntent: 'roçadeira 2 tempos a gasolina aparador e motopoda yosaka 63cc vale a pena',
-    metaDescription:
-      'Análise técnica da Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc no Mercado Livre: ficha com divergências, resumo de 249 avaliações e quando o kit compensa.',
+      'Levantamento técnico da Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: dados parciais de 659 avaliações e pontos de atenção antes da compra.',
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-18',
-    directAnswer:
-      'O kit Yosaka 63cc entrega versatilidade para quem precisa roçar mato ao redor de cercas e fazer podas eventuais no pomar com um único motor. Compensa em chácaras de uso mensal, desde que o comprador confira as divergências de ficha na entrega e monte a haste bipartida com aperto e mistura 25:1 rigorosos.',
-    idealScenarios: [
-      'Chácaras e sítios até ~1,5 hectare com roçada periódica ao redor de cercas e poda eventual de galhos.',
-      'Proprietários que preferem economizar espaço no galpão mantendo um único motor 2T em uso regular.',
-      'Limpeza periódica de aceiros e galhos baixos em pomares domésticos com pausa entre turnos.',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'A Knakasaki 75cc 3,6 HP com motopoda mira quem precisa enfrentar capim fechado e podas baixas em um único motor 2T. A coleta preliminar aponta nota 4,6 (659 avaliações), mas exige cautela redobrada na entrega porque há perguntas relatando motopoda faltante, cinto não confirmado e peso em torno de 9 kg.',
+    heroHighlights: [
+      { label: 'Para quem é', text: 'Capim alto e podas pontuais em chácaras e sítios médios.' },
+      { label: 'Ponto forte', text: 'Alta cilindrada declarada (75cc / 3,6 HP) para lâmina.' },
+      { label: 'Ponto crítico', text: 'Relatos de motopoda faltante nas perguntas e modelo impreciso.' },
     ],
-    avoidScenarios: [
-      'Uso florestal diário, pasto fechado contínuo ou derrubada frequente de madeira grossa.',
-      'Quem busca ficha técnica 100% homogênea e rede autorizada local padronizada.',
+    quickVerdictParagraphs: [
+      'A proposta da Knakasaki 75cc é entregar mais folga de torque anunciada que modelos de entrada de 43cc para capim pesado, somando a ponteira de motopoda acoplável na haste.',
+      'Por outro lado, a varredura preliminar mostrou lacunas comerciais importantes: o modelo declarado no anúncio aparece apenas como "mais motopoda", o peso gira em torno de 9 kg sem especificação exata de cinto duplo e há perguntas de compradores relatando ausência da motopoda na caixa. Preço, desconto, loja e leitura dos comentários negativos ainda estão em verificação editorial.',
     ],
     declaredSpecs: [
-      { label: 'Marca / Cilindrada', value: 'Yosaka · 63cc (ficha) vs. 75 cc (título — divergência)' },
-      { label: 'Potência declarada', value: '3 hp (ficha) vs. etiqueta 3.5HP (divergência)' },
-      { label: 'Rotação / Peso / Tanque', value: '12.000 rpm · 8,7 kg · 1,1 L vs. 1,2 L' },
-      { label: 'Mistura recomendada', value: '25:1 (40 ml de óleo 2T por litro de gasolina)' },
+      {
+        label: 'Modelo declarado no anúncio',
+        value: 'Declarado apenas como "mais motopoda"',
+        meaning: 'Falta código técnico padronizado do conjunto; confira etiqueta na entrega.',
+        isDivergent: true,
+        note: 'Identificação genérica no campo de modelo do anúncio.',
+      },
+      {
+        label: 'Cilindrada / Potência anunciadas',
+        value: '75cc · 3,6 HP (motor 2 tempos a gasolina)',
+        meaning: 'Faixa alta declarada para roçada de braquiária e rebrota densa.',
+      },
+      {
+        label: 'Peso estimado',
+        value: 'Em torno de 9 kg (peso impreciso na ficha)',
+        meaning: 'Equipamento pesado; cinto de um ombro cansa rápido a lombar.',
+        isDivergent: true,
+        note: 'Peso exato com e sem combustível não detalhado com precisão.',
+      },
+      {
+        label: 'Mistura / Combustível',
+        value: 'Gasolina comum + óleo 2T para motores refrigerados a ar',
+        meaning: 'Seguir exatamente a proporção gravada no manual enviado na caixa.',
+      },
     ],
-    buyerInsights: [
-      'Compradores valorizam o custo de reunir roçadeira, lâmina e motopoda em um conjunto único com eixo bipartido fácil de transportar.',
-      'Avaliações apontam que conferir aperto da haste bipartida, mistura 25:1 (40 ml/L) e lubrificação da ponteira antes de ligar evita folgas e vibração excessiva.',
-      'Registros críticos (15 comentários de 1 estrela e 6 de 2 estrelas) concentram-se em dificuldade na partida inicial, ajuste de afogador/carburação ou peças faltantes na conferência da caixa.',
+    includedItems: [
+      'Conjunto motor 2T a gasolina 75cc declarado',
+      'Haste e cabeçotes básicos de roçada anunciados pelo vendedor (conferir variação ativa)',
+      'Ponteira de motopoda anunciada no título (conferir lista do pedido na entrega)',
     ],
-    attentionPoint:
-      'Confira divergências de ficha (63cc vs. 75 cc, 3 hp vs. 3.5HP e tanque 1,1 L vs. 1,2 L) e valide todos os acessórios na entrega antes de abastecer.',
+    unconfirmedItems: [
+      'Garantia de entrega da motopoda em todas as variações do anúncio (há relatos contrários nas perguntas)',
+      'Tipo de cinto/arnês incluso (não confirmado na ficha)',
+      'Peso exato líquido sem acessórios e capacidade precisa do tanque',
+      'Faixa de preço atualizada, desconto do dia, cupom, reputação da loja, garantia e devolução (pendentes)',
+    ],
+    adAnalysisParagraphs: [
+      'O anúncio destaca 75cc e 3,6 HP com foco comercial forte no pacote com motopoda, porém a ficha técnica estruturada é imprecisa em itens críticos como código do modelo ("mais motopoda") e peso aproximado em torno de 9 kg.',
+      'A seção de perguntas e respostas do Mercado Livre exige atenção antes de fechar a compra: aparecem relatos de compradores questionando motopoda faltante e dúvidas recorrentes sobre o tipo de cinto enviado.',
+    ],
+    unclearAlertPoints: [
+      'Relatos na área de perguntas mencionam entrega sem o kit motopoda anunciado.',
+      'Campo de modelo traz apenas "mais motopoda", sem referência técnica padronizada.',
+      'Cinto de sustentação não está confirmado (fator crítico em máquinas perto de 9 kg).',
+      'Amostra preliminar visível de avaliações é enviesada; comentários críticos, preço, desconto e loja ainda aguardam levantamento completo.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'positivo',
+        label: 'Nota de catálogo preliminar',
+        subtitle: '4,6 de 5 em 659 avaliações e 274 comentários (coleta parcial 18/12/2026)',
+        summary:
+          'A nota geral agregada no catálogo é alta, porém a amostra visível coletada até aqui está enviesada para elogios curtos — não substituindo leitura completa das notas 1 e 2 estrelas.',
+      },
+      {
+        kind: 'atencao',
+        label: 'Dúvidas e relatos na caixa de perguntas',
+        subtitle: 'Observações registradas antes e depois do envio',
+        summary:
+          'Compradores perguntam frequentemente sobre ausência da motopoda no pacote recebido, necessidade de cinto duplo reforçado para ~9 kg e conferência de aperto antes da partida.',
+      },
+      {
+        kind: 'critico',
+        label: 'Amostra de comentários negativos pendente',
+        subtitle: 'Pendente de leitura integral antes de liberar indexação',
+        summary:
+          'A leitura sistemática dos comentários críticos de 1 e 2 estrelas, além de dados de loja, garantia específica e devolução, ainda está pendente de varredura.',
+      },
+    ],
+    worthItList: [
+      'Você precisa de motor de maior cilindrada declarada para capim muito denso.',
+      'Aceita conferir imediatamente na desembalagem se a motopoda veio completa antes de abastecer.',
+    ],
+    notWorthItList: [
+      'Você não quer correr risco de variação sem motopoda ou sem confirmação clara de cinto duplo.',
+      'Precisa de ficha técnica completa e loja auditada antes da decisão (use a Yosaka 63cc como referência já auditada).',
+    ],
+    receiptChecklist: [
+      'Filme a abertura da caixa e confirme imediatamente se sabre, corrente e ponteira da motopoda foram enviados.',
+      'Confira o modelo do cinto de sustentação diante do peso próximo a 9 kg.',
+      'Verifique aperto completo da haste e siga exatamente a mistura 2T recomendada antes de ligar.',
+    ],
+    closingVerdict:
+      'Modelo promissor em força bruta para capim alto, mas com pontos comerciais em aberto (motopoda em perguntas, cinto e falta de coleta de preço/loja/comentários críticos). Página mantida fora do índice de busca até concluir a auditoria.',
     faqs: [
       {
-        question: 'A motopoda vem no kit?',
+        question: 'A motopoda da Knakasaki 75cc sempre acompanha o pedido?',
         answer:
-          'Sim, o anúncio principal oferece o conjunto multifuncional com roçadeira lateral e acessório acoplável de motopoda no eixo bipartido. Como vendedores do Mercado Livre podem alternar variações de kit no mesmo catálogo, confirme na seleção ativa do carrinho que o sabre e a corrente da motopoda constam nos itens inclusos.',
+          'Embora o título destaque "+ Motopoda", há relatos nas perguntas do anúncio citando recebimento sem o acessório. Confira a variação selecionada antes de pagar e fotografe o conteúdo da caixa assim que receber.',
       },
       {
-        question: 'Qual a mistura de óleo na gasolina?',
+        question: 'O peso de ~9 kg cansa sem cinto duplo?',
         answer:
-          'A proporção indicada na ficha é 25:1 — o equivalente a 40 ml de óleo 2 tempos específico para motores refrigerados a ar para cada 1 litro de gasolina comum. Nunca utilize óleo 4 tempos ou de motor náutico, e prepare apenas a quantidade que pretende usar em até duas semanas.',
+          'Sim. Em jornadas superiores a 30 ou 40 minutos, roçadeiras próximas de 9 kg exigem cinto tipo colete nos dois ombros — item que ainda não está confirmado na ficha deste anúncio.',
       },
       {
-        question: 'O arnês (cinto de sustentação) vem incluso?',
+        question: 'Por que esta página ainda exibe campos pendentes?',
         answer:
-          'Anúncios desse kit costumam citar alça ou cinto de sustentação básico, mas o modelo exato (cinto simples de um ombro ou colete duplo acolchoado) não está padronizado nem detalhado com clareza antes da compra. Em equipamentos com 8,7 kg declarados, um cinto duplo faz diferença real no conforto lombar.',
-      },
-      {
-        question: 'Qual a garantia desse equipamento?',
-        answer:
-          'A garantia legal no Brasil é de 90 dias para bens duráveis, além da política de devolução de até 30 dias do Mercado Livre após o recebimento caso falte alguma peça ou haja avaria. Como a rede de assistência da marca varia conforme a região, guarde a nota fiscal emitida pelo vendedor.',
-      },
-      {
-        question: 'Ela serve para mato alto e capim fechado?',
-        answer:
-          'Sim, para limpeza periódica de braquiária, capim-colonião e aceiros em chácaras de até 1,5 hectare utilizando a lâmina metálica e respeitando pausas de resfriamento. Já para derrubada contínua de rebrota lenhosa grossa ou jornadas diárias em pasto muito fechado, uma roçadeira dedicada sem haste bipartida tende a entregar menor vibração.',
-      },
-      {
-        question: 'Por que a cilindrada aparece como 63cc e 75 cc no mesmo anúncio?',
-        answer:
-          'O anúncio apresenta divergência entre campos: a ficha técnica estruturada registra 63cc e 3 hp (com tanque de 1,1 L), enquanto partes do título/variação citam 75 cc, uma foto de etiqueta exibe 3.5HP e a descrição menciona 1,2 L. Na prática de compra, considere o conjunto como um motor 2T intermediário/forte da faixa de 63cc e confira a plaqueta recebida dentro do prazo de devolução.',
-      },
-      {
-        question: 'O que conferir assim que a entrega chegar?',
-        answer:
-          'Antes de colocar gasolina no tanque, confira todos os volumes recebidos (motor, haste bipartida, carretel, lâmina e conjunto da motopoda), verifique se o pino trava da haste encaixa sem folga, cheque o aperto de parafusos externos e registre fotos da caixa caso precise acionar troca na janela de 30 dias.',
+          'Seguindo a política editorial de zero dados inventados, só liberamos preços, reputação de loja e síntese de reclamações após varredura datada integral. Até lá, esta análise permanece sinalizada como pendente.',
       },
     ],
   },
@@ -164,52 +188,112 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'bomba-pressurizadora-jst-p300-320w',
     pillar: 'agua-irrigacao',
     category: 'bombas-pressurizadoras',
-    title: 'Bomba Pressurizadora JST P300 220V 320W: Para Casas de Sítio com Múltiplos Pontos',
+    title: 'Bomba Pressurizadora JST P300 220V 320W: vale para casas de sítio com múltiplos pontos?',
     shortTitle: 'Bomba Pressurizadora JST P300 320W',
+    subtitle:
+      'Modelo com 15 mca e 3.400 L/h máximos declarados e filtro indispensável na entrada; nota 4,7 no cartão (+10 mil vendidos) e auditoria de comentários/preço pendente.',
     searchIntent: 'bomba pressurizadora jst p300 220v 320w silenciosa para chácara',
     metaDescription:
-      'Ficha técnica declarada e critérios de compra da Bomba Pressurizadora JST P300 220V 320W: quando escolher 320W no lugar de 120W na sede do sítio.',
+      'Dados declarados da Bomba Pressurizadora JST P300 220V 320W: 15 mca, 3.400 L/h máx., exigência de filtro e itens pendentes de verificação.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'A JST P300 de 320W em 220V ocupa o degrau intermediário ideal para casas de sítio onde modelos compactos de 120W ficam fracos ao abrir dois chuveiros ou torneira de cozinha ao mesmo tempo. É voltada a instalações hidráulicas pós-caixa que buscam ganho real de pressão sem o ruído elevado de bombas periféricas comuns.',
-    idealScenarios: [
-      'Casas rurais com dois banheiros ou uso simultâneo de chuveiro, máquina de lavar e torneira.',
-      'Propriedades com caixa d’água baixa onde a gravidade não entrega pressão suficiente para ducha ou aquecedor.',
-      'Instalações próximas a dormitórios onde o funcionamento silencioso faz diferença.',
+    updatedAt: '2026-12-18',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'A JST P300 320W em 220V entrega até 15 mca e 3.400 L/h máximos para casas de sítio onde bombas de 120 W perdem força com dois banheiros abertos. Soma mais de 10 mil vendas e nota 4,7 no cartão, mas ainda aguarda leitura de comentários, loja, preço e garantia.',
+    heroHighlights: [
+      { label: 'Para quem é', text: 'Casas de chácara 220V com 2 ou mais pontos simultâneos.' },
+      { label: 'Ponto forte', text: '15 mca e até 3.400 L/h máximos com operação compacta.' },
+      { label: 'Ponto crítico', text: 'Filtro na entrada é indispensável e rede deve ser 220V.' },
     ],
-    avoidScenarios: [
-      'Imóveis rurais atendidos exclusivamente por rede elétrica 127V sem circuito 220V.',
-      'Captação de água de poço ou cisterna subterrânea (não é bomba autoescorvante nem submersa).',
+    quickVerdictParagraphs: [
+      'Quando a caixa d’água fica baixa e dois pontos (chuveiro + torneira de cozinha ou máquina) funcionam juntos, modelos compactos de 120 W costumam ficar no limite. Com 320 W, 15 mca e vazão máxima declarada de 3.400 L/h, a JST P300 ocupa esse degrau intermediário.',
+      'A instalação em imóvel rural exige dois cuidados obrigatórios já confirmados nos dados técnicos: rede elétrica 220V e instalação com filtro na sucção para impedir que partículas vindas de caixas d’água rurais travem o rotor. Dados de preço, cupom, loja e amostra detalhada de comentários seguem em coleta.',
     ],
     declaredSpecs: [
-      { label: 'Potência declarada', value: '320 W' },
-      { label: 'Tensão elétrica', value: '220V monofásico' },
-      { label: 'Perfil acústico', value: 'Compacta silenciosa (conforme fabricante)' },
-      { label: 'Aplicação', value: 'Pressurização de rede hidráulica pós-caixa' },
+      {
+        label: 'Potência declarada',
+        value: '320 W · 220V monofásico',
+        meaning: 'Maior folga hidráulica que bombas de 120 W; exige circuito 220V.',
+      },
+      {
+        label: 'Altura manométrica máxima',
+        value: '15 mca (declarados como máximo)',
+        meaning: 'Ganho de pressão indicado até 15 metros de coluna d’água no ponto zero.',
+      },
+      {
+        label: 'Vazão máxima declarada',
+        value: '3.400 L/h (declarados como máximo)',
+        meaning: 'Suficiente para atender múltiplos pontos internos em queda livre moderada.',
+      },
+      {
+        label: 'Exigência hidráulica crítica',
+        value: 'Filtro na entrada é indispensável',
+        meaning: 'Protege o mecanismo contra sujeira ou areia da caixa d’água do sítio.',
+      },
     ],
-    buyerInsights: [
-      'Compradores costumam migrar para a faixa de 320W quando percebem que bombas de 120W atendem bem apenas um ponto aberto por vez.',
-      'Relatos técnicos recorrentes reforçam a instalação de registro de passagem e válvula de retenção conforme o esquema hidráulico para evitar retorno para a caixa.',
-      'Em áreas rurais com oscilação elétrica, usuários recomendam disjuntor exclusivo compatível com o circuito 220V.',
+    includedItems: [
+      'Bomba pressurizadora JST P300 220V 320W',
+      'Acessórios de conexão / filtro (confirmar se o filtro acompanha a caixa ou exige compra à parte)',
     ],
-    attentionPoint:
-      'Opera exclusivamente em 220V e deve trabalhar sempre afogada após a saída da caixa d’água — nunca utilize a seco ou para puxar água de cisterna baixa.',
+    unconfirmedItems: [
+      'Se o filtro indispensável e conexões de latão vêm completos na embalagem',
+      'Amostra completa de comentários positivos e críticos dos compradores',
+      'Faixa de preço arredondada datada, desconto do dia e cupom ativo',
+      'Loja vendedora, reputação MercadoLíder, garantia específica e devolução',
+      'Foto local verificada do anúncio',
+    ],
+    adAnalysisParagraphs: [
+      'As especificações principais confirmam 320 W em 220V com teto de 15 mca e 3.400 L/h — valores declarados como máximos em bancada, não em tubulação longa com várias curvas.',
+      'A advertência sobre filtro indispensável merece destaque especial no meio rural, onde água de poço ou caixa aberta acumula sedimentos. Preço, reputação do vendedor e amostra de reclamações seguem pendentes de auditoria.',
+    ],
+    unclearAlertPoints: [
+      '15 mca e 3.400 L/h são números máximos nominais; a vazão real cai conforme altura e curvas do encanamento.',
+      'Opera exclusivamente em 220V — confirme antes de comprar se a sede do sítio for apenas 127V.',
+      'Uso sem filtro na entrada pode comprometer sensor/rotor em caixas d’água sem limpeza frequente.',
+      'Amostra lida de comentários, loja, faixa de preço e garantia ainda aguardam verificação datada.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'positivo',
+        label: 'Indicador preliminar de catálogo',
+        subtitle: 'Nota 4,7 de 5 no cartão e mais de 10 mil vendidos (18/12/2026)',
+        summary:
+          'Volume elevado no catálogo (+10 mil vendidos) e média 4,7 de 5 exibida no cartão do produto.',
+      },
+      {
+        kind: 'critico',
+        label: 'Leitura detalhada de comentários pendente',
+        subtitle: 'Amostra de elogios e críticas ainda não coletada',
+        summary:
+          'Para respeitar a metodologia sem suposições, a síntese de elogios, queixas e eventuais falhas de sensor ou ruído aguarda leitura datada dos comentários.',
+      },
+    ],
+    worthItList: [
+      'Sua sede tem rede 220V e dois ou mais pontos de consumo abertos ao mesmo tempo.',
+      'Você vai instalar registro, proteção elétrica e filtro na entrada após a caixa d’água.',
+    ],
+    notWorthItList: [
+      'Sua propriedade só tem 127V sem previsão de circuito 220V.',
+      'Você precisa puxar água de cisterna abaixo do nível da bomba (pressurizadora trabalha afogada).',
+    ],
+    receiptChecklist: [
+      'Confirme na etiqueta da carcaça que a tensão recebida é exatamente 220V.',
+      'Confira se o filtro de entrada veio junto com o manual e as conexões antes da instalação.',
+      'Instale sempre após a caixa d’água com passagem livre de escorva e proteção contra água da chuva.',
+    ],
+    closingVerdict:
+      'Dimensionamento coerente (320 W, 15 mca, 3.400 L/h máx.) para casas rurais 220V com múltiplos pontos, aguardando conclusão da pesquisa de loja, faixa de preço e amostra de avaliações.',
     faqs: [
       {
-        question: 'Qual a vantagem da JST P300 de 320W frente a uma bomba de 120W?',
+        question: 'Por que o filtro na entrada é considerado indispensável na JST P300?',
         answer:
-          'Com 320W, há maior reserva hidráulica para segurar dois pontos de consumo simultâneos (como dois banheiros ou banheiro + cozinha) sem queda brusca de jato.',
+          'Em sítios e chácaras, caixas d’água abastecidas por poço costumam acumular partículas finas de areia ou ferrugem que travam o rotor e o sensor de fluxo quando entram na câmara da bomba.',
       },
       {
-        question: 'Posso instalar em sítio com energia apenas 127V?',
+        question: '3.400 L/h e 15 mca valem para qualquer encanamento?',
         answer:
-          'Não diretamente. Este modelo é declarado em 220V; usar em 127V compromete o funcionamento ou exige adequação elétrica/autotransformador dimensionado.',
-      },
-      {
-        question: 'Ela serve para irrigar horta grande diretamente do açude?',
-        answer:
-          'Não é a função dela. Para captação em açude ou poço com distância longa, utilize bomba centrífuga ou bomba submersa específica.',
+          'São valores máximos declarados pelo fabricante em condição ideal. Curvas de 90°, registros parcialmente fechados e distância horizontal reduzem a vazão entregue na ponta.',
       },
     ],
   },
@@ -218,52 +302,98 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'bomba-pressurizadora-tssaper-tbfl120-120w',
     pillar: 'agua-irrigacao',
     category: 'bombas-pressurizadoras',
-    title: 'Bomba Pressurizadora Tssaper TBFL120 120W 1600L/h: Para Chuveiro e Água Quente/Fria',
+    title: 'Bomba Pressurizadora Tssaper TBFL120 120W 1600L/h: vale para chuveiro e água quente/fria?',
     shortTitle: 'Pressurizadora Tssaper TBFL120 120W',
+    subtitle:
+      'Modelo unificado (duas ofertas cadastradas no catálogo) de 120W e 1.600 L/h declarados; varredura de foto, avaliações, preço e vendedor ainda pendente.',
     searchIntent: 'bomba pressurizadora tssaper tbfl120 120w 1600lh agua quente e fria',
     metaDescription:
-      'Entenda quando a Tssaper TBFL120 120W 1600L/h resolve baixa pressão em chuveiros e torneiras do sítio, e o papel do fluxostato em água quente e fria.',
+      'Dados preliminares da Bomba Pressurizadora Tssaper TBFL120 120W 1600L/h (ofertas unificadas) e o que falta confirmar antes da compra.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'A Tssaper TBFL120 (120W e 1.600 L/h declarados) foi projetada para dar pressão silenciosa a 1 ou 2 pontos internos — como chuveiro, torneira ou aquecedor de passagem — em casas de chácara onde a caixa d’água fica logo acima da laje. Compatível com água quente e fria, exige um pequeno fluxo natural inicial para disparar o fluxostato.',
-    idealScenarios: [
-      'Banheiro único ou suíte principal onde o chuveiro sai fraco por caixa d’água baixa.',
-      'Torneiras e misturadores de cozinha com água fria ou linha aquecida.',
-      'Instalações dentro do forro ou ao lado da caixa onde o baixo ruído é indispensável.',
+    updatedAt: '2026-12-18',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'A Tssaper TBFL120 (120 W, 1.600 L/h declarados para água quente e fria) reúne duas ofertas no catálogo para o mesmo modelo de baixa potência voltado a 1 ou 2 pontos próximos da caixa. Anúncio, foto, faixa de preço, reputação de loja e avaliações ainda aguardam varredura completa.',
+    heroHighlights: [
+      { label: 'Para quem é', text: '1 chuveiro ou torneira com caixa d’água baixa perto da laje.' },
+      { label: 'Ponto forte', text: 'Potência contida de 120 W para água quente e fria.' },
+      { label: 'Ponto crítico', text: 'Varredura completa pendente; exige confirmação de tensão.' },
     ],
-    avoidScenarios: [
-      'Quando a caixa d’água está abaixo ou exatamente nivelada sem vazão mínima para acionar o fluxostato no automático.',
-      'Residências rurais grandes que abrem três ou quatro pontos de água ao mesmo tempo.',
+    quickVerdictParagraphs: [
+      'Este registro consolida os dois links da Tssaper TBFL120 em um único modelo editorial (oferta principal e alternativa no Mercado Livre) para evitar duplicidade no comparativo.',
+      'Os dados disponíveis até esta edição restringem-se ao título da planilha (120 W, 1.600 L/h, água quente e fria para torneiras e chuveiros). A varredura completa do anúncio, fotos, vendedor, preços, cupom e amostra de avaliações está pendente.',
     ],
     declaredSpecs: [
-      { label: 'Potência declarada', value: '120 W' },
-      { label: 'Vazão máxima anunciada', value: '1.600 L/h' },
-      { label: 'Compatibilidade térmica', value: 'Água quente e fria (conforme anúncio)' },
-      { label: 'Perfil operacional', value: 'Silenciosa com acionamento automático' },
+      {
+        label: 'Potência declarada',
+        value: '120 W',
+        meaning: 'Faixa compacta para reforço leve de 1 a 2 pontos internos.',
+      },
+      {
+        label: 'Vazão anunciada',
+        value: '1.600 L/h',
+        meaning: 'Adequada a um chuveiro ou torneira; limitada para vários banheiros juntos.',
+      },
+      {
+        label: 'Uso térmico anunciado',
+        value: 'Água quente e fria',
+        meaning: 'Temperatura máxima exata (°C) aguarda verificação na ficha do anúncio.',
+      },
+      {
+        label: 'Tensão / Acionamento',
+        value: 'Pendente de confirmação (127V ou 220V no anúncio)',
+        meaning: 'Confirmar voltagem ativa antes de finalizar o carrinho.',
+      },
     ],
-    buyerInsights: [
-      'Compradores destacam que a operação quase imperceptível permite instalar próximo a quartos sem incômodo noturno.',
-      'O ponto mais citado nas avaliações é conferir se existe um filete mínimo de passagem natural antes da bomba ligar; sem esse desnível mínimo, o fluxostato não arma no modo automático.',
-      'Usuários também reforçam conferir a tensão selecionada no anúncio antes de finalizar a compra.',
+    includedItems: [
+      'Lista oficial de itens inclusos pendente de varredura no anúncio ativo',
     ],
-    attentionPoint:
-      'Por trabalhar com sensor de fluxo (fluxostato), precisa de pequeno desnível/vazão inicial para acionar sozinha e exige confirmação da voltagem no anúncio.',
+    unconfirmedItems: [
+      'Tensão disponível (127V vs. 220V) e tipo de sensor (fluxostato vs. pressostato)',
+      'Temperatura máxima suportada em linha de água quente',
+      'Foto local verificada, faixa de preço datada, desconto, cupom, loja, avaliações, garantia e devolução',
+    ],
+    adAnalysisParagraphs: [
+      'Até o momento não há varredura completa da descrição deste anúncio; por isso nenhum dado de preço, nota, loja ou acessório é estimado ou inventado.',
+      'Assim que a checagem do anúncio ativo for concluída, os campos de compra tranquila, divergências e comparação entre as duas ofertas TBFL120 serão preenchidos com data.',
+    ],
+    unclearAlertPoints: [
+      'Anúncio ainda sem varredura técnica completa registrada.',
+      'Pressurizadoras compactas de 120 W dependem de desnível mínimo da caixa quando acionadas por fluxostato.',
+      'Existem duas ofertas no catálogo para o mesmo modelo Tssaper TBFL120; verifique vendedor e voltagem em cada uma.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'atencao',
+        label: 'Coleta de avaliações pendente',
+        subtitle: 'Sem varredura registrada até 18/12/2026',
+        summary:
+          'Nota geral, quantidade de vendas e leitura de elogios/reclamações ainda não foram coletadas para a Tssaper TBFL120. Mantemos a página fora do sitemap até completar a pesquisa.',
+      },
+    ],
+    worthItList: [
+      'Você procura reforço leve de 120 W para 1 ponto interno e quer comparar as duas ofertas do catálogo no Mercado Livre.',
+    ],
+    notWorthItList: [
+      'Você precisa de pressão para dois chuveiros simultâneos ou de análise já auditada com nota e loja verificada.',
+    ],
+    receiptChecklist: [
+      'Confirme a voltagem gravada na etiqueta do motor antes de ligar na tomada.',
+      'Verifique se a bomba trabalha afogada logo abaixo da saída da caixa d’água.',
+    ],
+    closingVerdict:
+      'Modelo unificado para facilitar comparação entre as duas ofertas da Tssaper TBFL120; aguarda varredura de foto, preço, loja e avaliações antes de entrar para indexação.',
     faqs: [
       {
-        question: '1.600 L/h dá conta de um chuveiro e uma torneira ao mesmo tempo?',
+        question: 'Por que existem dois botões para a Tssaper TBFL120?',
         answer:
-          'Atende um chuveiro com folga ou um ponto principal mais uma torneira de uso leve. Para múltiplos banheiros simultâneos, modelos de 320W a 360W são mais indicados.',
+          'Nossa base original catalogou dois anúncios no Mercado Livre para o mesmo modelo Tssaper TBFL120 120W 1600 L/h. Unificamos ambos em um único modelo com oferta principal e secundária para evitar contagem dupla.',
       },
       {
-        question: 'A bomba TBFL120 fica ligada o tempo todo na energia?',
+        question: '1.600 L/h atende dois chuveiros ao mesmo tempo?',
         answer:
-          'Ela permanece energizada em espera e aciona o motor apenas quando detecta passagem de água ao abrir o registro, desligando ao fechar.',
-      },
-      {
-        question: 'Posso usar antes de um aquecedor a gás no sítio?',
-        answer:
-          'Sim, pressurizadoras de 120W ajudam a atingir a vazão mínima necessária para acionar o aquecedor a gás quando a caixa tem pouca altura, respeitando o sentido da seta hidráulica.',
+          'Em geral bombas de 120 W atendem bem um chuveiro ou uma torneira por vez. Para múltiplos pontos simultâneos, avalie modelos intermediários de 320 W a 360 W.',
       },
     ],
   },
@@ -272,52 +402,97 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'bomba-submersa-caneta-jst2-1-4hp',
     pillar: 'agua-irrigacao',
     category: 'bombas-submersas',
-    title: 'Bomba Submersa Caneta JST2 2,5" 1/4HP (50L / 32m): Quando Usar em Poço Estreito',
+    title: 'Bomba Submersa Caneta JST2 2,5" 1/4HP (50L / 32m): quando usar em poço estreito?',
     shortTitle: 'Bomba Caneta JST2 2,5" 1/4HP',
+    subtitle:
+      'Bomba cilíndrica de 2,5" para poços tubulares estreitos com até 32 m nominais; varredura completa de anúncio, preço, loja e avaliações ainda pendente.',
     searchIntent: 'bomba submersa caneta jst2 2.5 polegadas 1/4hp 32m poço artesiano',
     metaDescription:
-      'Análise técnica da Bomba Submersa Caneta JST2 2,5" 1/4HP 50L 32m Monofásica: aplicação em poços tubulares estreitos, altura manométrica e proteção.',
+      'Especificações iniciais da Bomba Submersa Caneta JST2 2,5" 1/4HP 50L 32m e lista de verificações pendentes antes da indexação.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'A Bomba Submersa Caneta JST2 de 2,5 polegadas e 1/4 HP é indicada para poços tubulares estreitos (com revestimento a partir de 3 polegadas) que demandam elevação de água limpa até uma altura total declarada de 32 metros e vazão nominal de 50 L/min. É a solução correta quando bombas vibratórias tradicionais não cabem no diâmetro do tubo.',
-    idealScenarios: [
-      'Poços semiartesianos estreitos onde apenas bombas tipo caneta de 2,5" descem com folga.',
-      'Abastecimento de caixa d’água elevada na sede ou reservatório de horta a partir de água limpa.',
-      'Substituição econômica em poços rasos a médios dentro do limite de 32 m de recalque total.',
+    updatedAt: '2026-12-18',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'A JST2 2,5" de 1/4 HP atende poços tubulares estreitos que precisam elevar água limpa dentro da faixa nominal de 32 metros e 50 L/min. Como a varredura do anúncio, preço, loja e avaliações ainda está pendente, recomendamos confirmar tensão, cabo incluso e vazão real por MCA diretamente na página oficial.',
+    heroHighlights: [
+      { label: 'Para quem é', text: 'Poços semiartesianos estreitos (diâmetro 3" ou superior).' },
+      { label: 'Ponto forte', text: 'Corpo fino de 2,5 polegadas entra onde bomba vibratória trava.' },
+      { label: 'Ponto crítico', text: 'Varredura de anúncio pendente; não tolera areia nem rodar a seco.' },
     ],
-    avoidScenarios: [
-      'Poços novos ainda com muita areia em suspensão ou drenagem de água barrenta/suja.',
-      'Poços fundos cujo desnível total (lâmina d’água + subida até a caixa + perdas) ultrapasse a faixa de 32 m.',
+    quickVerdictParagraphs: [
+      'Em poços tubulares estreitos com revestimento fino, bombas convencionais não descem no tubo. O formato caneta de 2,5 polegadas da JST2 de 1/4 HP existe exatamente para essa aplicação.',
+      'Os números conhecidos até aqui vêm exclusivamente da identificação comercial (2,5", 1/4 HP, 50 L/min e 32 m monofásica). Dados de loja, preço, cabo submersível incluso, garantia e amostra de avaliações permanecem pendentes.',
     ],
     declaredSpecs: [
-      { label: 'Formato / Diâmetro', value: 'Submersa tipo caneta · 2,5 polegadas' },
-      { label: 'Potência declarada', value: '1/4 HP · Monofásica' },
-      { label: 'Vazão / Altura nominal', value: '50 L/min · até 32 m declarados' },
-      { label: 'Fluido indicado', value: 'Água limpa (isenta de areia grossa)' },
+      {
+        label: 'Formato / Diâmetro',
+        value: 'Bomba submersa tipo caneta · 2,5 polegadas',
+        meaning: 'Permite instalação em tubos de revestimento estreitos (a partir de 3").',
+      },
+      {
+        label: 'Potência / Fase',
+        value: '1/4 HP · Monofásica',
+        meaning: 'Confirmar tensão exata (127V ou 220V) na seleção ativa do anúncio.',
+      },
+      {
+        label: 'Vazão / Altura nominal',
+        value: '50 L/min · até 32 m (valores nominais de catálogo)',
+        meaning: 'A vazão cai à medida que sobe a altura manométrica total (MCA).',
+      },
+      {
+        label: 'Fluido indicado',
+        value: 'Água limpa sem areia grossa',
+        meaning: 'Excesso de sedimentos desgasta rapidamente rotores multiestágio.',
+      },
     ],
-    buyerInsights: [
-      'Compradores escolhem o corpo estreito de 2,5" justamente para poços revestidos com tubo fino onde outros modelos ficam presos.',
-      'Relatos recorrentes ressaltam a importância de calcular o comprimento correto do cabo elétrico submersível com emenda bem vedada (termo-retrátil/autofusão).',
-      'Usuários recomendam instalar sempre cabo de aço ou corda resistente presa à alça superior da bomba, jamais sustentando o peso pelo fio elétrico.',
+    includedItems: [
+      'Itens inclusos (como metragem do cabo elétrico e caixa de comando/capacitor) pendentes de varredura no anúncio',
     ],
-    attentionPoint:
-      'Não opera a seco nem tolera excesso de areia; some a profundidade da água até a altura da caixa d’água (MCA) e use proteção elétrica contra surtos rurais.',
+    unconfirmedItems: [
+      'Tensão exata (127V vs. 220V) e presença de control box externo',
+      'Comprimento do cabo submerso já acoplado na fábrica',
+      'Foto local verificada, faixa de preço datada, desconto, cupom, loja, avaliações, garantia e devolução',
+    ],
+    adAnalysisParagraphs: [
+      'Ainda não realizamos a leitura completa da descrição e ficha do anúncio desta oferta JST2; portanto, itens como metragem de cabo elétrico e voltagem exata não estão assumidos aqui.',
+    ],
+    unclearAlertPoints: [
+      'Anúncio sem varredura completa registrada até 18/12/2026.',
+      'Nunca confunda 32 m de altura máxima com profundidade recomendada se a água ainda precisar subir até uma caixa elevada.',
+      'Exige corda ou cabo de aço na alça de sustentação — nunca sustente pelo fio elétrico.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'atencao',
+        label: 'Pesquisa de avaliações pendente',
+        subtitle: 'Sem amostra coletada até 18/12/2026',
+        summary:
+          'Nota geral, quantidade de vendas, loja e comentários de compradores ainda aguardam levantamento completo antes de liberar a página para indexação.',
+      },
+    ],
+    worthItList: [
+      'Seu poço tubular é estreito e exige corpo fino de 2,5" dentro da faixa até ~32 m totais de MCA.',
+    ],
+    notWorthItList: [
+      'O poço ainda solta muita areia em suspensão ou o desnível total até a caixa ultrapassa 32 metros.',
+    ],
+    receiptChecklist: [
+      'Confira voltagem da etiqueta e se há caixa de comando/capacitor inclusa antes de descer no poço.',
+      'Amarre cabo de sustentação independente do fio elétrico e faça vedação impermeável na emenda.',
+    ],
+    closingVerdict:
+      'Formato correto para poços estreitos de até 32 m nominais, mantendo status editorial pendente até concluir coleta de foto, preço, vendedor, garantia e avaliações.',
     faqs: [
       {
-        question: 'Uma bomba caneta de 32m funciona em um poço de 30m de profundidade?',
+        question: 'Uma bomba de 32 m atende poço de 30 m?',
         answer:
-          'Se a água estiver a 30 metros e ainda precisar subir mais 5 metros até a caixa d’água na torre, a altura manométrica total (MCA) somará mais de 35 metros, deixando a vazão muito baixa ou nula no topo. Sempre some desnível + caixa + perdas da tubulação.',
+          'Somente considerando a altura total até a caixa d’água: se a água está a 30 m e ainda sobe 5 m até a caixa, a altura manométrica supera 35 m e a vazão no topo cai quase a zero.',
       },
       {
-        question: 'Qual a diferença da bomba caneta JST2 para uma bomba sapo/vibratória?',
+        question: 'Posso usar a JST2 em água suja ou açude barrento?',
         answer:
-          'A bomba caneta tem diâmetro bem menor (2,5") para entrar em poços tubulares estreitos e trabalha com rotor centrífugo multiestágio mais silencioso, enquanto a vibratória é mais larga e própria para poço caipira ou cisterna.',
-      },
-      {
-        question: 'Posso usar a JST2 para esvaziar açude ou água suja?',
-        answer:
-          'Não. Partículas sólidas, barro e folhas travam o rotor de bombas tipo caneta. Para água suja ou drenagem, use uma bomba submersível de drenagem.',
+          'Não. Areia e barro travam o rotor de bombas caneta. Use bomba submersível de drenagem para água com partículas.',
       },
     ],
   },
@@ -326,52 +501,110 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'gerador-toyama-tg3100cxr-3-1kw',
     pillar: 'cerca-energia',
     category: 'geradores-energia',
-    title: 'Gerador Toyama TG3100CXR 3,1 kW Bivolt: Como Dimensionar para Geladeira e Freezer no Sítio',
+    title: 'Gerador Toyama TG3100CXR 3,1 kW Bivolt: como dimensionar para geladeira e freezer no sítio?',
     shortTitle: 'Gerador Toyama TG3100CXR 3,1 kW',
+    subtitle:
+      'Modelo unificado (2 ofertas no catálogo) com 3 kW nominais, 3,1 kW máximos, garantia de 6 meses e nota 4,8 preliminar (72 avaliações); falta ler comentários críticos, preço e loja.',
     searchIntent: 'gerador portátil toyama tg3100cxr bivolt 3.1 kw para sítio',
     metaDescription:
-      'Guia técnico do Gerador Portátil Toyama TG3100CXR 3,1 kW Bivolt a gasolina: cargas suportadas no sítio, picos de partida, chave bivolt e cuidados 4T.',
+      'Análise do Gerador Portátil Toyama TG3100CXR 3,1 kW Bivolt: potência nominal de 3 kW, máxima de 3,1 kW, 6 meses de garantia e pendências da pesquisa.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'O Toyama TG3100CXR de 3,1 kW bivolt é um dos formatos mais equilibrados para contingência residencial rural: tem folga para segurar geladeira, freezer, iluminação LED e eletrônicos essenciais da sede durante quedas de energia após temporais, onde geradores pequenos de 850W não suportam o pico de partida do compressor.',
-    idealScenarios: [
-      'Backup de energia na sede do sítio para freezer, geladeira, roteador e lâmpadas.',
-      'Uso eventual de ferramentas elétricas (furadeira, lixadeira ou serra leve) longe da rede elétrica.',
-      'Propriedades em zonas rurais sujeitas a apagões de várias horas.',
+    updatedAt: '2026-12-18',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'O Toyama TG3100CXR entrega 3,0 kW nominais e 3,1 kW máximos em 4 tempos bivolt para segurar geladeira, freezer e iluminação básica do sítio em apagões. A coleta preliminar registrou garantia de 6 meses e nota 4,8 (72 avaliações), mas faltam críticas, preço, loja e devolução.',
+    heroHighlights: [
+      { label: 'Para quem é', text: 'Contingência rural para geladeira, freezer e luzes da sede.' },
+      { label: 'Ponto forte', text: '3,0 kW nominais / 3,1 kW máx. com garantia de 6 meses.' },
+      { label: 'Ponto crítico', text: 'Chega seco (exige óleo 4T); leitura de críticas pendente.' },
     ],
-    avoidScenarios: [
-      'Alimentar cargas pesadas simultâneas como chuveiro elétrico de 5500W, máquina de solda grande ou motor trifásico.',
-      'Uso dentro de cômodos fechados ou varandas sem circulação aberta de ar.',
+    quickVerdictParagraphs: [
+      'Durante quedas prolongadas de energia após temporais no campo, geradores pequenos de 850 W costumam desarmar no pico de partida de geladeiras e freezers. Com 3,0 kW contínuos e pico de 3,1 kW, o Toyama TG3100CXR resolve o básico da sede.',
+      'Este registro consolida as duas ofertas do catálogo do TG3100CXR (bivolt 3,1 kW e versão com destaque AVR) em um único modelo editorial. Embora já tenhamos confirmado potência nominal/máxima, garantia de 6 meses e nota de catálogo 4,8, faltam leitura de reclamações, loja e faixa de preço datada.',
     ],
     declaredSpecs: [
-      { label: 'Potência máxima declarada', value: '3,1 kW' },
-      { label: 'Motorização', value: '4 Tempos a gasolina (óleo no cárter separado)' },
-      { label: 'Tensão de saída', value: 'Bivolt monofásico (115V / 230V via seletor)' },
-      { label: 'Aplicação', value: 'Portátil para backup residencial e ferramentas' },
+      {
+        label: 'Potência nominal / máxima',
+        value: '3,0 kW nominais · 3,1 kW máximos',
+        meaning: '3.000 W contínuos com folga de até 3.100 W para picos rápidos de partida.',
+      },
+      {
+        label: 'Motorização / Cárter',
+        value: 'Motor 4 tempos a gasolina (óleo separado da gasolina)',
+        meaning: 'Transportado sem óleo no cárter; abastecimento obrigatório antes do primeiro giro.',
+      },
+      {
+        label: 'Tensão de saída',
+        value: 'Bivolt monofásico (115V / 230V via seletor)',
+        meaning: 'Permite alternar tomadas conforme a rede dos aparelhos da propriedade.',
+      },
+      {
+        label: 'Garantia declarada',
+        value: '6 meses (confirmada na coleta preliminar)',
+        meaning: 'Cobertura superior aos 90 dias mínimos legais para bens duráveis.',
+      },
     ],
-    buyerInsights: [
-      'Compradores destacam a estabilidade da linha 3,1 kW da Toyama para segurar geladeira e freezer sem desarmar com facilidade na partida.',
-      'Relato unânime em geradores 4T: o equipamento costuma chegar seco para transporte, sendo obrigatório colocar óleo no cárter antes de puxar a partida.',
-      'Usuários experientes recomendam ligar um equipamento por vez (primeiro o freezer/geladeira, depois iluminação) e checar a chave seletora de tensão antes de plugar cargas.',
+    includedItems: [
+      'Gerador portátil Toyama TG3100CXR bivolt 3,1 kW',
+      'Acessórios padrão de fábrica e manual (conferir envio de funil/chaves na oferta selecionada)',
     ],
-    attentionPoint:
-      'Abasteça óleo 4T antes da primeira partida, confira a chave seletora 115V/230V e opere sempre ao ar livre ventilado por conta do monóxido de carbono.',
+    unconfirmedItems: [
+      'Leitura completa de avaliações negativas e críticas (amostra visível preliminar só trouxe nota 5)',
+      'Faixa de preço arredondada datada, desconto do dia e cupom ativo',
+      'Loja vendedora oficial/autorizada, reputação MercadoLíder e prazo de devolução detalhado',
+      'Foto local verificada do anúncio',
+    ],
+    adAnalysisParagraphs: [
+      'A especificação elétrica conhecida distingue claramente 3,0 kW de regime nominal contra 3,1 kW de pico máximo — um ponto honesto importante para não somar cargas contínuas acima de 3.000 W.',
+      'Também está confirmada a garantia de 6 meses e a presença das duas ofertas do TG3100CXR na base fechada, permitindo comparar estoque entre a oferta principal e a secundária.',
+    ],
+    unclearAlertPoints: [
+      'Motor 4T normalmente é enviado sem óleo lubrificante no cárter por norma de transporte.',
+      'A amostra visível de avaliações exibiu apenas notas 5 em 72 avaliações (34 comentários); críticas negativas ainda precisam ser auditadas.',
+      'Nunca opere o gerador em varanda fechada ou garagem fechada por risco de monóxido de carbono.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'positivo',
+        label: 'Nota preliminar de catálogo',
+        subtitle: '4,8 de 5 em 72 avaliações e 34 comentários (18/12/2026)',
+        summary:
+          'Média preliminar elevada na plataforma (4,8 de 5), porém a amostra visível exibida até aqui concentrou apenas avaliações nota 5.',
+      },
+      {
+        kind: 'critico',
+        label: 'Auditoria de reclamações pendente',
+        subtitle: 'Sem amostra de notas 1 a 3 estrelas lida',
+        summary:
+          'Comentários negativos, relatos de entrega, preço datado, cupom e reputação da loja permanecem pendentes antes da liberação para indexação.',
+      },
+    ],
+    worthItList: [
+      'Você precisa sustentar geladeira, freezer, roteador e lâmpadas em apagões rurais.',
+      'Está atento a ligar cargas escalonadas e checar óleo 4T e chave seletora 115V/230V.',
+    ],
+    notWorthItList: [
+      'Quer ligar chuveiro elétrico (4.500 W a 7.500 W), máquina de solda grande ou motor trifásico.',
+      'Precisa de energia silenciosa dentro de cômodo fechado (prefira estação de bateria LFP).',
+    ],
+    receiptChecklist: [
+      'Abasteça óleo 4T no cárter até a marca correta antes de puxar a partida retrátil pela primeira vez.',
+      'Confira a chave seletora de tensão (115V / 230V) e teste em área externa aberta e ventilada.',
+      'Nunca ligue o gerador direto na tomada da casa sem chave reversora instalada por eletricista.',
+    ],
+    closingVerdict:
+      'Referência equilibrada de 3 kW nominais / 3,1 kW máx. com garantia de 6 meses e nota preliminar 4,8, mantida em status pendente até concluir amostra de críticas, loja, preço e foto.',
     faqs: [
       {
-        question: 'O gerador Toyama TG3100CXR 3,1 kW toca chuveiro elétrico?',
+        question: 'Qual a diferença entre 3 kW nominal e 3,1 kW máximo no TG3100CXR?',
         answer:
-          'Não. Chuveiros elétricos comuns consomem de 4.500 W a 7.500 W de forma contínua, muito acima da capacidade de um gerador de 3,1 kW.',
+          '3 kW (3.000 W) é a potência segura de trabalho contínuo; 3,1 kW (3.100 W) é o teto máximo para picos curtos, como partida de compressores.',
       },
       {
-        question: 'Posso ligar direto na tomada da casa do sítio?',
+        question: 'O gerador Toyama TG3100CXR toca chuveiro elétrico?',
         answer:
-          'Nunca ligue o gerador direto em uma tomada comum sem chave reversora instalada por eletricista, pois há risco grave de choque na rede da concessionária e queima do equipamento quando a luz voltar.',
-      },
-      {
-        question: 'Qual manutenção evita problemas quando o gerador passa meses parado?',
-        answer:
-          'Realizar a primeira troca de óleo após o amaciamento indicado no manual, acionar o motor por alguns minutos mensalmente e evitar gasolina envelhecida no carburador.',
+          'Não. Chuveiros elétricos comuns consomem de 4.500 W a 7.500 W, muito acima da capacidade de 3,0 kW contínuos.',
       },
     ],
   },
@@ -380,52 +613,104 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'eletrificador-cerca-fortek-ef400-2-2km',
     pillar: 'cerca-energia',
     category: 'cerca-eletrica',
-    title: 'Eletrificador Fortek EF400 2,2 km: Para Pequenos Piquetes, Hortas e Chácaras',
+    title: 'Eletrificador Fortek EF400 2,2 km: compensa para pequenos piquetes, hortas e chácaras?',
     shortTitle: 'Eletrificador Fortek EF400 2,2 km',
+    subtitle:
+      'Dados coletados mostram 0,52 J acumulados, 0,41 J liberados, divergência 2,2 km vs 40 km e incompatibilidade com placa solar; foto, preço e avaliações pendentes.',
     searchIntent: 'eletrificador cerca elétrica rural fortek ef400 2.2km vale a pena',
     metaDescription:
-      'Análise do Eletrificador de Cerca Elétrica Rural Fortek EF400 2,2 km: quando a faixa de 2,2 km atende bem no sítio e cuidados essenciais de aterramento.',
+      'Ficha técnica verificada do Fortek EF400: 0,52 J acumulados, 0,41 J liberados, alerta de 2,2 km vs 40 km e incompatibilidade solar.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'O Fortek EF400 (alcance nominal declarado de 2,2 km) é uma opção compacta e econômica pensada para cercas curtas e limpas — como proteção de horta, pomar, galinheiro ou piquete próximo à tomada da sede. Não foi dimensionado para quilômetros de pasto sujo com capim encostando no arame.',
-    idealScenarios: [
-      'Cercas elétricas curtas em volta de hortas, canteiros ou pomar contra cães, suínos ou gado solto.',
-      'Pequeno piquete próximo ao curral ou sede com energia elétrica disponível.',
-      'Chácaras com perímetro linear bem abaixo de 1 km real e manutenção frequente da vegetação sob o fio.',
+    updatedAt: '2026-12-18',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'O Fortek EF400 entrega 0,52 J acumulados e 0,41 J liberados — energia típica de piquetes curtos e hortas junto à rede elétrica, não de cercas longas. O anúncio apresenta divergência entre 2,2 km e 40 km, vem sem aterramento e não serve para placa solar; preço, loja e avaliações seguem pendentes.',
+    heroHighlights: [
+      { label: 'Para quem é', text: 'Hortas, pomares e piquetes curtos próximos de tomada.' },
+      { label: 'Ponto forte', text: 'Energia declarada transparente em Joules (0,52 J / 0,41 J).' },
+      { label: 'Ponto crítico', text: 'Divergência 2,2 km vs. 40 km, sem hastes e não aceita solar.' },
     ],
-    avoidScenarios: [
-      'Divisões extensas de pastagem ou cercas com muita braquiária encostando nos fios.',
-      'Locais distantes sem ponto de energia da concessionária.',
+    quickVerdictParagraphs: [
+      'A energia medida em Joules mostra o tamanho real do equipamento: 0,52 J acumulados e 0,41 J liberados colocam o Fortek EF400 na faixa compacta para cercas curtas e limpas, bem distante de aparelhos pesados de pastagem aberta.',
+      'Essa leitura física ajuda a desmascarar a maior confusão do anúncio: há divergência citando 2,2 km e 40 km no mesmo conjunto de informações, além da confirmação de que não inclui hastes de aterramento e não funciona em placa solar. Foto, preço datado, loja e amostra de comentários ainda estão pendentes.',
     ],
     declaredSpecs: [
-      { label: 'Alcance linear declarado', value: '2,2 km (condições ideais de isolamento)' },
-      { label: 'Categoria', value: 'Eletrificador de cerca elétrica rural compacto' },
-      { label: 'Marca', value: 'Fortek' },
-      { label: 'Aplicação', value: 'Pequenos perímetros rurais e chácaras' },
+      {
+        label: 'Energia por pulso declarada',
+        value: '0,52 J acumulados · 0,41 J liberados',
+        meaning: 'Choque de pequeno porte para perímetros curtos e fios sem encoste de mato.',
+      },
+      {
+        label: 'Alcance declarado',
+        value: '2,2 km (título/modelo EF400) vs. 40 km (campo divergente)',
+        meaning: 'Com 0,41 J liberados, trate como aparelho compacto de curta distância (~2,2 km).',
+        isDivergent: true,
+        note: 'Divergência relevante: 0,41 J não entrega alcance real de 40 km em pastagem.',
+      },
+      {
+        label: 'Alimentação / Painel solar',
+        value: 'Rede elétrica · Não serve para placa solar',
+        meaning: 'Exige ligação na rede da sede; incompatível com kit solar direto.',
+      },
+      {
+        label: 'Aterramento e garantia',
+        value: 'Sem hastes de aterramento inclusas · Garantia e itens declarados na ficha',
+        meaning: 'É necessário comprar hastes cobreadas separadamente para o choque funcionar.',
+      },
     ],
-    buyerInsights: [
-      'Compradores avaliam bem o custo-benefício quando utilizado exatamente dentro do limite de pequenas chácaras e piquetes curtos.',
-      'Queixas comuns de choque fraco em aparelhos compactos costumam estar ligadas a aterramento insuficiente (apenas uma haste curta ou solo muito seco) ou arame encostado em madeira sem isolador.',
-      'Usuários recomendam manter roçada constante abaixo do fio inferior para evitar perda de tensão para o solo.',
+    includedItems: [
+      'Aparelho eletrificador Fortek EF400 e itens básicos declarados no anúncio (sem hastes de aterramento)',
     ],
-    attentionPoint:
-      'Alcance de 2,2 km considera linha limpa e bem isolada; mantenha o mato aparado sob o arame e faça aterramento adequado conforme manual.',
+    unconfirmedItems: [
+      'Prazo exato de garantia em meses e prazo de devolução detalhado na oferta principal',
+      'Nota geral, total de avaliações e amostra lida de comentários',
+      'Faixa de preço arredondada datada, desconto do dia, cupom e reputação da loja',
+      'Foto local verificada do produto',
+    ],
+    adAnalysisParagraphs: [
+      'Os valores reais de energia (0,52 J acumulados e 0,41 J liberados) confirmam que o EF400 é um eletrificador compacto de entrada — contradizendo qualquer menção comercial a 40 km no mesmo anúncio.',
+      'Também está confirmado que o kit não traz aterramento incluso e não deve ser comprado pensando em placa solar para piquete isolado.',
+    ],
+    unclearAlertPoints: [
+      'Divergência entre 2,2 km e 40 km no material do anúncio: pela energia de 0,41 J liberados, o uso real seguro é de cerca curta.',
+      'Vem sem hastes de aterramento (custo adicional obrigatório na instalação).',
+      'Não serve para placa solar — exige ponto de energia elétrica.',
+      'Nota de compradores, preço, cupom e loja ainda aguardam varredura.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'atencao',
+        label: 'Avaliações e loja pendentes de coleta',
+        subtitle: 'Sem amostra de avaliações registrada até 18/12/2026',
+        summary:
+          'Embora energia em Joules, divergência 2,2 km vs 40 km e ausência de aterramento/solar já estejam verificadas, nota geral e comentários reais seguem pendentes.',
+      },
+    ],
+    worthItList: [
+      'Sua cerca é curta (horta, pomar ou piquete limpo próximo à casa) e há tomada por perto.',
+      'Você já considera comprar isoladores e hastes de aterramento separados.',
+    ],
+    notWorthItList: [
+      'Você precisa de alcance longo em pasto ou quer instalar com placa solar longe da rede elétrica.',
+      'Esperava um aparelho de 40 km reais por causa da divergência de texto no anúncio.',
+    ],
+    receiptChecklist: [
+      'Confira se a etiqueta do aparelho corresponde ao EF400 e verifique a tensão antes de ligar.',
+      'Instale conjunto adequado de hastes de aterramento em solo úmido e mantenha o fio livre de mato.',
+    ],
+    closingVerdict:
+      'Aparelho compacto de 0,52 J / 0,41 J adequado apenas a perímetros curtos em rede elétrica (não solar), mantido fora do sitemap enquanto concluímos foto, loja, preço e avaliações.',
     faqs: [
       {
-        question: 'Um eletrificador de 2,2 km serve para uma cerca com 2 km de extensão real?',
+        question: 'O Fortek EF400 funciona com placa solar longe da casa?',
         answer:
-          'Na prática rural, trabalha muito no limite. Se a cerca tiver 2 km lineares com mais de um fio e alguma vegetação tocando, o ideal é escolher um modelo de maior alcance (como 30 km ou 40 km) para manter o pulso forte.',
+          'Não. Conforme os dados coletados do modelo, o EF400 não serve para placa solar e exige alimentação compatível junto à rede elétrica.',
       },
       {
-        question: 'Posso usar arame farpado no eletrificador Fortek EF400?',
+        question: 'Por que o anúncio cita 2,2 km e 40 km?',
         answer:
-          'Não é recomendado. O padrão seguro e eficiente para cerca elétrica rural é arame liso galvanizado específico com isoladores plásticos ou de porcelana de boa qualidade.',
-      },
-      {
-        question: 'Quantas hastes de aterramento devo instalar?',
-        answer:
-          'Siga o mínimo especificado no manual do aparelho; mesmo em cercas pequenas, garantir hastes bem cravadas em solo firme (preferencialmente úmido) define a força real do pulso.',
+          'Há divergência entre campos do anúncio. Pela energia declarada (0,52 J acumulados / 0,41 J liberados), trata-se de um modelo compacto compatível com cercas curtas na faixa de 2,2 km.',
       },
     ],
   },
@@ -434,52 +719,93 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     slug: 'eletrificador-cerca-fortek-40km',
     pillar: 'cerca-energia',
     category: 'cerca-eletrica',
-    title: 'Eletrificador Fortek 40 km 127/220V: Potência para Pastagens e Piquetes Maiores',
+    title: 'Eletrificador Fortek 40 km 127/220V: potência para pastagens e piquetes maiores?',
     shortTitle: 'Eletrificador Fortek 40 km 127/220V',
+    subtitle:
+      'Eletrificador rural bivolt 127/220V de 40 km nominais para pastagem; energia em Joules, foto, preço, loja e avaliações ainda pendentes de varredura.',
     searchIntent: 'eletrificador cerca elétrica rural fortek 40km 127 220v gado',
     metaDescription:
-      'Especificações declaradas e orientações práticas do Eletrificador Cerca Elétrica Fortek 40 km 127/220V para contenção de gado e pastagens no sítio.',
+      'Ficha inicial do Eletrificador Cerca Elétrica Rural Fortek 40 km 127/220V e checklist pendente de Joules, preço, loja e avaliações.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-17',
-    directAnswer:
-      'O eletrificador Fortek de 40 km (127/220V) atende propriedades que precisam de margem real de energia na linha para conter bovinos e equinos em piquetes médios e grandes. A folga nominal de 40 km compensa perdas inevitáveis causadas por umidade, poeira nos isoladores e contato ocasional de capim no fio.',
-    idealScenarios: [
-      'Contenção de gado em piquetes rotacionados ou divisas maiores de sítio e fazenda.',
-      'Propriedades onde modelos compactos (2 a 5 km) perderam força por umidade ou fuga em vegetação.',
-      'Instalações ligadas à rede elétrica com necessidade de compatibilidade 127V ou 220V.',
+    updatedAt: '2026-12-18',
+    publishedAtBr: '17/12/2026',
+    updatedAtBr: '18/12/2026',
+    heroVerdict:
+      'O eletrificador Fortek 40 km (127/220V) atende propriedades ligadas à rede elétrica que precisam de maior reserva de alcance nominal para pastos médios. Como a energia exata em Joules, foto, loja, preço e avaliações ainda não foram coletados, esta página segue marcada como pendente.',
+    heroHighlights: [
+      { label: 'Para quem é', text: 'Piquetes de pastagem ligados à rede elétrica 127V ou 220V.' },
+      { label: 'Ponto forte', text: 'Alcance nominal de 40 km e compatibilidade 127/220V.' },
+      { label: 'Ponto crítico', text: 'Joules reais, foto, loja, preço e avaliações ainda pendentes.' },
     ],
-    avoidScenarios: [
-      'Piquetes isolados no meio da mata sem rede elétrica (prefira modelo solar com bateria).',
-      'Muros residenciais urbanos com alarme integrado (para sede, use central predial com sirene).',
+    quickVerdictParagraphs: [
+      'No manejo de bovinos e equinos em pasto, comprar eletrificador pela distância nominal exata da cerca costuma frustrar quando o capim encosta no fio inferior após chuvas. Modelos de 40 km nominais buscam oferecer folga contra essas perdas.',
+      'Entretanto, ainda não realizamos a varredura deste anúncio para confirmar energia acumulada/liberada em Joules, tipo de seleção 127/220V, preço, vendedor ou avaliações reais.',
     ],
     declaredSpecs: [
-      { label: 'Alcance linear declarado', value: '40 km (condições ideais)' },
-      { label: 'Alimentação elétrica', value: '127V / 220V' },
-      { label: 'Categoria', value: 'Eletrificador rural de médio/alto alcance' },
-      { label: 'Uso indicado', value: 'Contenção de gado e subdivisão de pastos' },
+      {
+        label: 'Alcance linear declarado',
+        value: '40 km nominais (condições ideais de catálogo)',
+        meaning: 'Alcance real depende diretamente de aterramento e limpeza sob a cerca.',
+      },
+      {
+        label: 'Alimentação elétrica',
+        value: '127V / 220V',
+        meaning: 'Confirmar se a seleção é por chave manual ou automática no manual.',
+      },
+      {
+        label: 'Energia em Joules',
+        value: 'Pendente de verificação na etiqueta/manual',
+        meaning: 'Em cercas rurais, Joules liberados medem melhor a força que quilômetros nominais.',
+      },
     ],
-    buyerInsights: [
-      'Compradores destacam a resposta perceptivelmente mais firme no pulso em comparação a eletrificadores de entrada quando o aterramento segue o padrão recomendado.',
-      'Avaliações reforçam verificar a seleção correta entre 127V e 220V antes de energizar o equipamento.',
-      'Em zonas rurais abertas, usuários recomendam instalar protetor/desviador de raios na linha da cerca para preservar a placa interna durante tempestades.',
+    includedItems: [
+      'Conteúdo detalhado da caixa pendente de varredura no anúncio ativo',
     ],
-    attentionPoint:
-      'Confira a tensão (127V ou 220V) antes de ligar, capriche no conjunto de hastes de aterramento e utilize para-raios dedicado na linha da cerca.',
+    unconfirmedItems: [
+      'Energia acumulada e liberada em Joules',
+      'Se a seleção 127/220V é chaveada ou bivolt automático',
+      'Inclusão de para-raios, hastes ou acessórios',
+      'Foto local verificada, faixa de preço datada, desconto, cupom, loja, avaliações, garantia e devolução',
+    ],
+    adAnalysisParagraphs: [
+      'Ainda não há auditoria completa da descrição deste anúncio Fortek 40 km. Nenhum dado de Joules, preço ou nota de comprador foi estimado.',
+    ],
+    unclearAlertPoints: [
+      'Anúncio sem varredura completa registrada até 18/12/2026.',
+      'Energia real em Joules ainda precisa ser confirmada antes de recomendar para grandes pastagens.',
+      'Exige aterramento dimensionado e protetor contra raios na rede rural.',
+    ],
+    buyerSentiment: [
+      {
+        kind: 'atencao',
+        label: 'Coleta de avaliações pendente',
+        subtitle: 'Sem varredura registrada até 18/12/2026',
+        summary:
+          'Nota de catálogo, comentários de compradores, reputação do vendedor e preço datado aguardam coleta antes da indexação.',
+      },
+    ],
+    worthItList: [
+      'Você busca um aparelho conectado à rede 127/220V com maior reserva nominal que os modelos de entrada.',
+    ],
+    notWorthItList: [
+      'Piquetes isolados sem rede elétrica (prefira opção solar) ou muros residenciais com sirene.',
+    ],
+    receiptChecklist: [
+      'Confira a etiqueta de Joules e a posição correta da chave 127V/220V antes de ligar na tomada.',
+      'Instale em abrigo protegido de chuva direta com conjunto de hastes de aterramento.',
+    ],
+    closingVerdict:
+      'Alternativa rural de 40 km nominais em 127/220V que permanece fora do sitemap enquanto concluímos coleta de Joules, foto, preço, vendedor e avaliações.',
     faqs: [
       {
-        question: 'Se minha cerca tem apenas 4 km de arame, um aparelho de 40 km machuca o animal?',
+        question: 'Um eletrificador de 40 km machuca animais em uma cerca de 3 km?',
         answer:
-          'O choque da cerca elétrica rural trabalha com pulsos curtos de alta tensão e baixa corrente contínua para efeito psicológico de respeito ao limite, não letal. A folga de 40 km serve para manter o pulso eficiente mesmo quando há perdas naturais por capim e umidade.',
+          'Cercas elétricas rurais trabalham com pulsos curtos de alta tensão e baixa corrente contínua apenas para efeito de condicionamento. A folga nominal ajuda a vencer fugas de vegetação ao longo da linha.',
       },
       {
-        question: 'Por que o aparelho liga na luz, mas a cerca fica sem choque na ponta?',
+        question: 'Por que o valor em Joules ainda não está listado?',
         answer:
-          'Na grande maioria dos casos relatados no campo, o problema está em emenda oxidada de arame, isolador rachado encostando em mourão úmido ou aterramento subdimensionado perto do aparelho.',
-      },
-      {
-        question: 'Devo instalar o aparelho dentro de abrigo?',
-        answer:
-          'Sim. Mesmo com carcaça resistente, instalar o eletrificador protegido da chuva direta e do sol forte prolonga a vida útil dos componentes eletrônicos.',
+          'Porque a varredura técnica deste anúncio ainda está pendente e não publicamos valores não confirmados na etiqueta ou manual.',
       },
     ],
   },

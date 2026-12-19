@@ -1,0 +1,212 @@
+# PROMPT DE EXECUÇÃO PARA O GOOGLE AI STUDIO: corrigir todo o Guia do Sítio antes da indexação
+
+Cole este documento inteiro no Google AI Studio, no projeto atual do Guia do Sítio, e execute todas as correções. Não responda com plano, não faça perguntas e não devolva só sugestões. Altere o código, rode build e testes e entregue o relatório de aceitação da seção 15.
+
+Projeto: Guia do Sítio, https://guiadositio.com.br, repositório agenciabora33-hub/guia-do-sitio, branch main, Vite, React, TypeScript, Tailwind, Cloudflare Worker guia-do-sitio. O site ainda não foi indexado de propósito. O proprietário quer tudo perfeito antes e submeter o sitemap uma única vez. Não submeta nada ao Google ou Bing nesta entrega.
+
+## 1. Posicionamento e objetivo
+
+Posicionamento: quem ajuda a tirar dúvidas com dados e avaliações reais.
+Objetivo final: orientar para uma compra tranquila no Mercado Livre, tornando a decisão natural, com informações reunidas e exibidas de forma descomplicada.
+
+Toda página de produto e todo modelo em comparativo precisa informar, quando pesquisado e com data de coleta:
+- foto do produto e nome completo, com marca, modelo e especificação principal
+- campo Por que este equipamento é útil no campo, em linguagem simples, antes das características técnicas
+- faixa de preço ampla e arredondada, com margem em torno de R$ 200 a R$ 300 entre mínimo e máximo, por exemplo de R$ 600 a R$ 900, nunca valor exato colado sem data
+- percentual de desconto exibido no dia da avaliação, sempre citado junto da faixa
+- cupons de desconto existentes e como aplicá-los, passo a passo
+- número total de vendas do produto e nota geral dos compradores, com total de avaliações, comentários, amostra lida e data
+- reputação da loja, número total de vendas da loja, loja oficial, MercadoLíder, nota fiscal e selos quando existirem
+- indícios de vendedor confiável e sinais de problema: atrasos, envio de produto errado, item faltando, pós-venda ruim, suporte e garantia
+- características do produto traduzidas, acessórios inclusos e itens não confirmados
+- análise descritiva e clara da descrição do anúncio, incluindo divergências entre título, ficha, descrição e fotos
+- tempo de garantia do fabricante ou vendedor e prazo para devolução, separados das proteções da plataforma
+- elogios recorrentes, reclamações recorrentes e pontos críticos das avaliações reais, agregados em síntese própria
+- bloco O que o anúncio não deixa claro
+- para quem é, não compre se e checklist de recebimento
+
+Regras inquebráveis: zero simulação de teste físico. Nenhum número inventado. Campo sem fonte fica pendente e bloqueia a indexação daquela página. Comissão nunca aparece na página, no HTML, no JavaScript público, em JSON servido ou como argumento. Todo link de afiliado com rel="nofollow sponsored" e target="_blank" por componente único, aviso de afiliado ao lado do botão principal e link geral de categoria discreto como rede de segurança. Autor Cláudio Ribeiro, jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio, com foto real e data em formato brasileiro no topo de guia, artigo e produto.
+
+## 2. Diagnóstico da reauditoria da noite de 18/12/2026
+
+Bloqueantes:
+1. Sitemap desatualizado e divergente do site real, listando guias e artigos antigos e deixando páginas reais fora, com lastmod uniforme de 17/12/2026.
+2. www abre duplicado sem redirecionar para a raiz.
+3. Status HTTP real, canonical, meta robots, JSON-LD e HTML sem JavaScript não provados.
+4. Sete dos oito artigos magros e iguais, sem foto, nota, amostra, acessórios, garantia específica e devolução. Só a Yosaka 63cc tem dado real datado.
+5. Oito guias sem foto de produto, preço, nota e loja, com relatos recorrentes sem amostra nem data em 43 dos 44 modelos.
+6. Nenhuma página com faixa de preço datada, desconto do dia, cupom, vendas do produto, reputação da loja e sinais de pós-venda. A metodologia atual diz que não exibe preços estáticos, conflitando com o posicionamento.
+7. Duplicados contados como modelos: Tssaper TBFL120 A e B, Meg 2100 e Megbombas, Toyama TG3100CXR A e B.
+8. Nome de produto divergente do link em parte dos guias de motosserras e pulverizadores.
+9. Itens fora de escopo ou sem marca: gerador 24V de caminhão, central JFL predial no rural, genéricos sem marca em cerca e geradores.
+10. Mobile real não verificado. Tabelas, menu e filtros sem teste em 390 px e 540 px.
+
+Importantes: llms.txt com acentos quebrados, pilar Pulverização magro, busca só em /links/, filtros com rolagem horizontal e jargão fallback visível, autor sem foto real, data ISO misturada com data brasileira, nome do pilar Água inconsistente, endereços antigos de pilar em 404, home prometendo relatos reais e 44 modelos sem sustentar.
+
+Refinamentos: coluna de texto larga, CTA cortado na dobra, cards só texto, links pequenos com contraste fraco, rodapé sem ano, privacidade, termos e contato, artigos antes dos guias na home.
+
+Já está certo e deve ser preservado: http para https, barra final normalizada, robots liberando buscadores e IAs, 404 própria com recuperação, contadores de 52 links coerentes, destinos meli.la conferindo com a planilha nos itens verificados, página Yosaka como padrão, hierarquia de CTA nas tabelas e disclosure legível.
+
+## 3. Rotas reais definitivas
+
+Fonte única de rotas em código. Sitemap, llms.txt, menu, rodapé, breadcrumb e linkagem interna nascem dessa fonte. Nenhuma lista manual divergente.
+
+- /
+- /manutencao/ /pulverizacao/ /agua-irrigacao/ /cerca-energia/
+- /guias/rocadeiras-a-gasolina/ /guias/motosserras-a-gasolina/ /guias/pulverizadores-rurais/ /guias/bombas-pressurizadoras/ /guias/bombas-submersas/ /guias/geradores-e-estacoes-de-energia/ /guias/cerca-eletrica-rural/ /guias/cortadores-e-tratores-de-grama/
+- /artigos/rocadeira-2t-aparador-motopoda/ /artigos/rocadeira-knakasaki-75cc-motopoda/ /artigos/bomba-pressurizadora-jst-p300-320w/ /artigos/bomba-pressurizadora-tssaper-tbfl120-120w/ /artigos/bomba-submersa-caneta-jst2-1-4hp/ /artigos/gerador-toyama-tg3100cxr-3-1kw/ /artigos/eletrificador-cerca-fortek-ef400-2-2km/ /artigos/eletrificador-cerca-fortek-40km/
+- /sobre/ /como-avaliamos/ /links/
+- /robots.txt /sitemap.xml /llms.txt
+
+Remova do sitemap e do llms.txt as rotas antigas que não são o site real, incluindo guias de roçadeiras elétricas, motosserras elétricas, motobombas, pulverizadores costais, cercas elétricas rurais no slug antigo, geradores a gasolina no slug antigo e artigos Vulcan, Papillon, Anauger 900, Anauger 950, cerca elétrica como montar, Stihl FSA 60 e Ryobi 18V, salvo se a rota existir de verdade no projeto e estiver linkada internamente. Se existir conteúdo antigo válido, redirecione permanentemente para a rota real equivalente ou retire com registro no relatório. Nunca deixe URL de sitemap respondendo 404.
+
+Redirecionamentos permanentes em um salto:
+- https://www.guiadositio.com.br/* para https://guiadositio.com.br/*
+- http para https, mantendo o comportamento atual e provando o status
+- /agua-e-pressurizacao/ para /agua-irrigacao/
+- /cerca-e-energia/ para /cerca-energia/
+- rota sem barra final para a mesma rota com barra final
+Nenhum loop de _redirects, atenção ao histórico de erro 100324 com regra circular de .html e fallback.
+
+## 4. Base fechada de produtos, nomes e links
+
+Base aprovada: 52 links, 44 ofertas de produto e 8 links gerais de categoria. Três modelos têm duas ofertas e viram um modelo só com oferta principal e secundária: Tssaper TBFL120, Toyama TG3100CXR e Megbombas 2100. Contadores exibem ofertas e modelos únicos separadamente, sem inflar. Exemplo correto: 52 links, 44 ofertas, 41 modelos, 8 categorias.
+
+Links gerais: roçadeiras https://meli.la/1xggEvP, motosserras https://meli.la/2K8uhgg, pulverizadores https://meli.la/2ff1XSK, bombas pressurizadoras https://meli.la/14JZg1G, bombas submersas https://meli.la/27MP2fZ, geradores https://meli.la/19LrN7M, cerca elétrica https://meli.la/2xXpM2Q, cortadores https://meli.la/1HFXXV4.
+
+Confira nome exibido, foto e link de cada modelo contra esta tabela. Corrija especialmente motosserras e pulverizadores, onde nome e link divergiram. Nome da planilha manda até a varredura do anúncio confirmar marca e modelo reais, como aconteceu com a Yosaka.
+
+Tabela de ofertas, nome, categoria e link:
+
+| Nome da planilha | Categoria | Link |
+|---|---|---|
+| Roçadeira 2 Tempos A Gasolina Aparador + Motopoda | rocadeiras | https://meli.la/16M6krM |
+| Roçadeira Gasolina 75cc 3.6hp Knakasaki + Motopoda | rocadeiras | https://meli.la/258fLDV |
+| Roçadeira Nakasaki 2t 78cc 3,8hp Profissional Gasolina | rocadeiras | https://meli.la/2CoFDy9 |
+| Roçadeira A Gasolina 52cc Lateral 4 Em 1 1200ml 1450w Mestri M-402 | rocadeiras | https://meli.la/2HNuimR |
+| Roçadeira Fortg FG9130 43cc Semi-Profissional 2T | rocadeiras | https://meli.la/14Sg84S |
+| Roçadeira Lateral A Gasolina 4 Em 1 52cc 1200ml 9500 Rpm The Black Tools | rocadeiras | https://meli.la/1EfJTwo |
+| Motosserra A Gasolina Stihl Ms 162 | motosserras | https://meli.la/2BdoHXe |
+| Motosserra Toyama Tcs58h-18snb A Gasolina | motosserras | https://meli.la/17p1ScW |
+| Motosserra A Gasolina Profissional 52cc 20 Polegadas Mestri | motosserras | https://meli.la/1SXEWks |
+| Motosserra Husqvarna 120 35cc Sabre 14 Pol 1,93cv | motosserras | https://meli.la/1gnddoo |
+| Motosserra Husqvarna 61 61,5cc 3,9hp Sabre 18 Pol | motosserras | https://meli.la/2vLJw4g |
+| Pulverizador Costal Vila 12L Compressão Prévia Manual | pulverizadores | https://meli.la/1DLSau3 |
+| Pulverizador Elétrico Costal Brudden SS20B 20L Bateria 12V | pulverizadores | https://meli.la/21neRTD |
+| Pulverizador Costal Manual 20 Litros Bpm200e The Black Tools | pulverizadores | https://meli.la/2B6F4ZG |
+| Pulverizador Manual 2 Litros Compressão Prévia Vonder | pulverizadores | https://meli.la/2Lwiqdw |
+| Pulverizador Elétrico 10l Jardim E Agricultura Plus Lotus | pulverizadores | https://meli.la/2vLMBSQ |
+| Bomba Pressurizadora De 1/2cv Com Pressostato Vonder | bombas-pressurizadoras | https://meli.la/14yQTNW |
+| Bomba Pressurizadora JST P300 220V Compacta Silenciosa 320W | bombas-pressurizadoras | https://meli.la/2eVscKF |
+| Bomba Pressurizadora 120w 1600l/h Tssaper TBFL120 | bombas-pressurizadoras | https://meli.la/18CwJbp |
+| Mini Bomba Hidraulica 120w Komeco 220v Tp 40 G4 | bombas-pressurizadoras | https://meli.la/24vAFZh |
+| Bomba Pressurizadora Foxlux 360W 220V 3600L/h 12mca | bombas-pressurizadoras | https://meli.la/1ymcZNU |
+| Bomba Pressurizadora 120W 1600L/h Tssaper TBFL120 | bombas-pressurizadoras | https://meli.la/1qNrmJf |
+| Bomba Submersa Caneta JST2 2,5 1/4HP 50L 32m Monofásica JST | bombas-submersas | https://meli.la/18M3Qi7 |
+| Bomba Submersível TOHWPEF Água Limpa e Suja 1200W Boia Automática | bombas-submersas | https://meli.la/11skA5y |
+| Bomba Submersa Meg 2100 Poço 320w Paraf. Aço Inox 3/4 | bombas-submersas | https://meli.la/2bD9AGo |
+| Bomba Submersa Megbombas 2100 Parafusos Aço Inox | bombas-submersas | https://meli.la/33Z2Dhy |
+| Estação Energia Premium 30 V2 Bluetti 320wh 600w 127v | geradores | https://meli.la/2B45xci |
+| Gerador Portátil Toyama Tg3100cxr Bivolt 3.1 Kw | geradores | https://meli.la/1C8xRfR |
+| Gerador Inteligente 24v 1800w Caminhão Motorhome | geradores | https://meli.la/2yaA3Es |
+| Gerador De Energia 3,75kva 3000w Partida Eletrica | geradores | https://meli.la/1WKFw1w |
+| Gerador Portátil Toyama TG3100CXR Bivolt 3,1kW AVR 115V/230V | geradores | https://meli.la/1BJTnJ2 |
+| Gerador Gasolina Toyama TG950TH-110 850W | geradores | https://meli.la/1KWRwEe |
+| Eletrificador Cerca Elétrica Rural 38km Sentinela | cerca-eletrica | https://meli.la/28xQkh2 |
+| Eletrificador Cerca Eletrica Gado 30km Ppcr | cerca-eletrica | https://meli.la/1UxppQF |
+| Eletrificador Solar Cerca Elétrica Rural 50km Com Bateria | cerca-eletrica | https://meli.la/2UH88e8 |
+| Eletrificador De Cerca Elétrica Rural Fortek Ef400 2.2km | cerca-eletrica | https://meli.la/1Cv5yEw |
+| Central Para Cerca Elétrica Ecr-18 Plus Jfl Com Bateria 12v | cerca-eletrica | https://meli.la/1B4T5bY |
+| Aparelho de Choque Eletrificador Cerca Elétrica Fortek 40km 127/220V | cerca-eletrica | https://meli.la/2WUTag7 |
+| Cortador de Grama Trapp LF 600RM 6,5HP Corte 48cm | cortadores-de-grama | https://meli.la/1bcwb1u |
+| Cortador de Grama Toyama 7.5HP Tração Elétrica TLM560TRMSE-75XP | cortadores-de-grama | https://meli.la/2aBzyPQ |
+| Cortador De Grama 4 Hp 4t Com Recolhedor Tekna T430G40R | cortadores-de-grama | https://meli.la/2Ft4yrf |
+| Cortador Grama 6,5cv 196cc 4 Tempos Lf600g Trapp | cortadores-de-grama | https://meli.la/214CzCC |
+| Carrinho Cortar Grama Gasolina 22 6,5hp Tracionado Vonder | cortadores-de-grama | https://meli.la/1v5g25H |
+| Trator Cortador de Grama 107cm Gasolina Dirigível 17hp Tekna | cortadores-de-grama | https://meli.la/31LtVCF |
+
+## 5. Modelo de dados e validação
+
+Crie dados tipados de produtos, categorias e rotas como fonte única. Cada produto tem identificador estável, slug, nome completo, marca, modelo, pilar, categoria, oferta principal, ofertas secundárias, link geral de fallback, imagem local com alt e dimensões, útil no campo, faixa de preço com mínimo, máximo, desconto percentual, cupom e passo a passo, data de coleta, vendas do produto, nota, avaliações, comentários, amostra lida, loja com reputação e vendas, sinais de confiança e de problema, características traduzidas, acessórios inclusos, itens não confirmados, análise da descrição, divergências, garantia, devolução, elogios, reclamações, pontos críticos, para quem é, não compre se, concorrentes, FAQ, autor, publicação, atualização e status de conteúdo completo ou pendente.
+
+Validação automática antes do build, falhando com mensagem clara se houver: rota de sitemap sem página, página indexável fora do sitemap, slug ou identificador duplicado, nome divergente da tabela sem registro de varredura, link fora de meli.la ou diferente da tabela, produto completo sem foto, útil no campo, faixa de preço datada, desconto do dia, nota com amostra, loja, garantia, devolução e FAQ, FAQ de schema diferente da visível, link interno quebrado, página órfã, contador divergente, comissão ou dado interno em arquivo público ou em dist, data em formato ISO visível ao leitor, jargão fallback ou alternativa técnica na interface.
+
+Produto ou guia sem pesquisa completa fica com meta robots noindex, fora do sitemap e fora do llms.txt, até completar. /links/ é índice de afiliados e também fica fora do sitemap como conteúdo, acessível por rodapé e menu secundário, com busca e filtros corrigidos.
+
+## 6. Template de artigo de produto
+
+Replique e melhore o padrão Yosaka nos oito artigos, nesta ordem:
+1. Breadcrumb curto, autor com foto real, credencial curta e data brasileira.
+2. H1 com nome completo do produto e pergunta de decisão. Subtítulo de uma frase.
+3. Hero com foto grande do produto, veredito rápido de 40 a 60 palavras, nota com total e aviso de catálogo, faixa de preço ampla datada com desconto do dia e cupom, botão principal visível na primeira tela desktop e logo após a foto e o veredito no mobile, aviso de afiliado e link discreto de categoria.
+4. Por que este equipamento é útil no campo.
+5. Compra tranquila: vendas do produto, loja, reputação, vendas da loja, sinais de confiança, sinais de atraso, produto errado, item faltando e pós-venda, garantia e devolução em card escaneável.
+6. Características traduzidas em tabela com número e significado. Divergência mostra os dois valores.
+7. Acessórios inclusos e itens não confirmados em duas listas.
+8. Análise clara da descrição e bloco O que o anúncio não deixa claro com ícone.
+9. O que os compradores dizem: nota, total, amostra, data, aviso de catálogo, elogios, reclamações e pontos críticos.
+10. Quando compensa, para quem é e não compre se.
+11. Comparativo com alternativas com foto, nome clicável quando houver artigo, faixa de preço datada, nota quando pesquisada, ponto de atenção e botão. Mobile em card empilhado, sem rolagem horizontal.
+12. FAQ real visível, checklist de recebimento, fechamento com foto pequena, veredito em uma frase, botão repetido, categoria discreta, guia comparativo e assinatura com foto.
+
+Dados já pesquisados que devem ser preservados e completados no checklist novo:
+- Yosaka 63cc: nota 4,3, 249 avaliações, 111 comentários lidos incluindo 15 de 1 estrela e 6 de 2 estrelas, coleta em 18/12/2026, vendedor Policarpo Máquinas loja oficial MercadoLíder Platinum com mais de 50 mil vendas, mais de 500 vendidos, faixa ampla de R$ 600 a R$ 900, desconto de 5% no dia da avaliação, cupom por seguir a loja, garantia de 3 meses, devolução de 30 dias pela plataforma, divergências 63cc contra 75 cc, 3 hp contra etiqueta 3.5HP e tanque 1,1 L contra 1,2 L.
+- Knakasaki 75cc: nota de catálogo 4,6, 659 avaliações, 274 comentários, amostra visível enviesada, relatos nas perguntas de motopoda faltante, cinto não confirmado, peso impreciso em torno de 9 kg, modelo declarado só como mais motopoda. Completar comentários negativos, loja, preço, desconto, cupom, garantia e devolução antes de indexar.
+- JST P300: 15 mca e 3.400 l/h declarados como máximos, filtro indispensável, nota 4,7 no cartão e mais de 10 mil vendidos. Completar comentários, loja, preço, desconto, cupom, garantia e devolução.
+- Fortek EF400: 0,52 J acumulados, 0,41 J liberados, divergência 2,2 km contra 40 km, sem aterramento, garantia e itens inclusos declarados, não serve para placa solar. Completar o restante do checklist.
+- Toyama TG3100CXR: nominal 3 kW, máxima 3,1 kW, garantia de 6 meses, nota de catálogo 4,8 com 72 avaliações e 34 comentários, amostra visível nota 5. Completar comentários negativos, loja, preço, desconto, cupom e devolução.
+- Tssaper TBFL120, JST2 caneta e Fortek 40 km: sem varredura completa registrada. Manter pendentes até pesquisar anúncio, avaliações, loja, preço, desconto, cupom, garantia e devolução. Não inventar.
+
+## 7. Guias comparativos
+
+Cada guia abre com veredito por cenário e selo melhor para cada uso, foto de cada modelo, nome completo clicável quando houver artigo, útil no campo em uma frase por modelo, faixa de preço ampla datada, desconto do dia, nota com amostra quando pesquisada, loja e reputação resumidas, três ou quatro características decisivas, acessórios que mudam a decisão, garantia, devolução, ponto de atenção e botão Ver oferta. Abaixo da tabela ou dos cards: como escolher com dimensionamento, o que os anúncios não deixam claro, checklist, FAQ real, autor com foto e data brasileira.
+
+Corrija em cada guia: duplicados como oferta principal e secundária do mesmo modelo, nome divergente do link, modelo sem marca identificado como genérico com alerta, item fora de escopo removido ou marcado como fora do uso rural com justificativa, especificação vaga conforme ficha substituída por número pesquisado ou campo pendente que bloqueia indexação do guia.
+
+## 8. Home, pilares, links, sobre e metodologia
+
+Home: uma chamada principal, busca interna no cabeçalho e na home por nome, marca, modelo e necessidade, quatro pilares com foto, guias antes dos artigos, cards com foto de produto, bloco de confiança com foto real do autor e método em passos, contadores corretos de ofertas, modelos únicos e categorias, sem prometer relato real de modelo não pesquisado.
+Pilares: abertura do problema, útil no campo por categoria, grade de produtos com foto, guias do pilar, FAQ, autor e data. Pulverização reforçada com entradas por tipo manual, elétrico e compressão prévia e artigo próprio quando pesquisado, ou assumida como pilar em construção fora de promessa excessiva. Nome do pilar Água padronizado em menu, breadcrumb, título, rodapé e filtros.
+Links: busca e filtros sem rolagem horizontal no desktop e no mobile, sem jargão fallback, tabela vira card no mobile, noindex e fora do sitemap.
+Sobre e Como Avaliamos: foto real do autor, coluna de leitura de no máximo 760 px, método desenhado em passos e escala de critérios, atualização da metodologia para incluir faixa de preço ampla datada, desconto do dia, cupom, vendedor, garantia, devolução e avaliações com amostra. Remova a afirmação de que não exibe preços, substituindo pela regra nova de faixa ampla datada.
+
+## 9. Imagens
+
+Foto de produto em hero, card, comparativo e fechamento. Arquivo local versionado, sem hotlink, WebP ou AVIF responsivo, proporção fixa, alt com nome completo e uso rural, dimensões declaradas e carregamento preguiçoso abaixo da dobra. Use imagem do anúncio somente com direito de uso claro para afiliado, conferindo a regra do programa. Sem imagem utilizável, produto fica pendente e fora do sitemap. Nunca imagem genérica de cenário como foto de produto e nunca ilustração no lugar de foto.
+
+## 10. SEO, GEO e técnica
+
+- HTML completo por rota sem JavaScript: title único, meta description, canonical autorreferenciado sem www, Open Graph, JSON-LD, H1, texto, tabela ou cards e links presentes no HTML gerado. Se o Vite entregar casca de SPA, implemente prerender real ou migre para SSG mantendo identidade e rotas.
+- JSON-LD coerente com o visível: Organization, WebSite, Person, BreadcrumbList, Article, ItemList e FAQPage só com FAQ visível. Sem preço, avaliação ou oferta inventada em schema. Nota de catálogo é informação editorial com aviso, não avaliação própria do Guia.
+- robots.txt liberando Googlebot, Bingbot, OAI-SearchBot e PerplexityBot e apontando o sitemap.
+- sitemap.xml gerado da fonte de rotas, só URL canônica indexável e completa, lastmod honesto por página.
+- llms.txt em UTF-8 correto, acentos íntegros, gerado da mesma fonte, com pilares, guias, artigos completos, metodologia e transparência.
+- 404 real com status provado, redirecionamentos permanentes provados, www para raiz, http para https, barra final consistente, nenhum soft 404 e nenhum loop.
+- Performance: divisão de código por rota, dados fora do bundle inicial, imagens otimizadas, sem deslocamento de layout. Medição de clique de saída por página, produto e posição, sem dado pessoal, pronta para o dia da indexação.
+- Cache e segurança testados no comportamento real do Worker.
+
+## 11. Layout, acessibilidade e mobile
+
+Tokens: fundo #FAFAF7, verde #1E4D2B, terracota #C85A17 só na ação principal, creme #FEF6EE, Plus Jakarta Sans em títulos, Inter em corpo e tabelas. Coluna de leitura máxima de 760 px, hero e comparativo até 1120 px, cabeçalho fixo no máximo 64 px, botão principal mínimo de 48 px, demais alvos mínimos de 44 px, contraste mínimo de 4,5 para 1 em texto pequeno, foco visível e teclado.
+Mobile testado de verdade em 390 px e 540 px: menu, busca, hero, foto, veredito, faixa de preço, botão, cards de comparativo, tabela de links em card, filtros, FAQ e rodapé, sem rolagem horizontal, sem texto cortado e sem botão escondido. Desktop em 1366 px com botão principal na primeira tela de artigo e guia.
+
+## 12. Ordem de execução
+
+Fase 1: rotas, sitemap, llms.txt, redirecionamentos, 404, canonical e HTML estático.
+Fase 2: dados, nomes, links, duplicados, contadores e validação automática.
+Fase 3: componentes de produto, compra tranquila, preço, cupom, avaliações, comparativo mobile e busca.
+Fase 4: artigos no padrão Yosaka, guias, home, pilares, links, sobre e metodologia.
+Fase 5: imagens locais, acessibilidade, performance, medição e testes.
+Commits pequenos por fase. Não apague conteúdo válido sem listar no relatório.
+
+## 13. Testes obrigatórios com evidência
+
+Build limpo com validação aprovada. Todas as URLs do sitemap respondendo 200 e nenhuma rota real completa fora dele. www, http, barra final, endereços antigos de pilar e URL inexistente com status provado. HTML bruto de home, pilar, guia e artigo sem JavaScript. Busca em dist por comissão e dado interno sem ocorrência. Nome, foto e link conferidos contra a tabela da seção 4. Mobile 390 px e 540 px e desktop 1366 px conferidos visualmente. Lighthouse mobile ou equivalente em home, pilar, guia e artigo com números, ou declaração de não medido.
+
+## 14. Checklist finito de pronto para indexar
+
+Só está pronto quando: sitemap e llms.txt nascem das rotas reais e completas, www redireciona, 404 é real, canonical e schema provados, HTML completo sem JavaScript, nomes e links conferidos, duplicados unidos, contadores corretos, artigos e guias indexáveis completos no checklist do proprietário ou pendentes fora do sitemap com noindex, foto de produto nos cards e comparativos, faixa de preço ampla datada com desconto do dia e cupom, loja e pós-venda pesquisados, garantia e devolução por produto, mobile real aprovado, medição de clique pronta e metodologia atualizada. Depois disso, etapa humana separada submete o sitemap uma única vez no Search Console e no Bing.
+
+## 15. Relatório de aceitação
+
+Entregue arquivos criados, alterados e removidos com caminho exato. Tabela critério, status aprovado, reprovado ou bloqueado e evidência para cada bloqueante da seção 2 e cada item da seção 14. Lista de produtos e páginas pendentes e o que falta pesquisar em cada um. Instrução exata de deploy e de retorno à versão anterior. Confirmação explícita do que não foi feito. Nada de afirmar teste, medição, regra de imagem ou indexação sem evidência.

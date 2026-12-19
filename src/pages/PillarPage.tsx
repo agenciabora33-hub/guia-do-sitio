@@ -1,8 +1,12 @@
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
+import { AuthorByline, AuthorSignatureCard } from '../components/AuthorSignature';
 import { EditorialImage } from '../components/EditorialImage';
+import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { getArticleByLinkId, getArticlesByPillar } from '../data/articles';
+import { getUniqueProductsByPillar } from '../data/catalog';
 import { getGuidesByPillar } from '../data/guides';
 import {
   CATEGORY_LABELS,
@@ -19,87 +23,146 @@ interface PillarPageProps {
   onNavigate: (path: string) => void;
 }
 
-const PILLAR_DECISION_SUMMARY: Record<
+const PILLAR_CONTENT: Record<
   PillarId,
-  { question: string; lines: { label: string; whenToUse: string; specWatch: string }[] }
+  {
+    problemOpening: string;
+    ruralUtilityCards: { categoryLabel: string; whenToUse: string; specWatch: string }[];
+    faqs: { question: string; answer: string }[];
+    editorialConstructionNote?: string;
+  }
 > = {
   manutencao: {
-    question: 'Qual equipamento de corte escolher no pilar de Manutenção?',
-    lines: [
+    problemOpening:
+      'Manter pasto, pomar, aceiros e gramado ao redor da sede exige separar três tarefas distintas: corte de capim denso em terreno irregular (roçadeira), poda ou lenha (motosserra) e acabamento plano ao redor da casa (cortador ou trator). Comprar a máquina errada multiplica quebras de eixo e esforço físico.',
+    ruralUtilityCards: [
       {
-        label: 'Roçadeira a gasolina (2T)',
+        categoryLabel: 'Roçadeiras a Gasolina (2T)',
         whenToUse: 'Capim alto, braquiária, barrancos e entorno de cercas onde carrinho não entra.',
-        specWatch: '43cc para roçada leve; 52cc+ ou 75–78cc para pasto denso e motopoda.',
+        specWatch: '43cc para limpeza leve; 52cc+ ou kits 63cc–78cc para pasto fechado e podas.',
       },
       {
-        label: 'Motosserra a gasolina',
-        whenToUse: 'Podas em pomar, preparo de lenha e desdobro de árvores caídas.',
-        specWatch: '35cc/14" para poda leve; 52cc–61,5cc/18"–20" para toras grossas (+ LPU IBAMA).',
+        categoryLabel: 'Motosserras a Gasolina',
+        whenToUse: 'Poda estrutural em pomar, preparo de lenha e desdobro de árvores caídas.',
+        specWatch: '35cc/14" para poda leve; 52cc–61,5cc/18"–20" para toras (+ LPU no IBAMA).',
       },
       {
-        label: 'Cortador ou trator de grama (4T)',
-        whenToUse: 'Acabamento uniforme ao redor da sede, áreas de lazer e campos abertos.',
-        specWatch: '4–7,5 HP (com tração em declives) até 4.000 m²; trator 107 cm acima de 5.000 m².',
+        categoryLabel: 'Cortadores e Tratores (4T)',
+        whenToUse: 'Gramados de sede, jardins planos e áreas abertas acima de 1.000 m².',
+        specWatch: 'Conferir óleo SAE 30/10W30 no cárter antes da primeira partida (entregue seco).',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Roçadeira com motopoda acoplada substitui uma motosserra?',
+        answer:
+          'Substitui podas eventuais de galhos baixos no pomar com economia de espaço e custo, mas não substitui motosserra dedicada para derrubada contínua ou corte de toras grossas.',
+      },
+      {
+        question: 'O que verificar em equipamentos 2T vs 4T antes de ligar?',
+        answer:
+          'Motores 2T exigem óleo 2T misturado na gasolina na proporção correta do manual (ex.: 25:1). Motores 4T de cortadores usam gasolina pura no tanque e óleo separado no cárter, que normalmente chega vazio.',
       },
     ],
   },
   pulverizacao: {
-    question: 'Manual, compressão prévia ou elétrico 12V: como dimensionar?',
-    lines: [
+    problemOpening:
+      'Aplicar defensivos, adubos foliares ou controle localizado de invasoras no sítio depende do volume de calda por turno e do conforto nas costas. Subdimensionar um modelo manual de 2 L para um pomar inteiro trava o manejo; exagerar para um costal de 20 L sem necessidade gera peso excessivo na lombar.',
+    editorialConstructionNote:
+      'O pilar de Pulverização reúne 5 modelos em construção ativa de fichas comerciais (faixa de preço datada, fotos verificadas, reputação de vendedor e amostra de avaliações pendentes). Por isso, os modelos detalhados e o guia completo permanecem em verificação enquanto já estruturamos a escolha por tipo de uso abaixo.',
+    ruralUtilityCards: [
       {
-        label: 'Compressão prévia portátil (2 L)',
-        whenToUse: 'Hortas pequenas, vasos, mudas e aplicação localizada sem peso nas costas.',
-        specWatch: 'Liberar pressão na válvula antes de abrir e lavar bicos após cada uso.',
+        categoryLabel: 'Compressão prévia portátil (2 L)',
+        whenToUse: 'Hortas domésticas, canteiros elevados, mudas e aplicações localizadas sem peso nas costas.',
+        specWatch: 'Sempre aliviar a pressão na válvula de segurança antes de abrir e enxaguar o bico.',
       },
       {
-        label: 'Costal intermediário ou manual (10 L a 20 L)',
-        whenToUse: 'Sítios eventuais sem dependência de tomada para recarregar bateria.',
-        specWatch: 'Tanque de 20 L cheio pesa ~20 kg; verificar vedações (o-rings) antes de aplicar calda.',
+        categoryLabel: 'Costal manual (12 L a 20 L)',
+        whenToUse: 'Sítios eventuais ou áreas sem tomada para recarga, aceitando bombeamento manual.',
+        specWatch: 'Tanque de 20 L cheio pesa ~20 kg; verificar vedações (o-rings) e alças antes de usar.',
       },
       {
-        label: 'Costal elétrico bateria 12V (20 L)',
-        whenToUse: 'Pomares e áreas maiores que exigem pressão constante sem bombear o braço.',
-        specWatch: 'Recarregar a bateria 12V periodicamente mesmo nos meses fora de safra.',
+        categoryLabel: 'Elétrico a bateria 12V (10 L a 20 L)',
+        whenToUse: 'Pomares, estufas e faixas maiores que exigem pressão constante sem bombear o braço.',
+        specWatch: 'Recarregar a bateria periodicamente fora da safra para não perder autonomia.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quando vale sair do pulverizador costal manual para o elétrico 12V?',
+        answer:
+          'Quando o turno passa de dois tanques seguidos por dia ou quando você precisa de jato uniforme no pomar sem oscilar a pressão a cada bombada manual.',
+      },
+      {
+        question: 'Posso aplicar herbicida e inseticida no mesmo tanque?',
+        answer:
+          'Evite misturar aplicações no mesmo reservatório para não contaminar mudas sensíveis com resíduos de herbicida; se usar um único aparelho, separe bicos e faça tríplice lavagem.',
       },
     ],
   },
   'agua-irrigacao': {
-    question: 'Qual tipo de bomba resolve o problema hidráulico do sítio?',
-    lines: [
+    problemOpening:
+      'Problemas de água na zona rural se dividem em duas frentes opostas: falta de pressão dentro da sede quando a caixa d’água fica baixa (resolvida com bomba pressurizadora) e captação em poço ou drenagem de água parada/cisterna (resolvida com bomba submersa ou submersível).',
+    ruralUtilityCards: [
       {
-        label: 'Pressurizadora pós-caixa (120W a 1/2 CV)',
-        whenToUse: 'Aumentar pressão em chuveiros e torneiras quando a caixa d’água fica baixa.',
-        specWatch: 'Confirmar tensão 220V e escolher fluxostato (1–2 pontos) vs. pressostato (vários pontos).',
+        categoryLabel: 'Pressurizadoras pós-caixa (120W a 1/2 CV)',
+        whenToUse: 'Ganhar vazão em chuveiros e torneiras quando a caixa está na mesma altura do telhado.',
+        specWatch: 'Confirmar tensão 220V e escolher entre fluxostato (1–2 pontos) e pressostato (vários pontos).',
       },
       {
-        label: 'Bomba submersa de poço (Caneta ou Vibratória)',
-        whenToUse: 'Elevar água limpa de poço tubular estreito (caneta 2,5") ou poço caipira para caixa.',
-        specWatch: 'Calcular altura manométrica total (MCA) e manter suspensa longe de areia/lodo.',
+        categoryLabel: 'Submersas de poço (Caneta / Vibratória)',
+        whenToUse: 'Elevar água limpa de poço tubular estreito (caneta 2,5") ou poço caipira para reservatório.',
+        specWatch: 'Calcular altura manométrica total (MCA) e manter a bomba suspensa longe de areia.',
       },
       {
-        label: 'Bomba submersível de drenagem (1200W c/ boia)',
-        whenToUse: 'Esgotamento rápido de enxurrada, açudes, cisternas e água com detritos leves.',
-        specWatch: 'Deixar espaço livre no poço para a boia automática subir e desligar o motor.',
+        categoryLabel: 'Submersíveis de drenagem (1200W c/ boia)',
+        whenToUse: 'Esgotar enxurrada, açudes e cisternas com detritos leves de forma automática.',
+        specWatch: 'Garantir espaço livre ao redor do corpo para a boia automática subir e desligar.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Qual a diferença prática entre bomba pressurizadora e bomba de poço?',
+        answer:
+          'A pressurizadora fica ligada depois da caixa d’água para empurrar água aos pontos da casa; ela não puxa água de poço profundo. Para puxar de poço até a caixa, use bomba submersa caneta ou vibratória.',
+      },
+      {
+        question: 'Por que quase todas as bombas rurais do catálogo exigem atenção à voltagem?',
+        answer:
+          'Vários modelos pressurizadores e submersos catalogados existem apenas em 220V ou 127V sem chave bivolt; ligar na tensão errada queima o enrolamento no primeiro acionamento.',
       },
     ],
   },
   'cerca-energia': {
-    question: 'Como dimensionar cerca elétrica e energia de reserva na zona rural?',
-    lines: [
+    problemOpening:
+      'Dividir piquetes sem encarecer mourões e garantir proteção elétrica na falta de energia rural exigem dimensionamento realista: cercas em pasto pedem eletrificador rural com reserva de alcance contra mato encostando no arame, e geradores ou estações portáteis pedem cálculo de pico de partida.',
+    ruralUtilityCards: [
       {
-        label: 'Eletrificador rural (2,2 km a 50 km / Solar)',
-        whenToUse: 'Contenção de gado, piquetes rotacionados e proteção de lavouras.',
-        specWatch: 'Aterramento eficiente + folga de alcance para vencer capim encostando no fio.',
+        categoryLabel: 'Eletrificador rural (rede, bivolt ou solar)',
+        whenToUse: 'Contenção de gado, ovinos e rotação de piquetes em áreas produtivas.',
+        specWatch: 'Priorizar energia em Joules + bom aterramento; atenção a modelos prediais fora do pasto.',
       },
       {
-        label: 'Central perimetral com bateria 12V (JFL)',
-        whenToUse: 'Proteção de muros e portões da casa sede com disparo de sirene.',
-        specWatch: 'Uso predial; não substitui eletrificador rural em pastagem.',
+        categoryLabel: 'Geradores a gasolina (850W a 3,1 kW)',
+        whenToUse: 'Segurar freezers, ordenhadeira, bombas leves e iluminação em quedas longas de rede.',
+        specWatch: 'Compressores pedem pico de partida até 3x maior; nunca operar em galpão fechado.',
       },
       {
-        label: 'Gerador a gasolina vs. Estação portátil (LFP)',
-        whenToUse: 'Estação 600W para internet/notebooks em silêncio; gerador 3,1 kW AVR para freezer/geladeira.',
-        specWatch: 'Considerar pico de partida de compressores e operar geradores apenas em local aberto.',
+        categoryLabel: 'Estação portátil LFP (320Wh / 600W)',
+        whenToUse: 'Manter roteador rural, celulares e notebooks em silêncio dentro da casa sede.',
+        specWatch: 'Não atende chuveiro elétrico, solda nem bombas pesadas de poço.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Posso usar central de cerca elétrica residencial (tipo JFL) para conter gado?',
+        answer:
+          'Não. Centrais perimetrais residenciais (como ECR 18 Plus) trabalham em padrão urbano com disparo de alarme para muros, sem a energia de pulso e robustez rural indicadas para pastejo.',
+      },
+      {
+        question: 'Gerador de 850W (2T) segura geladeira ou freezer no sítio?',
+        answer:
+          'Em geral fica no limite ou falha no pico de partida do compressor. Para freezer e geladeira com segurança, considere faixas na linha de 3,0 kW / 3,1 kW com regulador AVR.',
       },
     ],
   },
@@ -109,346 +172,349 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
   const pillar = PILLARS.find((p) => p.id === pillarId)!;
   const guides = getGuidesByPillar(pillarId);
   const pillarArticles = getArticlesByPillar(pillarId);
+  const uniqueProducts = getUniqueProductsByPillar(pillarId);
   const pillarStats = getPillarStats(pillarId);
-  const decisionSummary = PILLAR_DECISION_SUMMARY[pillarId];
+  const content = PILLAR_CONTENT[pillarId];
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12 space-y-12">
-      {/* Breadcrumb */}
-      <nav aria-label="Caminho de navegação" className="text-xs text-[#57544D] flex items-center gap-2">
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/');
-          }}
-          className="hover:text-[#1E4D2B] underline underline-offset-4"
+    <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 lg:py-12 space-y-11">
+      {/* Breadcrumb + Byline */}
+      <div className="space-y-2">
+        <nav
+          aria-label="Caminho de navegação"
+          className="text-xs text-[#57544D] flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
         >
-          Início
-        </a>
-        <span aria-hidden="true">/</span>
-        <span className="text-[#1C1B18] font-medium">{pillar.shortTitle}</span>
-      </nav>
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
+            className="hover:text-[#1E4D2B] underline underline-offset-4 shrink-0"
+          >
+            Início
+          </a>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#1C1B18] font-medium truncate">{pillar.shortTitle}</span>
+        </nav>
 
-      {/* Pillar Hero Header */}
-      <header className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-        <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#57544D]">
-            <span className="font-semibold text-[#C85A17]">Pilar editorial</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">{guides.length} {guides.length === 1 ? 'guia' : 'guias'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">{pillarStats.productCount} modelos específicos</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">{pillarStats.totalCount} links no Mercado Livre</span>
-          </div>
+        <AuthorByline
+          updatedAtBr="18/12/2026"
+          onNavigate={onNavigate}
+          extraLabel={`${pillarStats.uniqueModelCount} modelos únicos · ${pillarStats.offerCount} ofertas`}
+        />
+      </div>
 
+      {/* Hero Header */}
+      <header className="grid gap-8 lg:grid-cols-12 lg:items-center border-b border-[#E6E2D8] pb-9">
+        <div className="lg:col-span-7 space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#C85A17]">
+            Pilar editorial · {pillar.shortTitle}
+          </p>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl">
             {pillar.title}
           </h1>
-
-          <p className="text-base leading-relaxed text-[#57544D] max-w-2xl">{pillar.description}</p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            {guides.map((g) => (
-              <a
-                key={g.category}
-                href={getGuidePath(g.category)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(getGuidePath(g.category));
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E2D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1E4D2B] hover:border-[#1E4D2B] hover:bg-[#FEF6EE] transition-colors whitespace-nowrap min-h-[36px]"
-              >
-                <span>{g.shortTitle}</span>
-                <span className="font-mono text-[#57544D]">({g.products.length})</span>
-              </a>
-            ))}
+          <p className="text-base leading-relaxed text-[#3D3A34]">{content.problemOpening}</p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {pillar.categories.map((cat) => {
+              const generalLink = getCategoryGeneralLink(cat);
+              if (!generalLink) return null;
+              return (
+                <AffiliateLink
+                  key={cat}
+                  item={generalLink}
+                  label={`Catálogo: ${CATEGORY_LABELS[cat]}`}
+                  variant="secondary"
+                  pagePath={pillar.path}
+                  trackingPosition="pillar-hero-category"
+                />
+              );
+            })}
           </div>
         </div>
 
-        <div className="lg:col-span-6 flex">
+        <div className="lg:col-span-5">
           <EditorialImage
-            imageKey={pillar.id}
-            fillHeight
-            className="w-full flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
-            imageClassName="lg:h-full"
+            imageKey={pillarId}
+            className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
           />
         </div>
       </header>
 
-      <AffiliateDisclosure onNavigate={onNavigate} compact />
+      {/* Honest Construction Note on Pulverização */}
+      {content.editorialConstructionNote && (
+        <aside
+          aria-label="Nota sobre construção editorial deste pilar"
+          className="rounded-xl border border-[#C85A17]/40 bg-[#FEF6EE] p-4 flex items-start gap-3"
+        >
+          <Info className="h-5 w-5 shrink-0 text-[#C85A17] mt-0.5" aria-hidden="true" />
+          <p className="text-xs sm:text-sm leading-relaxed text-[#3D3A34]">
+            {content.editorialConstructionNote}
+          </p>
+        </aside>
+      )}
 
-      {/* Decision Guidance for this Pillar */}
-      <section aria-labelledby="pillar-decision-heading" className="space-y-4">
-        <h2 id="pillar-decision-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
-          {decisionSummary.question}
+      {/* Utility in the Field by Equipment Type */}
+      <section aria-labelledby="pillar-utility-heading" className="space-y-4">
+        <h2 id="pillar-utility-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+          Para que serve cada tipo no sítio ou chácara
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
-          {decisionSummary.lines.map((line, idx) => (
+          {content.ruralUtilityCards.map((card) => (
             <div
-              key={line.label}
+              key={card.categoryLabel}
               className="rounded-xl border border-[#E6E2D8] bg-white p-5 space-y-2.5"
             >
-              <p className="font-mono text-xs text-[#C85A17]">0{idx + 1}.</p>
-              <h3 className="font-display text-base font-bold text-[#1C1B18]">{line.label}</h3>
-              <p className="text-sm leading-relaxed text-[#3D3A34]">{line.whenToUse}</p>
-              <p className="border-t border-[#E6E2D8] pt-2.5 text-xs leading-relaxed text-[#57544D]">
-                <strong className="font-semibold text-[#1E4D2B]">Ponto-chave:</strong>{' '}
-                {line.specWatch}
+              <h3 className="font-display text-base font-bold text-[#1E4D2B]">
+                {card.categoryLabel}
+              </h3>
+              <p className="text-xs leading-relaxed text-[#3D3A34]">
+                <strong>Onde entra:</strong> {card.whenToUse}
+              </p>
+              <p className="text-xs leading-relaxed text-[#57544D] border-t border-[#E6E2D8] pt-2">
+                <strong>O que vigiar:</strong> {card.specWatch}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Subcategory Guides */}
-      <section aria-labelledby="pillar-guides-heading" className="space-y-6">
-        <h2 id="pillar-guides-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
-          Guias comparativos deste pilar
-        </h2>
+      {/* Comparative Guides in this Pillar */}
+      <section aria-labelledby="pillar-guides-heading" className="space-y-4">
+        <div className="space-y-1">
+          <h2 id="pillar-guides-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+            Guias comparativos deste pilar
+          </h2>
+          <p className="text-sm text-[#57544D]">
+            Cada guia reúne os modelos únicos da categoria com faixa recomendada, cenários de uso e
+            checklist de entrega.
+          </p>
+        </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {guides.map((guide) => {
-            const guidePath = getGuidePath(guide.category);
-            const generalLink = getCategoryGeneralLink(guide.category);
-
+            const path = getGuidePath(guide.category);
             return (
-              <article
-                key={guide.category}
-                className="flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-6 space-y-5"
+              <div
+                key={guide.slug}
+                className="rounded-xl border border-[#E6E2D8] bg-white p-5 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#57544D]">
-                    <span className="font-semibold text-[#1E4D2B]">{guide.shortTitle}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{guide.products.length} modelos comparados</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{guide.scenarios.length} cenários rurais</span>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[#1E4D2B]">
+                      {CATEGORY_LABELS[guide.category]}
+                    </span>
+                    <span className="rounded bg-[#FAFAF7] border border-[#E6E2D8] px-2 py-0.5 text-[11px] text-[#57544D]">
+                      {guide.indexStatus === 'complete'
+                        ? 'Guia completo'
+                        : 'Em auditoria (noindex)'}
+                    </span>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-[#1C1B18]">
-                    <a
-                      href={guidePath}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(guidePath);
-                      }}
-                      className="hover:text-[#1E4D2B]"
-                    >
-                      {guide.title}
-                    </a>
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#57544D]">{guide.directAnswer}</p>
-
-                  <div className="border-t border-[#E6E2D8] pt-3">
-                    <p className="text-xs font-semibold text-[#1C1B18] mb-1.5">
-                      Critérios analisados neste guia:
-                    </p>
-                    <p className="text-xs text-[#57544D]">
-                      {guide.specChecklist.map((s) => s.label).join(' · ')}
-                    </p>
-                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#1C1B18]">{guide.title}</h3>
+                  <p className="text-xs leading-relaxed text-[#57544D]">{guide.directAnswer}</p>
                 </div>
 
-                <div className="space-y-3 border-t border-[#E6E2D8] pt-4">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={guidePath}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(guidePath);
-                      }}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E4D2B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15381F] whitespace-nowrap min-h-[40px]"
-                    >
-                      <span>Abrir comparativo completo</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                  {generalLink && (
-                    <p className="text-xs text-[#57544D]">
-                      Alternativa se algum link específico sair do ar:{' '}
-                      <AffiliateLink
-                        item={generalLink}
-                        label={`categoria geral de ${guide.shortTitle.toLowerCase()}`}
-                        variant="subtle"
-                        className="text-xs"
-                      />
-                      .
-                    </p>
-                  )}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E2D8] pt-3">
+                  <span className="text-xs text-[#57544D] tabular-nums">
+                    {guide.products.length} modelos únicos · Atualizado {guide.updatedAtBr}
+                  </span>
+                  <a
+                    href={path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(path);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C85A17] hover:text-[#A64810] min-h-[44px]"
+                  >
+                    <span>Abrir guia comparativo</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
       </section>
 
+      {/* Dedicated Product Analyses in Pillar */}
       {pillarArticles.length > 0 && (
         <section aria-labelledby="pillar-articles-heading" className="space-y-4">
-          <div>
-            <h2
-              id="pillar-articles-heading"
-              className="font-display text-2xl font-bold text-[#1C1B18]"
-            >
-              Análises dedicadas por modelo em {pillar.shortTitle}
-            </h2>
-            <p className="mt-1 text-sm text-[#57544D]">
-              Artigos específicos respondendo quando cada equipamento faz sentido na rotina do
-              sítio.
-            </p>
-          </div>
+          <h2 id="pillar-articles-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+            Análises dedicadas por modelo neste pilar
+          </h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {pillarArticles.map((article) => {
-              const articlePath = getArticlePath(article.slug);
+            {pillarArticles.map((art) => {
+              const prod = getUniqueProductsByPillar(pillarId).find(
+                (p) => p.primaryOfferId === art.linkId
+              );
+              const artPath = getArticlePath(art.slug);
               return (
-                <article
-                  key={article.slug}
-                  className="flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white p-5 space-y-3"
+                <div
+                  key={art.slug}
+                  className="rounded-xl border border-[#E6E2D8] bg-white p-4 flex items-start gap-4"
                 >
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-medium text-[#1E4D2B]">
-                      {CATEGORY_LABELS[article.category]}
-                    </p>
-                    <h3 className="font-display text-lg font-bold text-[#1C1B18]">
-                      <a
-                        href={articlePath}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(articlePath);
-                        }}
-                        className="hover:text-[#C85A17]"
-                      >
-                        {article.title}
-                      </a>
-                    </h3>
-                    <p className="text-sm text-[#57544D] line-clamp-2">{article.directAnswer}</p>
+                  <div className="w-24 shrink-0">
+                    <ProductPhotoFrame
+                      image={prod?.image}
+                      productName={art.shortTitle}
+                      compact
+                    />
                   </div>
-                  <a
-                    href={articlePath}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(articlePath);
-                    }}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C85A17] hover:text-[#A64810]"
-                  >
-                    <span>Ler análise do modelo</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </article>
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="font-semibold text-[#1E4D2B]">
+                        {CATEGORY_LABELS[art.category]}
+                      </span>
+                      <span
+                        className={`rounded px-1.5 py-0.5 font-medium ${
+                          prod?.indexStatus === 'complete'
+                            ? 'bg-[#1E4D2B] text-white'
+                            : 'bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2]'
+                        }`}
+                      >
+                        {prod?.indexStatus === 'complete'
+                          ? 'Análise completa'
+                          : 'Em verificação (noindex)'}
+                      </span>
+                    </div>
+                    <a
+                      href={artPath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(artPath);
+                      }}
+                      className="block font-display text-base font-bold text-[#1C1B18] hover:text-[#1E4D2B] underline underline-offset-4"
+                    >
+                      {art.shortTitle}
+                    </a>
+                    <p className="text-xs text-[#57544D] line-clamp-2">{art.subtitle}</p>
+                  </div>
+                </div>
               );
             })}
           </div>
         </section>
       )}
 
-      {/* Consolidated Product Comparison Table for this Pillar */}
-      <section aria-labelledby="pillar-products-heading" className="space-y-4">
-        <div>
-          <h2
-            id="pillar-products-heading"
-            className="font-display text-2xl font-bold text-[#1C1B18]"
-          >
-            Tabela consolidada dos {pillarStats.productCount} modelos em {pillar.shortTitle}
+      {/* Full Unique Models Grid for Pillar */}
+      <section aria-labelledby="pillar-models-heading" className="space-y-4">
+        <div className="space-y-1">
+          <h2 id="pillar-models-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+            Todos os {uniqueProducts.length} modelos únicos catalogados em {pillar.shortTitle}
           </h2>
           <p className="text-sm text-[#57544D]">
-            Visão lado a lado das especificações declaradas, indicação prática e acesso direto ao
-            anúncio no Mercado Livre.
+            Visão completa sem duplicidade de modelo. Itens sem foto ou sem preço datado seguem
+            aguardando auditoria individual.
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white">
-          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-[#E6E2D8] bg-[#FEF6EE] text-xs font-semibold text-[#1C1B18]">
-                <th className="px-4 py-3">Equipamento</th>
-                <th className="px-4 py-3">Categoria</th>
-                <th className="px-4 py-3">Especificação principal</th>
-                <th className="px-4 py-3">Indicação rural</th>
-                <th className="px-4 py-3 text-right">Mercado Livre</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E6E2D8]">
-              {guides.flatMap((guide) =>
-                guide.products.map((prod) => {
-                  const linkItem = getAffiliateItemById(prod.linkId);
-                  if (!linkItem) return null;
-                  const guidePath = getGuidePath(guide.category);
-                  const firstTwoSpecs = guide.tableColumns
-                    .slice(0, 2)
-                    .map((col) => prod.declaredSpecs[col.key])
-                    .filter(Boolean)
-                    .join(' · ');
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {uniqueProducts.map((prod) => {
+            const primaryOffer = getAffiliateItemById(prod.primaryOfferId);
+            const article = getArticleByLinkId(prod.primaryOfferId);
+            return (
+              <div
+                key={prod.id}
+                className="rounded-xl border border-[#E6E2D8] bg-white p-4 flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-3">
+                  <ProductPhotoFrame
+                    image={prod.image}
+                    productName={prod.confirmedDisplayName}
+                    compact
+                  />
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                      <span className="font-semibold text-[#1E4D2B]">
+                        {CATEGORY_LABELS[prod.category]}
+                      </span>
+                      <span className="text-[#57544D] tabular-nums">
+                        {prod.priceInfo ? prod.priceInfo.formattedRange : 'Preço pendente'}
+                      </span>
+                    </div>
+                    {article ? (
+                      <a
+                        href={getArticlePath(article.slug)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(getArticlePath(article.slug));
+                        }}
+                        className="block font-display text-sm font-bold text-[#1C1B18] hover:text-[#1E4D2B] underline underline-offset-4"
+                      >
+                        {prod.confirmedDisplayName}
+                      </a>
+                    ) : (
+                      <h3 className="font-display text-sm font-bold text-[#1C1B18]">
+                        {prod.confirmedDisplayName}
+                      </h3>
+                    )}
+                    <p className="text-xs leading-relaxed text-[#57544D]">{prod.ruralUsefulness}</p>
+                    {prod.brandStatus === 'generico' && (
+                      <p className="text-[11px] font-semibold text-[#C85A17]">
+                        Marca não informada na ficha
+                      </p>
+                    )}
+                    {prod.scopeStatus === 'fora-de-escopo' && (
+                      <p className="text-[11px] font-semibold text-[#C85A17]">
+                        Alerta: escopo fora do uso rural típico
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-                  const linkedArticle = getArticleByLinkId(prod.linkId);
-
-                  return (
-                    <tr key={prod.linkId} className="hover:bg-[#FAFAF7]">
-                      <td className="px-4 py-3.5 font-semibold text-[#1C1B18]">
-                        {linkedArticle ? (
-                          <a
-                            href={getArticlePath(linkedArticle.slug)}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              onNavigate(getArticlePath(linkedArticle.slug));
-                            }}
-                            className="text-[#1E4D2B] hover:text-[#C85A17] underline underline-offset-4"
-                          >
-                            {prod.shortName}
-                          </a>
-                        ) : (
-                          prod.shortName
-                        )}
-                      </td>
-                      <td className="px-4 py-3.5 text-[#57544D] whitespace-nowrap">
-                        <a
-                          href={guidePath}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onNavigate(guidePath);
-                          }}
-                          className="hover:text-[#1E4D2B] underline underline-offset-4"
-                        >
-                          {guide.shortTitle}
-                        </a>
-                      </td>
-                      <td className="px-4 py-3.5 text-[#1C1B18] tabular-nums">{firstTwoSpecs}</td>
-                      <td className="px-4 py-3.5 text-[#57544D] max-w-xs">{prod.idealProfile}</td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                        <AffiliateLink
-                          item={linkItem}
-                          label="Ver oferta"
-                          variant="primary"
-                        />
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] px-5 py-4 text-xs text-[#3D3A34] space-y-1.5">
-          <p className="font-semibold text-[#1C1B18]">
-            Alternativa caso algum anúncio individual esteja indisponível:
-          </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {guides.map((guide) => {
-              const generalLink = getCategoryGeneralLink(guide.category);
-              if (!generalLink) return null;
-              return (
-                <AffiliateLink
-                  key={generalLink.id}
-                  item={generalLink}
-                  label={`Ver catálogo geral de ${guide.shortTitle.toLowerCase()}`}
-                  variant="subtle"
-                  className="text-xs"
-                />
-              );
-            })}
-          </div>
+                {primaryOffer && (
+                  <AffiliateLink
+                    item={primaryOffer}
+                    label="Ver oferta no Mercado Livre"
+                    variant="secondary"
+                    className="w-full"
+                    pagePath={pillar.path}
+                    trackingPosition="pillar-product-grid"
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
+
+      {/* Pillar FAQs */}
+      <section aria-labelledby="pillar-faq-heading" className="mx-auto max-w-[760px] space-y-4">
+        <h2 id="pillar-faq-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+          Dúvidas frequentes em {pillar.shortTitle}
+        </h2>
+        <div className="divide-y divide-[#E6E2D8] rounded-xl border border-[#E6E2D8] bg-white">
+          {content.faqs.map((item, index) => {
+            const isOpen = openFaqIndex === index;
+            return (
+              <div key={item.question}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-semibold text-[#1C1B18] hover:bg-[#FAFAF7] min-h-[48px]"
+                >
+                  <span>{item.question}</span>
+                  {isOpen ? (
+                    <ChevronUp className="h-4 w-4 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 shrink-0 text-[#57544D]" aria-hidden="true" />
+                  )}
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-5 text-sm leading-relaxed text-[#3D3A34]">
+                    {item.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <AuthorSignatureCard updatedAtBr="18/12/2026" onNavigate={onNavigate} />
+      <AffiliateDisclosure onNavigate={onNavigate} compact />
     </div>
   );
 }

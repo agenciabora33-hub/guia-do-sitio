@@ -1,12 +1,14 @@
-import { PILLARS, type PillarId } from './links.ts';
-import { buildCanonicalUrl, getGuidePath, type AppRoute } from './routing.ts';
-import { ARTICLES_BY_SLUG } from '../data/articles.ts';
-import { GUIDES_BY_CATEGORY } from '../data/guides.ts';
+import { ALL_ARTICLES } from '../data/articles.ts';
+import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
+import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
+import { PILLARS, getCatalogStats, type PillarId } from './links.ts';
+import { buildCanonicalUrl, getArticlePath, getGuidePath, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
   title: string;
   description: string;
   canonical: string;
+  robots: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
   ogType: 'website' | 'article';
   image: string;
   jsonLd: Record<string, unknown>[];
@@ -51,19 +53,38 @@ export const SITE_WEBSITE = {
   },
 };
 
+export const METHODOLOGY_FAQS = [
+  {
+    question: 'O Guia do Sítio realiza testes físicos de campo ou de laboratório?',
+    answer:
+      'Não. Assumimos o compromisso estrito de nunca simular testes presenciais ou medições instrumentais não realizadas. Todas as análises decorrem do cruzamento de fichas técnicas oficiais, reputação da loja, garantia declarada e amostras lidas de avaliações públicas de compradores.',
+  },
+  {
+    question: 'Como vocês informam preço, desconto e cupom sem prometer valor fixo?',
+    answer:
+      'Preços e fretes no Mercado Livre variam diariamente por região e estoque. Para orientar o orçamento sem induzir ao erro, informamos uma faixa de preço arredondada com data explícita da coleta, eventual desconto do dia, passo a passo para ativar cupom quando disponível e notas sobre possíveis variações de catálogo.',
+  },
+  {
+    question: 'A remuneração de afiliado altera a recomendação editorial?',
+    answer:
+      'Não. Os links identificados com rel="nofollow sponsored" sustentam a gratuidade do portal, mas nossas análises expõem divergências de ficha técnica, falhas relatadas por compradores e cenários em que não compensa comprar aquele modelo.',
+  },
+];
+
 function getPillarById(pillarId: PillarId) {
   return PILLARS.find((p) => p.id === pillarId)!;
 }
 
 export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   const canonical = buildCanonicalUrl(route.path);
+  const stats = getCatalogStats();
 
   if (route.kind === 'home') {
     return {
       title: 'Guia do Sítio — Comparativos Técnicos e Guias de Compra Rural',
-      description:
-        'Guias de compra e comparativos técnicos para sítios e chácaras no Brasil. Análises baseadas em fichas técnicas declaradas e relatos recorrentes de compradores.',
+      description: `Guias de compra e comparativos para sítios e chácaras cobrindo ${stats.totalUniqueModels} modelos únicos (${stats.totalCategories} categorias) com base em fichas declaradas e avaliações reais.`,
       canonical,
+      robots: 'index, follow',
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -80,6 +101,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: `${pillar.title} | Guia do Sítio`,
       description: pillar.description,
       canonical,
+      robots: 'index, follow',
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -108,6 +130,8 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   if (route.kind === 'guide') {
     const guide = GUIDES_BY_CATEGORY[route.category];
     const pillar = getPillarById(guide.pillar);
+    const robots = guide.indexStatus === 'complete' ? 'index, follow' : 'noindex, follow';
+
     const jsonLd: Record<string, unknown>[] = [
       {
         '@context': 'https://schema.org',
@@ -137,7 +161,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
-          { '@type': 'ListItem', position: 2, name: pillar.shortTitle, item: buildCanonicalUrl(pillar.path) },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: pillar.shortTitle,
+            item: buildCanonicalUrl(pillar.path),
+          },
           { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: canonical },
         ],
       },
@@ -162,6 +191,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: `${guide.title} | Guia do Sítio`,
       description: guide.metaDescription,
       canonical,
+      robots,
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd,
@@ -169,17 +199,19 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   }
 
   if (route.kind === 'article') {
-    const article = ARTICLES_BY_SLUG[route.slug];
+    const article = ALL_ARTICLES.find((a) => a.slug === route.slug)!;
+    const product = getUniqueProductByOfferId(article.linkId);
     const guide = GUIDES_BY_CATEGORY[article.category];
     const pillar = getPillarById(article.pillar);
     const guideCanonical = buildCanonicalUrl(getGuidePath(article.category));
     const isYosakaArticle = route.slug === 'rocadeira-2t-aparador-motopoda';
+    const robots = product?.indexStatus === 'complete' ? 'index, follow' : 'noindex, follow';
 
     const seoTitle = isYosakaArticle
       ? 'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
       : `${article.title} | Guia do Sítio`;
-    const seoImage = isYosakaArticle
-      ? 'https://guiadositio.com.br/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp'
+    const seoImage = product?.image?.src
+      ? `https://guiadositio.com.br${product.image.src}`
       : DEFAULT_OG_IMAGE;
 
     const jsonLd: Record<string, unknown>[] = [
@@ -234,10 +266,10 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: `Alternativas comparadas com ${article.shortTitle}`,
-        itemListElement: guide.products.slice(0, 4).map((product, index) => ({
+        itemListElement: guide.products.slice(0, 4).map((prod, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          name: product.shortName,
+          name: prod.shortName,
           url: guideCanonical,
         })),
       });
@@ -262,6 +294,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: seoTitle,
       description: article.metaDescription,
       canonical,
+      robots,
       ogType: 'article',
       image: seoImage,
       jsonLd,
@@ -270,10 +303,10 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
 
   if (route.kind === 'links') {
     return {
-      title: 'Central de Links e Consulta Rápida | Guia do Sítio',
-      description:
-        'Consulte e filtre todos os equipamentos rurais catalogados no Guia do Sítio com links diretos para o Mercado Livre nos 4 pilares editoriais.',
+      title: 'Central de Consulta Rápida e Catálogo | Guia do Sítio',
+      description: `Consulte e filtre ${UNIQUE_PRODUCTS.length} modelos únicos (${stats.totalOffers} ofertas e ${stats.totalCategories} categorias gerais) organizados nos 4 pilares rurais.`,
       canonical,
+      robots: 'noindex, follow',
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -287,8 +320,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Sobre o Guia do Sítio e Cláudio Ribeiro | Guia do Sítio',
       description:
-        'Conheça o propósito editorial do Guia do Sítio, a atuação de Cláudio Ribeiro e nossa política transparente de afiliados do Mercado Livre.',
+        'Conheça a missão editorial do Guia do Sítio, a atuação de Cláudio Ribeiro, nossos canais de contato, privacidade, termos e política transparente de afiliados.',
       canonical,
+      robots: 'index, follow',
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -310,8 +344,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Como Avaliamos os Equipamentos | Guia do Sítio',
       description:
-        'Entenda nossa metodologia editorial transparente: leitura rigorosa de fichas técnicas declaradas e análise de padrões recorrentes de compradores verificados.',
+        'Metodologia editorial transparente: leitura de fichas técnicas declaradas, faixa de preço datada, reputação da loja, garantia e análise de avaliações verificadas.',
       canonical,
+      robots: 'index, follow',
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -320,41 +355,25 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           '@type': 'Article',
           headline: 'Como Avaliamos os Equipamentos no Guia do Sítio',
           description:
-            'Metodologia baseada em especificações técnicas declaradas e padrões de avaliação de compradores reais, sem testes simulados.',
+            'Metodologia baseada em especificações técnicas declaradas, sinais de compra segura e avaliações públicas de compradores.',
           url: canonical,
           inLanguage: 'pt-BR',
+          datePublished: '2026-12-17',
+          dateModified: '2026-12-18',
           author: EDITORIAL_AUTHOR_PERSON,
           publisher: SITE_ORGANIZATION,
         },
         {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'O Guia do Sítio realiza testes físicos de campo ou de laboratório?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Não. Assumimos o compromisso estrito de nunca simular testes presenciais ou medições instrumentais não realizadas. Todas as análises decorrem do cruzamento de fichas técnicas oficiais e padrões de avaliação de compradores verificados.',
-              },
+          mainEntity: METHODOLOGY_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
             },
-            {
-              '@type': 'Question',
-              name: 'Por que os comparativos não exibem notas numéricas ou preços fixos?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Notas numéricas arbitrárias costumam dar falsa sensação de medição laboratorial. Da mesma forma, preços e fretes no Mercado Livre mudam diariamente conforme região e vendedor; preferimos orientar pelos critérios técnicos e direcionar ao anúncio atualizado.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'A comissão de afiliado altera a recomendação editorial?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Não. Os links de afiliado existem para viabilizar a manutenção gratuita do portal, mas os comparativos destacam limitações reais relatadas por compradores (como peso excessivo, necessidade de ajuste de carburação ou exigência de tensão 220V) independentemente do modelo.',
-              },
-            },
-          ],
+          })),
         },
       ],
     };
@@ -364,8 +383,17 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     title: 'Página não encontrada | Guia do Sítio',
     description: 'A rota solicitada não foi encontrada no Guia do Sítio.',
     canonical,
+    robots: 'noindex, nofollow',
     ogType: 'website',
     image: DEFAULT_OG_IMAGE,
     jsonLd: [{ '@context': 'https://schema.org', ...SITE_ORGANIZATION }],
+  };
+}
+
+export function getGlobalIndexSummary() {
+  return {
+    totalGuides: ALL_GUIDES.length,
+    totalArticles: ALL_ARTICLES.length,
+    totalUniqueModels: UNIQUE_PRODUCTS.length,
   };
 }

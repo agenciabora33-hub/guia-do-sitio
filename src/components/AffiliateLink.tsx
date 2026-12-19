@@ -4,12 +4,15 @@ import {
   getCleanDisplayName,
   type AffiliateItem,
 } from '../utils/links';
+import { trackOutboundAffiliateClick } from '../utils/tracking';
 
 interface AffiliateLinkProps {
   item: AffiliateItem;
   label?: string;
   variant?: 'primary' | 'secondary' | 'subtle';
   className?: string;
+  pagePath?: string;
+  trackingPosition?: string;
 }
 
 export function AffiliateLink({
@@ -17,6 +20,8 @@ export function AffiliateLink({
   label,
   variant = 'primary',
   className = '',
+  pagePath,
+  trackingPosition = 'inline',
 }: AffiliateLinkProps) {
   const text =
     label ??
@@ -29,18 +34,32 @@ export function AffiliateLink({
 
   const variantStyles = {
     primary:
-      'rounded-lg bg-[#C85A17] px-4 py-2.5 text-sm text-white hover:bg-[#A64810] min-h-[40px]',
+      'rounded-lg bg-[#C85A17] px-5 py-3 text-sm font-semibold text-white hover:bg-[#A64810] min-h-[48px]',
     secondary:
-      'rounded-lg border border-[#1E4D2B] bg-white px-4 py-2 text-sm text-[#1E4D2B] hover:bg-[#1E4D2B] hover:text-white min-h-[40px]',
+      'rounded-lg border border-[#1E4D2B] bg-white px-4 py-2.5 text-sm text-[#1E4D2B] hover:bg-[#1E4D2B] hover:text-white min-h-[44px]',
     subtle:
-      'text-sm text-[#C85A17] underline decoration-[#C85A17]/40 underline-offset-4 hover:text-[#A64810] hover:decoration-[#A64810]',
+      'text-sm text-[#C85A17] underline decoration-[#C85A17]/40 underline-offset-4 hover:text-[#A64810] hover:decoration-[#A64810] min-h-[44px]',
   }[variant];
+
+  const handleClick = () => {
+    const resolvedPath =
+      pagePath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+    trackOutboundAffiliateClick({
+      pagePath: resolvedPath,
+      itemId: item.id,
+      itemType: item.type,
+      category: item.category,
+      position: trackingPosition,
+      destination: item.url,
+    });
+  };
 
   return (
     <a
       href={item.url}
       target={AFFILIATE_LINK_ATTRS.target}
       rel={AFFILIATE_LINK_ATTRS.rel}
+      onClick={handleClick}
       aria-label={`${text}: ${getCleanDisplayName(item)} (abre em nova aba no Mercado Livre)`}
       className={`${baseStyles} ${variantStyles} ${className}`}
     >

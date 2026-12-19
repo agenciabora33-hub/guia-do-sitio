@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { LogoMark } from './LogoMark';
+import { SearchCatalog } from './SearchCatalog';
 
 interface HeaderProps {
   currentPath: string;
@@ -10,36 +11,38 @@ interface HeaderProps {
 const NAV_LINKS = [
   { label: 'Manutenção', path: '/manutencao/' },
   { label: 'Pulverização', path: '/pulverizacao/' },
-  { label: 'Água', path: '/agua-irrigacao/' },
+  { label: 'Água e Irrigação', path: '/agua-irrigacao/' },
   { label: 'Cerca e Energia', path: '/cerca-energia/' },
   { label: 'Metodologia', path: '/como-avaliamos/' },
 ];
 
 export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const handleLinkClick = (path: string) => {
     setMobileOpen(false);
+    setSearchOpen(false);
     onNavigate(path);
   };
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E2D8] bg-[#FAFAF7]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-2 sm:px-6">
-        {/* Zone 1: Single-line Brand wordmark */}
+      <div className="mx-auto flex h-[62px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Zone 1: Brand wordmark */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('/');
           }}
-          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md"
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md shrink-0"
         >
           <LogoMark />
         </a>
 
-        {/* Zone 2: 5 concise single-line nav links */}
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-6">
+        {/* Zone 2: Concise single-line nav links with standardized pillar names */}
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-5">
           {NAV_LINKS.map((item) => {
             const isActive = currentPath === item.path;
             return (
@@ -63,21 +66,39 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 secondary catalog link + mobile drawer button */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Search toggle + secondary catalog link + mobile drawer button */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setMobileOpen(false);
+            }}
+            aria-expanded={searchOpen}
+            aria-controls="header-search-panel"
+            aria-label={searchOpen ? 'Fechar busca no site' : 'Buscar no site'}
+            className="inline-flex items-center justify-center rounded-lg border border-[#E6E2D8] bg-white px-2.5 text-sm font-medium text-[#1C1B18] hover:border-[#1E4D2B] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
+          >
+            {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+          </button>
+
           <a
             href="/links/"
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('/links/');
             }}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-[#D6CFC2] bg-white px-3.5 py-1.5 text-sm font-medium text-[#1E4D2B] transition-colors duration-150 hover:border-[#1E4D2B] hover:bg-[#FEF6EE] whitespace-nowrap shrink-0 min-h-[38px]"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-[#D6CFC2] bg-white px-3.5 text-sm font-medium text-[#1E4D2B] transition-colors duration-150 hover:border-[#1E4D2B] hover:bg-[#FEF6EE] whitespace-nowrap shrink-0 min-h-[44px]"
           >
-            Catálogo de Links
+            Catálogo
           </a>
+
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => {
+              setMobileOpen((prev) => !prev);
+              setSearchOpen(false);
+            }}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
@@ -87,6 +108,21 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           </button>
         </div>
       </div>
+
+      {searchOpen && (
+        <div
+          id="header-search-panel"
+          className="border-t border-[#E6E2D8] bg-[#FAFAF7] px-4 py-3 sm:px-6"
+        >
+          <div className="mx-auto max-w-4xl">
+            <SearchCatalog
+              compact
+              onNavigate={handleLinkClick}
+              onResultClick={() => setSearchOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {mobileOpen && (
         <nav
@@ -106,7 +142,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     handleLinkClick(item.path);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium min-h-[44px] flex items-center ${
                     isActive
                       ? 'bg-[#FEF6EE] text-[#1E4D2B]'
                       : 'text-[#1C1B18] hover:bg-[#FEF6EE]'
@@ -122,7 +158,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 e.preventDefault();
                 handleLinkClick('/sobre/');
               }}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#1C1B18] hover:bg-[#FEF6EE]"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#1C1B18] hover:bg-[#FEF6EE] min-h-[44px] flex items-center"
             >
               Sobre o Projeto
             </a>
@@ -132,9 +168,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 e.preventDefault();
                 handleLinkClick('/links/');
               }}
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#1E4D2B] px-4 py-3 text-sm font-medium text-white"
+              className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#1E4D2B] px-4 py-3 text-sm font-medium text-white min-h-[48px]"
             >
-              Catálogo de Links
+              Catálogo Completo de Links
             </a>
           </div>
         </nav>

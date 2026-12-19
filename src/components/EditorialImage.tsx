@@ -14,11 +14,11 @@ interface EditorialImageMeta {
 
 const EDITORIAL_IMAGES: Record<EditorialImageKey, EditorialImageMeta> = {
   overview: {
-    src: '/src/assets/images/hero_rural_property_1797552971523.jpg',
-    alt: 'Propriedade rural brasileira bem cuidada com pomar, pastagem aparada, cerca de arame e galpão de ferramentas ao entardecer',
+    src: '/images/hero_sitio_rural.jpg',
+    alt: 'Produtores rurais analisando ficha técnica em propriedade brasileira ao lado de roçadeira, motosserra, pulverizador costal, eletrificador solar e bomba d’água',
     caption: 'Infraestrutura rural em foco: manutenção de terreno, manejo, captação de água e energia.',
     figureCode: 'Fig. 01',
-    aspectClass: 'aspect-[4/3]',
+    aspectClass: 'aspect-video',
   },
   manutencao: {
     src: '/src/assets/images/pillar_manutencao_terreno_1797552972484.jpg',

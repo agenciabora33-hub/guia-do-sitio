@@ -26,6 +26,10 @@ export function HeadManager({ route }: HeadManagerProps) {
       name: 'description',
       content: seo.description,
     });
+    upsertMeta('meta[name="robots"]', {
+      name: 'robots',
+      content: seo.robots,
+    });
     upsertMeta('meta[property="og:title"]', {
       property: 'og:title',
       content: seo.title,
@@ -67,7 +71,9 @@ export function HeadManager({ route }: HeadManagerProps) {
     }
     canonicalEl.setAttribute('href', seo.canonical);
 
-    const existingScripts = document.head.querySelectorAll('script[data-gd-jsonld="true"]');
+    const existingScripts = document.head.querySelectorAll(
+      'script[type="application/ld+json"], script[data-gd-jsonld="true"]'
+    );
     existingScripts.forEach((node) => node.remove());
 
     seo.jsonLd.forEach((schema) => {

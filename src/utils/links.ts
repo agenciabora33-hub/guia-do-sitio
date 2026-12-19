@@ -25,7 +25,6 @@ export interface AffiliateItem {
   type: AffiliateItemType;
   name: string;
   url: string;
-  commissionHint: string | null;
 }
 
 export interface AffiliateCatalog {
@@ -52,7 +51,7 @@ export const PILLARS: PillarMeta[] = [
     title: 'Manutenção de Terreno e Pomar',
     shortTitle: 'Manutenção',
     description:
-      'Roçadeiras a gasolina, motosserras e cortadores ou tratores de grama analisados por cilindrada, motorização 2T/4T e manutenção preventiva.',
+      'Roçadeiras a gasolina, motosserras e cortadores ou tratores de grama comparados por cilindrada, motorização 2T/4T, ergonomia e critérios de recebimento.',
     categories: ['rocadeiras-gasolina', 'motosserras-gasolina', 'cortadores-grama'],
   },
   {
@@ -62,27 +61,27 @@ export const PILLARS: PillarMeta[] = [
     title: 'Pulverização e Manejo Agrícola',
     shortTitle: 'Pulverização',
     description:
-      'Pulverizadores costais manuais, elétricos com bateria 12V e modelos de compressão prévia comparados por capacidade, ergonomia e vedação.',
+      'Pulverizadores de compressão prévia (2 L a 12 L), costais manuais de 20 L e elétricos com bateria 12V organizados por porte da horta, pomar e pasto.',
     categories: ['pulverizadores'],
   },
   {
     id: 'agua-irrigacao',
     slug: 'agua-irrigacao',
     path: '/agua-irrigacao/',
-    title: 'Água, Pressurização e Poços',
+    title: 'Água e Irrigação no Sítio',
     shortTitle: 'Água e Irrigação',
     description:
-      'Bombas pressurizadoras para sede rural e bombas submersas ou submersíveis comparadas por vazão (L/h), altura manométrica (mca) e tensão.',
+      'Bombas pressurizadoras para a sede rural e bombas submersas ou submersíveis para poço e drenagem comparadas por vazão (L/h), altura manométrica (mca) e tensão.',
     categories: ['bombas-pressurizadoras', 'bombas-submersas'],
   },
   {
     id: 'cerca-energia',
     slug: 'cerca-energia',
     path: '/cerca-energia/',
-    title: 'Cerca Elétrica e Energia Rural',
+    title: 'Cerca e Energia Rural',
     shortTitle: 'Cerca e Energia',
     description:
-      'Eletrificadores de cerca elétrica rural, geradores a gasolina e estações de energia portáteis avaliados por alcance, autonomia e partida.',
+      'Eletrificadores de cerca elétrica rural, geradores a gasolina e estações de energia portáteis avaliados por alcance, energia por pulso (Joules), potência nominal e partidas.',
     categories: ['cerca-eletrica', 'geradores-energia'],
   },
 ];
@@ -111,20 +110,36 @@ export const GUIDE_SLUGS: Record<CategoryId, string> = {
 
 export const AFFILIATE_CATALOG: AffiliateCatalog = rawCatalog as AffiliateCatalog;
 
+/** Map duplicate secondary offer linkId -> primary unified offer linkId (3 unified pairs = 41 unique models) */
+export const DUPLICATE_OFFER_TO_PRIMARY: Record<string, string> = {
+  'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v1':
+    'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v2',
+  'bomba-agua-submersa-megbombas-2100-parafusos-aco-inox':
+    'bomba-submersa-meg-2100-poco-320w-aco-inox-3-4',
+  'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-avr-115v-230v':
+    'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico',
+};
+
 export interface CatalogStats {
   totalLinks: number;
-  totalProducts: number;
+  totalOffers: number;
+  totalUniqueModels: number;
   totalCategories: number;
   totalPillars: number;
 }
 
 export function getCatalogStats(): CatalogStats {
   const totalLinks = AFFILIATE_CATALOG.items.length;
-  const totalProducts = AFFILIATE_CATALOG.items.filter((i) => i.type === 'product').length;
+  const productItems = AFFILIATE_CATALOG.items.filter((i) => i.type === 'product');
+  const totalOffers = productItems.length;
+  const uniquePrimaryCount = productItems.filter(
+    (i) => !DUPLICATE_OFFER_TO_PRIMARY[i.id]
+  ).length;
   const totalCategories = AFFILIATE_CATALOG.items.filter((i) => i.type === 'category').length;
   return {
     totalLinks,
-    totalProducts,
+    totalOffers,
+    totalUniqueModels: uniquePrimaryCount,
     totalCategories,
     totalPillars: PILLARS.length,
   };
@@ -132,10 +147,12 @@ export function getCatalogStats(): CatalogStats {
 
 export function getPillarStats(pillar: PillarId) {
   const items = getItemsByPillar(pillar);
-  const productCount = items.filter((i) => i.type === 'product').length;
+  const offers = items.filter((i) => i.type === 'product');
+  const uniqueModelCount = offers.filter((i) => !DUPLICATE_OFFER_TO_PRIMARY[i.id]).length;
   const categoryCount = items.filter((i) => i.type === 'category').length;
   return {
-    productCount,
+    offerCount: offers.length,
+    uniqueModelCount,
     categoryCount,
     totalCount: items.length,
   };
@@ -143,10 +160,12 @@ export function getPillarStats(pillar: PillarId) {
 
 export function getCategoryStats(category: CategoryId) {
   const items = getItemsByCategory(category);
-  const productCount = items.filter((i) => i.type === 'product').length;
+  const offers = items.filter((i) => i.type === 'product');
+  const uniqueModelCount = offers.filter((i) => !DUPLICATE_OFFER_TO_PRIMARY[i.id]).length;
   const categoryCount = items.filter((i) => i.type === 'category').length;
   return {
-    productCount,
+    offerCount: offers.length,
+    uniqueModelCount,
     categoryCount,
     totalCount: items.length,
   };
@@ -208,11 +227,7 @@ export function filterAffiliateItems(options: {
 
 export function getCleanDisplayName(item: AffiliateItem): string {
   if (item.type === 'category') {
-    if (item.id === 'geral-carrinhos-cortadores-grama') {
-      return 'Ver catálogo geral de cortadores e carrinhos de grama no Mercado Livre';
-    }
-    const label = CATEGORY_LABELS[item.category];
-    return `Ver catálogo geral de ${label.toLowerCase()} no Mercado Livre`;
+    return `${item.name} no Mercado Livre`;
   }
   return item.name;
 }
@@ -221,3 +236,9 @@ export const AFFILIATE_LINK_ATTRS = {
   target: '_blank' as const,
   rel: 'nofollow sponsored noopener noreferrer' as const,
 };
+
+export function formatIsoToBrazilianDate(isoOrBr: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoOrBr.trim());
+  if (!match) return isoOrBr;
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}

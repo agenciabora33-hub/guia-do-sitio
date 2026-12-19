@@ -17,12 +17,23 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PillarPage } from './pages/PillarPage';
 import { normalizePath, resolveRoute } from './utils/routing';
 
-export default function App() {
-  const [pathname, setPathname] = useState<string>(() =>
-    normalizePath(window.location.pathname)
-  );
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps) {
+  const [pathname, setPathname] = useState<string>(() => {
+    if (initialPath) {
+      return normalizePath(initialPath);
+    }
+    if (typeof window !== 'undefined') {
+      return normalizePath(window.location.pathname);
+    }
+    return '/';
+  });
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const onPopState = () => {
       setPathname(normalizePath(window.location.pathname));
     };
@@ -31,12 +42,27 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((targetPath: string) => {
-    const normalized = normalizePath(targetPath);
-    if (normalized !== normalizePath(window.location.pathname)) {
-      window.history.pushState(null, '', normalized);
+    if (typeof window === 'undefined') return;
+    const [cleanPath, hashFragment] = targetPath.split('#');
+    const normalized = normalizePath(cleanPath || '/');
+    const currentNormalized = normalizePath(window.location.pathname);
+    const fullTarget = hashFragment ? `${normalized}#${hashFragment}` : normalized;
+
+    if (normalized !== currentNormalized || window.location.hash !== (hashFragment ? `#${hashFragment}` : '')) {
+      window.history.pushState(null, '', fullTarget);
       setPathname(normalized);
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    if (hashFragment) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(hashFragment);
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto' });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, []);
 
   const route = resolveRoute(pathname);
