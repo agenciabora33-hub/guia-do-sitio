@@ -8,6 +8,7 @@
     "validate": "tsx src/scripts/validate-site.ts",
     "test": "tsx --test src/utils/catalog.test.ts",
     "build": "tsx src/scripts/validate-site.ts && vite build && tsx src/scripts/validate-site.ts --dist",
+    "indexnow": "tsx src/scripts/submit-indexnow.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

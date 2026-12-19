@@ -260,6 +260,19 @@ for (const loc of sitemapLocs) {
   );
 }
 
+// 4d. Validate IndexNow key file strictly
+const INDEXNOW_KEY = '62f1a7e490df4efeb4019710679938ab';
+const indexNowFileName = `${INDEXNOW_KEY}.txt`;
+const publicIndexNowPath = path.join(ROOT_DIR, 'public', indexNowFileName);
+assertCondition(fs.existsSync(publicIndexNowPath), `Arquivo IndexNow ausente em public/: ${indexNowFileName}`);
+if (fs.existsSync(publicIndexNowPath)) {
+  const keyContent = fs.readFileSync(publicIndexNowPath, 'utf-8').trim();
+  assertCondition(
+    keyContent === INDEXNOW_KEY,
+    `Conteúdo inválido em public/${indexNowFileName}: esperado "${INDEXNOW_KEY}"`
+  );
+}
+
 const escapeHtmlAttr = (val: string) =>
   val
     .replace(/&/g, '&amp;')
@@ -281,6 +294,14 @@ if (process.argv.includes('--dist')) {
     assertCondition(fs.existsSync(path.join(distDir, '_redirects')), 'dist/_redirects ausente');
     assertCondition(fs.existsSync(path.join(distDir, 'robots.txt')), 'dist/robots.txt ausente');
     assertCondition(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'dist/sitemap.xml ausente');
+    const distIndexNowPath = path.join(distDir, indexNowFileName);
+    assertCondition(fs.existsSync(distIndexNowPath), `dist/${indexNowFileName} ausente`);
+    if (fs.existsSync(distIndexNowPath)) {
+      assertCondition(
+        fs.readFileSync(distIndexNowPath, 'utf-8').trim() === INDEXNOW_KEY,
+        `Conteúdo inválido em dist/${indexNowFileName}`
+      );
+    }
 
     // Check every registered route HTML in dist/
     for (const r of [...registeredRoutes, { path: '/404/', robots: 'noindex, nofollow' as const }]) {
