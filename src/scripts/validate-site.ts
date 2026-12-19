@@ -352,6 +352,10 @@ if (process.argv.includes('--dist')) {
         }
 
         if (r.path === '/') {
+          assertCondition(
+            html.includes('<meta name="google-site-verification" content="HRbyu9swJ9bq_WuuUI9RYMzWxgKs2HdtOTdFuiaTlQY" />'),
+            'Meta tag google-site-verification ausente na home (dist/index.html)'
+          );
           const imgPreloads = html.match(/<link[^>]+rel="preload"[^>]+as="image"[^>]*>/g) || [];
           assertCondition(
             imgPreloads.length === 1 && imgPreloads[0].includes('fetchpriority="high"'),
