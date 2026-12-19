@@ -15,7 +15,7 @@ export interface RouteSeoMeta {
 }
 
 export const DEFAULT_OG_IMAGE =
-  'https://guiadositio.com.br/assets/aistudio/guia_do_sitio_logo_377a8b46.jpg';
+  'https://guiadositio.com.br/images/brand/logo-416w.jpg';
 
 export const EDITORIAL_AUTHOR_PERSON = {
   '@type': 'Person',
@@ -37,7 +37,7 @@ export const SITE_ORGANIZATION = {
   '@id': 'https://guiadositio.com.br/#organization',
   name: 'Guia do Sítio',
   url: 'https://guiadositio.com.br/',
-  logo: 'https://guiadositio.com.br/assets/aistudio/guia_do_sitio_logo_377a8b46.jpg',
+  logo: 'https://guiadositio.com.br/images/brand/logo-416w.jpg',
   description:
     'Portal editorial e comparativo independente voltado para proprietários e gestores de sítios, chácaras e propriedades rurais no Brasil.',
 };

@@ -40,11 +40,7 @@ export default defineConfig(() => {
           // Remove internal prompt attachments copied from public/assets/aistudio
           const distAiStudioAssets = path.resolve(distDir, 'assets/aistudio');
           if (fs.existsSync(distAiStudioAssets)) {
-            for (const entry of fs.readdirSync(distAiStudioAssets)) {
-              if (entry.startsWith('Paste_')) {
-                fs.rmSync(path.join(distAiStudioAssets, entry), {force: true, recursive: true});
-              }
-            }
+            fs.rmSync(distAiStudioAssets, {force: true, recursive: true});
           }
         },
       },
@@ -138,15 +134,22 @@ export default defineConfig(() => {
               .join('\n');
             const headInject = [lcpPreload, jsonLdBlock].filter(Boolean).join('\n');
 
-            return templateHtml
+            const robotsTag = `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`;
+            const withRobots = /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/.test(templateHtml)
+              ? templateHtml.replace(
+                  /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
+                  robotsTag
+                )
+              : templateHtml.replace(
+                  /(<meta\s+name="description"\s+content="[^"]*"\s*\/?>)/,
+                  `$1\n    ${robotsTag}`
+                );
+
+            return withRobots
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtmlAttr(seo.title)}</title>`)
               .replace(
                 /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
                 `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`
-              )
-              .replace(
-                /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
-                `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`
               )
               .replace(
                 /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,

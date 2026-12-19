@@ -205,18 +205,82 @@ for (const r of registeredRoutes) {
 assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-2t-aparador-motopoda/'), 'Artigo Yosaka deve ser indexável');
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
 
+// 4b. Validate public/_redirects strictly (Cloudflare Workers Assets / Pages rules, avoids error 100324)
+const allowedRedirectCodes = new Set(['200', '301', '302', '303', '307', '308']);
+const publicRedirectsPath = path.join(ROOT_DIR, 'public/_redirects');
+assertCondition(fs.existsSync(publicRedirectsPath), 'Arquivo public/_redirects ausente');
+if (fs.existsSync(publicRedirectsPath)) {
+  const lines = fs.readFileSync(publicRedirectsPath, 'utf-8').split(/\r?\n/);
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) return;
+    const parts = line.split(/\s+/);
+    const lineNo = idx + 1;
+    assertCondition(
+      parts.length === 2 || parts.length === 3,
+      `_redirects linha ${lineNo} inválida: "${line}"`
+    );
+    const [src, dest, status = '302'] = parts;
+    assertCondition(
+      src.startsWith('/') && !/^https?:\/\//i.test(src),
+      `_redirects linha ${lineNo}: origem deve ser relativa (evita erro 100324): "${src}"`
+    );
+    assertCondition(
+      dest.startsWith('/') && !/^https?:\/\//i.test(dest),
+      `_redirects linha ${lineNo}: destino deve ser relativo (evita erro 100324): "${dest}"`
+    );
+    assertCondition(
+      allowedRedirectCodes.has(status),
+      `_redirects linha ${lineNo}: status inválido "${status}" (permitidos: 200, 301, 302, 303, 307, 308)`
+    );
+  });
+}
+
+// 4c. Validate robots.txt & sitemap.xml URLs strictly
+const publicRobotsPath = path.join(ROOT_DIR, 'public/robots.txt');
+assertCondition(fs.existsSync(publicRobotsPath), 'Arquivo public/robots.txt ausente');
+if (fs.existsSync(publicRobotsPath)) {
+  const robotsTxt = fs.readFileSync(publicRobotsPath, 'utf-8');
+  const sitemapMatches = [...robotsTxt.matchAll(/^Sitemap:\s*(.+)$/gim)];
+  assertCondition(sitemapMatches.length === 1, 'robots.txt deve declarar exatamente uma diretiva Sitemap');
+  for (const m of sitemapMatches) {
+    assertCondition(
+      m[1].trim() === 'https://guiadositio.com.br/sitemap.xml',
+      `URL de Sitemap inválida em robots.txt: "${m[1].trim()}"`
+    );
+  }
+}
+
+const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+assertCondition(sitemapLocs.length === indexable.length, `sitemap.xml deve ter ${indexable.length} URLs, encontrado ${sitemapLocs.length}`);
+for (const loc of sitemapLocs) {
+  assertCondition(
+    loc.startsWith('https://guiadositio.com.br/') && !loc.includes(' '),
+    `URL inválida em sitemap.xml: "${loc}"`
+  );
+}
+
+const escapeHtmlAttr = (val: string) =>
+  val
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
 // 5. Post-build dist verification when --dist flag is passed
 if (process.argv.includes('--dist')) {
   const distDir = path.join(ROOT_DIR, 'dist');
   assertCondition(fs.existsSync(distDir), 'Diretório dist/ não existe após o build');
 
   if (fs.existsSync(distDir)) {
-    const pasteLeakDir = path.join(distDir, 'assets/aistudio');
-    if (fs.existsSync(pasteLeakDir)) {
-      for (const f of fs.readdirSync(pasteLeakDir)) {
-        assertCondition(!f.startsWith('Paste_'), `Arquivo Paste vazou para dist/: ${f}`);
-      }
-    }
+    const aiStudioLeakDir = path.join(distDir, 'assets/aistudio');
+    assertCondition(
+      !fs.existsSync(aiStudioLeakDir),
+      'Diretório interno dist/assets/aistudio não deve ir para produção'
+    );
+    assertCondition(fs.existsSync(path.join(distDir, '_redirects')), 'dist/_redirects ausente');
+    assertCondition(fs.existsSync(path.join(distDir, 'robots.txt')), 'dist/robots.txt ausente');
+    assertCondition(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'dist/sitemap.xml ausente');
 
     // Check every registered route HTML in dist/
     for (const r of [...registeredRoutes, { path: '/404/', robots: 'noindex, nofollow' as const }]) {
@@ -230,11 +294,37 @@ if (process.argv.includes('--dist')) {
       assertCondition(fs.existsSync(htmlFile), `HTML estático ausente em dist/: ${htmlFile}`);
       if (fs.existsSync(htmlFile)) {
         const html = fs.readFileSync(htmlFile, 'utf-8');
+        const expectedSeo = getRouteSeoMeta(resolveRoute(r.path));
+
         assertCondition(!html.includes('<div id="root"></div>'), `HTML vazio sem pré-render em ${r.path}`);
         assertCondition(html.includes('<h1'), `Sem H1 estático sem JS em ${r.path}`);
         assertCondition(
+          html.includes(`<title>${escapeHtmlAttr(expectedSeo.title)}</title>`),
+          `Title divergente em ${r.path}`
+        );
+        assertCondition(
+          html.includes(`<meta name="description" content="${escapeHtmlAttr(expectedSeo.description)}" />`),
+          `Meta description divergente em ${r.path}`
+        );
+        assertCondition(
+          html.includes(`<link rel="canonical" href="${escapeHtmlAttr(expectedSeo.canonical)}" />`),
+          `Canonical divergente em ${r.path}`
+        );
+        assertCondition(
           html.includes(`<meta name="robots" content="${r.robots}"`),
           `Meta robots incorreta em ${r.path}: esperado "${r.robots}"`
+        );
+        assertCondition(
+          html.includes('<meta name="theme-color" content="#1E4D2B" />'),
+          `Meta theme-color ausente em ${r.path}`
+        );
+        assertCondition(
+          !html.includes('rel="shortcut icon"'),
+          `Tag redundante shortcut icon presente em ${r.path}`
+        );
+        assertCondition(
+          !html.includes('/assets/aistudio/'),
+          `Referência quebrada /assets/aistudio/ restante em ${r.path}`
         );
         assertCondition(
           !html.includes('fonts.googleapis.com') && !html.includes('fonts.gstatic.com'),
@@ -244,6 +334,23 @@ if (process.argv.includes('--dist')) {
           html.includes('<style>') && !html.includes('<link rel="stylesheet"'),
           `CSS bloqueante externo restante ou CSS inline ausente em ${r.path}`
         );
+
+        // Verify referenced local head assets exist in dist/
+        const assetUrls: string[] = [];
+        for (const m of html.matchAll(/<meta\s+(?:property="(?:og:image)"|name="(?:twitter:image)")\s+content="(https:\/\/guiadositio\.com\.br\/[^"]+)"/g)) {
+          assetUrls.push(m[1].replace('https://guiadositio.com.br', ''));
+        }
+        for (const m of html.matchAll(/<link[^>]+rel="(?:icon|apple-touch-icon)"[^>]+href="(\/[^"]+)"/g)) {
+          assetUrls.push(m[1]);
+        }
+        for (const m of html.matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>]+href="(\/[^"]+)"/g)) {
+          assetUrls.push(m[1]);
+        }
+        for (const relUrl of new Set(assetUrls)) {
+          const diskAsset = path.join(distDir, relUrl.replace(/^\//, ''));
+          assertCondition(fs.existsSync(diskAsset), `Ativo de <head> ausente em dist/ (${r.path}): ${relUrl}`);
+        }
+
         if (r.path === '/') {
           const imgPreloads = html.match(/<link[^>]+rel="preload"[^>]+as="image"[^>]*>/g) || [];
           assertCondition(
