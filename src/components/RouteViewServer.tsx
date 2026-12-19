@@ -1,0 +1,37 @@
+import { AboutPage } from '../pages/AboutPage';
+import { ArticlePage } from '../pages/ArticlePage';
+import { GuidePage } from '../pages/GuidePage';
+import { HomePage } from '../pages/HomePage';
+import { LinksHubPage } from '../pages/LinksHubPage';
+import { MethodologyPage } from '../pages/MethodologyPage';
+import { NotFoundPage } from '../pages/NotFoundPage';
+import { PillarPage } from '../pages/PillarPage';
+import type { AppRoute } from '../utils/routing';
+
+export function RouteViewServer({
+  route,
+  onNavigate,
+}: {
+  route: AppRoute;
+  onNavigate: (path: string) => void;
+}) {
+  switch (route.kind) {
+    case 'home':
+      return <HomePage onNavigate={onNavigate} />;
+    case 'pillar':
+      return <PillarPage pillarId={route.pillar} onNavigate={onNavigate} />;
+    case 'guide':
+      return <GuidePage category={route.category} onNavigate={onNavigate} />;
+    case 'article':
+      return <ArticlePage slug={route.slug} onNavigate={onNavigate} />;
+    case 'links':
+      return <LinksHubPage onNavigate={onNavigate} />;
+    case 'sobre':
+      return <AboutPage onNavigate={onNavigate} />;
+    case 'como-avaliamos':
+      return <MethodologyPage onNavigate={onNavigate} />;
+    case 'not-found':
+    default:
+      return <NotFoundPage onNavigate={onNavigate} />;
+  }
+}

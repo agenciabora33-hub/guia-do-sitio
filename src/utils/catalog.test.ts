@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   AFFILIATE_CATALOG,
   AFFILIATE_LINK_ATTRS,
+  ARTICLE_SLUGS,
   CATEGORY_LABELS,
   DUPLICATE_OFFER_TO_PRIMARY,
   PILLARS,
@@ -15,6 +16,12 @@ import {
   type CategoryId,
 } from './links.ts';
 import { ALL_ARTICLES, getArticleByLinkId } from '../data/articles.ts';
+import {
+  HOME_FEATURED_YOSAKA,
+  HOME_GUIDE_CARDS,
+  HOME_OTHER_ARTICLES,
+} from '../data/homeSummary.ts';
+import { searchCatalogEntries } from './searchIndex.ts';
 import {
   SECTION_4_EXPECTED_OFFERS,
   UNIQUE_PRODUCTS,
@@ -114,9 +121,11 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core + Yosaka article = 8 indexable routes
-  assert.equal(indexable.length, 8);
+  // Core + Yosaka article + Para IAs + Comparativo Equipamentos = 10 indexable routes
+  assert.equal(indexable.length, 10);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/para-ias/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/comparativo-equipamentos-rurais/</loc>'));
   assert.ok(!sitemapXml.includes('/links/'));
   assert.ok(!sitemapXml.includes('/guias/rocadeiras-a-gasolina/'));
   assert.ok(!sitemapXml.includes('/artigos/rocadeira-knakasaki-75cc-motopoda/'));
@@ -226,7 +235,37 @@ test('filterAffiliateItems, routing, dates, and Methodology FAQs work determinis
   for (const guide of ALL_GUIDES) {
     assert.equal(resolveRoute(getGuidePath(guide.category)).kind, 'guide');
   }
+  assert.equal(ARTICLE_SLUGS.size, ALL_ARTICLES.length);
   for (const article of ALL_ARTICLES) {
+    assert.ok(ARTICLE_SLUGS.has(article.slug), `Missing ARTICLE_SLUGS entry for ${article.slug}`);
+    assert.equal(resolveRoute(getArticlePath(article.slug)).kind, 'article');
     assert.ok(getArticleByLinkId(article.linkId));
   }
+});
+
+test('homeSummary matches ALL_GUIDES and ALL_ARTICLES identically, and searchCatalogEntries finds models', () => {
+  assert.equal(HOME_GUIDE_CARDS.length, ALL_GUIDES.length);
+  for (let i = 0; i < ALL_GUIDES.length; i++) {
+    assert.equal(HOME_GUIDE_CARDS[i].slug, ALL_GUIDES[i].slug);
+    assert.equal(HOME_GUIDE_CARDS[i].title, ALL_GUIDES[i].title);
+    assert.equal(HOME_GUIDE_CARDS[i].directAnswer, ALL_GUIDES[i].directAnswer);
+    assert.equal(HOME_GUIDE_CARDS[i].productCount, ALL_GUIDES[i].products.length);
+  }
+
+  const yosakaArt = ALL_ARTICLES.find((a) => a.slug === 'rocadeira-2t-aparador-motopoda')!;
+  const yosakaProd = getUniqueProductByOfferId(yosakaArt.linkId)!;
+  assert.equal(HOME_FEATURED_YOSAKA.title, yosakaArt.title);
+  assert.equal(HOME_FEATURED_YOSAKA.heroVerdict, yosakaArt.heroVerdict);
+  assert.equal(HOME_FEATURED_YOSAKA.priceRange, yosakaProd.priceInfo?.formattedRange);
+  assert.equal(HOME_FEATURED_YOSAKA.totalRatings, yosakaProd.salesAndReviews?.totalRatings);
+
+  const otherArts = ALL_ARTICLES.filter((a) => a.slug !== 'rocadeira-2t-aparador-motopoda');
+  assert.equal(HOME_OTHER_ARTICLES.length, otherArts.length);
+  for (let i = 0; i < otherArts.length; i++) {
+    assert.equal(HOME_OTHER_ARTICLES[i].slug, otherArts[i].slug);
+    assert.equal(HOME_OTHER_ARTICLES[i].shortTitle, otherArts[i].shortTitle);
+  }
+
+  const hits = searchCatalogEntries('yosaka');
+  assert.ok(hits.some((h) => h.path === '/artigos/rocadeira-2t-aparador-motopoda/'));
 });

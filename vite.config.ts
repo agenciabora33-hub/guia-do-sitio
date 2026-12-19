@@ -6,26 +6,36 @@ import path from 'path';
 import {pathToFileURL} from 'url';
 import {defineConfig} from 'vite';
 
+function getLcpPreloadTag(routePath: string): string {
+  if (routePath === '/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/hero_sitio_rural-640w.avif 640w, /images/opt/hero_sitio_rural-1040w.avif 1040w" imagesizes="(max-width: 1023px) calc(100vw - 32px), 518px" fetchpriority="high" />';
+  }
+  const pillarMatch = routePath.match(
+    /^\/(manutencao|pulverizacao|agua-irrigacao|cerca-energia)\/$/
+  );
+  if (pillarMatch) {
+    const key = pillarMatch[1];
+    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/pillar-${key}-540w.avif 540w, /images/opt/pillar-${key}-800w.avif 800w" imagesizes="(max-width: 767px) calc(100vw - 32px), 526px" fetchpriority="high" />`;
+  }
+  if (routePath === '/artigos/rocadeira-2t-aparador-motopoda/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/yosaka-63cc-320w.avif 320w, /images/opt/yosaka-63cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+  }
+  return '';
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." still resolve in production builds.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'clean-unreferenced-public-artifacts',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(import.meta.dirname, 'dist');
-          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
 
           // Remove internal prompt attachments copied from public/assets/aistudio
           const distAiStudioAssets = path.resolve(distDir, 'assets/aistudio');
@@ -52,7 +62,29 @@ export default defineConfig(() => {
             return;
           }
 
-          const templateHtml = fs.readFileSync(rootHtmlPath, 'utf-8');
+          let templateHtml = fs.readFileSync(rootHtmlPath, 'utf-8');
+
+          // Inline compiled CSS directly into <head> and drop the render-blocking <link rel="stylesheet">
+          const stylesheetMatch = templateHtml.match(
+            /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/
+          );
+          if (stylesheetMatch) {
+            const cssDiskPath = path.join(distDir, stylesheetMatch[1].replace(/^\//, ''));
+            if (fs.existsSync(cssDiskPath)) {
+              const cssText = fs.readFileSync(cssDiskPath, 'utf-8').trim();
+              templateHtml = templateHtml.replace(
+                stylesheetMatch[0],
+                `<style>${cssText}</style>`
+              );
+            }
+          }
+
+          // Remove eager modulepreload for lazy catalog-data chunk if emitted
+          templateHtml = templateHtml.replace(
+            /\s*<link\s+rel="modulepreload"[^>]*href="\/assets\/catalog-data-[^"]+\.js"[^>]*>\s*/g,
+            '\n'
+          );
+
           const tmpSsrDir = path.resolve(rootDir, '.tmp-ssr');
           const ssrBundlePath = path.join(tmpSsrDir, 'entry-server.mjs');
           fs.mkdirSync(tmpSsrDir, {recursive: true});
@@ -92,13 +124,19 @@ export default defineConfig(() => {
           const renderRouteHtml = (routePath: string) => {
             const route = resolveRoute(routePath);
             const seo = getRouteSeoMeta(route);
-            const appHtml = renderAppHtml(routePath);
+            // Strip React 19 auto-hoisted non-LCP image preloads so ONLY the route's LCP image is preloaded in <head>.
+            const appHtml = renderAppHtml(routePath).replace(
+              /<link\s+rel="preload"\s+as="image"[^>]*\/?>/g,
+              ''
+            );
+            const lcpPreload = getLcpPreloadTag(routePath);
             const jsonLdBlock = seo.jsonLd
               .map(
                 (schema) =>
                   `    <script type="application/ld+json">${JSON.stringify(schema)}</script>`
               )
               .join('\n');
+            const headInject = [lcpPreload, jsonLdBlock].filter(Boolean).join('\n');
 
             return templateHtml
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtmlAttr(seo.title)}</title>`)
@@ -147,7 +185,7 @@ export default defineConfig(() => {
                 `<meta name="twitter:image" content="${escapeHtmlAttr(seo.image)}" />`
               )
               .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-              .replace('</head>', `${jsonLdBlock}\n  </head>`);
+              .replace('</head>', `${headInject}\n  </head>`);
           };
 
           for (const routePath of routesToEmit) {
@@ -176,12 +214,13 @@ export default defineConfig(() => {
       },
     ],
     build: {
+      target: ['es2022', 'chrome111', 'edge111', 'firefox115', 'safari16.4'],
       rolldownOptions: {
         output: {
           codeSplitting: {
             groups: [
               {name: 'vendor', test: /node_modules/},
-              {name: 'catalog-data', test: /\/src\/data\//},
+              {name: 'catalog-data', test: /\/src\/data\/(articles|catalog|guides|guidesPart1|guidesPart2|yosaka63ccArticle)/},
             ],
           },
         },

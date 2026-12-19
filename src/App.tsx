@@ -3,25 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { ReactNode } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { HeadManager } from './components/HeadManager';
 import { Header } from './components/Header';
-import { AboutPage } from './pages/AboutPage';
-import { ArticlePage } from './pages/ArticlePage';
-import { GuidePage } from './pages/GuidePage';
-import { HomePage } from './pages/HomePage';
-import { LinksHubPage } from './pages/LinksHubPage';
-import { MethodologyPage } from './pages/MethodologyPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { PillarPage } from './pages/PillarPage';
-import { normalizePath, resolveRoute } from './utils/routing';
+import { RouteViewClient } from './components/RouteViewClient';
+import { type AppRoute, normalizePath, resolveRoute } from './utils/routing';
 
 interface AppProps {
   initialPath?: string;
+  renderRoute?: (route: AppRoute, onNavigate: (path: string) => void) => ReactNode;
 }
 
-export default function App({ initialPath }: AppProps) {
+export default function App({ initialPath, renderRoute }: AppProps) {
   const [pathname, setPathname] = useState<string>(() => {
     if (initialPath) {
       return normalizePath(initialPath);
@@ -48,7 +43,10 @@ export default function App({ initialPath }: AppProps) {
     const currentNormalized = normalizePath(window.location.pathname);
     const fullTarget = hashFragment ? `${normalized}#${hashFragment}` : normalized;
 
-    if (normalized !== currentNormalized || window.location.hash !== (hashFragment ? `#${hashFragment}` : '')) {
+    if (
+      normalized !== currentNormalized ||
+      window.location.hash !== (hashFragment ? `#${hashFragment}` : '')
+    ) {
       window.history.pushState(null, '', fullTarget);
       setPathname(normalized);
     }
@@ -73,20 +71,7 @@ export default function App({ initialPath }: AppProps) {
       <Header currentPath={route.path} onNavigate={navigate} />
 
       <main className="flex-1">
-        {route.kind === 'home' && <HomePage onNavigate={navigate} />}
-        {route.kind === 'pillar' && (
-          <PillarPage pillarId={route.pillar} onNavigate={navigate} />
-        )}
-        {route.kind === 'guide' && (
-          <GuidePage category={route.category} onNavigate={navigate} />
-        )}
-        {route.kind === 'article' && (
-          <ArticlePage slug={route.slug} onNavigate={navigate} />
-        )}
-        {route.kind === 'links' && <LinksHubPage onNavigate={navigate} />}
-        {route.kind === 'sobre' && <AboutPage onNavigate={navigate} />}
-        {route.kind === 'como-avaliamos' && <MethodologyPage onNavigate={navigate} />}
-        {route.kind === 'not-found' && <NotFoundPage onNavigate={navigate} />}
+        {renderRoute ? renderRoute(route, navigate) : <RouteViewClient route={route} onNavigate={navigate} />}
       </main>
 
       <Footer onNavigate={navigate} />

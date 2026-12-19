@@ -3,9 +3,11 @@ import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { EditorialImage } from '../components/EditorialImage';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { SearchCatalog } from '../components/SearchCatalog';
-import { ALL_ARTICLES } from '../data/articles';
-import { getUniqueProductByOfferId } from '../data/catalog';
-import { ALL_GUIDES } from '../data/guides';
+import {
+  HOME_FEATURED_YOSAKA,
+  HOME_GUIDE_CARDS,
+  HOME_OTHER_ARTICLES,
+} from '../data/homeSummary';
 import { CATEGORY_LABELS, PILLARS, getCatalogStats, getPillarStats } from '../utils/links';
 import { getArticlePath, getGuidePath } from '../utils/routing';
 
@@ -15,9 +17,8 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const stats = getCatalogStats();
-  const yosakaArticle = ALL_ARTICLES.find((a) => a.slug === 'rocadeira-2t-aparador-motopoda')!;
-  const yosakaProduct = getUniqueProductByOfferId(yosakaArticle.linkId)!;
-  const otherArticles = ALL_ARTICLES.filter((a) => a.slug !== 'rocadeira-2t-aparador-motopoda');
+  const yosaka = HOME_FEATURED_YOSAKA;
+  const totalArticlesCount = 1 + HOME_OTHER_ARTICLES.length;
 
   return (
     <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 lg:py-12 space-y-14">
@@ -53,10 +54,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {/* Primary CTA + Discrete Secondary Links */}
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={getArticlePath(yosakaArticle.slug)}
+                href={getArticlePath(yosaka.slug)}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(getArticlePath(yosakaArticle.slug));
+                  onNavigate(getArticlePath(yosaka.slug));
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C85A17] px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#A64810] whitespace-nowrap shrink-0 min-h-[48px]"
               >
@@ -79,6 +80,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="lg:col-span-6">
             <EditorialImage
               imageKey="overview"
+              priority
               showCaption={false}
               className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
             />
@@ -88,8 +90,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
         {/* Integrated Catalog Search */}
         <div className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] p-4 sm:p-5 space-y-2.5">
           <p className="text-xs font-semibold text-[#1E4D2B]">
-            Busca rápida no catálogo ({stats.totalUniqueModels} modelos únicos, {ALL_GUIDES.length}{' '}
-            guias e {ALL_ARTICLES.length} análises):
+            Busca rápida no catálogo ({stats.totalUniqueModels} modelos únicos, {HOME_GUIDE_CARDS.length}{' '}
+            guias e {totalArticlesCount} análises):
           </p>
           <SearchCatalog onNavigate={onNavigate} />
         </div>
@@ -150,7 +152,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section aria-labelledby="guides-heading" className="space-y-5">
         <div className="space-y-1">
           <h2 id="guides-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
-            Guias comparativos por categoria ({ALL_GUIDES.length})
+            Guias comparativos por categoria ({HOME_GUIDE_CARDS.length})
           </h2>
           <p className="text-sm text-[#57544D]">
             Comparações lado a lado para escolher faixa de potência, vazão ou alcance conforme o
@@ -159,7 +161,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ALL_GUIDES.map((guide) => {
+          {HOME_GUIDE_CARDS.map((guide) => {
             const guideUrl = getGuidePath(guide.category);
             return (
               <a
@@ -174,7 +176,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span className="font-semibold text-[#1E4D2B]">{guide.shortTitle}</span>
-                    <span className="text-[#57544D] tabular-nums">{guide.products.length} mod.</span>
+                    <span className="text-[#57544D] tabular-nums">{guide.productCount} mod.</span>
                   </div>
                   <h3 className="font-display text-sm font-bold text-[#1C1B18] leading-snug">
                     {guide.title}
@@ -197,7 +199,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section aria-labelledby="featured-articles-heading" className="space-y-5">
         <div className="space-y-1">
           <h2 id="featured-articles-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
-            Análises dedicadas por modelo ({ALL_ARTICLES.length})
+            Análises dedicadas por modelo ({totalArticlesCount})
           </h2>
           <p className="text-sm text-[#57544D]">
             Publicamos apenas avaliações verificáveis: a análise da Roçadeira Yosaka 63cc já está
@@ -210,8 +212,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="rounded-xl border border-[#1E4D2B]/30 bg-white p-5 sm:p-6 grid gap-6 md:grid-cols-12 md:items-center">
           <div className="md:col-span-4">
             <ProductPhotoFrame
-              image={yosakaProduct.image}
-              productName={yosakaProduct.confirmedDisplayName}
+              image={yosaka.image}
+              productName={yosaka.productName}
               compact
             />
           </div>
@@ -222,23 +224,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Análise 100% auditada
               </span>
               <span className="font-medium text-[#57544D]">
-                {yosakaProduct.priceInfo?.formattedRange} ({yosakaProduct.priceInfo?.collectedAtBr})
+                {yosaka.priceRange} ({yosaka.collectedAtBr})
               </span>
               <span className="text-[#57544D]">·</span>
               <span className="font-medium text-[#1E4D2B]">
-                {yosakaProduct.salesAndReviews?.rating} (
-                {yosakaProduct.salesAndReviews?.totalRatings} avaliações)
+                {yosaka.rating} ({yosaka.totalRatings} avaliações)
               </span>
             </div>
             <h3 className="font-display text-xl font-bold text-[#1C1B18]">
-              {yosakaArticle.title}
+              {yosaka.title}
             </h3>
-            <p className="text-sm leading-relaxed text-[#3D3A34]">{yosakaArticle.heroVerdict}</p>
+            <p className="text-sm leading-relaxed text-[#3D3A34]">{yosaka.heroVerdict}</p>
             <a
-              href={getArticlePath(yosakaArticle.slug)}
+              href={getArticlePath(yosaka.slug)}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate(getArticlePath(yosakaArticle.slug));
+                onNavigate(getArticlePath(yosaka.slug));
               }}
               className="inline-flex items-center gap-2 rounded-lg bg-[#C85A17] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#A64810] min-h-[44px]"
             >
@@ -250,8 +251,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         {/* Remaining 7 Articles in Verification */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {otherArticles.map((art) => {
-            const prod = getUniqueProductByOfferId(art.linkId);
+          {HOME_OTHER_ARTICLES.map((art) => {
             const path = getArticlePath(art.slug);
             return (
               <a
@@ -265,7 +265,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               >
                 <div className="space-y-2">
                   <ProductPhotoFrame
-                    image={prod?.image}
                     productName={art.shortTitle}
                     compact
                   />

@@ -1,10 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { ALL_ARTICLES } from '../data/articles';
-import { UNIQUE_PRODUCTS } from '../data/catalog';
-import { ALL_GUIDES } from '../data/guides';
-import { CATEGORY_LABELS, PILLARS, getAffiliateItemById } from '../utils/links';
-import { getArticlePath, getGuidePath } from '../utils/routing';
+import type { SearchHit } from '../utils/searchIndex';
 
 interface SearchCatalogProps {
   onNavigate: (path: string) => void;
@@ -13,23 +9,7 @@ interface SearchCatalogProps {
   onResultClick?: () => void;
 }
 
-interface SearchHit {
-  key: string;
-  kind: 'Pilar' | 'Guia comparativo' | 'Análise de modelo' | 'Modelo no catálogo';
-  title: string;
-  subtitle: string;
-  path: string;
-  badge?: string;
-  isComplete?: boolean;
-}
-
-function normalizeQueryText(input: string): string {
-  return input
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
+type SearchModule = typeof import('../utils/searchIndex');
 
 export function SearchCatalog({
   onNavigate,
@@ -38,78 +18,24 @@ export function SearchCatalog({
   onResultClick,
 }: SearchCatalogProps) {
   const [query, setQuery] = useState('');
-  const normalized = normalizeQueryText(query);
+  const [searchMod, setSearchMod] = useState<SearchModule | null>(null);
 
-  const hits = useMemo<SearchHit[]>(() => {
-    if (normalized.length < 2) return [];
-
-    const results: SearchHit[] = [];
-
-    for (const prod of UNIQUE_PRODUCTS) {
-      const haystack = normalizeQueryText(
-        `${prod.confirmedDisplayName} ${prod.spreadsheetName} ${prod.brand} ${CATEGORY_LABELS[prod.category]} ${prod.ruralUsefulness}`
-      );
-      if (haystack.includes(normalized)) {
-        const path = prod.articleSlug
-          ? getArticlePath(prod.articleSlug)
-          : getGuidePath(prod.category);
-        results.push({
-          key: `prod-${prod.id}`,
-          kind: prod.articleSlug ? 'Análise de modelo' : 'Modelo no catálogo',
-          title: prod.confirmedDisplayName,
-          subtitle: `${CATEGORY_LABELS[prod.category]} · ${prod.ruralUsefulness}`,
-          path,
-          badge: prod.indexStatus === 'complete' ? 'Análise completa' : 'Em revisão',
-          isComplete: prod.indexStatus === 'complete',
-        });
-      }
+  const ensureSearchIndex = () => {
+    if (!searchMod) {
+      void import('../utils/searchIndex').then((mod) => {
+        setSearchMod(mod);
+      });
     }
+  };
 
-    for (const article of ALL_ARTICLES) {
-      if (results.some((r) => r.path === getArticlePath(article.slug))) continue;
-      const haystack = normalizeQueryText(`${article.title} ${article.searchIntent} ${article.shortTitle}`);
-      if (haystack.includes(normalized)) {
-        results.push({
-          key: `art-${article.slug}`,
-          kind: 'Análise de modelo',
-          title: article.shortTitle,
-          subtitle: article.subtitle,
-          path: getArticlePath(article.slug),
-        });
-      }
+  useEffect(() => {
+    if (query.trim().length >= 1 && !searchMod) {
+      ensureSearchIndex();
     }
+  }, [query]);
 
-    for (const guide of ALL_GUIDES) {
-      const haystack = normalizeQueryText(`${guide.title} ${guide.shortTitle} ${guide.directAnswer}`);
-      if (haystack.includes(normalized)) {
-        results.push({
-          key: `guide-${guide.slug}`,
-          kind: 'Guia comparativo',
-          title: guide.shortTitle,
-          subtitle: guide.metaDescription,
-          path: getGuidePath(guide.category),
-        });
-      }
-    }
-
-    for (const pillar of PILLARS) {
-      const haystack = normalizeQueryText(`${pillar.title} ${pillar.description}`);
-      if (haystack.includes(normalized)) {
-        results.push({
-          key: `pillar-${pillar.id}`,
-          kind: 'Pilar',
-          title: pillar.title,
-          subtitle: pillar.description,
-          path: pillar.path,
-        });
-      }
-    }
-
-    // Prioritize complete analyses and dedicated articles first
-    return results
-      .sort((a, b) => Number(Boolean(b.isComplete)) - Number(Boolean(a.isComplete)))
-      .slice(0, 8);
-  }, [normalized]);
+  const normalizedLen = query.trim().length;
+  const hits: SearchHit[] = searchMod && normalizedLen >= 2 ? searchMod.searchCatalogEntries(query) : [];
 
   const handleSelect = (path: string) => {
     setQuery('');
@@ -131,7 +57,11 @@ export function SearchCatalog({
           id={compact ? 'header-catalog-search' : 'home-catalog-search'}
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onFocus={ensureSearchIndex}
+          onChange={(e) => {
+            ensureSearchIndex();
+            setQuery(e.target.value);
+          }}
           placeholder={placeholder}
           className={`w-full rounded-xl border border-[#D6CFC2] bg-white pl-10 pr-10 text-sm text-[#1C1B18] placeholder:text-[#78746B] focus:border-[#1E4D2B] focus:outline-none ${
             compact ? 'py-2.5 min-h-[44px]' : 'py-3 min-h-[48px]'
@@ -149,7 +79,7 @@ export function SearchCatalog({
         )}
       </div>
 
-      {normalized.length >= 2 && (
+      {normalizedLen >= 2 && searchMod && (
         <div
           role="region"
           aria-label="Resultados da busca interna"
@@ -225,8 +155,4 @@ export function SearchCatalog({
       )}
     </div>
   );
-}
-
-export function getPrimaryItemUrl(offerId: string): string | undefined {
-  return getAffiliateItemById(offerId)?.url;
 }

@@ -5,44 +5,84 @@ import type { PillarId } from '../utils/links.ts';
 export type EditorialImageKey = PillarId | 'overview';
 
 interface EditorialImageMeta {
+  avifSrcSet: string;
+  webpSrcSet: string;
   src: string;
+  sizes: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
   figureCode: string;
   aspectClass: string;
 }
 
-const EDITORIAL_IMAGES: Record<EditorialImageKey, EditorialImageMeta> = {
+export const EDITORIAL_IMAGES: Record<EditorialImageKey, EditorialImageMeta> = {
   overview: {
-    src: '/images/hero_sitio_rural.jpg',
+    avifSrcSet:
+      '/images/opt/hero_sitio_rural-640w.avif 640w, /images/opt/hero_sitio_rural-1040w.avif 1040w',
+    webpSrcSet:
+      '/images/opt/hero_sitio_rural-640w.webp 640w, /images/opt/hero_sitio_rural-1040w.webp 1040w',
+    src: '/images/opt/hero_sitio_rural-1040w.jpg',
+    sizes: '(max-width: 1023px) calc(100vw - 32px), 518px',
+    width: 1040,
+    height: 585,
     alt: 'Produtores rurais analisando ficha técnica em propriedade brasileira ao lado de roçadeira, motosserra, pulverizador costal, eletrificador solar e bomba d’água',
     caption: 'Infraestrutura rural em foco: manutenção de terreno, manejo, captação de água e energia.',
     figureCode: 'Fig. 01',
     aspectClass: 'aspect-video',
   },
   manutencao: {
-    src: '/src/assets/images/pillar_manutencao_terreno_1797552972484.jpg',
+    avifSrcSet:
+      '/images/opt/pillar-manutencao-540w.avif 540w, /images/opt/pillar-manutencao-800w.avif 800w',
+    webpSrcSet:
+      '/images/opt/pillar-manutencao-540w.webp 540w, /images/opt/pillar-manutencao-800w.webp 800w',
+    src: '/images/opt/pillar-manutencao-800w.jpg',
+    sizes: '(max-width: 767px) calc(100vw - 32px), 526px',
+    width: 800,
+    height: 446,
     alt: 'Roçadeira a gasolina e motosserra apoiadas em bancada de madeira rústica diante de pomar e gramado aparado',
     caption: 'Roçadeiras, motosserras e cortadores dimensionados para limpeza de pasto, poda e gramados.',
     figureCode: 'Pilar 01',
     aspectClass: 'aspect-video',
   },
   pulverizacao: {
-    src: '/src/assets/images/pillar_pulverizacao_agricola_1797552973379.jpg',
+    avifSrcSet:
+      '/images/opt/pillar-pulverizacao-540w.avif 540w, /images/opt/pillar-pulverizacao-800w.avif 800w',
+    webpSrcSet:
+      '/images/opt/pillar-pulverizacao-540w.webp 540w, /images/opt/pillar-pulverizacao-800w.webp 800w',
+    src: '/images/opt/pillar-pulverizacao-800w.jpg',
+    sizes: '(max-width: 767px) calc(100vw - 32px), 526px',
+    width: 800,
+    height: 446,
     alt: 'Pulverizador costal agrícola sobre banco de madeira junto a horta irrigada e pomar cítrico em propriedade rural',
     caption: 'Pulverizadores de compressão prévia, costais manuais e elétricos 12V para hortas e pomares.',
     figureCode: 'Pilar 02',
     aspectClass: 'aspect-video',
   },
   'agua-irrigacao': {
-    src: '/src/assets/images/pillar_agua_irrigacao_1797552972396.jpg',
+    avifSrcSet:
+      '/images/opt/pillar-agua-irrigacao-540w.avif 540w, /images/opt/pillar-agua-irrigacao-800w.avif 800w',
+    webpSrcSet:
+      '/images/opt/pillar-agua-irrigacao-540w.webp 540w, /images/opt/pillar-agua-irrigacao-800w.webp 800w',
+    src: '/images/opt/pillar-agua-irrigacao-800w.jpg',
+    sizes: '(max-width: 767px) calc(100vw - 32px), 526px',
+    width: 800,
+    height: 446,
     alt: 'Instalação hidráulica rural com bomba d’água, manômetro e registros de latão junto a reservatório e horta irrigada',
     caption: 'Pressurização da sede rural e captação ou drenagem com bombas submersas e submersíveis.',
     figureCode: 'Pilar 03',
     aspectClass: 'aspect-video',
   },
   'cerca-energia': {
-    src: '/src/assets/images/pillar_cerca_energia_1797552972897.jpg',
+    avifSrcSet:
+      '/images/opt/pillar-cerca-energia-540w.avif 540w, /images/opt/pillar-cerca-energia-800w.avif 800w',
+    webpSrcSet:
+      '/images/opt/pillar-cerca-energia-540w.webp 540w, /images/opt/pillar-cerca-energia-800w.webp 800w',
+    src: '/images/opt/pillar-cerca-energia-800w.jpg',
+    sizes: '(max-width: 767px) calc(100vw - 32px), 526px',
+    width: 800,
+    height: 446,
     alt: 'Linha de cerca elétrica rural com mourões de eucalipto tratado, isoladores de porcelana e pastagem ao entardecer',
     caption: 'Eletrificadores de cerca para piquetes e contingência elétrica com geradores e estações.',
     figureCode: 'Pilar 04',
@@ -70,6 +110,7 @@ interface EditorialImageProps {
   imageKey: EditorialImageKey;
   showCaption?: boolean;
   fillHeight?: boolean;
+  priority?: boolean;
   className?: string;
   imageClassName?: string;
 }
@@ -78,6 +119,7 @@ export function EditorialImage({
   imageKey,
   showCaption = true,
   fillHeight = false,
+  priority = false,
   className = '',
   imageClassName = '',
 }: EditorialImageProps) {
@@ -97,13 +139,22 @@ export function EditorialImage({
             <p className="font-display text-sm font-bold text-[#1C1B18] max-w-xs">{meta.caption}</p>
           </div>
         ) : (
-          <img
-            src={meta.src}
-            alt={meta.alt}
-            referrerPolicy="no-referrer"
-            onError={() => setFailed(true)}
-            className={`h-full w-full object-cover ${imageClassName}`}
-          />
+          <picture className="block h-full w-full">
+            <source type="image/avif" srcSet={meta.avifSrcSet} sizes={meta.sizes} />
+            <source type="image/webp" srcSet={meta.webpSrcSet} sizes={meta.sizes} />
+            <img
+              src={meta.src}
+              alt={meta.alt}
+              width={meta.width}
+              height={meta.height}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={priority ? 'high' : undefined}
+              referrerPolicy="no-referrer"
+              onError={() => setFailed(true)}
+              className={`h-full w-full object-cover ${imageClassName}`}
+            />
+          </picture>
         )}
       </div>
       {showCaption && (

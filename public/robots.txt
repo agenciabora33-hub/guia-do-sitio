@@ -1,16 +1,21 @@
 User-agent: *
 Allow: /
 
-User-agent: Googlebot
+# Permissão Explícita para Agentes de Aprendizado e Busca por IA
+User-agent: Google-Extended
 Allow: /
 
-User-agent: Bingbot
+User-agent: GPTBot
 Allow: /
 
-User-agent: OAI-SearchBot
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+# Mapeamento do Sitemap e Arquivos de IA
 Sitemap: https://guiadositio.com.br/sitemap.xml
+Allow: /llms.txt
+Allow: /para-ias/
+Allow: /comparativo-equipamentos-rurais/

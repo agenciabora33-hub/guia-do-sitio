@@ -42,23 +42,54 @@ export function ProductPhotoFrame({
     );
   }
 
+  const isYosaka = image.src === '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp';
+  const sizes = compact ? '(max-width: 767px) 240px, 280px' : '(max-width: 1023px) 280px, 420px';
+
   return (
     <figure
       className={`aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E6E2D8] bg-white flex items-center justify-center ${
         compact ? 'p-2' : 'p-3'
       }`}
     >
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading={priority ? 'eager' : 'lazy'}
-        decoding={priority ? 'sync' : 'async'}
-        referrerPolicy="no-referrer"
-        onError={() => setImageError(true)}
-        className="h-full w-full object-contain"
-      />
+      {isYosaka ? (
+        <picture className="h-full w-full flex items-center justify-center">
+          <source
+            type="image/avif"
+            srcSet="/images/opt/yosaka-63cc-320w.avif 320w, /images/opt/yosaka-63cc-600w.avif 600w"
+            sizes={sizes}
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/opt/yosaka-63cc-320w.webp 320w, /images/opt/yosaka-63cc-600w.webp 600w"
+            sizes={sizes}
+          />
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : undefined}
+            referrerPolicy="no-referrer"
+            onError={() => setImageError(true)}
+            className="h-full w-full object-contain"
+          />
+        </picture>
+      ) : (
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={priority ? 'high' : undefined}
+          referrerPolicy="no-referrer"
+          onError={() => setImageError(true)}
+          className="h-full w-full object-contain"
+        />
+      )}
     </figure>
   );
 }

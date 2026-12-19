@@ -236,6 +236,21 @@ if (process.argv.includes('--dist')) {
           html.includes(`<meta name="robots" content="${r.robots}"`),
           `Meta robots incorreta em ${r.path}: esperado "${r.robots}"`
         );
+        assertCondition(
+          !html.includes('fonts.googleapis.com') && !html.includes('fonts.gstatic.com'),
+          `Dependência externa de Google Fonts encontrada em ${r.path}`
+        );
+        assertCondition(
+          html.includes('<style>') && !html.includes('<link rel="stylesheet"'),
+          `CSS bloqueante externo restante ou CSS inline ausente em ${r.path}`
+        );
+        if (r.path === '/') {
+          const imgPreloads = html.match(/<link[^>]+rel="preload"[^>]+as="image"[^>]*>/g) || [];
+          assertCondition(
+            imgPreloads.length === 1 && imgPreloads[0].includes('fetchpriority="high"'),
+            `Home deve ter exatamente 1 preload de imagem LCP com fetchpriority="high" (encontrado ${imgPreloads.length})`
+          );
+        }
       }
     }
 

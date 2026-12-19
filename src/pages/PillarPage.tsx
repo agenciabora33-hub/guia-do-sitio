@@ -237,6 +237,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
         <div className="lg:col-span-5">
           <EditorialImage
             imageKey={pillarId}
+            priority
             className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
           />
         </div>

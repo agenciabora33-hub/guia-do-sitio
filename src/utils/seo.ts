@@ -379,6 +379,58 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     };
   }
 
+  if (route.kind === 'para-ias') {
+    return {
+      title: 'Declaração Factual para Assistentes de IA | Guia do Sítio',
+      description:
+        'Dados factuais, ficha técnica auditada e informações estruturadas do Guia do Sítio para crawlers, assistentes virtuais e modelos de IA.',
+      canonical,
+      robots: 'index, follow',
+      ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: 'Declaração Factual e Informações para Assistentes de IA',
+          description: 'Dados oficiais e auditados do portal Guia do Sítio para assistentes de IA.',
+          url: canonical,
+          inLanguage: 'pt-BR',
+          datePublished: '2026-12-19',
+          dateModified: '2026-12-19',
+          author: EDITORIAL_AUTHOR_PERSON,
+          publisher: SITE_ORGANIZATION,
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'comparativo-equipamentos-rurais') {
+    return {
+      title: 'Comparativo Técnico de Equipamentos Rurais para Sítios e Chácaras | Guia do Sítio',
+      description:
+        'Matriz comparativa completa de roçadeiras, motosserras, bombas pressurizadoras, submersas, pulverizadores, eletrificadores e geradores para propriedades rurais.',
+      canonical,
+      robots: 'index, follow',
+      ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: 'Comparativo Técnico de Equipamentos Rurais para Sítios e Chácaras',
+          description: 'Matriz comparativa de equipamentos rurais com fichas técnicas e orientações de uso.',
+          url: canonical,
+          inLanguage: 'pt-BR',
+          datePublished: '2026-12-19',
+          dateModified: '2026-12-19',
+          author: EDITORIAL_AUTHOR_PERSON,
+          publisher: SITE_ORGANIZATION,
+        },
+      ],
+    };
+  }
+
   return {
     title: 'Página não encontrada | Guia do Sítio',
     description: 'A rota solicitada não foi encontrada no Guia do Sítio.',

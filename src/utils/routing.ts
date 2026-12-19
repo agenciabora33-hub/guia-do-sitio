@@ -1,5 +1,4 @@
-import { GUIDE_SLUGS, type CategoryId, type PillarId } from './links.ts';
-import { ARTICLES_BY_SLUG } from '../data/articles.ts';
+import { ARTICLE_SLUGS, GUIDE_SLUGS, type CategoryId, type PillarId } from './links.ts';
 
 export type AppRoute =
   | { kind: 'home'; path: '/' }
@@ -9,6 +8,8 @@ export type AppRoute =
   | { kind: 'links'; path: '/links/' }
   | { kind: 'sobre'; path: '/sobre/' }
   | { kind: 'como-avaliamos'; path: '/como-avaliamos/' }
+  | { kind: 'para-ias'; path: '/para-ias/' }
+  | { kind: 'comparativo-equipamentos-rurais'; path: '/comparativo-equipamentos-rurais/' }
   | { kind: 'not-found'; path: string };
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
@@ -39,6 +40,8 @@ export function resolveRoute(pathname: string): AppRoute {
   if (path === '/links/') return { kind: 'links', path: '/links/' };
   if (path === '/sobre/') return { kind: 'sobre', path: '/sobre/' };
   if (path === '/como-avaliamos/') return { kind: 'como-avaliamos', path: '/como-avaliamos/' };
+  if (path === '/para-ias/') return { kind: 'para-ias', path: '/para-ias/' };
+  if (path === '/comparativo-equipamentos-rurais/') return { kind: 'comparativo-equipamentos-rurais', path: '/comparativo-equipamentos-rurais/' };
 
   if (path.startsWith('/guias/')) {
     const slug = path.slice('/guias/'.length, -1);
@@ -50,7 +53,7 @@ export function resolveRoute(pathname: string): AppRoute {
 
   if (path.startsWith('/artigos/')) {
     const slug = path.slice('/artigos/'.length, -1);
-    if (ARTICLES_BY_SLUG[slug]) {
+    if (ARTICLE_SLUGS.has(slug)) {
       return { kind: 'article', slug, path };
     }
   }

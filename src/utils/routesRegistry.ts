@@ -96,6 +96,26 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
       changefreq: 'monthly',
       priority: '0.6',
     },
+    {
+      path: '/para-ias/',
+      kind: 'institutional',
+      title: 'Declaração Factual para Assistentes de IA',
+      indexable: true,
+      robots: 'index, follow',
+      lastmod: '2026-12-19',
+      changefreq: 'monthly',
+      priority: '0.8',
+    },
+    {
+      path: '/comparativo-equipamentos-rurais/',
+      kind: 'institutional',
+      title: 'Comparativo Técnico de Equipamentos Rurais',
+      indexable: true,
+      robots: 'index, follow',
+      lastmod: '2026-12-19',
+      changefreq: 'weekly',
+      priority: '0.9',
+    },
   ];
 
   return routes;

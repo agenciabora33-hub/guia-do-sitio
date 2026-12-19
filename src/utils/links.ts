@@ -108,6 +108,17 @@ export const GUIDE_SLUGS: Record<CategoryId, string> = {
   'geradores-energia': 'geradores-e-estacoes-de-energia',
 };
 
+export const ARTICLE_SLUGS = new Set<string>([
+  'rocadeira-2t-aparador-motopoda',
+  'rocadeira-knakasaki-75cc-motopoda',
+  'bomba-pressurizadora-jst-p300-320w',
+  'bomba-pressurizadora-tssaper-tbfl120-120w',
+  'bomba-submersa-caneta-jst2-1-4hp',
+  'gerador-toyama-tg3100cxr-3-1kw',
+  'eletrificador-cerca-fortek-ef400-2-2km',
+  'eletrificador-cerca-fortek-40km',
+]);
+
 export const AFFILIATE_CATALOG: AffiliateCatalog = rawCatalog as AffiliateCatalog;
 
 /** Map duplicate secondary offer linkId -> primary unified offer linkId (3 unified pairs = 41 unique models) */

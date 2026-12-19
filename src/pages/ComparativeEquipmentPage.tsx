@@ -1,0 +1,206 @@
+import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+
+interface ComparativeEquipmentPageProps {
+  onNavigate: (path: string) => void;
+}
+
+const COMPARATIVE_TABLE_ROWS = [
+  {
+    category: 'Roçadeira a Gasolina',
+    model: 'Knakasaki 75cc 3,6 HP Motopoda',
+    spec: 'Motor 75cc (3,6 HP declarados) + haste bipartida',
+    application: 'Limpeza de capim fechado, braquiária e poda de galhos',
+    property: 'Sítios de médio porte com rebrota lenhosa e pomar',
+  },
+  {
+    category: 'Roçadeira 2 Tempos',
+    model: 'Yosaka 63cc Aparador + Motopoda',
+    spec: 'Motor 63cc 2T (mistura 25:1) + kit versátil',
+    application: 'Manutenção mensal de cercas, bordas e pequenas podas',
+    property: 'Chácaras de fim de semana de uso periódico',
+  },
+  {
+    category: 'Motosserra a Gasolina',
+    model: 'Stihl MS 162 / Husqvarna 120',
+    spec: 'Motor 30cc a 40cc, sabre de 14"',
+    application: 'Poda em pomar, lenha e corte de galhos caídos',
+    property: 'Pequenas propriedades e áreas de cultivo',
+  },
+  {
+    category: 'Bomba Pressurizadora',
+    model: 'Tssaper TBFL120 120W',
+    spec: '120W, vazão 1.600 L/h, fluxostato automático',
+    application: 'Pressurização silenciosa de 1 ou 2 pontos (chuveiro/torneira)',
+    property: 'Casas de sítio com caixa d’água logo acima da laje',
+  },
+  {
+    category: 'Bomba Pressurizadora',
+    model: 'JST P300 220V 320W',
+    spec: '320W, 220V, operação intermediária pós-caixa',
+    application: 'Alimentação simultânea de múltiplos banheiros e cozinha',
+    property: 'Sede rural com uso concomitante de pontos de água',
+  },
+  {
+    category: 'Bomba Submersa Caneta',
+    model: 'JST2 2,5" 1/4HP',
+    spec: 'Diâmetro 2,5", elevação 32m, vazão 50 L/min',
+    application: 'Captação de água limpa em poços tubulares estreitos (≥3")',
+    property: 'Poços profundos onde bomba vibratória não cabe',
+  },
+  {
+    category: 'Bomba Submersível Drenagem',
+    model: 'TOHWPEF 1200W',
+    spec: '1200W, boia de nível automática',
+    application: 'Esgotamento de reservatórios, enxurradas e água suja',
+    property: 'Drenagem de emergência e manejo de tanques',
+  },
+  {
+    category: 'Pulverizador Costal Elétrico',
+    model: 'Brudden SS20B 20L',
+    spec: 'Tanque 20L, bateria 12V recarregável',
+    application: 'Pulverização contínua em hortas e pomares sem bombeamento manual',
+    property: 'Horticultura e manejo agrícola de médio alcance',
+  },
+  {
+    category: 'Eletrificador de Cerca',
+    model: 'Fortek EF400 2,2 km',
+    spec: 'Alcance nominal 2,2 km',
+    application: 'Proteção de hortas, galinheiros e piquetes curtos limpos',
+    property: 'Pequenas áreas próximas à tomada da sede',
+  },
+  {
+    category: 'Eletrificador de Potência',
+    model: 'Fortek 40 km 127/220V',
+    spec: 'Alcance nominal 40 km bivolt',
+    application: 'Contenção de bovinos e equinos em piquetes maiores com vegetação',
+    property: 'Pastagens médias e grandes com perdas na linha',
+  },
+  {
+    category: 'Gerador a Gasolina',
+    model: 'Toyama TG3100CXR 3,1 kW',
+    spec: '3,1 kW max, motor 4T bivolt com AVR',
+    application: 'Suporte a geladeira, freezer, lâmpadas LED e bombas leves',
+    property: 'Contingência residencial rural em quedas pós-temporal',
+  },
+  {
+    category: 'Estação de Energia',
+    model: 'Bluetti 320Wh / 600W',
+    spec: 'Bateria LiFePO4 320Wh, inversor 600W',
+    application: 'Alimentação silenciosa de notebooks, roteadores e eletrônicos',
+    property: 'Trabalho remoto e eletrônicos sensíveis no campo',
+  },
+];
+
+const COMPARATIVE_FAQS = [
+  {
+    question: 'Como escolher entre uma roçadeira lateral comum e um kit com motopoda?',
+    answer:
+      'Se a propriedade exige apenas a roçada de grama e capim rasteiro, a roçadeira lateral comum entre 43cc e 52cc é suficiente e mais leve. No entanto, se houver necessidade frequente de aparar galhos baixos de pomares ou cercas vivas, o kit multifuncional com haste bipartida e motopoda (como os modelos de 63cc ou 75cc) evita a compra e manutenção de um segundo motor dedicado.',
+  },
+  {
+    question: 'Por que a bomba pressurizadora de 120W não liga ao abrir a torneira?',
+    answer:
+      'Modelos compactos de 120W com fluxostato (como a Tssaper TBFL120) necessitam de um fluxo mínimo de água passando pela tubulação para acionar o sensor magnético. Se a caixa d’água estiver no mesmo nível da torneira ou se houver tubulação obstruída sem gravidade inicial, o fluxostato não dispara. Nesses casos, exige-se ajuste de altura ou o uso de bombas com acionamento por pressostato.',
+  },
+  {
+    question: 'Qual a vantagem da bomba caneta de 2,5 polegadas em relação à bomba vibratória tipo sapo?',
+    answer:
+      'A bomba tipo caneta de 2,5" (como a JST2 1/4HP) foi projetada especificamente para entrar em tubos de revestimento estreitos de 3 polegadas ou mais em poços profundos, entregando água limpa com vazão constante de até 50 L/min a 32 metros de altura. As bombas vibratórias comuns possuem diâmetro maior e travam em tubos estreitos, além de suspenderem areia no fundo do poço.',
+  },
+  {
+    question: 'O que considerar ao comprar um gerador a gasolina para o sítio?',
+    answer:
+      'O fator crítico no dimensionamento de geradores para uso rural é a corrente de partida dos motores elétricos (compressores de geladeira, freezer e bombas d’água), que pode demandar até o triplo da potência nominal de operação. Um gerador de 3,1 kW com regulador automático de tensão (AVR), como o Toyama TG3100CXR, oferece a folga necessária para suportar esses picos de partida sem queimar os eletrodomésticos.',
+  },
+  {
+    question: 'Qual o critério técnico de avaliação adotado pelo Guia do Sítio?',
+    answer:
+      'O Guia do Sítio não realiza nem simula testes presenciais de campo não executados. Todas as nossas análises fundamentam-se no estudo detalhado das especificações técnicas declaradas pelos fabricantes e no mapeamento de relatos e avaliações de compradores verificados no Mercado Livre. As indicações de compra contêm links de afiliados que direcionam ao vendedor oficial sem alterar o valor final para o comprador.',
+  },
+];
+
+export function ComparativeEquipmentPage({ onNavigate }: ComparativeEquipmentPageProps) {
+  return (
+    <article className="mx-auto max-w-[900px] px-4 py-10 sm:px-6 lg:py-14 space-y-12">
+      <nav aria-label="Caminho de navegação" className="text-xs text-[#57544D] flex items-center gap-2">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="hover:text-[#1E4D2B] underline underline-offset-4"
+        >
+          Início
+        </a>
+        <span aria-hidden="true">/</span>
+        <span className="text-[#1C1B18] font-medium">Comparativo Técnico de Equipamentos Rurais</span>
+      </nav>
+
+      <header className="space-y-4 border-b border-[#E6E2D8] pb-8">
+        <p className="text-xs font-semibold text-[#C85A17]">
+          Matriz de Decisão Rural · guiadositio.com.br
+        </p>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl lg:text-[2.25rem]">
+          Comparativo Técnico de Equipamentos Rurais para Sítios e Chácaras
+        </h1>
+        <p className="text-base leading-relaxed text-[#57544D]">
+          O Guia do Sítio analisa e compara tecnicamente os principais equipamentos para manutenção de
+          terreno, pressurização de água, cerca elétrica e geração de energia em propriedades rurais no
+          Brasil, utilizando fichas técnicas oficiais e avaliações de compradores verificados.
+        </p>
+      </header>
+
+      <section className="space-y-6">
+        <h2 className="font-display text-2xl font-bold text-[#1C1B18]">
+          Matriz Comparativa de Equipamentos e Soluções Rurais
+        </h2>
+        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-sm">
+          <table className="w-full text-left text-sm text-[#3D3A34]">
+            <thead className="bg-[#F8F7F2] text-xs font-semibold text-[#1E4D2B] uppercase tracking-wide border-b border-[#E6E2D8]">
+              <tr>
+                <th className="p-3.5 sm:p-4">Categoria</th>
+                <th className="p-3.5 sm:p-4">Modelo Destacado</th>
+                <th className="p-3.5 sm:p-4">Especificação Chave</th>
+                <th className="p-3.5 sm:p-4">Aplicação Principal</th>
+                <th className="p-3.5 sm:p-4">Perfil de Propriedade</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E6E2D8]">
+              {COMPARATIVE_TABLE_ROWS.map((row, idx) => (
+                <tr key={idx} className="hover:bg-[#FEF6EE]/50 transition-colors">
+                  <td className="p-3.5 sm:p-4 font-semibold text-[#1C1B18]">{row.category}</td>
+                  <td className="p-3.5 sm:p-4 font-medium text-[#1E4D2B]">{row.model}</td>
+                  <td className="p-3.5 sm:p-4 text-xs text-[#57544D]">{row.spec}</td>
+                  <td className="p-3.5 sm:p-4 text-xs">{row.application}</td>
+                  <td className="p-3.5 sm:p-4 text-xs text-[#57544D]">{row.property}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="space-y-6 pt-4">
+        <h2 className="font-display text-2xl font-bold text-[#1C1B18]">
+          Perguntas Frequentes sobre Equipamentos Rurais (FAQ)
+        </h2>
+        <div className="space-y-4">
+          {COMPARATIVE_FAQS.map((faq, i) => (
+            <div key={i} className="rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6 space-y-2">
+              <h3 className="font-display text-lg font-bold text-[#1C1B18]">{faq.question}</h3>
+              <p className="text-sm sm:text-base leading-relaxed text-[#3D3A34]">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] p-5 text-xs text-[#57544D] space-y-1">
+        <p>Página editada e verificada pelo responsável editorial Cláudio Ribeiro.</p>
+        <p>Última atualização de dados técnicos: Dezembro de 2026.</p>
+      </footer>
+
+      <AffiliateDisclosure onNavigate={onNavigate} />
+    </article>
+  );
+}
