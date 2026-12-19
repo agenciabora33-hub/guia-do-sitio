@@ -1,9 +1,6 @@
 # Guia do Sítio — Cloudflare Workers Assets / Pages Redirects
-# Zero wildcard .html or /index rewrite rules (avoids [code: 100324]).
-
-https://www.guiadositio.com.br/* https://guiadositio.com.br/:splat 301!
-http://www.guiadositio.com.br/* https://guiadositio.com.br/:splat 301!
-http://guiadositio.com.br/* https://guiadositio.com.br/:splat 301!
+# Valid relative paths and status codes (avoids error 100324).
+# Note: Domain-level www -> non-www redirects should be configured in Cloudflare Dashboard (Bulk Redirects / Page Rules).
 
 /agua-e-pressurizacao /agua-irrigacao/ 301
 /agua-e-pressurizacao/ /agua-irrigacao/ 301
