@@ -8,6 +8,7 @@ const COMPARATIVE_TABLE_ROWS = [
   {
     category: 'Roçadeira a Gasolina',
     model: 'Knakasaki 75cc 3,6 HP Motopoda',
+    articlePath: '/artigos/rocadeira-knakasaki-75cc-motopoda/',
     spec: 'Motor 75cc (3,6 HP declarados) + haste bipartida',
     application: 'Limpeza de capim fechado, braquiária e poda de galhos',
     property: 'Sítios de médio porte com rebrota lenhosa e pomar',
@@ -15,6 +16,7 @@ const COMPARATIVE_TABLE_ROWS = [
   {
     category: 'Roçadeira 2 Tempos',
     model: 'Yosaka 63cc Aparador + Motopoda',
+    articlePath: '/artigos/rocadeira-2t-aparador-motopoda/',
     spec: 'Motor 63cc 2T (mistura 25:1) + kit versátil',
     application: 'Manutenção mensal de cercas, bordas e pequenas podas',
     property: 'Chácaras de fim de semana de uso periódico',
@@ -168,7 +170,20 @@ export function ComparativeEquipmentPage({ onNavigate }: ComparativeEquipmentPag
                   {row.category}
                 </p>
                 <h3 className="font-display text-xl font-bold text-[#1E4D2B] leading-snug">
-                  {row.model}
+                  {row.articlePath ? (
+                    <a
+                      href={row.articlePath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(row.articlePath!);
+                      }}
+                      className="text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17]"
+                    >
+                      {row.model}
+                    </a>
+                  ) : (
+                    row.model
+                  )}
                 </h3>
               </div>
               <div className="space-y-2 text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
@@ -202,7 +217,22 @@ export function ComparativeEquipmentPage({ onNavigate }: ComparativeEquipmentPag
               {COMPARATIVE_TABLE_ROWS.map((row, idx) => (
                 <tr key={idx} className="hover:bg-[#FEF6EE]/50 transition-colors align-top">
                   <td className="p-4 font-bold text-[#1C1B18]">{row.category}</td>
-                  <td className="p-4 font-semibold text-[#1E4D2B]">{row.model}</td>
+                  <td className="p-4 font-semibold text-[#1E4D2B]">
+                    {row.articlePath ? (
+                      <a
+                        href={row.articlePath}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(row.articlePath!);
+                        }}
+                        className="text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17]"
+                      >
+                        {row.model}
+                      </a>
+                    ) : (
+                      row.model
+                    )}
+                  </td>
                   <td className="p-4 text-sm text-[#3D3A34]">{row.spec}</td>
                   <td className="p-4 text-sm text-[#1C1B18]">{row.application}</td>
                   <td className="p-4 text-sm text-[#3D3A34]">{row.property}</td>

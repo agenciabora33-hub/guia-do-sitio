@@ -121,6 +121,8 @@ const forbiddenTokens = [
   '18%',
   '20%',
   '21%',
+  '21,0%',
+  '130,26',
   'testamos no campo',
   'ligamos na propriedade',
   'decibelímetro',
@@ -441,7 +443,7 @@ if (process.argv.includes('--dist')) {
           walk(full);
         } else if (scanExtensions.has(path.extname(entry.name))) {
           const text = fs.readFileSync(full, 'utf-8').toLowerCase();
-          for (const forbidden of ['comissão', 'commissionhint', '18%', '20%', '21%']) {
+          for (const forbidden of ['comissão', 'commissionhint', '18%', '20%', '21%', '21,0%', '130,26']) {
             assertCondition(
               !text.includes(forbidden),
               `Vazamento de "${forbidden}" detectado no bundle/dist: ${path.relative(ROOT_DIR, full)}`

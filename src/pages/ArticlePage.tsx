@@ -198,7 +198,8 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   Link de afiliado (<code>rel=&quot;nofollow sponsored&quot;</code>): sem custo extra.{' '}
                   {product.priceInfo ? (
                     <span className="font-semibold text-[#1E4D2B] tabular-nums">
-                      Faixa de {product.priceInfo.formattedRange} ({product.priceInfo.collectedAtBr}).
+                      {product.priceInfo.minBrl === product.priceInfo.maxBrl ? 'Referência de' : 'Faixa de'}{' '}
+                      {product.priceInfo.formattedRange} ({product.priceInfo.collectedAtBr}).
                     </span>
                   ) : (
                     <span>Preço e variações confirmados no anúncio.</span>
@@ -272,8 +273,11 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
             )}
             {product.priceInfo ? (
               <span className="inline-flex items-center rounded-md bg-[#FEF6EE] border border-[#C85A17]/50 px-3 py-1.5 font-bold text-[#C85A17] tabular-nums">
-                {product.priceInfo.formattedRange} · {product.priceInfo.dayDiscountPercent}% de
-                desconto ({product.priceInfo.collectedAtBr})
+                {product.priceInfo.formattedRange}
+                {product.priceInfo.dayDiscountPercent > 0
+                  ? ` · ${product.priceInfo.dayDiscountPercent}% de desconto`
+                  : ''}{' '}
+                ({product.priceInfo.collectedAtBr})
               </span>
             ) : (
               <span className="inline-flex items-center rounded-md border border-[#D6CFC2] bg-[#F4F1E8] px-3 py-1.5 font-semibold text-[#3D3A34]">

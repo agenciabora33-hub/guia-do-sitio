@@ -145,6 +145,8 @@ test('all 8 dedicated articles avoid commission percentages and forbidden simula
     '18%',
     '20%',
     '21%',
+    '21,0%',
+    '130,26',
     'comissão',
     'commission',
     'testamos no campo',
@@ -224,6 +226,19 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(productSchema.offers.priceCurrency, 'BRL');
   assert.equal(productSchema.offers.url, 'https://meli.la/16M6krM');
   assert.equal(productSchema.aggregateRating?.ratingCount, yosakaProduct?.salesAndReviews?.totalRatings);
+
+  const knakasakiRoute = resolveRoute('/artigos/rocadeira-knakasaki-75cc-motopoda/');
+  const knakasakiSeo = getRouteSeoMeta(knakasakiRoute);
+  const knakasakiProduct = getUniqueProductByOfferId('rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda');
+  assert.equal(knakasakiProduct?.priceInfo?.formattedRange, 'R$ 620,30');
+  assert.equal(knakasakiProduct?.priceInfo?.collectedAtBr, '20/12/2026');
+  const knakasakiSchema = knakasakiSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    offers: { '@type': string; price: number; priceCurrency: string; url: string };
+  };
+  assert.equal(knakasakiSchema.offers['@type'], 'Offer');
+  assert.equal(knakasakiSchema.offers.price, 620.3);
+  assert.equal(knakasakiSchema.offers.priceCurrency, 'BRL');
+  assert.equal(knakasakiSchema.offers.url, 'https://meli.la/258fLDV');
 
   const primary = getAllAffiliateItems().find(
     (item) => item.id === 'rocadeira-2t-gasolina-aparador-motopoda'

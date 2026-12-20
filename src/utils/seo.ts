@@ -218,14 +218,22 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const offerUrl = primaryOffer?.url ?? canonical;
     const priceInfo = product?.priceInfo;
     const offerSchema: Record<string, unknown> = priceInfo
-      ? {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'BRL',
-          lowPrice: priceInfo.minBrl,
-          highPrice: priceInfo.maxBrl,
-          availability: 'https://schema.org/InStock',
-          url: offerUrl,
-        }
+      ? priceInfo.minBrl === priceInfo.maxBrl
+        ? {
+            '@type': 'Offer',
+            price: priceInfo.minBrl,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+            url: offerUrl,
+          }
+        : {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'BRL',
+            lowPrice: priceInfo.minBrl,
+            highPrice: priceInfo.maxBrl,
+            availability: 'https://schema.org/InStock',
+            url: offerUrl,
+          }
       : {
           '@type': 'Offer',
           priceCurrency: 'BRL',

@@ -61,24 +61,24 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     title: 'Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: vale a pena para sítio e pasto?',
     shortTitle: 'Roçadeira Knakasaki 75cc + Motopoda',
     subtitle:
-      'Levantamento técnico preliminar com 659 avaliações registradas e alertas sobre motopoda faltante e divergências de peso/modelo — pesquisa de preço e loja pendente.',
+      'Preço de referência R$ 620,30 (20/12/2026), 659 avaliações registradas e alertas sobre motopoda faltante e divergências de peso/modelo — leitura crítica e loja em verificação.',
     searchIntent: 'roçadeira gasolina 75cc knakasaki motopoda para sítio e pasto',
     metaDescription:
-      'Levantamento técnico da Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: dados parciais de 659 avaliações e pontos de atenção antes da compra.',
+      'Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: preço de referência R$ 620,30 (20/12/2026), 659 avaliações e pontos de atenção antes da compra.',
     publishedAt: '2026-12-17',
-    updatedAt: '2026-12-18',
+    updatedAt: '2026-12-20',
     publishedAtBr: '17/12/2026',
-    updatedAtBr: '18/12/2026',
+    updatedAtBr: '20/12/2026',
     heroVerdict:
-      'A Knakasaki 75cc 3,6 HP com motopoda mira quem precisa enfrentar capim fechado e podas baixas em um único motor 2T. A coleta preliminar aponta nota 4,6 (659 avaliações), mas exige cautela redobrada na entrega porque há perguntas relatando motopoda faltante, cinto não confirmado e peso em torno de 9 kg.',
+      'A Knakasaki 75cc 3,6 HP com motopoda (referência de R$ 620,30 em 20/12/2026) mira quem precisa enfrentar capim fechado e podas baixas em um único motor 2T. A coleta preliminar aponta nota 4,6 (659 avaliações), mas exige cautela redobrada na entrega porque há perguntas relatando motopoda faltante, cinto não confirmado e peso em torno de 9 kg.',
     heroHighlights: [
       { label: 'Para quem é', text: 'Capim alto e podas pontuais em chácaras e sítios médios.' },
-      { label: 'Ponto forte', text: 'Alta cilindrada declarada (75cc / 3,6 HP) para lâmina.' },
+      { label: 'Ponto forte', text: 'Alta cilindrada declarada (75cc / 3,6 HP) por R$ 620,30 (20/12/2026).' },
       { label: 'Ponto crítico', text: 'Relatos de motopoda faltante nas perguntas e modelo impreciso.' },
     ],
     quickVerdictParagraphs: [
-      'A proposta da Knakasaki 75cc é entregar mais folga de torque anunciada que modelos de entrada de 43cc para capim pesado, somando a ponteira de motopoda acoplável na haste.',
-      'Por outro lado, a varredura preliminar mostrou lacunas comerciais importantes: o modelo declarado no anúncio aparece apenas como "mais motopoda", o peso gira em torno de 9 kg sem especificação exata de cinto duplo e há perguntas de compradores relatando ausência da motopoda na caixa. Preço, desconto, loja e leitura dos comentários negativos ainda estão em verificação editorial.',
+      'A proposta da Knakasaki 75cc é entregar mais folga de torque anunciada que modelos de entrada de 43cc para capim pesado, somando a ponteira de motopoda acoplável na haste pelo valor de referência de R$ 620,30 coletado em 20/12/2026.',
+      'Por outro lado, a varredura preliminar mostrou lacunas comerciais importantes: o modelo declarado no anúncio aparece apenas como "mais motopoda", o peso gira em torno de 9 kg sem especificação exata de cinto duplo e há perguntas de compradores relatando ausência da motopoda na caixa. Reputação da loja, garantia detalhada e leitura completa dos comentários negativos ainda estão em verificação editorial.',
     ],
     declaredSpecs: [
       {
@@ -115,17 +115,17 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       'Garantia de entrega da motopoda em todas as variações do anúncio (há relatos contrários nas perguntas)',
       'Tipo de cinto/arnês incluso (não confirmado na ficha)',
       'Peso exato líquido sem acessórios e capacidade precisa do tanque',
-      'Faixa de preço atualizada, desconto do dia, cupom, reputação da loja, garantia e devolução (pendentes)',
+      'Cupom ativo, reputação detalhada da loja, garantia específica e devolução (pendentes)',
     ],
     adAnalysisParagraphs: [
-      'O anúncio destaca 75cc e 3,6 HP com foco comercial forte no pacote com motopoda, porém a ficha técnica estruturada é imprecisa em itens críticos como código do modelo ("mais motopoda") e peso aproximado em torno de 9 kg.',
+      'O anúncio destaca 75cc e 3,6 HP com foco comercial forte no pacote com motopoda na faixa de R$ 620,30 (20/12/2026), porém a ficha técnica estruturada é imprecisa em itens críticos como código do modelo ("mais motopoda") e peso aproximado em torno de 9 kg.',
       'A seção de perguntas e respostas do Mercado Livre exige atenção antes de fechar a compra: aparecem relatos de compradores questionando motopoda faltante e dúvidas recorrentes sobre o tipo de cinto enviado.',
     ],
     unclearAlertPoints: [
       'Relatos na área de perguntas mencionam entrega sem o kit motopoda anunciado.',
       'Campo de modelo traz apenas "mais motopoda", sem referência técnica padronizada.',
       'Cinto de sustentação não está confirmado (fator crítico em máquinas perto de 9 kg).',
-      'Amostra preliminar visível de avaliações é enviesada; comentários críticos, preço, desconto e loja ainda aguardam levantamento completo.',
+      'Amostra preliminar visível de avaliações é enviesada; comentários críticos, loja e garantia específica ainda aguardam levantamento completo.',
     ],
     buyerSentiment: [
       {
@@ -152,6 +152,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     ],
     worthItList: [
       'Você precisa de motor de maior cilindrada declarada para capim muito denso.',
+      'Busca preço de entrada competitivo (referência de R$ 620,30 em 20/12/2026) para um conjunto 2T com motopoda.',
       'Aceita conferir imediatamente na desembalagem se a motopoda veio completa antes de abastecer.',
     ],
     notWorthItList: [
@@ -164,8 +165,13 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       'Verifique aperto completo da haste e siga exatamente a mistura 2T recomendada antes de ligar.',
     ],
     closingVerdict:
-      'Modelo promissor em força bruta para capim alto, mas com pontos comerciais em aberto (motopoda em perguntas, cinto e falta de coleta de preço/loja/comentários críticos). Página mantida fora do índice de busca até concluir a auditoria.',
+      'Modelo promissor em força bruta para capim alto na faixa de R$ 620,30 (20/12/2026), mas com pontos comerciais em aberto (motopoda em perguntas, cinto e falta de coleta de loja/comentários críticos). Página mantida fora do índice de busca até concluir a auditoria.',
     faqs: [
+      {
+        question: 'Qual o preço de referência da Knakasaki 75cc com motopoda?',
+        answer:
+          'Na coleta de 20/12/2026, o preço de referência do anúncio principal no Mercado Livre é de R$ 620,30. Como valores, cupons e frete mudam diariamente por região e estoque, confirme o valor ativo diretamente na página da oferta.',
+      },
       {
         question: 'A motopoda da Knakasaki 75cc sempre acompanha o pedido?',
         answer:
@@ -179,7 +185,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         question: 'Por que esta página ainda exibe campos pendentes?',
         answer:
-          'Seguindo a política editorial de zero dados inventados, só liberamos preços, reputação de loja e síntese de reclamações após varredura datada integral. Até lá, esta análise permanece sinalizada como pendente.',
+          'Seguindo a política editorial de zero dados inventados, só liberamos reputação de loja, garantia específica e síntese de reclamações após varredura datada integral. Até lá, esta análise permanece sinalizada como pendente.',
       },
     ],
   },
