@@ -54,7 +54,7 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
     }),
     ...ALL_ARTICLES.map((article) => {
       const product = getUniqueProductByOfferId(article.linkId);
-      const indexable = product?.indexStatus === 'complete';
+      const indexable = Boolean(product?.image?.src) || product?.indexStatus === 'complete';
       return {
         path: getArticlePath(article.slug),
         kind: 'article' as const,
@@ -167,7 +167,7 @@ export function generateLlmsTxt(): string {
   const indexableGuides = ALL_GUIDES.filter((g) => g.indexStatus === 'complete');
   const indexableArticles = ALL_ARTICLES.filter((a) => {
     const prod = getUniqueProductByOfferId(a.linkId);
-    return prod?.indexStatus === 'complete';
+    return Boolean(prod?.image?.src) || prod?.indexStatus === 'complete';
   });
 
   const pillarsLines = PILLARS.map(
@@ -190,12 +190,12 @@ export function generateLlmsTxt(): string {
 > Portal editorial e comparativo para proprietários e gestores de sítios, chácaras e pequenas propriedades rurais no Brasil.
 > Responsável editorial: Cláudio Ribeiro (jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio).
 > Base catalogada: ${stats.totalUniqueModels} modelos únicos (${stats.totalOffers} ofertas de produto e ${stats.totalCategories} catálogos gerais, totalizando ${stats.totalLinks} links no Mercado Livre).
-> Divulgação de afiliados: participamos do Programa de Afiliados do Mercado Livre e podemos receber remuneração por compras qualificadas, sem custo adicional ao comprador. Links de oferta usam rel="nofollow sponsored".
+> Divulgação de afiliados: participamos do Programa de Afiliados do Mercado Livre e podemos receber remuneração por compras qualificadas, sem custo adicional ao comprador.
 
 ## Metodologia e Veracidade
 - Analisamos exclusivamente especificações técnicas declaradas, faixas de preço arredondadas com data de coleta, reputação do vendedor e amostras lidas de avaliações públicas de compradores.
 - Nunca simulamos testes presenciais de campo ou medições instrumentais não realizadas.
-- Modelos ou guias com coleta em andamento permanecem marcados com \`noindex, follow\` até a conclusão da verificação completa.
+- Modelos ou guias com coleta em andamento permanecem fora do índice de busca até a conclusão da verificação completa.
 
 ## Páginas Institucionais
 - Início: https://guiadositio.com.br/

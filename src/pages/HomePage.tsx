@@ -8,7 +8,7 @@ import {
   HOME_GUIDE_CARDS,
   HOME_OTHER_ARTICLES,
 } from '../data/homeSummary';
-import { CATEGORY_LABELS, PILLARS, getCatalogStats, getPillarStats } from '../utils/links';
+import { CATEGORY_LABELS, PILLARS } from '../utils/links';
 import { getArticlePath, getGuidePath } from '../utils/routing';
 
 interface HomePageProps {
@@ -16,9 +16,7 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const stats = getCatalogStats();
   const yosaka = HOME_FEATURED_YOSAKA;
-  const totalArticlesCount = 1 + HOME_OTHER_ARTICLES.length;
 
   return (
     <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 lg:py-12 space-y-11 sm:space-y-14">
@@ -30,17 +28,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               id="hero-heading"
               className="font-display font-extrabold tracking-tight text-[#1C1B18]"
             >
-              Comparativos técnicos reais para equipar seu sítio ou chácara sem errar na compra
+              Análises técnicas reais para equipar seu sítio ou chácara sem errar na compra
             </h1>
 
             <p className="text-base leading-[1.6] text-[#3D3A34]">
-              Organizamos{' '}
-              <strong className="font-bold text-[#1C1B18]">
-                {stats.totalUniqueModels} modelos únicos ({stats.totalOffers} ofertas e{' '}
-                {stats.totalCategories} categorias gerais)
-              </strong>{' '}
-              cruzando especificações declaradas, reputação de loja, garantia e leitura real de
-              avaliações públicas — sem testes simulados nem notas inventadas.
+              Organizamos os melhores produtos do Mercado Livre cruzando especificações declaradas,
+              reputação de loja, número de vendas, elogios, principais reclamações, garantia e
+              leitura de avaliações reais. Cada review tem todas as informações que você realmente
+              precisa.
             </p>
 
             {/* Primary CTA + Discrete Secondary Links */}
@@ -67,14 +62,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Explorar os 4 pilares
               </a>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-sm font-medium text-[#3D3A34]">
-              <span className="font-bold text-[#1E4D2B]">Guia do Sítio</span>
-              <span aria-hidden="true">·</span>
-              <span>Por Cláudio Ribeiro</span>
-              <span aria-hidden="true">·</span>
-              <span>Atualizado em 18/12/2026</span>
-            </div>
           </div>
 
           <div className="lg:col-span-6">
@@ -89,10 +76,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         {/* Integrated Catalog Search */}
         <div className="rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] p-5 shadow-sm space-y-3">
-          <p className="text-sm font-bold text-[#1E4D2B]">
-            Busca rápida no catálogo ({stats.totalUniqueModels} modelos únicos, {HOME_GUIDE_CARDS.length}{' '}
-            guias e {totalArticlesCount} análises):
-          </p>
+          <p className="text-sm font-bold text-[#1E4D2B]">Busca rápida no catálogo:</p>
           <SearchCatalog onNavigate={onNavigate} />
         </div>
       </section>
@@ -111,7 +95,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         <div className="grid gap-5 md:grid-cols-2">
           {PILLARS.map((pillar) => {
-            const pStats = getPillarStats(pillar.id);
             return (
               <a
                 key={pillar.id}
@@ -125,13 +108,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <EditorialImage imageKey={pillar.id} showCaption={false} />
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#3D3A34]">
-                      <span className="font-bold text-[#1E4D2B]">{pillar.shortTitle}</span>
-                      <span className="tabular-nums font-medium">
-                        {pStats.uniqueModelCount} modelos únicos · {pStats.categoryCount}{' '}
-                        {pStats.categoryCount === 1 ? 'categoria' : 'categorias'}
-                      </span>
-                    </div>
+                    <span className="text-sm font-bold text-[#1E4D2B]">{pillar.shortTitle}</span>
                     <h3 className="font-display text-xl font-bold text-[#1C1B18] group-hover:text-[#1E4D2B] leading-snug">
                       {pillar.title}
                     </h3>
@@ -152,7 +129,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section aria-labelledby="guides-heading" className="space-y-5">
         <div className="space-y-1.5">
           <h2 id="guides-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
-            Guias comparativos por categoria ({HOME_GUIDE_CARDS.length})
+            Guias comparativos por categoria
           </h2>
           <p className="text-base leading-[1.6] text-[#3D3A34]">
             Comparações lado a lado para escolher faixa de potência, vazão ou alcance conforme o
@@ -174,19 +151,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm hover:border-[#1E4D2B] transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-sm">
-                    <span className="font-bold text-[#1E4D2B]">{guide.shortTitle}</span>
-                    <span className="text-[#3D3A34] font-semibold tabular-nums">{guide.productCount} mod.</span>
-                  </div>
+                  <span className="text-sm font-bold text-[#1E4D2B]">{guide.shortTitle}</span>
                   <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
                     {guide.title}
                   </h3>
                   <p className="text-sm font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">{guide.directAnswer}</p>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-sm pt-3 border-t border-[#D6CFC2] min-h-[44px]">
-                  <span className="text-[#3D3A34] font-medium">
-                    {guide.indexStatus === 'complete' ? 'Auditado' : 'Em auditoria'}
-                  </span>
+                <div className="flex items-center justify-end gap-2 text-sm pt-3 border-t border-[#D6CFC2] min-h-[44px]">
                   <span className="font-bold text-[#C85A17]">Ler guia →</span>
                 </div>
               </a>
@@ -195,16 +166,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Featured Audited Model + Pending Model Articles */}
+      {/* 4. Featured Audited Model + Other Model Analyses */}
       <section aria-labelledby="featured-articles-heading" className="space-y-5">
         <div className="space-y-1.5">
           <h2 id="featured-articles-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
-            Análises dedicadas por modelo ({totalArticlesCount})
+            Análises dedicadas por modelo
           </h2>
           <p className="text-base leading-[1.6] text-[#3D3A34]">
-            Publicamos apenas avaliações verificáveis: a análise da Roçadeira Yosaka 63cc já está
-            100% auditada e indexável; as demais seguem em verificação de preço datado, loja e
-            amostra de comentários.
+            Reviews técnicos diretos com ficha declarada, pontos fortes, alertas de compra e
+            síntese de avaliações reais de compradores.
           </p>
         </div>
 
@@ -223,8 +193,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Análise 100% auditada
               </span>
-              <span className="font-semibold text-[#1C1B18]">
-                {yosaka.priceRange} ({yosaka.collectedAtBr})
+              <span className="font-semibold text-[#1C1B18] tabular-nums">
+                {yosaka.priceRange}
               </span>
               <span className="text-[#3D3A34]">·</span>
               <span className="font-bold text-[#1E4D2B]">
@@ -265,15 +235,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               >
                 <div className="space-y-2.5">
                   <ProductPhotoFrame
+                    image={art.image}
                     productName={art.shortTitle}
                     compact
                   />
                   <div className="flex flex-wrap items-center justify-between gap-1.5 text-sm">
                     <span className="font-bold text-[#1E4D2B]">
                       {CATEGORY_LABELS[art.category]}
-                    </span>
-                    <span className="rounded bg-[#FEF6EE] border border-[#D6CFC2] px-2 py-0.5 text-xs text-[#C85A17] font-semibold">
-                      Em verificação (noindex)
                     </span>
                   </div>
                   <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
@@ -282,7 +250,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <p className="text-sm font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">{art.subtitle}</p>
                 </div>
                 <span className="inline-flex items-center min-h-[44px] text-sm font-bold text-[#1E4D2B] no-underline group-hover:underline group-focus-visible:underline underline-offset-4">
-                  Abrir levantamento parcial →
+                  Ler análise →
                 </span>
               </a>
             );
@@ -290,69 +258,33 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Trust & Honest Numbers Block */}
+      {/* 5. Enxuto Pre-Footer Methodology Callout */}
       <section
         aria-labelledby="trust-heading"
-        className="rounded-xl border border-[#D6CFC2] bg-white p-5 sm:p-8 shadow-sm space-y-6"
+        className="rounded-xl border border-[#D6CFC2] bg-white p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#1E4D2B]">
-              <ShieldCheck className="h-5 w-5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
-              <span>Compromisso de veracidade editorial</span>
-            </div>
-            <h2 id="trust-heading" className="font-display text-2xl font-extrabold text-[#1C1B18] leading-snug">
-              Sem testes inventados, sem preços prometidos sem data
-            </h2>
+        <div className="space-y-1 max-w-2xl">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#1E4D2B]">
+            <ShieldCheck className="h-5 w-5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
+            <span>Compromisso editorial</span>
           </div>
-          <a
-            href="/como-avaliamos/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/como-avaliamos/');
-            }}
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm hover:bg-[#1E4D2B] hover:text-white text-center min-h-[48px]"
-          >
-            Ler metodologia completa
-          </a>
+          <h2 id="trust-heading" className="font-display text-xl sm:text-2xl font-extrabold text-[#1C1B18] leading-snug">
+            Sem testes inventados, sem notas infladas
+          </h2>
         </div>
-
-        <div
-          data-testid="catalog-stats-strip"
-          className="grid grid-cols-2 gap-5 sm:grid-cols-4 border-t border-[#D6CFC2] pt-5"
+        <a
+          href="/como-avaliamos/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/como-avaliamos/');
+          }}
+          className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm hover:bg-[#1E4D2B] hover:text-white text-center min-h-[48px] shrink-0"
         >
-          <div>
-            <p className="font-mono text-2xl sm:text-3xl font-bold text-[#1E4D2B] tabular-nums">
-              {stats.totalUniqueModels}
-            </p>
-            <p className="text-sm font-bold text-[#1C1B18]">Modelos únicos</p>
-            <p className="text-sm font-normal text-[#3D3A34]">3 pares duplicados unificados</p>
-          </div>
-          <div>
-            <p className="font-mono text-2xl sm:text-3xl font-bold text-[#1E4D2B] tabular-nums">
-              {stats.totalOffers}
-            </p>
-            <p className="text-sm font-bold text-[#1C1B18]">Ofertas catalogadas</p>
-            <p className="text-sm font-normal text-[#3D3A34]">Links ativos para o Mercado Livre</p>
-          </div>
-          <div>
-            <p className="font-mono text-2xl sm:text-3xl font-bold text-[#1E4D2B] tabular-nums">
-              {stats.totalCategories}
-            </p>
-            <p className="text-sm font-bold text-[#1C1B18]">Categorias gerais</p>
-            <p className="text-sm font-normal text-[#3D3A34]">Organizadas em 4 pilares rurais</p>
-          </div>
-          <div>
-            <p className="font-mono text-2xl sm:text-3xl font-bold text-[#C85A17] tabular-nums">
-              {stats.totalLinks}
-            </p>
-            <p className="text-sm font-bold text-[#1C1B18]">Links no catálogo</p>
-            <p className="text-sm font-normal text-[#3D3A34]">Todos com rel=&quot;nofollow sponsored&quot;</p>
-          </div>
-        </div>
+          Ler metodologia completa
+        </a>
       </section>
 
-      <AffiliateDisclosure onNavigate={onNavigate} />
+      <AffiliateDisclosure onNavigate={onNavigate} confirmedDateBr="20/12/2026" />
     </div>
   );
 }

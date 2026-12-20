@@ -121,14 +121,14 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core + Yosaka article + Para IAs + Comparativo Equipamentos = 10 indexable routes
-  assert.equal(indexable.length, 10);
+  // Core + Yosaka + Knakasaki + Para IAs + Comparativo Equipamentos = 11 indexable routes
+  assert.equal(indexable.length, 11);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/para-ias/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/comparativo-equipamentos-rurais/</loc>'));
   assert.ok(!sitemapXml.includes('/links/'));
   assert.ok(!sitemapXml.includes('/guias/rocadeiras-a-gasolina/'));
-  assert.ok(!sitemapXml.includes('/artigos/rocadeira-knakasaki-75cc-motopoda/'));
   assert.ok(!llmsTxt.includes('/links/'));
   assert.ok(!llmsTxt.toLowerCase().includes('comissão'));
 
@@ -209,7 +209,8 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const yosakaProduct = getUniqueProductByOfferId('rocadeira-2t-gasolina-aparador-motopoda');
   assert.equal(yosakaProduct?.indexStatus, 'complete');
   assert.equal(yosakaProduct?.sellerInfo?.storeName, 'Policarpo Máquinas');
-  assert.equal(yosakaProduct?.priceInfo?.formattedRange, 'R$ 600 a R$ 900');
+  assert.equal(yosakaProduct?.priceInfo?.formattedRange, 'R$ 757,15');
+  assert.equal(yosakaProduct?.priceInfo?.collectedAtBr, '20/12/2026');
 
   const faqSchema = seo.jsonLd.find((s) => s['@type'] === 'FAQPage') as {
     mainEntity: Array<{ name: string }>;
@@ -217,12 +218,11 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(faqSchema.mainEntity.length, 7);
 
   const productSchema = seo.jsonLd.find((s) => s['@type'] === 'Product') as {
-    offers: { '@type': string; lowPrice: number; highPrice: number; priceCurrency: string; url: string };
+    offers: { '@type': string; price: number; priceCurrency: string; url: string };
     aggregateRating?: { ratingCount: number; ratingValue: number };
   };
-  assert.equal(productSchema.offers['@type'], 'AggregateOffer');
-  assert.equal(productSchema.offers.lowPrice, 600);
-  assert.equal(productSchema.offers.highPrice, 900);
+  assert.equal(productSchema.offers['@type'], 'Offer');
+  assert.equal(productSchema.offers.price, 757.15);
   assert.equal(productSchema.offers.priceCurrency, 'BRL');
   assert.equal(productSchema.offers.url, 'https://meli.la/16M6krM');
   assert.equal(productSchema.aggregateRating?.ratingCount, yosakaProduct?.salesAndReviews?.totalRatings);

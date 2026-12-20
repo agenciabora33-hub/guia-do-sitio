@@ -90,7 +90,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         >
           <div className="flex items-center gap-2 text-base sm:text-sm font-bold text-[#C85A17]">
             <Info className="h-5 w-5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
-            <span>Guia em auditoria de catálogo (noindex, follow até conclusão de todos os modelos)</span>
+            <span>Guia em atualização editorial</span>
           </div>
           <p className="text-base sm:text-sm leading-[1.6] text-[#1C1B18]">
             A estrutura técnica e as diferenças entre faixas já estão prontas, mas parte dos modelos

@@ -225,6 +225,7 @@ for (const r of registeredRoutes) {
   }
 }
 assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-2t-aparador-motopoda/'), 'Artigo Yosaka deve ser indexável');
+assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-knakasaki-75cc-motopoda/'), 'Artigo Knakasaki deve ser indexável');
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
 
 // 4b. Validate public/_redirects strictly (Cloudflare Workers Assets / Pages rules, avoids error 100324)
@@ -403,6 +404,21 @@ if (process.argv.includes('--dist')) {
           html.includes('<style>') && !html.includes('<link rel="stylesheet"'),
           `CSS bloqueante externo restante ou CSS inline ausente em ${r.path}`
         );
+
+        const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+        if (bodyMatch) {
+          const visibleText = bodyMatch[1]
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .toLowerCase();
+          for (const leakedDirective of ['nofollow', 'sponsored', 'noindex', 'rel=']) {
+            assertCondition(
+              !visibleText.includes(leakedDirective),
+              `Texto técnico visível "${leakedDirective}" encontrado no corpo renderizado de ${r.path}`
+            );
+          }
+        }
 
         // Verify referenced local head assets exist in dist/
         const assetUrls: string[] = [];

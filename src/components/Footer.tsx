@@ -143,17 +143,18 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/25 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm leading-[1.6] text-[#F1EEE7]">
-          <p>
-            Participamos do Programa de Afiliados do Mercado Livre. Os links de oferta usam{' '}
-            <code>rel=&quot;nofollow sponsored&quot;</code> e não alteram o preço pago pelo
-            comprador.
-          </p>
-          <p className="text-left sm:text-right font-medium text-white">
-            © 2026 Guia do Sítio · guiadositio.com.br
-            <span className="block text-xs font-normal text-[#F1EEE7]">
-              Estratégia digital por Agência Bora Digital Strategy
-            </span>
+        <div className="mt-8 border-t border-white/25 pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-sm leading-[1.6] text-[#F1EEE7]">
+          <p className="font-medium text-white">© 2026 Guia do Sítio · guiadositio.com.br</p>
+          <p className="text-left sm:text-right text-sm text-[#F1EEE7]">
+            Estratégia digital por{' '}
+            <a
+              href="https://boradigitalstrategy.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white no-underline hover:underline focus-visible:underline underline-offset-4"
+            >
+              Agência Bora Digital Strategy
+            </a>
           </p>
         </div>
       </div>

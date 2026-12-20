@@ -5,6 +5,7 @@ interface AuthorBylineProps {
   updatedAtBr: string;
   onNavigate: (path: string) => void;
   extraLabel?: string;
+  hideDates?: boolean;
 }
 
 export function AuthorByline({
@@ -12,6 +13,7 @@ export function AuthorByline({
   updatedAtBr,
   onNavigate,
   extraLabel,
+  hideDates = false,
 }: AuthorBylineProps) {
   const displayUpdated = formatIsoToBrazilianDate(updatedAtBr);
   const displayPublished = publishedAtBr ? formatIsoToBrazilianDate(publishedAtBr) : null;
@@ -31,14 +33,18 @@ export function AuthorByline({
           Cláudio Ribeiro
         </a>
       </span>
-      <span aria-hidden="true">·</span>
-      <span className="tabular-nums">Atualizado em {displayUpdated}</span>
-      {displayPublished && displayPublished !== displayUpdated && (
+      {!hideDates && (
         <>
-          <span aria-hidden="true" className="hidden sm:inline">
-            ·
-          </span>
-          <span className="hidden sm:inline tabular-nums">Publicado em {displayPublished}</span>
+          <span aria-hidden="true">·</span>
+          <span className="tabular-nums">Atualizado em {displayUpdated}</span>
+          {displayPublished && displayPublished !== displayUpdated && (
+            <>
+              <span aria-hidden="true" className="hidden sm:inline">
+                ·
+              </span>
+              <span className="hidden sm:inline tabular-nums">Publicado em {displayPublished}</span>
+            </>
+          )}
         </>
       )}
       {extraLabel && (

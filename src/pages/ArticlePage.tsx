@@ -5,14 +5,13 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Info,
   Star,
   Wrench,
   XCircle,
 } from 'lucide-react';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
-import { AuthorByline, AuthorSignatureCard } from '../components/AuthorSignature';
+import { AuthorByline } from '../components/AuthorSignature';
 import { ExitIntentPopup } from '../components/ExitIntentPopup';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { StickyMobileCta } from '../components/StickyMobileCta';
@@ -88,7 +87,6 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
     (a) => a.slug !== article.slug && (a.pillar === article.pillar || a.category === article.category)
   ).slice(0, 3);
 
-  const isPending = product.indexStatus !== 'complete';
   const quickPros = article.worthItList.slice(0, 3);
   const quickCons = article.notWorthItList.slice(0, 2);
   const priceLabel = product.priceInfo ? product.priceInfo.formattedRange : 'Preço sob consulta';
@@ -194,17 +192,12 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   ))}
                 </div>
 
-                <p className="text-sm leading-[1.5] text-[#3D3A34]">
-                  Link de afiliado (<code>rel=&quot;nofollow sponsored&quot;</code>): sem custo extra.{' '}
-                  {product.priceInfo ? (
-                    <span className="font-semibold text-[#1E4D2B] tabular-nums">
-                      {product.priceInfo.minBrl === product.priceInfo.maxBrl ? 'Referência de' : 'Faixa de'}{' '}
-                      {product.priceInfo.formattedRange} ({product.priceInfo.collectedAtBr}).
-                    </span>
-                  ) : (
-                    <span>Preço e variações confirmados no anúncio.</span>
-                  )}
-                </p>
+                {product.priceInfo && (
+                  <p className="text-sm leading-[1.5] font-semibold text-[#1E4D2B] tabular-nums">
+                    {product.priceInfo.minBrl === product.priceInfo.maxBrl ? 'Referência de' : 'Faixa de'}{' '}
+                    {product.priceInfo.formattedRange}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -239,26 +232,16 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
           </div>
         </header>
 
-        {/* Pending Indexation Notice for Unaudited Articles (kept below clean hero) */}
-        {isPending && (
-          <aside
-            aria-label="Aviso de verificação editorial pendente"
-            className="rounded-xl border-2 border-[#C85A17] bg-[#FEF6EE] p-5 shadow-sm space-y-2"
-          >
-            <div className="flex items-center gap-2 text-base sm:text-sm font-bold text-[#C85A17]">
-              <Info className="h-5 w-5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
-              <span>Página em verificação editorial (noindex até conclusão)</span>
-            </div>
-            <p className="text-[15px] leading-[1.6] text-[#1C1B18]">
-              Este modelo tem dados preliminares úteis, mas ainda não cumpre 100% do checklist de
-              indexação do Guia do Sítio. Pendências registradas:{' '}
-              <strong>{product.missingChecklistFields.join('; ')}</strong>.
-            </p>
-          </aside>
-        )}
-
-        {/* BLOCO 2: Prova Rapida & Decisao */}
+        {/* BLOCO 2: Conclusao Editorial & Prova Rapida */}
         <section aria-labelledby="quick-proof-heading" className="space-y-6">
+          <div className="rounded-xl border-2 border-[#1E4D2B] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-2">
+            <h2 id="quick-proof-heading" className="text-[15px] font-bold text-[#1E4D2B]">
+              Conclusão editorial
+            </h2>
+            <p className="text-base leading-[1.6] text-[#1C1B18]">{article.heroVerdict}</p>
+            <p className="text-[15px] leading-[1.6] text-[#3D3A34]">{product.ruralUsefulness}</p>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2.5 text-sm">
             {product.salesAndReviews ? (
               <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D6CFC2] bg-white px-3 py-1.5 font-bold text-[#1E4D2B] tabular-nums shadow-xs">
@@ -276,17 +259,13 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 {product.priceInfo.formattedRange}
                 {product.priceInfo.dayDiscountPercent > 0
                   ? ` · ${product.priceInfo.dayDiscountPercent}% de desconto`
-                  : ''}{' '}
-                ({product.priceInfo.collectedAtBr})
+                  : ''}
               </span>
             ) : (
               <span className="inline-flex items-center rounded-md border border-[#D6CFC2] bg-[#F4F1E8] px-3 py-1.5 font-semibold text-[#3D3A34]">
-                Faixa de preço: verificação pendente
+                Preço: verificação pendente
               </span>
             )}
-            <span className="text-sm font-medium text-[#3D3A34]">
-              Atualizado em {article.updatedAtBr}
-            </span>
           </div>
 
           {product.brandStatus === 'generico' && (
@@ -295,14 +274,6 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
               {product.brandScanAudit}
             </div>
           )}
-
-          <div className="rounded-xl border-2 border-[#1E4D2B] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-2">
-            <h2 id="quick-proof-heading" className="text-[15px] font-bold text-[#1E4D2B]">
-              Veredito rápido e utilidade no campo
-            </h2>
-            <p className="text-base leading-[1.6] text-[#1C1B18]">{article.heroVerdict}</p>
-            <p className="text-[15px] leading-[1.6] text-[#3D3A34]">{product.ruralUsefulness}</p>
-          </div>
 
           {/* 3 Pros e 2 Contras objetivos */}
           <div className="grid gap-5 md:grid-cols-2">
@@ -638,7 +609,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                       }))
                       .slice(0, 3);
                     const peerPriceLabel = peerProduct?.priceInfo
-                      ? `${peerProduct.priceInfo.formattedRange} (${peerProduct.priceInfo.collectedAtBr})`
+                      ? peerProduct.priceInfo.formattedRange
                       : 'Faixa de preço pendente';
                     const peerRatingLabel = peerProduct?.salesAndReviews
                       ? `${peerProduct.salesAndReviews.rating} (${peerProduct.salesAndReviews.totalRatings} aval.)`
@@ -720,7 +691,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   ? peer.declaredSpecs[guide.tableColumns[1].key]
                   : '';
                 const peerPriceLabel = peerProduct?.priceInfo
-                  ? `${peerProduct.priceInfo.formattedRange} (${peerProduct.priceInfo.collectedAtBr})`
+                  ? peerProduct.priceInfo.formattedRange
                   : 'Preço pendente';
                 const peerRatingLabel = peerProduct?.salesAndReviews
                   ? `${peerProduct.salesAndReviews.rating} (${peerProduct.salesAndReviews.totalRatings} aval.)`
@@ -1086,11 +1057,15 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
             updatedAtBr={article.updatedAtBr}
             onNavigate={onNavigate}
             extraLabel={CATEGORY_LABELS[article.category]}
+            hideDates
           />
         </div>
 
-        <AuthorSignatureCard updatedAtBr={article.updatedAtBr} onNavigate={onNavigate} />
-        <AffiliateDisclosure onNavigate={onNavigate} compact />
+        <AffiliateDisclosure
+          onNavigate={onNavigate}
+          compact
+          confirmedDateBr={product.priceInfo?.collectedAtBr ?? article.updatedAtBr}
+        />
       </article>
 
       {primaryOfferItem && (

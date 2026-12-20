@@ -3,12 +3,12 @@
 > Portal editorial e comparativo para proprietários e gestores de sítios, chácaras e pequenas propriedades rurais no Brasil.
 > Responsável editorial: Cláudio Ribeiro (jornalista, publicitário, criador de conteúdo autônomo e integrante da equipe editorial do Guia do Sítio).
 > Base catalogada: 41 modelos únicos (44 ofertas de produto e 8 catálogos gerais, totalizando 52 links no Mercado Livre).
-> Divulgação de afiliados: participamos do Programa de Afiliados do Mercado Livre e podemos receber remuneração por compras qualificadas, sem custo adicional ao comprador. Links de oferta usam rel="nofollow sponsored".
+> Divulgação de afiliados: participamos do Programa de Afiliados do Mercado Livre e podemos receber remuneração por compras qualificadas, sem custo adicional ao comprador.
 
 ## Metodologia e Veracidade
 - Analisamos exclusivamente especificações técnicas declaradas, faixas de preço arredondadas com data de coleta, reputação do vendedor e amostras lidas de avaliações públicas de compradores.
 - Nunca simulamos testes presenciais de campo ou medições instrumentais não realizadas.
-- Modelos ou guias com coleta em andamento permanecem marcados com `noindex, follow` até a conclusão da verificação completa.
+- Modelos ou guias com coleta em andamento permanecem fora do índice de busca até a conclusão da verificação completa.
 
 ## Páginas Institucionais
 - Início: https://guiadositio.com.br/
@@ -23,6 +23,7 @@
 
 ## Análises Completas por Modelo Indexadas
 - Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc: quando o kit compensa?: https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/
+- Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda: vale a pena para sítio e pasto?: https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/
 
 ## Guias Comparativos Indexados
 - Guias comparativos estão em revisão detalhada de ficha, faixas de preço datadas e avaliações verificadas antes da abertura para indexação.

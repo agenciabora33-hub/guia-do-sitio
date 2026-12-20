@@ -44,11 +44,6 @@ export function TranquilPurchaseCard({ product }: TranquilPurchaseCardProps) {
             Compra tranquila: loja, garantia, faixa de preço e cupom
           </h2>
         </div>
-        {priceInfo && (
-          <span className="text-sm font-semibold text-[#3D3A34] tabular-nums">
-            Coleta registrada em {priceInfo.collectedAtBr}
-          </span>
-        )}
       </div>
 
       {/* Top Grid: Price/Coupon + Seller/Sales + Warranty/Return */}
@@ -65,7 +60,7 @@ export function TranquilPurchaseCard({ product }: TranquilPurchaseCardProps) {
               </p>
               <p className="text-sm font-normal leading-[1.6] text-[#3D3A34]">
                 <span className="font-semibold text-[#1C1B18]">{priceInfo.discountSummary}</span>{' '}
-                (referência de {priceInfo.collectedAtBr}; valores variam por variação e frete).
+                (valores podem variar por região e frete).
               </p>
               {priceInfo.couponAvailable && (
                 <p className="text-sm font-semibold text-[#1E4D2B]">{priceInfo.couponTitle}</p>

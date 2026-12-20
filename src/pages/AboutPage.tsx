@@ -91,12 +91,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <strong className="font-bold text-[#1C1B18]">
             Programa de Afiliados do Mercado Livre
           </strong>
-          . Quando você clica em um link de oferta ou categoria marcado com{' '}
-          <code className="font-mono text-sm bg-white px-1.5 py-0.5 rounded border border-[#D6CFC2]">
-            rel=&quot;nofollow sponsored&quot;
-          </code>{' '}
-          e realiza uma compra qualificada, o portal pode receber uma remuneração de afiliado — sem
-          nenhum custo adicional ao comprador.
+          . Quando você clica em um link de oferta ou categoria no portal e realiza uma compra
+          qualificada, podemos receber uma remuneração de afiliado — sem nenhum custo adicional ao
+          comprador.
         </p>
         <p>
           Não aceitamos pagamento de fabricantes ou lojistas para omitir divergências de ficha

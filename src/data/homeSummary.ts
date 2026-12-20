@@ -28,6 +28,7 @@ export interface HomeOtherArticleCard {
   category: CategoryId;
   shortTitle: string;
   subtitle: string;
+  image?: ProductImageMeta;
 }
 
 export const HOME_GUIDE_CARDS: HomeGuideCard[] = [
@@ -117,17 +118,17 @@ export const HOME_FEATURED_YOSAKA: HomeFeaturedYosaka = {
   slug: 'rocadeira-2t-aparador-motopoda',
   title: 'Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc: quando o kit compensa?',
   heroVerdict:
-    'O kit Yosaka 63cc atende chácaras de até 1,5 ha que alternam roçada ao redor de cercas e poda eventual de galhos com um único motor. Compensa no uso mensal pela faixa de R$ 600 a R$ 900, desde que você valide divergências de ficha ao abrir a caixa e respeite aperto e mistura 25:1.',
+    'O kit Yosaka 63cc atende chácaras de até 1,5 ha que alternam roçada ao redor de cercas e poda eventual de galhos com um único motor. Compensa no uso mensal pela referência de R$ 757,15, desde que você valide divergências de ficha ao abrir a caixa e respeite aperto e mistura 25:1.',
   productName: 'Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc',
   image: {
     src: '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp',
     alt: 'Roçadeira 2 tempos a gasolina Yosaka 63cc com haste bipartida, ponteira de motopoda acoplável, lâminas e carretel para sítio e chácara',
-    width: 1200,
-    height: 1200,
+    width: 575,
+    height: 600,
     sourceNote: 'Imagem oficial do anúncio principal (arquivo local versionado).',
   },
-  priceRange: 'R$ 600 a R$ 900',
-  collectedAtBr: '18/12/2026',
+  priceRange: 'R$ 757,15',
+  collectedAtBr: '20/12/2026',
   rating: '4,3 de 5',
   totalRatings: 249,
 };
@@ -138,7 +139,14 @@ export const HOME_OTHER_ARTICLES: HomeOtherArticleCard[] = [
     category: 'rocadeiras-gasolina',
     shortTitle: 'Roçadeira Knakasaki 75cc + Motopoda',
     subtitle:
-      'Levantamento técnico preliminar com 659 avaliações registradas e alertas sobre motopoda faltante e divergências de peso/modelo — pesquisa de preço e loja pendente.',
+      'Preço de referência R$ 620,30 (20/12/2026), 659 avaliações registradas e alertas sobre motopoda faltante e divergências de peso/modelo — leitura crítica e loja em verificação.',
+    image: {
+      src: '/images/produtos/rocadeira-knakasaki-75cc-motopoda.webp',
+      alt: 'Roçadeira a gasolina 75cc 3.6hp Knakasaki com motopoda, lâmina 3 pontas, carretel de nylon, dosador, chaves, vela e cinto de sustentação',
+      width: 600,
+      height: 597,
+      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
+    },
   },
   {
     slug: 'bomba-pressurizadora-jst-p300-320w',

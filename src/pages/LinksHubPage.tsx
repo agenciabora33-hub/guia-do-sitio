@@ -48,8 +48,7 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
         </h1>
         <p className="max-w-3xl text-base leading-[1.6] text-[#3D3A34]">
           Filtre por pilar, tipo de link ou termo de busca para localizar modelos específicos,
-          catálogos gerais de categoria e links para nossas análises e guias. Página de consulta
-          rápida marcada como <code>noindex, follow</code>.
+          catálogos gerais de categoria e links para nossas análises e guias.
         </p>
       </header>
 

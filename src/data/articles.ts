@@ -70,7 +70,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
     publishedAtBr: '17/12/2026',
     updatedAtBr: '20/12/2026',
     heroVerdict:
-      'A Knakasaki 75cc 3,6 HP com motopoda (referência de R$ 620,30 em 20/12/2026) mira quem precisa enfrentar capim fechado e podas baixas em um único motor 2T. A coleta preliminar aponta nota 4,6 (659 avaliações), mas exige cautela redobrada na entrega porque há perguntas relatando motopoda faltante, cinto não confirmado e peso em torno de 9 kg.',
+      'A Knakasaki 75cc 3,6 HP com motopoda (referência de R$ 620,30) mira quem precisa enfrentar capim fechado e podas baixas em um único motor 2T. A coleta preliminar aponta nota 4,6 (659 avaliações), mas exige cautela redobrada na entrega porque há perguntas relatando motopoda faltante, cinto não confirmado e peso em torno de 9 kg.',
     heroHighlights: [
       { label: 'Para quem é', text: 'Capim alto e podas pontuais em chácaras e sítios médios.' },
       { label: 'Ponto forte', text: 'Alta cilindrada declarada (75cc / 3,6 HP) por R$ 620,30 (20/12/2026).' },

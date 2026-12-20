@@ -310,7 +310,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                     <span className="rounded bg-[#FEF6EE] border border-[#D6CFC2] px-2.5 py-0.5 text-xs font-semibold text-[#3D3A34]">
                       {guide.indexStatus === 'complete'
                         ? 'Guia completo'
-                        : 'Em auditoria (noindex)'}
+                        : 'Em auditoria'}
                     </span>
                   </div>
                   <h3 className="font-display text-xl font-bold text-[#1C1B18] leading-snug">{guide.title}</h3>
@@ -377,7 +377,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                       >
                         {prod?.indexStatus === 'complete'
                           ? 'Análise completa'
-                          : 'Em verificação (noindex)'}
+                          : 'Em verificação'}
                       </span>
                     </div>
                     <a

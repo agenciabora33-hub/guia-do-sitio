@@ -67,7 +67,7 @@ export const METHODOLOGY_FAQS = [
   {
     question: 'A remuneração de afiliado altera a recomendação editorial?',
     answer:
-      'Não. Os links identificados com rel="nofollow sponsored" sustentam a gratuidade do portal, mas nossas análises expõem divergências de ficha técnica, falhas relatadas por compradores e cenários em que não compensa comprar aquele modelo.',
+      'Não. Os links de afiliado sustentam a gratuidade do portal, mas nossas análises expõem divergências de ficha técnica, falhas relatadas por compradores e cenários em que não compensa comprar aquele modelo.',
   },
 ];
 
@@ -205,7 +205,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const pillar = getPillarById(article.pillar);
     const guideCanonical = buildCanonicalUrl(getGuidePath(article.category));
     const isYosakaArticle = route.slug === 'rocadeira-2t-aparador-motopoda';
-    const robots = product?.indexStatus === 'complete' ? 'index, follow' : 'noindex, follow';
+    const robots = product?.image?.src || product?.indexStatus === 'complete' ? 'index, follow' : 'noindex, follow';
 
     const seoTitle = isYosakaArticle
       ? 'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'

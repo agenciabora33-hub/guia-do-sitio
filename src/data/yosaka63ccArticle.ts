@@ -47,16 +47,16 @@ export const YOSAKA_63CC_ARTICLE: PriorityArticle = {
     'Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc: quando o kit compensa?',
   shortTitle: 'Roçadeira 2T Aparador + Motopoda Yosaka 63cc',
   subtitle:
-    'Análise baseada em dados reais do anúncio oficial, faixa de preço de R$ 600 a R$ 900 (18/12/2026), reputação da loja e síntese de 249 avaliações.',
+    'Análise baseada em dados reais do anúncio oficial, referência de R$ 757,15, reputação da loja e síntese de 249 avaliações.',
   searchIntent: 'roçadeira 2 tempos a gasolina aparador e motopoda yosaka 63cc vale a pena',
   metaDescription:
-    'Análise da Roçadeira 2 Tempos Yosaka 63cc com Motopoda: faixa de preço de R$ 600 a R$ 900 (18/12/2026), loja oficial Policarpo Máquinas e 249 avaliações.',
+    'Análise da Roçadeira 2 Tempos Yosaka 63cc com Motopoda: referência de R$ 757,15, loja oficial Policarpo Máquinas e 249 avaliações.',
   publishedAt: '2026-12-17',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-20',
   publishedAtBr: '17/12/2026',
-  updatedAtBr: '18/12/2026',
+  updatedAtBr: '20/12/2026',
   heroVerdict:
-    'O kit Yosaka 63cc atende chácaras de até 1,5 ha que alternam roçada ao redor de cercas e poda eventual de galhos com um único motor. Compensa no uso mensal pela faixa de R$ 600 a R$ 900, desde que você valide divergências de ficha ao abrir a caixa e respeite aperto e mistura 25:1.',
+    'O kit Yosaka 63cc atende chácaras de até 1,5 ha que alternam roçada ao redor de cercas e poda eventual de galhos com um único motor. Compensa no uso mensal pela referência de R$ 757,15, desde que você valide divergências de ficha ao abrir a caixa e respeite aperto e mistura 25:1.',
   heroHighlights: [
     { label: 'Para quem é', text: 'Chácaras até ~1,5 ha com roçada mensal e poda leve.' },
     { label: 'Ponto forte', text: 'Aparador, lâmina e motopoda no mesmo eixo bipartido.' },

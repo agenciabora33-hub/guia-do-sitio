@@ -107,9 +107,8 @@ export function MethodologyPage({ onNavigate }: MethodologyPageProps) {
             oficial ainda não foi verificada, exibimos estado pendente explícito.
           </li>
           <li>
-            Páginas cujas ofertas ainda aguardam auditoria completa permanecem com{' '}
-            <code>noindex, follow</code> e fora do <code>sitemap.xml</code> até cumprirem todos os
-            critérios acima.
+            Páginas cujas ofertas ainda aguardam auditoria completa permanecem fora do mapa do site
+            até cumprirem todos os critérios acima.
           </li>
         </ul>
       </section>
