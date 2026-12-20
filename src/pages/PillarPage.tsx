@@ -183,7 +183,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
       <div className="space-y-2">
         <nav
           aria-label="Caminho de navegação"
-          className="text-xs text-[#57544D] flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
+          className="text-sm text-[#3D3A34] flex items-center gap-1.5 overflow-hidden whitespace-nowrap"
         >
           <a
             href="/"
@@ -191,12 +191,12 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="hover:text-[#1E4D2B] underline underline-offset-4 shrink-0"
+            className="hover:text-[#1E4D2B] font-medium no-underline hover:underline focus-visible:underline underline-offset-4 shrink-0"
           >
             Início
           </a>
           <span aria-hidden="true">/</span>
-          <span className="text-[#1C1B18] font-medium truncate">{pillar.shortTitle}</span>
+          <span className="text-[#1C1B18] font-bold truncate">{pillar.shortTitle}</span>
         </nav>
 
         <AuthorByline
@@ -207,16 +207,16 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
       </div>
 
       {/* Hero Header */}
-      <header className="grid gap-8 lg:grid-cols-12 lg:items-center border-b border-[#E6E2D8] pb-9">
+      <header className="grid gap-8 lg:grid-cols-12 lg:items-center border-b border-[#D6CFC2] pb-9">
         <div className="lg:col-span-7 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#C85A17]">
+          <p className="text-sm font-bold uppercase tracking-wide text-[#C85A17]">
             Pilar editorial · {pillar.shortTitle}
           </p>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl">
+          <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl leading-[1.12]">
             {pillar.title}
           </h1>
-          <p className="text-base leading-relaxed text-[#3D3A34]">{content.problemOpening}</p>
-          <div className="flex flex-wrap gap-2 pt-1">
+          <p className="text-base leading-[1.6] text-[#1C1B18]">{content.problemOpening}</p>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1">
             {pillar.categories.map((cat) => {
               const generalLink = getCategoryGeneralLink(cat);
               if (!generalLink) return null;
@@ -226,6 +226,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                   item={generalLink}
                   label={`Catálogo: ${CATEGORY_LABELS[cat]}`}
                   variant="secondary"
+                  className="w-full sm:w-auto"
                   pagePath={pillar.path}
                   trackingPosition="pillar-hero-category"
                 />
@@ -238,7 +239,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
           <EditorialImage
             imageKey={pillarId}
             priority
-            className="rounded-xl border border-[#E6E2D8] bg-[#FEF6EE]"
+            className="rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] shadow-sm"
           />
         </div>
       </header>
@@ -247,10 +248,10 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
       {content.editorialConstructionNote && (
         <aside
           aria-label="Nota sobre construção editorial deste pilar"
-          className="rounded-xl border border-[#C85A17]/40 bg-[#FEF6EE] p-4 flex items-start gap-3"
+          className="rounded-xl border-2 border-[#C85A17] bg-[#FEF6EE] p-5 shadow-sm flex items-start gap-3"
         >
           <Info className="h-5 w-5 shrink-0 text-[#C85A17] mt-0.5" aria-hidden="true" />
-          <p className="text-xs sm:text-sm leading-relaxed text-[#3D3A34]">
+          <p className="text-base sm:text-sm leading-[1.6] text-[#1C1B18]">
             {content.editorialConstructionNote}
           </p>
         </aside>
@@ -258,23 +259,23 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
 
       {/* Utility in the Field by Equipment Type */}
       <section aria-labelledby="pillar-utility-heading" className="space-y-4">
-        <h2 id="pillar-utility-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+        <h2 id="pillar-utility-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
           Para que serve cada tipo no sítio ou chácara
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {content.ruralUtilityCards.map((card) => (
             <div
               key={card.categoryLabel}
-              className="rounded-xl border border-[#E6E2D8] bg-white p-5 space-y-2.5"
+              className="rounded-xl border border-[#D6CFC2] bg-white p-5 sm:p-6 shadow-sm space-y-3"
             >
-              <h3 className="font-display text-base font-bold text-[#1E4D2B]">
+              <h3 className="font-display text-lg font-bold text-[#1E4D2B] leading-snug">
                 {card.categoryLabel}
               </h3>
-              <p className="text-xs leading-relaxed text-[#3D3A34]">
-                <strong>Onde entra:</strong> {card.whenToUse}
+              <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
+                <strong className="font-semibold text-[#1C1B18]">Onde entra:</strong> {card.whenToUse}
               </p>
-              <p className="text-xs leading-relaxed text-[#57544D] border-t border-[#E6E2D8] pt-2">
-                <strong>O que vigiar:</strong> {card.specWatch}
+              <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34] border-t border-[#D6CFC2] pt-3">
+                <strong className="font-semibold text-[#1C1B18]">O que vigiar:</strong> {card.specWatch}
               </p>
             </div>
           ))}
@@ -283,41 +284,41 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
 
       {/* Comparative Guides in this Pillar */}
       <section aria-labelledby="pillar-guides-heading" className="space-y-4">
-        <div className="space-y-1">
-          <h2 id="pillar-guides-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+        <div className="space-y-1.5">
+          <h2 id="pillar-guides-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
             Guias comparativos deste pilar
           </h2>
-          <p className="text-sm text-[#57544D]">
+          <p className="text-base leading-[1.6] text-[#3D3A34]">
             Cada guia reúne os modelos únicos da categoria com faixa recomendada, cenários de uso e
             checklist de entrega.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {guides.map((guide) => {
             const path = getGuidePath(guide.category);
             return (
               <div
                 key={guide.slug}
-                className="rounded-xl border border-[#E6E2D8] bg-white p-5 flex flex-col justify-between gap-4"
+                className="rounded-xl border border-[#D6CFC2] bg-white p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#1E4D2B]">
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="font-bold text-[#1E4D2B]">
                       {CATEGORY_LABELS[guide.category]}
                     </span>
-                    <span className="rounded bg-[#FAFAF7] border border-[#E6E2D8] px-2 py-0.5 text-[11px] text-[#57544D]">
+                    <span className="rounded bg-[#FEF6EE] border border-[#D6CFC2] px-2.5 py-0.5 text-xs font-semibold text-[#3D3A34]">
                       {guide.indexStatus === 'complete'
                         ? 'Guia completo'
                         : 'Em auditoria (noindex)'}
                     </span>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#1C1B18]">{guide.title}</h3>
-                  <p className="text-xs leading-relaxed text-[#57544D]">{guide.directAnswer}</p>
+                  <h3 className="font-display text-xl font-bold text-[#1C1B18] leading-snug">{guide.title}</h3>
+                  <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">{guide.directAnswer}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E2D8] pt-3">
-                  <span className="text-xs text-[#57544D] tabular-nums">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 border-t border-[#D6CFC2] pt-4">
+                  <span className="text-sm font-medium text-[#3D3A34] tabular-nums">
                     {guide.products.length} modelos únicos · Atualizado {guide.updatedAtBr}
                   </span>
                   <a
@@ -326,10 +327,10 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                       e.preventDefault();
                       onNavigate(path);
                     }}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C85A17] hover:text-[#A64810] min-h-[44px]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#1E4D2B] px-5 py-3 text-base sm:text-sm font-bold text-white shadow-sm hover:bg-[#15381F] min-h-[48px]"
                   >
                     <span>Abrir guia comparativo</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -341,7 +342,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
       {/* Dedicated Product Analyses in Pillar */}
       {pillarArticles.length > 0 && (
         <section aria-labelledby="pillar-articles-heading" className="space-y-4">
-          <h2 id="pillar-articles-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+          <h2 id="pillar-articles-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
             Análises dedicadas por modelo neste pilar
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
@@ -353,7 +354,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
               return (
                 <div
                   key={art.slug}
-                  className="rounded-xl border border-[#E6E2D8] bg-white p-4 flex items-start gap-4"
+                  className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex items-start gap-4"
                 >
                   <div className="w-24 shrink-0">
                     <ProductPhotoFrame
@@ -362,13 +363,13 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                       compact
                     />
                   </div>
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                      <span className="font-semibold text-[#1E4D2B]">
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="font-bold text-[#1E4D2B]">
                         {CATEGORY_LABELS[art.category]}
                       </span>
                       <span
-                        className={`rounded px-1.5 py-0.5 font-medium ${
+                        className={`rounded px-2 py-0.5 text-xs font-semibold ${
                           prod?.indexStatus === 'complete'
                             ? 'bg-[#1E4D2B] text-white'
                             : 'bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2]'
@@ -385,11 +386,11 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                         e.preventDefault();
                         onNavigate(artPath);
                       }}
-                      className="block font-display text-base font-bold text-[#1C1B18] hover:text-[#1E4D2B] underline underline-offset-4"
+                      className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
                     >
                       {art.shortTitle}
                     </a>
-                    <p className="text-xs text-[#57544D] line-clamp-2">{art.subtitle}</p>
+                    <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">{art.subtitle}</p>
                   </div>
                 </div>
               );
@@ -400,11 +401,11 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
 
       {/* Full Unique Models Grid for Pillar */}
       <section aria-labelledby="pillar-models-heading" className="space-y-4">
-        <div className="space-y-1">
-          <h2 id="pillar-models-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+        <div className="space-y-1.5">
+          <h2 id="pillar-models-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
             Todos os {uniqueProducts.length} modelos únicos catalogados em {pillar.shortTitle}
           </h2>
-          <p className="text-sm text-[#57544D]">
+          <p className="text-base leading-[1.6] text-[#3D3A34]">
             Visão completa sem duplicidade de modelo. Itens sem foto ou sem preço datado seguem
             aguardando auditoria individual.
           </p>
@@ -417,7 +418,7 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
             return (
               <div
                 key={prod.id}
-                className="rounded-xl border border-[#E6E2D8] bg-white p-4 flex flex-col justify-between gap-3"
+                className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <ProductPhotoFrame
@@ -425,12 +426,12 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                     productName={prod.confirmedDisplayName}
                     compact
                   />
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
-                      <span className="font-semibold text-[#1E4D2B]">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-sm">
+                      <span className="font-bold text-[#1E4D2B]">
                         {CATEGORY_LABELS[prod.category]}
                       </span>
-                      <span className="text-[#57544D] tabular-nums">
+                      <span className="text-[#3D3A34] font-semibold tabular-nums">
                         {prod.priceInfo ? prod.priceInfo.formattedRange : 'Preço pendente'}
                       </span>
                     </div>
@@ -441,23 +442,23 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                           e.preventDefault();
                           onNavigate(getArticlePath(article.slug));
                         }}
-                        className="block font-display text-sm font-bold text-[#1C1B18] hover:text-[#1E4D2B] underline underline-offset-4"
+                        className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
                       >
                         {prod.confirmedDisplayName}
                       </a>
                     ) : (
-                      <h3 className="font-display text-sm font-bold text-[#1C1B18]">
+                      <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
                         {prod.confirmedDisplayName}
                       </h3>
                     )}
-                    <p className="text-xs leading-relaxed text-[#57544D]">{prod.ruralUsefulness}</p>
+                    <p className="text-sm font-normal leading-[1.6] text-[#3D3A34]">{prod.ruralUsefulness}</p>
                     {prod.brandStatus === 'generico' && (
-                      <p className="text-[11px] font-semibold text-[#C85A17]">
+                      <p className="text-sm font-semibold text-[#C85A17]">
                         Marca não informada na ficha
                       </p>
                     )}
                     {prod.scopeStatus === 'fora-de-escopo' && (
-                      <p className="text-[11px] font-semibold text-[#C85A17]">
+                      <p className="text-sm font-semibold text-[#C85A17]">
                         Alerta: escopo fora do uso rural típico
                       </p>
                     )}
@@ -482,10 +483,10 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
 
       {/* Pillar FAQs */}
       <section aria-labelledby="pillar-faq-heading" className="mx-auto max-w-[760px] space-y-4">
-        <h2 id="pillar-faq-heading" className="font-display text-2xl font-bold text-[#1C1B18]">
+        <h2 id="pillar-faq-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18]">
           Dúvidas frequentes em {pillar.shortTitle}
         </h2>
-        <div className="divide-y divide-[#E6E2D8] rounded-xl border border-[#E6E2D8] bg-white">
+        <div className="divide-y divide-[#D6CFC2] rounded-xl border border-[#D6CFC2] bg-white shadow-sm">
           {content.faqs.map((item, index) => {
             const isOpen = openFaqIndex === index;
             return (
@@ -494,17 +495,17 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-semibold text-[#1C1B18] hover:bg-[#FAFAF7] min-h-[48px]"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-[#1C1B18] hover:bg-[#FEF6EE]/60 min-h-[52px]"
                 >
                   <span>{item.question}</span>
                   {isOpen ? (
-                    <ChevronUp className="h-4 w-4 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
+                    <ChevronUp className="h-5 w-5 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#57544D]" aria-hidden="true" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[#3D3A34]" aria-hidden="true" />
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-sm leading-relaxed text-[#3D3A34]">
+                  <div className="px-5 pb-5 text-base leading-[1.6] text-[#1C1B18]">
                     {item.answer}
                   </div>
                 )}

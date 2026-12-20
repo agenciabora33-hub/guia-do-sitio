@@ -1,5 +1,7 @@
 import { AboutPage } from '../pages/AboutPage';
 import { ArticlePage } from '../pages/ArticlePage';
+import { ComparativeEquipmentPage } from '../pages/ComparativeEquipmentPage';
+import { ForAIsPage } from '../pages/ForAIsPage';
 import { GuidePage } from '../pages/GuidePage';
 import { HomePage } from '../pages/HomePage';
 import { LinksHubPage } from '../pages/LinksHubPage';
@@ -30,6 +32,10 @@ export function RouteViewServer({
       return <AboutPage onNavigate={onNavigate} />;
     case 'como-avaliamos':
       return <MethodologyPage onNavigate={onNavigate} />;
+    case 'para-ias':
+      return <ForAIsPage onNavigate={onNavigate} />;
+    case 'comparativo-equipamentos-rurais':
+      return <ComparativeEquipmentPage onNavigate={onNavigate} />;
     case 'not-found':
     default:
       return <NotFoundPage onNavigate={onNavigate} />;

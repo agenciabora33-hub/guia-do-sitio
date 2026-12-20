@@ -50,7 +50,7 @@ export function SearchCatalog({
       </label>
       <div className="relative flex items-center">
         <Search
-          className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#57544D]"
+          className="pointer-events-none absolute left-3.5 h-5 w-5 text-[#3D3A34]"
           aria-hidden="true"
         />
         <input
@@ -63,8 +63,8 @@ export function SearchCatalog({
             setQuery(e.target.value);
           }}
           placeholder={placeholder}
-          className={`w-full rounded-xl border border-[#D6CFC2] bg-white pl-10 pr-10 text-sm text-[#1C1B18] placeholder:text-[#78746B] focus:border-[#1E4D2B] focus:outline-none ${
-            compact ? 'py-2.5 min-h-[44px]' : 'py-3 min-h-[48px]'
+          className={`w-full rounded-xl border-2 border-[#D6CFC2] bg-white pl-11 pr-11 text-base text-[#1C1B18] placeholder:text-[#57544D] focus:border-[#1E4D2B] focus:outline-none min-h-[48px] ${
+            compact ? 'py-2.5' : 'py-3'
           }`}
         />
         {query.length > 0 && (
@@ -72,9 +72,9 @@ export function SearchCatalog({
             type="button"
             onClick={() => setQuery('')}
             aria-label="Limpar busca"
-            className="absolute right-2 rounded-lg p-1.5 text-[#57544D] hover:bg-[#FAFAF7] hover:text-[#1C1B18] min-h-[36px] min-w-[36px] flex items-center justify-center"
+            className="absolute right-1.5 rounded-lg p-2 text-[#3D3A34] hover:bg-[#FAFAF7] hover:text-[#1C1B18] min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -83,10 +83,10 @@ export function SearchCatalog({
         <div
           role="region"
           aria-label="Resultados da busca interna"
-          className="mt-2 rounded-xl border border-[#E6E2D8] bg-white shadow-sm divide-y divide-[#E6E2D8]"
+          className="mt-2 rounded-xl border border-[#D6CFC2] bg-white shadow-md divide-y divide-[#D6CFC2]"
         >
           {hits.length === 0 ? (
-            <div className="p-4 text-sm text-[#57544D] flex flex-wrap items-center justify-between gap-2">
+            <div className="p-4 text-base sm:text-sm text-[#3D3A34] flex flex-wrap items-center justify-between gap-2">
               <span>Nenhum equipamento ou guia encontrado para "{query}".</span>
               <a
                 href="/links/"
@@ -94,7 +94,7 @@ export function SearchCatalog({
                   e.preventDefault();
                   handleSelect('/links/');
                 }}
-                className="font-medium text-[#C85A17] underline underline-offset-4"
+                className="font-bold text-[#C85A17] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#A64810]"
               >
                 Abrir catálogo completo (52 links)
               </a>
@@ -108,34 +108,34 @@ export function SearchCatalog({
                   e.preventDefault();
                   handleSelect(hit.path);
                 }}
-                className="flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[#FEF6EE] transition-colors min-h-[48px]"
+                className="flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#FEF6EE] transition-colors min-h-[56px]"
               >
-                <div className="min-w-0 space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span className="font-semibold text-[#1E4D2B]">{hit.kind}</span>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-bold text-[#1E4D2B]">{hit.kind}</span>
                     {hit.badge && (
                       <span
-                        className={`rounded px-1.5 py-0.5 font-medium ${
+                        className={`rounded px-2 py-0.5 font-semibold ${
                           hit.isComplete
                             ? 'bg-[#1E4D2B] text-white'
-                            : 'bg-[#FAFAF7] text-[#57544D] border border-[#E6E2D8]'
+                            : 'bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2]'
                         }`}
                       >
                         {hit.badge}
                       </span>
                     )}
                   </div>
-                  <p className="font-display text-sm font-bold text-[#1C1B18] truncate">
+                  <p className="font-display text-base font-bold text-[#1C1B18] leading-snug">
                     {hit.title}
                   </p>
-                  <p className="text-xs text-[#57544D] line-clamp-1">{hit.subtitle}</p>
+                  <p className="text-sm text-[#3D3A34] line-clamp-2">{hit.subtitle}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#C85A17]" aria-hidden="true" />
+                <ArrowRight className="h-5 w-5 shrink-0 text-[#C85A17]" aria-hidden="true" />
               </a>
             ))
           )}
           {hits.length > 0 && (
-            <div className="bg-[#FAFAF7] px-4 py-2.5 flex items-center justify-between text-xs text-[#57544D]">
+            <div className="bg-[#FAFAF7] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#3D3A34]">
               <span>
                 Mostrando até {hits.length} correspondências para "{query}".
               </span>
@@ -145,7 +145,7 @@ export function SearchCatalog({
                   e.preventDefault();
                   handleSelect('/links/');
                 }}
-                className="font-medium text-[#1E4D2B] underline underline-offset-4"
+                className="font-bold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4"
               >
                 Ver todos no Catálogo
               </a>

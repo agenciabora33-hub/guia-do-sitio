@@ -158,8 +158,8 @@ export function EditorialImage({
         )}
       </div>
       {showCaption && (
-        <figcaption className="border-t border-[#E6E2D8] bg-[#FEF6EE] px-4 py-2.5 text-xs leading-relaxed text-[#57544D]">
-          <span className="font-mono font-medium text-[#1E4D2B]">{meta.figureCode}</span>
+        <figcaption className="border-t border-[#D6CFC2] bg-[#FEF6EE] px-4 py-2.5 text-sm leading-relaxed text-[#3D3A34]">
+          <span className="font-mono font-semibold text-[#1E4D2B]">{meta.figureCode}</span>
           <span aria-hidden="true" className="mx-1.5 text-[#D6CFC2]">
             ·
           </span>

@@ -30,15 +30,15 @@ export function AffiliateLink({
       : 'Ver oferta no Mercado Livre');
 
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B] whitespace-nowrap shrink-0';
+    'inline-flex items-center justify-center gap-2 font-bold text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B] whitespace-normal sm:whitespace-nowrap shrink-0 no-underline';
 
   const variantStyles = {
     primary:
-      'rounded-lg bg-[#C85A17] px-5 py-3 text-sm font-semibold text-white hover:bg-[#A64810] min-h-[48px]',
+      'rounded-xl bg-[#C85A17] px-5 py-3 text-base font-bold text-white shadow-sm hover:bg-[#A64810] min-h-[52px]',
     secondary:
-      'rounded-lg border border-[#1E4D2B] bg-white px-4 py-2.5 text-sm text-[#1E4D2B] hover:bg-[#1E4D2B] hover:text-white min-h-[44px]',
+      'rounded-xl border-2 border-[#1E4D2B] bg-white px-4 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm hover:bg-[#1E4D2B] hover:text-white min-h-[48px]',
     subtle:
-      'text-sm text-[#C85A17] underline decoration-[#C85A17]/40 underline-offset-4 hover:text-[#A64810] hover:decoration-[#A64810] min-h-[44px]',
+      'text-base sm:text-sm font-semibold text-[#C85A17] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#A64810] min-h-[44px]',
   }[variant];
 
   const handleClick = () => {
@@ -64,7 +64,7 @@ export function AffiliateLink({
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
       <span>{text}</span>
-      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
     </a>
   );
 }

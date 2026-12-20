@@ -161,10 +161,18 @@ test('all 8 dedicated articles avoid commission percentages and forbidden simula
     assert.equal(resolved.kind, 'article');
 
     const seo = getRouteSeoMeta(resolved);
+    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'Organization'));
+    assert.ok(seo.jsonLd.some((s) => s['@type'] === 'WebSite'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'Article'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
-    assert.ok(!seo.jsonLd.some((s) => s['@type'] === 'Product'));
+    const productLd = seo.jsonLd.find((s) => s['@type'] === 'Product') as
+      | { offers?: { priceCurrency?: string; availability?: string; url?: string } }
+      | undefined;
+    assert.ok(productLd, `Missing Product schema on ${article.slug}`);
+    assert.equal(productLd.offers?.priceCurrency, 'BRL');
+    assert.equal(productLd.offers?.availability, 'https://schema.org/InStock');
+    assert.match(productLd.offers?.url ?? '', /^https:\/\/meli\.la\//);
 
     const serializedArticle = `${JSON.stringify(article)} ${JSON.stringify(seo)}`.toLowerCase();
     for (const forbidden of forbiddenStrings) {
@@ -205,6 +213,17 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
     mainEntity: Array<{ name: string }>;
   };
   assert.equal(faqSchema.mainEntity.length, 7);
+
+  const productSchema = seo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    offers: { '@type': string; lowPrice: number; highPrice: number; priceCurrency: string; url: string };
+    aggregateRating?: { ratingCount: number; ratingValue: number };
+  };
+  assert.equal(productSchema.offers['@type'], 'AggregateOffer');
+  assert.equal(productSchema.offers.lowPrice, 600);
+  assert.equal(productSchema.offers.highPrice, 900);
+  assert.equal(productSchema.offers.priceCurrency, 'BRL');
+  assert.equal(productSchema.offers.url, 'https://meli.la/16M6krM');
+  assert.equal(productSchema.aggregateRating?.ratingCount, yosakaProduct?.salesAndReviews?.totalRatings);
 
   const primary = getAllAffiliateItems().find(
     (item) => item.id === 'rocadeira-2t-gasolina-aparador-motopoda'

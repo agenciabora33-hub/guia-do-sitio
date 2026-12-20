@@ -76,8 +76,8 @@
   --color-terracotta-dark: #A64810;
   --color-cream: #FEF6EE;
   --color-ink: #1C1B18;
-  --color-muted: #57544D;
-  --color-hairline: #E6E2D8;
+  --color-muted: #4A463F;
+  --color-hairline: #D6CFC2;
 }
 
 @layer base {
@@ -86,11 +86,31 @@
     background-color: #FAFAF7;
     color: #1C1B18;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1C1B18;
+    background-color: #FAFAF7;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    color: #1C1B18;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  a {
+    text-decoration: none;
   }
 }
 

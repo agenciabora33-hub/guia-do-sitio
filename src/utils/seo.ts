@@ -1,7 +1,7 @@
 import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
-import { PILLARS, getCatalogStats, type PillarId } from './links.ts';
+import { PILLARS, getAffiliateItemById, getCatalogStats, type PillarId } from './links.ts';
 import { buildCanonicalUrl, getArticlePath, getGuidePath, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
@@ -214,7 +214,65 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       ? `https://guiadositio.com.br${product.image.src}`
       : DEFAULT_OG_IMAGE;
 
+    const primaryOffer = getAffiliateItemById(article.linkId);
+    const offerUrl = primaryOffer?.url ?? canonical;
+    const priceInfo = product?.priceInfo;
+    const offerSchema: Record<string, unknown> = priceInfo
+      ? {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'BRL',
+          lowPrice: priceInfo.minBrl,
+          highPrice: priceInfo.maxBrl,
+          availability: 'https://schema.org/InStock',
+          url: offerUrl,
+        }
+      : {
+          '@type': 'Offer',
+          priceCurrency: 'BRL',
+          availability: 'https://schema.org/InStock',
+          url: offerUrl,
+        };
+
+    const productSchema: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product?.confirmedDisplayName ?? article.shortTitle,
+      description: article.metaDescription,
+      image: seoImage,
+      url: canonical,
+      offers: offerSchema,
+    };
+
+    if (product?.brand && product.brandStatus === 'confirmada') {
+      productSchema.brand = {
+        '@type': 'Brand',
+        name: product.brand,
+      };
+    }
+
+    if (product?.salesAndReviews) {
+      const ratingMatch = /\d+(?:[.,]\d+)?/.exec(product.salesAndReviews.rating);
+      const parsedRating = ratingMatch ? Number.parseFloat(ratingMatch[0].replace(',', '.')) : NaN;
+      if (
+        Number.isFinite(parsedRating) &&
+        parsedRating > 0 &&
+        parsedRating <= 5 &&
+        product.salesAndReviews.totalRatings > 0
+      ) {
+        productSchema.aggregateRating = {
+          '@type': 'AggregateRating',
+          ratingValue: parsedRating,
+          bestRating: 5,
+          worstRating: 1,
+          ratingCount: product.salesAndReviews.totalRatings,
+        };
+      }
+    }
+
     const jsonLd: Record<string, unknown>[] = [
+      { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+      { '@context': 'https://schema.org', ...SITE_WEBSITE },
+      productSchema,
       {
         '@context': 'https://schema.org',
         '@type': 'Article',

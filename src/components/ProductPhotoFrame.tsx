@@ -35,7 +35,7 @@ export function ProductPhotoFrame({
         <p className={`font-display font-bold text-[#1C1B18] leading-snug ${compact ? 'text-xs' : 'text-sm'}`}>
           {productName}
         </p>
-        <p className="mt-1 text-[11px] text-[#57544D]">
+        <p className="mt-1 text-xs text-[#3D3A34]">
           Foto oficial do anúncio pendente de verificação
         </p>
       </figure>
@@ -47,7 +47,7 @@ export function ProductPhotoFrame({
 
   return (
     <figure
-      className={`aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E6E2D8] bg-white flex items-center justify-center ${
+      className={`aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#D6CFC2] bg-white flex items-center justify-center ${
         compact ? 'p-2' : 'p-3'
       }`}
     >

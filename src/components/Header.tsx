@@ -27,8 +27,8 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E6E2D8] bg-[#FAFAF7]/95 backdrop-blur-sm">
-      <div className="mx-auto flex min-h-[62px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[#D6CFC2] bg-[#FAFAF7]/98 shadow-xs backdrop-blur-sm">
+      <div className="mx-auto flex min-h-[60px] max-w-6xl items-center justify-between gap-3 px-3.5 sm:gap-4 sm:px-6">
         {/* Zone 1: Brand wordmark */}
         <a
           href="/"
@@ -36,7 +36,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             e.preventDefault();
             handleLinkClick('/');
           }}
-          className="ml-0 py-2 inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md shrink-0"
+          className="ml-0 py-1.5 inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md shrink-0"
         >
           <LogoMark />
         </a>
@@ -54,10 +54,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   handleLinkClick(item.path);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 underline-offset-8 ${
+                className={`text-sm whitespace-nowrap shrink-0 transition-colors duration-150 underline-offset-8 no-underline ${
                   isActive
-                    ? 'text-[#1E4D2B] underline decoration-[#C85A17] decoration-2'
-                    : 'text-[#57544D] hover:text-[#1E4D2B] hover:underline decoration-[#1E4D2B]/30'
+                    ? 'font-bold text-[#1E4D2B] hover:underline focus-visible:underline decoration-[#C85A17] decoration-2'
+                    : 'font-semibold text-[#3D3A34] hover:text-[#1E4D2B] hover:underline focus-visible:underline decoration-[#1E4D2B]/40'
                 }`}
               >
                 {item.label}
@@ -77,9 +77,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             aria-expanded={searchOpen}
             aria-controls="header-search-panel"
             aria-label={searchOpen ? 'Fechar busca no site' : 'Buscar no site'}
-            className="inline-flex items-center justify-center rounded-lg border border-[#E6E2D8] bg-white px-2.5 text-sm font-medium text-[#1C1B18] hover:border-[#1E4D2B] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
+            className="inline-flex items-center justify-center rounded-xl border border-[#D6CFC2] bg-white px-2.5 text-sm font-semibold text-[#1C1B18] shadow-xs hover:border-[#1E4D2B] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
           >
-            {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+            {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
           </button>
 
           <a
@@ -88,7 +88,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLinkClick('/links/');
             }}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-[#D6CFC2] bg-white px-3.5 text-sm font-medium text-[#1E4D2B] transition-colors duration-150 hover:border-[#1E4D2B] hover:bg-[#FEF6EE] whitespace-nowrap shrink-0 min-h-[44px]"
+            className="hidden sm:inline-flex items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-4 text-sm font-bold text-[#1E4D2B] transition-colors duration-150 hover:bg-[#1E4D2B] hover:text-white whitespace-nowrap shrink-0 min-h-[44px]"
           >
             Catálogo
           </a>
@@ -102,7 +102,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="inline-flex lg:hidden items-center justify-center rounded-lg border border-[#E6E2D8] bg-white p-2 text-[#1C1B18] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
+            className="inline-flex lg:hidden items-center justify-center rounded-xl border border-[#D6CFC2] bg-white p-2 text-[#1C1B18] shadow-xs hover:border-[#1E4D2B] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -112,7 +112,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       {searchOpen && (
         <div
           id="header-search-panel"
-          className="border-t border-[#E6E2D8] bg-[#FAFAF7] px-4 py-3 sm:px-6"
+          className="border-t border-[#D6CFC2] bg-[#FAFAF7] px-4 py-3.5 sm:px-6"
         >
           <div className="mx-auto max-w-4xl">
             <SearchCatalog
@@ -128,9 +128,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         <nav
           id="mobile-nav-panel"
           aria-label="Menu móvel"
-          className="lg:hidden border-t border-[#E6E2D8] bg-[#FAFAF7] px-4 py-4 sm:px-6"
+          className="lg:hidden border-t border-[#D6CFC2] bg-[#FAFAF7] px-4 py-4 sm:px-6 shadow-md"
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => {
               const isActive = currentPath === item.path;
               return (
@@ -142,10 +142,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     handleLinkClick(item.path);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium min-h-[44px] flex items-center ${
+                  className={`rounded-xl px-4 py-3 text-base font-semibold min-h-[48px] flex items-center border transition-colors ${
                     isActive
-                      ? 'bg-[#FEF6EE] text-[#1E4D2B]'
-                      : 'text-[#1C1B18] hover:bg-[#FEF6EE]'
+                      ? 'border-[#1E4D2B] bg-[#FEF6EE] text-[#1E4D2B]'
+                      : 'border-transparent text-[#1C1B18] hover:border-[#D6CFC2] hover:bg-white'
                   }`}
                 >
                   {item.label}
@@ -158,7 +158,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 e.preventDefault();
                 handleLinkClick('/sobre/');
               }}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#1C1B18] hover:bg-[#FEF6EE] min-h-[44px] flex items-center"
+              className="rounded-xl px-4 py-3 text-base font-semibold text-[#1C1B18] hover:bg-white min-h-[48px] flex items-center"
             >
               Sobre o Projeto
             </a>
@@ -168,7 +168,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 e.preventDefault();
                 handleLinkClick('/links/');
               }}
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#1E4D2B] px-4 py-3 text-sm font-medium text-white min-h-[48px]"
+              className="mt-2 inline-flex items-center justify-center rounded-xl bg-[#1E4D2B] px-5 py-3 text-base font-bold text-white shadow-sm hover:bg-[#15381F] min-h-[48px]"
             >
               Catálogo Completo de Links
             </a>

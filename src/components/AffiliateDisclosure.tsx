@@ -7,12 +7,12 @@ export function AffiliateDisclosure({ onNavigate, compact = false }: AffiliateDi
   return (
     <aside
       aria-label="Aviso editorial e transparência de afiliados"
-      className={`rounded-xl border border-[#E6E2D8] bg-[#FEF6EE] ${
-        compact ? 'px-4 py-3 text-xs' : 'px-5 py-4 text-sm'
-      } text-[#3D3A34] leading-relaxed`}
+      className={`rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] shadow-sm ${
+        compact ? 'px-5 py-4 text-sm sm:text-sm' : 'px-5 py-5 text-base sm:text-sm'
+      } text-[#1C1B18] leading-[1.6]`}
     >
       <p>
-        <strong className="font-semibold text-[#1E4D2B]">Transparência editorial:</strong>{' '}
+        <strong className="font-bold text-[#1E4D2B]">Transparência editorial:</strong>{' '}
         Nossos comparativos baseiam-se exclusivamente em fichas técnicas declaradas, reputação de
         loja e padrões recorrentes em avaliações de compradores verificados, sem simulação de
         testes presenciais. O Guia do Sítio participa do programa de afiliados do Mercado Livre e
@@ -23,7 +23,7 @@ export function AffiliateDisclosure({ onNavigate, compact = false }: AffiliateDi
             e.preventDefault();
             onNavigate('/como-avaliamos/');
           }}
-          className="font-medium text-[#C85A17] underline underline-offset-4 hover:text-[#A64810]"
+          className="font-bold text-[#C85A17] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#A64810]"
         >
           Entenda como avaliamos
         </a>

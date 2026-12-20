@@ -160,8 +160,28 @@ for (const article of ALL_ARTICLES) {
     `FAQPage JSON-LD divergente das FAQs visíveis em ${article.slug}`
   );
   assertCondition(
-    !seo.jsonLd.some((s) => s['@type'] === 'Product'),
-    `Schema Product proibido detectado em ${article.slug}`
+    seo.jsonLd.some((s) => s['@type'] === 'Organization'),
+    `Schema Organization ausente em ${article.slug}`
+  );
+  assertCondition(
+    seo.jsonLd.some((s) => s['@type'] === 'WebSite'),
+    `Schema WebSite ausente em ${article.slug}`
+  );
+  const productLd = seo.jsonLd.find((s) => s['@type'] === 'Product') as
+    | { offers?: { priceCurrency?: string; availability?: string; url?: string } }
+    | undefined;
+  assertCondition(Boolean(productLd), `Schema Product ausente em ${article.slug}`);
+  assertCondition(
+    productLd?.offers?.priceCurrency === 'BRL',
+    `Product.offers.priceCurrency inválido em ${article.slug}`
+  );
+  assertCondition(
+    productLd?.offers?.availability === 'https://schema.org/InStock',
+    `Product.offers.availability inválido em ${article.slug}`
+  );
+  assertCondition(
+    Boolean(productLd?.offers?.url && /^https:\/\/meli\.la\//.test(productLd.offers.url)),
+    `Product.offers.url inválido em ${article.slug}`
   );
 }
 
@@ -330,6 +350,10 @@ if (process.argv.includes('--dist')) {
         assertCondition(
           html.includes(`<link rel="canonical" href="${escapeHtmlAttr(expectedSeo.canonical)}" />`),
           `Canonical divergente em ${r.path}`
+        );
+        assertCondition(
+          html.includes(`<meta property="og:url" content="${escapeHtmlAttr(expectedSeo.canonical)}" />`),
+          `og:url divergente do canonical em ${r.path}`
         );
         assertCondition(
           html.includes(`<meta name="robots" content="${r.robots}"`),
