@@ -26,17 +26,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section aria-labelledby="hero-heading" className="space-y-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#3D3A34]">
-              <span className="font-bold text-[#1E4D2B]">Guia do Sítio</span>
-              <span aria-hidden="true">·</span>
-              <span>Por Cláudio Ribeiro</span>
-              <span aria-hidden="true">·</span>
-              <span>Atualizado em 18/12/2026</span>
-            </div>
-
             <h1
               id="hero-heading"
-              className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl lg:text-[2.55rem] leading-[1.12]"
+              className="font-display font-extrabold tracking-tight text-[#1C1B18]"
             >
               Comparativos técnicos reais para equipar seu sítio ou chácara sem errar na compra
             </h1>
@@ -59,7 +51,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   e.preventDefault();
                   onNavigate(getArticlePath(yosaka.slug));
                 }}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-5 py-3 text-base sm:text-sm font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#A64810] text-center min-h-[48px]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-5 py-3 text-base sm:text-sm font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#A64810] active:scale-[0.985] text-center min-h-[48px]"
               >
                 <span>Ver análise completa: Yosaka 63cc</span>
                 <ArrowRight className="h-5 w-5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
@@ -70,10 +62,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   e.preventDefault();
                   document.getElementById('pillars-heading')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm hover:bg-[#1E4D2B] hover:text-white text-center min-h-[48px]"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm transition-colors duration-150 hover:bg-[#1E4D2B] hover:text-white active:scale-[0.985] text-center min-h-[48px]"
               >
                 Explorar os 4 pilares
               </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-sm font-medium text-[#3D3A34]">
+              <span className="font-bold text-[#1E4D2B]">Guia do Sítio</span>
+              <span aria-hidden="true">·</span>
+              <span>Por Cláudio Ribeiro</span>
+              <span aria-hidden="true">·</span>
+              <span>Atualizado em 18/12/2026</span>
             </div>
           </div>
 

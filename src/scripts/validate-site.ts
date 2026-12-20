@@ -338,7 +338,29 @@ if (process.argv.includes('--dist')) {
         const expectedSeo = getRouteSeoMeta(resolveRoute(r.path));
 
         assertCondition(!html.includes('<div id="root"></div>'), `HTML vazio sem pré-render em ${r.path}`);
-        assertCondition(html.includes('<h1'), `Sem H1 estático sem JS em ${r.path}`);
+        const h1Matches = [...html.matchAll(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi)];
+        assertCondition(
+          h1Matches.length === 1,
+          `Esperado exatamente 1 tag <h1> em ${r.path}, encontrado ${h1Matches.length}`
+        );
+        if (h1Matches.length === 1) {
+          const h1Attrs = (h1Matches[0][1] || '').toLowerCase();
+          const h1Text = h1Matches[0][2].replace(/<[^>]+>/g, '').trim();
+          const mainStart = html.indexOf('<main');
+          const mainEnd = html.lastIndexOf('</main>');
+          const h1Pos = html.indexOf('<h1');
+          assertCondition(h1Text.length > 0, `Tag <h1> vazia em ${r.path}`);
+          assertCondition(
+            mainStart !== -1 && h1Pos > mainStart && h1Pos < mainEnd,
+            `Tag <h1> fora do landmark <main> em ${r.path}`
+          );
+          assertCondition(
+            !/display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0|\bsr-only\b|\bhidden\b|aria-hidden\s*=\s*"true"/.test(
+              h1Attrs
+            ),
+            `Tag <h1> oculta ou inacessível detectada em ${r.path}`
+          );
+        }
         assertCondition(
           html.includes(`<title>${escapeHtmlAttr(expectedSeo.title)}</title>`),
           `Title divergente em ${r.path}`
