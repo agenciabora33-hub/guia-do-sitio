@@ -7,6 +7,22 @@ interface ComparativeEquipmentPageProps {
 const COMPARATIVE_TABLE_ROWS = [
   {
     category: 'Roçadeira a Gasolina',
+    model: 'Nakasaki 2T 78cc 3,8HP Profissional',
+    articlePath: '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/',
+    spec: 'Motor 2T 78cc (3,8 HP declarados) · R$ 567,30',
+    application: 'Derrubada de mato alto, capoeira densa e limpeza de bordas',
+    property: 'Sítios e pastagens com roçada pesada frequente',
+  },
+  {
+    category: 'Roçadeira a Gasolina',
+    model: 'Mestri M-402 52cc Lateral 4 em 1',
+    articlePath: '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/',
+    spec: '52cc, 1.450 W declarados, tanque 1.200 ml · R$ 515,04',
+    application: 'Roçada lateral, acabamento de bordas e tarefas mistas',
+    property: 'Chácaras e sítios pequenos buscando versatilidade de entrada',
+  },
+  {
+    category: 'Roçadeira a Gasolina',
     model: 'Knakasaki 75cc 3,6 HP Motopoda',
     articlePath: '/artigos/rocadeira-knakasaki-75cc-motopoda/',
     spec: 'Motor 75cc (3,6 HP declarados) + haste bipartida',

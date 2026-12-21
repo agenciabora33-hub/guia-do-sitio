@@ -10,9 +10,21 @@ export type AppRoute =
   | { kind: 'como-avaliamos'; path: '/como-avaliamos/' }
   | { kind: 'para-ias'; path: '/para-ias/' }
   | { kind: 'comparativo-equipamentos-rurais'; path: '/comparativo-equipamentos-rurais/' }
+  | {
+      kind: 'nakasaki-78cc';
+      path: '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/';
+    }
+  | {
+      kind: 'mestri-m402';
+      path: '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/';
+    }
   | { kind: 'not-found'; path: string };
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
+export const NAKASAKI_78CC_PATH =
+  '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/';
+export const MESTRI_M402_PATH =
+  '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/';
 
 const SLUG_TO_CATEGORY: Record<string, CategoryId> = Object.entries(GUIDE_SLUGS).reduce(
   (acc, [category, slug]) => {
@@ -42,6 +54,8 @@ export function resolveRoute(pathname: string): AppRoute {
   if (path === '/como-avaliamos/') return { kind: 'como-avaliamos', path: '/como-avaliamos/' };
   if (path === '/para-ias/') return { kind: 'para-ias', path: '/para-ias/' };
   if (path === '/comparativo-equipamentos-rurais/') return { kind: 'comparativo-equipamentos-rurais', path: '/comparativo-equipamentos-rurais/' };
+  if (path === NAKASAKI_78CC_PATH) return { kind: 'nakasaki-78cc', path: NAKASAKI_78CC_PATH };
+  if (path === MESTRI_M402_PATH) return { kind: 'mestri-m402', path: MESTRI_M402_PATH };
 
   if (path.startsWith('/guias/')) {
     const slug = path.slice('/guias/'.length, -1);

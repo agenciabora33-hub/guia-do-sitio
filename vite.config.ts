@@ -20,6 +20,12 @@ function getLcpPreloadTag(routePath: string): string {
   if (routePath === '/artigos/rocadeira-2t-aparador-motopoda/') {
     return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/yosaka-63cc-320w.avif 320w, /images/opt/yosaka-63cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
   }
+  if (routePath === '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/nakasaki-78cc-320w.avif 320w, /images/opt/nakasaki-78cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+  }
+  if (routePath === '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/mestri-m402-320w.avif 320w, /images/opt/mestri-m402-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+  }
   return '';
 }
 

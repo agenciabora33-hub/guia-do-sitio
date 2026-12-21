@@ -2,7 +2,7 @@ import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import { PILLARS, getAffiliateItemById, getCatalogStats, type PillarId } from './links.ts';
-import { buildCanonicalUrl, getArticlePath, getGuidePath, type AppRoute } from './routing.ts';
+import { buildCanonicalUrl, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
   title: string;
@@ -492,6 +492,184 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           dateModified: '2026-12-19',
           author: EDITORIAL_AUTHOR_PERSON,
           publisher: SITE_ORGANIZATION,
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'nakasaki-78cc') {
+    const nakasakiImage =
+      'https://guiadositio.com.br/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp';
+    const nakasakiFaqs = [
+      {
+        question: 'Qual o preço de referência da Roçadeira Nakasaki 2T 78cc 3,8HP?',
+        answer:
+          'O preço de referência registrado para o anúncio principal no Mercado Livre é de R$ 567,30. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+      },
+      {
+        question: 'O que conferir no anúncio da Nakasaki 78cc antes de finalizar a compra?',
+        answer:
+          'Confirme a relação exata de lâminas e carretel incluídos no kit, o peso seco montado, o comprimento do eixo/guidão, a disponibilidade de peças de reposição na sua região e as condições vigentes de frete e parcelamento.',
+      },
+      {
+        question: 'Quando vale escolher a Nakasaki 78cc em vez de um kit com motopoda?',
+        answer:
+          'A Nakasaki 78cc faz mais sentido quando a prioridade é força bruta para derrubar mato alto e capoeira densa ao nível do solo. Se você também precisa de poda aérea de galhos no pomar, vale comparar os kits com motopoda como a Knakasaki 75cc ou a Yosaka 63cc.',
+      },
+      {
+        question: 'O Guia do Sítio realizou teste físico de campo na Nakasaki 78cc?',
+        answer:
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise reúne apenas especificações declaradas no anúncio principal, imagem oficial e checagem objetiva dos itens que precisam ser confirmados antes do primeiro corte.',
+      },
+    ];
+
+    return {
+      title: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: vale a pena? | Guia do Sítio',
+      description:
+        'Análise técnica da Roçadeira Nakasaki 2T 78cc 3,8HP a gasolina (referência R$ 567,30): o que consta no anúncio, pontos de atenção, prós, contras e comparativo rural.',
+      canonical: buildCanonicalUrl(NAKASAKI_78CC_PATH),
+      robots: 'index, follow',
+      ogType: 'article',
+      image: nakasakiImage,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina',
+          description:
+            'Roçadeira 2 tempos a gasolina de 78cc e 3,8HP declarados voltada para mato alto, capoeira densa e limpeza de bordas.',
+          image: nakasakiImage,
+          url: buildCanonicalUrl(NAKASAKI_78CC_PATH),
+          brand: { '@type': 'Brand', name: 'Nakasaki' },
+          offers: {
+            '@type': 'Offer',
+            price: 567.3,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+            url: 'https://meli.la/2CoFDy9',
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Manutenção',
+              item: 'https://guiadositio.com.br/manutencao/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Roçadeira Nakasaki 2T 78cc 3,8HP',
+              item: buildCanonicalUrl(NAKASAKI_78CC_PATH),
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: nakasakiFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'mestri-m402') {
+    const mestriImage =
+      'https://guiadositio.com.br/images/produtos/rocadeira-gasolina-52cc-4-em-1-mestri-m-402.webp';
+    const mestriFaqs = [
+      {
+        question: 'Qual o preço de referência da Roçadeira Mestri M-402 52cc 4 em 1?',
+        answer:
+          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 515,04. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+      },
+      {
+        question: 'O que conferir no anúncio da Mestri M-402 antes de finalizar a compra?',
+        answer:
+          'Confirme a lista exata de todas as ponteiras e acessórios incluídos no kit 4 em 1, o peso total montado, a proporção de mistura gasolina/óleo 2T indicada no manual, a disponibilidade de assistência técnica local e a identificação exata na caixa (a foto exibida no anúncio traz a inscrição MT402 e 2,8 kW).',
+      },
+      {
+        question: 'Qual a diferença prática entre a Mestri M-402 52cc e modelos de 75cc–78cc?',
+        answer:
+          'A Mestri M-402 52cc foca em preço de entrada e versatilidade para roçada lateral e acabamento em chácaras menores. Para mato lenhoso denso e pastagem fechada com uso contínuo, modelos de maior cilindrada declarada como a Nakasaki 78cc ou a Knakasaki 75cc oferecem apelo de torque superior.',
+      },
+      {
+        question: 'O Guia do Sítio realizou testes físicos com a Mestri M-402?',
+        answer:
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia nas especificações declaradas no anúncio principal, imagem oficial e nos pontos práticos que exigem conferência antes do primeiro corte.',
+      },
+    ];
+
+    return {
+      title: 'Roçadeira Mestri M-402 52cc 4 em 1: vale a pena para sítio e chácara? | Guia do Sítio',
+      description:
+        'Análise técnica da Roçadeira a Gasolina 52cc Lateral 4 em 1 Mestri M-402 (R$ 515,04): tanque 1.200 ml, 1.450 W declarados, checklist do anúncio e comparativo rural.',
+      canonical: buildCanonicalUrl(MESTRI_M402_PATH),
+      robots: 'index, follow',
+      ogType: 'article',
+      image: mestriImage,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'Roçadeira A Gasolina 52cc Lateral 4 Em 1 1200ml 1450w Mestri M-402',
+          description:
+            'Roçadeira lateral a gasolina 52cc 4 em 1 com tanque de 1.200 ml e 1.450 W declarados para tarefas mistas em chácara e sítio.',
+          image: mestriImage,
+          url: buildCanonicalUrl(MESTRI_M402_PATH),
+          brand: { '@type': 'Brand', name: 'Mestri' },
+          offers: {
+            '@type': 'Offer',
+            price: 515.04,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+            url: 'https://meli.la/2HNuimR',
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Manutenção',
+              item: 'https://guiadositio.com.br/manutencao/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Roçadeira Mestri M-402 52cc 4 em 1',
+              item: buildCanonicalUrl(MESTRI_M402_PATH),
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: mestriFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
         },
       ],
     };

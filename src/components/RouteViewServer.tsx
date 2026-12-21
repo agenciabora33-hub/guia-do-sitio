@@ -5,7 +5,9 @@ import { ForAIsPage } from '../pages/ForAIsPage';
 import { GuidePage } from '../pages/GuidePage';
 import { HomePage } from '../pages/HomePage';
 import { LinksHubPage } from '../pages/LinksHubPage';
+import { MestriM402Page } from '../pages/MestriM402Page';
 import { MethodologyPage } from '../pages/MethodologyPage';
+import { Nakasaki78ccPage } from '../pages/Nakasaki78ccPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { PillarPage } from '../pages/PillarPage';
 import type { AppRoute } from '../utils/routing';
@@ -36,6 +38,10 @@ export function RouteViewServer({
       return <ForAIsPage onNavigate={onNavigate} />;
     case 'comparativo-equipamentos-rurais':
       return <ComparativeEquipmentPage onNavigate={onNavigate} />;
+    case 'nakasaki-78cc':
+      return <Nakasaki78ccPage onNavigate={onNavigate} />;
+    case 'mestri-m402':
+      return <MestriM402Page onNavigate={onNavigate} />;
     case 'not-found':
     default:
       return <NotFoundPage onNavigate={onNavigate} />;

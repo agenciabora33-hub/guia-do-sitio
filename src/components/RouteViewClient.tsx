@@ -14,6 +14,10 @@ const loadMethodologyPage = () =>
 const loadForAIsPage = () => import('../pages/ForAIsPage').then((m) => ({ default: m.ForAIsPage }));
 const loadComparativeEquipmentPage = () =>
   import('../pages/ComparativeEquipmentPage').then((m) => ({ default: m.ComparativeEquipmentPage }));
+const loadNakasaki78ccPage = () =>
+  import('../pages/Nakasaki78ccPage').then((m) => ({ default: m.Nakasaki78ccPage }));
+const loadMestriM402Page = () =>
+  import('../pages/MestriM402Page').then((m) => ({ default: m.MestriM402Page }));
 const loadNotFoundPage = () =>
   import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
 
@@ -25,6 +29,8 @@ const AboutPage = lazy(loadAboutPage);
 const MethodologyPage = lazy(loadMethodologyPage);
 const ForAIsPage = lazy(loadForAIsPage);
 const ComparativeEquipmentPage = lazy(loadComparativeEquipmentPage);
+const Nakasaki78ccPage = lazy(loadNakasaki78ccPage);
+const MestriM402Page = lazy(loadMestriM402Page);
 const NotFoundPage = lazy(loadNotFoundPage);
 
 export async function preloadRouteChunk(route: AppRoute): Promise<void> {
@@ -52,6 +58,12 @@ export async function preloadRouteChunk(route: AppRoute): Promise<void> {
       break;
     case 'comparativo-equipamentos-rurais':
       await loadComparativeEquipmentPage();
+      break;
+    case 'nakasaki-78cc':
+      await loadNakasaki78ccPage();
+      break;
+    case 'mestri-m402':
+      await loadMestriM402Page();
       break;
     case 'not-found':
       await loadNotFoundPage();
@@ -85,6 +97,8 @@ export function RouteViewClient({
       {route.kind === 'comparativo-equipamentos-rurais' && (
         <ComparativeEquipmentPage onNavigate={onNavigate} />
       )}
+      {route.kind === 'nakasaki-78cc' && <Nakasaki78ccPage onNavigate={onNavigate} />}
+      {route.kind === 'mestri-m402' && <MestriM402Page onNavigate={onNavigate} />}
       {route.kind === 'not-found' && <NotFoundPage onNavigate={onNavigate} />}
     </Suspense>
   );

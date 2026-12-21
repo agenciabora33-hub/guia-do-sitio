@@ -121,10 +121,12 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core + Yosaka + Knakasaki + Para IAs + Comparativo Equipamentos = 11 indexable routes
-  assert.equal(indexable.length, 11);
+  // Core + Yosaka + Knakasaki + Nakasaki 78cc + Mestri M-402 + Para IAs + Comparativo Equipamentos = 13 indexable routes
+  assert.equal(indexable.length, 13);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/para-ias/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/comparativo-equipamentos-rurais/</loc>'));
   assert.ok(!sitemapXml.includes('/links/'));
@@ -239,6 +241,38 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(knakasakiSchema.offers.price, 620.3);
   assert.equal(knakasakiSchema.offers.priceCurrency, 'BRL');
   assert.equal(knakasakiSchema.offers.url, 'https://meli.la/258fLDV');
+
+  const nakasakiRoute = resolveRoute('/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/');
+  assert.equal(nakasakiRoute.kind, 'nakasaki-78cc');
+  const nakasakiSeo = getRouteSeoMeta(nakasakiRoute);
+  assert.equal(nakasakiSeo.robots, 'index, follow');
+  const nakasakiProduct = getUniqueProductByOfferId('rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina');
+  assert.equal(nakasakiProduct?.priceInfo?.formattedRange, 'R$ 567,30');
+  const nakasakiSchema = nakasakiSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    offers: { '@type': string; price: number; priceCurrency: string; url: string };
+  };
+  assert.equal(nakasakiSchema.offers['@type'], 'Offer');
+  assert.equal(nakasakiSchema.offers.price, 567.3);
+  assert.equal(nakasakiSchema.offers.priceCurrency, 'BRL');
+  assert.equal(nakasakiSchema.offers.url, 'https://meli.la/2CoFDy9');
+  assert.ok(nakasakiSeo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
+  assert.ok(nakasakiSeo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+
+  const mestriRoute = resolveRoute('/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/');
+  assert.equal(mestriRoute.kind, 'mestri-m402');
+  const mestriSeo = getRouteSeoMeta(mestriRoute);
+  assert.equal(mestriSeo.robots, 'index, follow');
+  const mestriProduct = getUniqueProductByOfferId('rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402');
+  assert.equal(mestriProduct?.priceInfo?.formattedRange, 'R$ 515,04');
+  const mestriSchema = mestriSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    offers: { '@type': string; price: number; priceCurrency: string; url: string };
+  };
+  assert.equal(mestriSchema.offers['@type'], 'Offer');
+  assert.equal(mestriSchema.offers.price, 515.04);
+  assert.equal(mestriSchema.offers.priceCurrency, 'BRL');
+  assert.equal(mestriSchema.offers.url, 'https://meli.la/2HNuimR');
+  assert.ok(mestriSeo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
+  assert.ok(mestriSeo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
 
   const primary = getAllAffiliateItems().find(
     (item) => item.id === 'rocadeira-2t-gasolina-aparador-motopoda'

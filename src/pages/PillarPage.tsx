@@ -16,7 +16,7 @@ import {
   getPillarStats,
   type PillarId,
 } from '../utils/links';
-import { getArticlePath, getGuidePath } from '../utils/routing';
+import { getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH } from '../utils/routing';
 
 interface PillarPageProps {
   pillarId: PillarId;
@@ -395,6 +395,82 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                 </div>
               );
             })}
+            {pillarId === 'manutencao' && (() => {
+              const nakasaki = getUniqueProductsByPillar(pillarId).find(
+                (p) => p.primaryOfferId === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
+              );
+              if (!nakasaki) return null;
+              return (
+                <div className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex items-start gap-4">
+                  <div className="w-24 shrink-0">
+                    <ProductPhotoFrame
+                      image={nakasaki.image}
+                      productName={nakasaki.confirmedDisplayName}
+                      compact
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="font-bold text-[#1E4D2B]">Roçadeiras a Gasolina</span>
+                      <span className="rounded bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2] px-2 py-0.5 text-xs font-semibold">
+                        R$ 567,30
+                      </span>
+                    </div>
+                    <a
+                      href={NAKASAKI_78CC_PATH}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(NAKASAKI_78CC_PATH);
+                      }}
+                      className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
+                    >
+                      Roçadeira Nakasaki 2T 78cc 3,8HP Profissional
+                    </a>
+                    <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">
+                      Análise técnica objetiva para mato alto e capoeira densa, checklist do anúncio e comparativo rural.
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
+            {pillarId === 'manutencao' && (() => {
+              const mestri = getUniqueProductsByPillar(pillarId).find(
+                (p) => p.primaryOfferId === 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402'
+              );
+              if (!mestri) return null;
+              return (
+                <div className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex items-start gap-4">
+                  <div className="w-24 shrink-0">
+                    <ProductPhotoFrame
+                      image={mestri.image}
+                      productName={mestri.confirmedDisplayName}
+                      compact
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="font-bold text-[#1E4D2B]">Roçadeiras a Gasolina</span>
+                      <span className="rounded bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2] px-2 py-0.5 text-xs font-semibold">
+                        R$ 515,04
+                      </span>
+                    </div>
+                    <a
+                      href={MESTRI_M402_PATH}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(MESTRI_M402_PATH);
+                      }}
+                      className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
+                    >
+                      Roçadeira Mestri M-402 52cc 4 em 1
+                    </a>
+                    <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">
+                      Versatilidade de entrada com tanque de 1.200 ml e 1.450 W declarados, checklist do anúncio e comparativo.
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </section>
       )}
@@ -435,22 +511,33 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                         {prod.priceInfo ? prod.priceInfo.formattedRange : 'Preço pendente'}
                       </span>
                     </div>
-                    {article ? (
-                      <a
-                        href={getArticlePath(article.slug)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(getArticlePath(article.slug));
-                        }}
-                        className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
-                      >
-                        {prod.confirmedDisplayName}
-                      </a>
-                    ) : (
-                      <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-                        {prod.confirmedDisplayName}
-                      </h3>
-                    )}
+                    {(() => {
+                      const targetPath = article
+                        ? getArticlePath(article.slug)
+                        : prod.primaryOfferId ===
+                            'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
+                          ? NAKASAKI_78CC_PATH
+                          : prod.primaryOfferId ===
+                              'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402'
+                            ? MESTRI_M402_PATH
+                            : null;
+                      return targetPath ? (
+                        <a
+                          href={targetPath}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(targetPath);
+                          }}
+                          className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
+                        >
+                          {prod.confirmedDisplayName}
+                        </a>
+                      ) : (
+                        <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
+                          {prod.confirmedDisplayName}
+                        </h3>
+                      );
+                    })()}
                     <p className="text-sm font-normal leading-[1.6] text-[#3D3A34]">{prod.ruralUsefulness}</p>
                     {prod.brandStatus === 'generico' && (
                       <p className="text-sm font-semibold text-[#C85A17]">

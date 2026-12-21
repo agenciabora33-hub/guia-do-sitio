@@ -226,6 +226,14 @@ for (const r of registeredRoutes) {
 }
 assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-2t-aparador-motopoda/'), 'Artigo Yosaka deve ser indexável');
 assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-knakasaki-75cc-motopoda/'), 'Artigo Knakasaki deve ser indexável');
+assertCondition(
+  indexable.some((r) => r.path === '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/'),
+  'Landing page Nakasaki 78cc deve ser indexável'
+);
+assertCondition(
+  indexable.some((r) => r.path === '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/'),
+  'Landing page Mestri M-402 deve ser indexável'
+);
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
 
 // 4b. Validate public/_redirects strictly (Cloudflare Workers Assets / Pages rules, avoids error 100324)
