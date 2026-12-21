@@ -31,6 +31,16 @@ export interface HomeOtherArticleCard {
   image?: ProductImageMeta;
 }
 
+export interface HomeLandingPageCard {
+  offerId: string;
+  path: string;
+  category: CategoryId;
+  shortTitle: string;
+  priceRange: string;
+  subtitle: string;
+  image: ProductImageMeta;
+}
+
 export const HOME_GUIDE_CARDS: HomeGuideCard[] = [
   {
     slug: 'rocadeiras-a-gasolina',
@@ -191,3 +201,87 @@ export const HOME_OTHER_ARTICLES: HomeOtherArticleCard[] = [
       'Eletrificador rural bivolt 127/220V de 40 km nominais para pastagem; energia em Joules, foto, preço, loja e avaliações ainda pendentes de varredura.',
   },
 ];
+
+export const HOME_LANDING_PAGES: HomeLandingPageCard[] = [
+  {
+    offerId: 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina',
+    path: '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/',
+    category: 'rocadeiras-gasolina',
+    shortTitle: 'Roçadeira Nakasaki 2T 78cc 3,8HP',
+    priceRange: 'R$ 567,30',
+    subtitle:
+      'Alta cilindrada declarada (78cc / 3,8HP) para mato alto e capoeira densa. Preço de referência de 20/12/2026 e checklist do anúncio.',
+    image: {
+      src: '/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp',
+      alt: 'Roçadeira Nakasaki 2 tempos 78cc 3,8HP profissional a gasolina em operação de roçada de capim alto com guidão aberto',
+      width: 600,
+      height: 600,
+      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
+    },
+  },
+  {
+    offerId: 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402',
+    path: '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/',
+    category: 'rocadeiras-gasolina',
+    shortTitle: 'Roçadeira Mestri M-402 52cc 4 em 1',
+    priceRange: 'R$ 515,04',
+    subtitle:
+      'Opção de entrada 4 em 1 com tanque de 1.200 ml e 1.450 W declarados. Preço de referência de 20/12/2026 e alertas de conferência.',
+    image: {
+      src: '/images/produtos/rocadeira-gasolina-52cc-4-em-1-mestri-m-402.webp',
+      alt: 'Roçadeira a gasolina 52cc lateral 4 em 1 Mestri M-402 com lâmina 3 pontas, carretel de nylon, dosador, chaves, cinta e caixa original',
+      width: 600,
+      height: 600,
+      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
+    },
+  },
+  {
+    offerId: 'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina',
+    path: '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/',
+    category: 'rocadeiras-gasolina',
+    shortTitle: 'Roçadeira Fortg FG9130 43cc 2T',
+    priceRange: 'R$ 1.100,09',
+    subtitle:
+      'Linha semi-profissional 2T de 43cc para rotinas contínuas em sítio e chácara. Preço de referência de 20/12/2026 e checagem de acessórios.',
+    image: {
+      src: '/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp',
+      alt: 'Roçadeira Fortg FG9130 43cc semi-profissional 2 tempos com motor laranja, motopoda, lâmina 3 pontas, aparador de cerca viva e carretel de nylon',
+      width: 591,
+      height: 600,
+      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
+    },
+  },
+  {
+    offerId: 'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools',
+    path: '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/',
+    category: 'rocadeiras-gasolina',
+    shortTitle: 'Roçadeira The Black Tools 52cc 4 em 1',
+    priceRange: 'R$ 581,90',
+    subtitle:
+      'Kit lateral 4 em 1 com tanque de 1.200 ml e 9.500 RPM declarados. Preço de referência de 20/12/2026 e comparação com a Mestri M-402.',
+    image: {
+      src: '/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp',
+      alt: 'Roçadeira lateral a gasolina 52cc 4 em 1 The Black Tools amarela e preta com lâminas, serra circular, carretel de nylon, dosador, ferramentas, cinta e caixa original',
+      width: 600,
+      height: 425,
+      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
+    },
+  },
+  {
+    offerId: 'motosserra-gasolina-stihl-ms-162',
+    path: '/manutencao/motosserra-a-gasolina-stihl-ms-162/',
+    category: 'motosserras-gasolina',
+    shortTitle: 'Motosserra Stihl MS 162',
+    priceRange: 'R$ 1.299,90',
+    subtitle:
+      'Motosserra a gasolina para poda e lenha em pequenas propriedades. Preço de referência de 20/12/2026 e nota sobre a foto oficial.',
+    image: {
+      src: '/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp',
+      alt: 'Motosserra a gasolina Stihl MS 162 laranja e branca com sabre Stihl Light e corrente montada (imagem oficial exibe inscrição MS 162 C)',
+      width: 600,
+      height: 294,
+      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
+    },
+  },
+];
+

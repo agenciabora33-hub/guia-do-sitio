@@ -409,20 +409,27 @@ export function FortgFG9130Page({ onNavigate }: FortgFG9130PageProps) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {CROSS_LINKS.map((link) => (
-              <div
-                key={link.title}
-                className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-2">
-                  <p className="text-[14px] font-bold text-[#C85A17] tabular-nums">{link.price}</p>
-                  <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-                    {link.title}
-                  </h3>
-                  <p className="text-base sm:text-[15px] leading-[1.6] text-[#3D3A34]">
-                    {link.reason}
-                  </p>
-                </div>
+            {CROSS_LINKS.map((link) => {
+              const linkedImage = getUniqueProductByOfferId(link.offerId)?.image;
+              return (
+                <div
+                  key={link.title}
+                  className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2">
+                    {linkedImage && (
+                      <div className="max-w-[180px] mb-1">
+                        <ProductPhotoFrame image={linkedImage} productName={link.title} compact />
+                      </div>
+                    )}
+                    <p className="text-[14px] font-bold text-[#C85A17] tabular-nums">{link.price}</p>
+                    <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
+                      {link.title}
+                    </h3>
+                    <p className="text-base sm:text-[15px] leading-[1.6] text-[#3D3A34]">
+                      {link.reason}
+                    </p>
+                  </div>
                 <div className="space-y-2">
                   <a
                     href={link.internalPath}
@@ -449,7 +456,8 @@ export function FortgFG9130Page({ onNavigate }: FortgFG9130PageProps) {
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1 text-sm">

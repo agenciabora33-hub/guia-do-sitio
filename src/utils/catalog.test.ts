@@ -19,6 +19,7 @@ import { ALL_ARTICLES, getArticleByLinkId } from '../data/articles.ts';
 import {
   HOME_FEATURED_YOSAKA,
   HOME_GUIDE_CARDS,
+  HOME_LANDING_PAGES,
   HOME_OTHER_ARTICLES,
 } from '../data/homeSummary.ts';
 import { searchCatalogEntries } from './searchIndex.ts';
@@ -377,14 +378,38 @@ test('homeSummary matches ALL_GUIDES and ALL_ARTICLES identically, and searchCat
   assert.equal(HOME_FEATURED_YOSAKA.heroVerdict, yosakaArt.heroVerdict);
   assert.equal(HOME_FEATURED_YOSAKA.priceRange, yosakaProd.priceInfo?.formattedRange);
   assert.equal(HOME_FEATURED_YOSAKA.totalRatings, yosakaProd.salesAndReviews?.totalRatings);
+  assert.equal(HOME_FEATURED_YOSAKA.image.src, yosakaProd.image?.src);
 
   const otherArts = ALL_ARTICLES.filter((a) => a.slug !== 'rocadeira-2t-aparador-motopoda');
   assert.equal(HOME_OTHER_ARTICLES.length, otherArts.length);
   for (let i = 0; i < otherArts.length; i++) {
     assert.equal(HOME_OTHER_ARTICLES[i].slug, otherArts[i].slug);
     assert.equal(HOME_OTHER_ARTICLES[i].shortTitle, otherArts[i].shortTitle);
+    const prod = getUniqueProductByOfferId(otherArts[i].linkId);
+    assert.equal(HOME_OTHER_ARTICLES[i].image?.src, prod?.image?.src);
+  }
+
+  assert.equal(HOME_LANDING_PAGES.length, 5);
+  for (const lp of HOME_LANDING_PAGES) {
+    const prod = getUniqueProductByOfferId(lp.offerId);
+    assert.ok(prod, `Missing catalog product for HOME_LANDING_PAGES: ${lp.offerId}`);
+    assert.equal(lp.image.src, prod.image?.src, `Image mismatch for ${lp.offerId}`);
+    assert.equal(lp.image.width, prod.image?.width);
+    assert.equal(lp.image.height, prod.image?.height);
+    assert.equal(lp.priceRange, prod.priceInfo?.formattedRange);
   }
 
   const hits = searchCatalogEntries('yosaka');
   assert.ok(hits.some((h) => h.path === '/artigos/rocadeira-2t-aparador-motopoda/'));
 });
+
+test('catalog pre-gate excludes absent CSV SKU Vulcan VSL550 from routes, sitemap and llms.txt', () => {
+  const routes = getRegisteredRoutes();
+  const sitemapXml = generateSitemapXml().toLowerCase();
+  const llmsTxt = generateLlmsTxt().toLowerCase();
+
+  assert.ok(!routes.some((r) => /vulcan|vsl550/i.test(r.path)));
+  assert.ok(!sitemapXml.includes('vulcan') && !sitemapXml.includes('vsl550'));
+  assert.ok(!llmsTxt.includes('vulcan') && !llmsTxt.includes('vsl550'));
+});
+

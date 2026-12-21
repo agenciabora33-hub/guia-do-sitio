@@ -104,6 +104,7 @@ const CROSS_LINKS = [
     reason: 'Quando o foco exigir alcance aéreo de poda além da roçada pesada.',
     path: '/artigos/rocadeira-knakasaki-75cc-motopoda/',
     cta: 'Comparar com a Knakasaki 75cc',
+    offerId: 'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda',
   },
   {
     title: 'Roçadeira 2 Tempos A Gasolina Aparador + Motopoda',
@@ -111,6 +112,7 @@ const CROSS_LINKS = [
     reason: 'Alternativa auditada (Yosaka 63cc) com ficha e avaliações lidas.',
     path: '/artigos/rocadeira-2t-aparador-motopoda/',
     cta: 'Ver análise da Yosaka 63cc',
+    offerId: 'rocadeira-2t-gasolina-aparador-motopoda',
   },
   {
     title: 'Roçadeira 4 em 1 52cc Mestri M-402',
@@ -118,6 +120,7 @@ const CROSS_LINKS = [
     reason: 'Para versatilidade mais leve em chácaras menores e manutenção de bordas.',
     path: MESTRI_M402_PATH,
     cta: 'Ver análise da Mestri M-402',
+    offerId: 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402',
   },
   {
     title: 'Motosserra 52cc Mestri',
@@ -125,6 +128,7 @@ const CROSS_LINKS = [
     reason: 'Para corte dedicado de troncos, galhos grossos e preparo de lenha.',
     path: '/guias/motosserras-a-gasolina/',
     cta: 'Ver no guia de Motosserras',
+    offerId: 'motosserra-gasolina-profissional-52cc-20pol-3-0hp-mestri',
   },
 ];
 
@@ -393,33 +397,41 @@ export function Nakasaki78ccPage({ onNavigate }: Nakasaki78ccPageProps) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {CROSS_LINKS.map((link) => (
-              <div
-                key={link.title}
-                className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-2">
-                  <p className="text-[14px] font-bold text-[#C85A17] tabular-nums">{link.price}</p>
-                  <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-                    {link.title}
-                  </h3>
-                  <p className="text-base sm:text-[15px] leading-[1.6] text-[#3D3A34]">
-                    {link.reason}
-                  </p>
-                </div>
-                <a
-                  href={link.path}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(link.path);
-                  }}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1E4D2B] bg-[#FEF6EE] px-4 py-2.5 text-sm font-bold text-[#1E4D2B] transition-colors hover:bg-[#1E4D2B] hover:text-white active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B] no-underline"
+            {CROSS_LINKS.map((link) => {
+              const linkedImage = getUniqueProductByOfferId(link.offerId)?.image;
+              return (
+                <div
+                  key={link.title}
+                  className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex flex-col justify-between gap-4"
                 >
-                  <span>{link.cta}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-            ))}
+                  <div className="space-y-2">
+                    {linkedImage && (
+                      <div className="max-w-[180px] mb-1">
+                        <ProductPhotoFrame image={linkedImage} productName={link.title} compact />
+                      </div>
+                    )}
+                    <p className="text-[14px] font-bold text-[#C85A17] tabular-nums">{link.price}</p>
+                    <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
+                      {link.title}
+                    </h3>
+                    <p className="text-base sm:text-[15px] leading-[1.6] text-[#3D3A34]">
+                      {link.reason}
+                    </p>
+                  </div>
+                  <a
+                    href={link.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.path);
+                    }}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1E4D2B] bg-[#FEF6EE] px-4 py-2.5 text-sm font-bold text-[#1E4D2B] transition-colors hover:bg-[#1E4D2B] hover:text-white active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B] no-underline"
+                  >
+                    <span>{link.cta}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1 text-sm">

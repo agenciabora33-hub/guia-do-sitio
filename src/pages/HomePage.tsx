@@ -6,6 +6,7 @@ import { SearchCatalog } from '../components/SearchCatalog';
 import {
   HOME_FEATURED_YOSAKA,
   HOME_GUIDE_CARDS,
+  HOME_LANDING_PAGES,
   HOME_OTHER_ARTICLES,
 } from '../data/homeSummary';
 import { CATEGORY_LABELS, PILLARS } from '../utils/links';
@@ -219,8 +220,44 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        {/* Remaining 7 Articles in Verification */}
+        {/* Published Landing Pages + Remaining Articles (symmetrical 3-column grid: 6 verified photo cards + 6 pending cards) */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {HOME_LANDING_PAGES.map((lp) => (
+            <a
+              key={lp.offerId}
+              href={lp.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(lp.path);
+              }}
+              className="group rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm hover:border-[#1E4D2B] transition-colors flex flex-col justify-between gap-3.5 no-underline"
+            >
+              <div className="space-y-2.5">
+                <ProductPhotoFrame
+                  image={lp.image}
+                  productName={lp.shortTitle}
+                  compact
+                />
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-sm">
+                  <span className="font-bold text-[#1E4D2B]">
+                    {CATEGORY_LABELS[lp.category]}
+                  </span>
+                  <span className="font-bold text-[#C85A17] tabular-nums">
+                    {lp.priceRange}
+                  </span>
+                </div>
+                <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
+                  {lp.shortTitle}
+                </h3>
+                <p className="text-sm font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">
+                  {lp.subtitle}
+                </p>
+              </div>
+              <span className="inline-flex items-center min-h-[44px] text-sm font-bold text-[#1E4D2B] no-underline group-hover:underline group-focus-visible:underline underline-offset-4">
+                Ler análise →
+              </span>
+            </a>
+          ))}
           {HOME_OTHER_ARTICLES.map((art) => {
             const path = getArticlePath(art.slug);
             return (

@@ -88,12 +88,17 @@ for (const p of UNIQUE_PRODUCTS) {
     `Modelo sem link geral de categoria: ${p.id}`
   );
 
+  if (p.image?.src) {
+    const publicImg = path.join(ROOT_DIR, 'public', p.image.src.replace(/^\//, ''));
+    assertCondition(fs.existsSync(publicImg), `Arquivo de foto ausente em public/: ${publicImg}`);
+    assertCondition(
+      !/^https?:\/\/http2\.mlstatic\.com/i.test(p.image.src),
+      `URL externa mlstatic não normalizada em catalog.ts (${p.id}): ${p.image.src}`
+    );
+  }
+
   if (p.indexStatus === 'complete') {
     assertCondition(Boolean(p.image?.src), `Modelo indexável sem foto: ${p.id}`);
-    if (p.image?.src) {
-      const publicImg = path.join(ROOT_DIR, 'public', p.image.src.replace(/^\//, ''));
-      assertCondition(fs.existsSync(publicImg), `Arquivo de foto ausente em public/: ${publicImg}`);
-    }
     assertCondition(
       Boolean(p.priceInfo?.formattedRange && p.priceInfo.collectedAtBr),
       `Modelo indexável sem faixa de preço datada: ${p.id}`
@@ -247,6 +252,39 @@ assertCondition(
   'Landing page Stihl MS 162 deve ser indexável'
 );
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
+
+// 4a. Catalog pre-gate: block absent SKUs (Vulcan VSL550) & verify canonical SEO images for dedicated landing pages
+const blockedSkuTokens = ['vulcan', 'vsl550'];
+const gateCheckFiles = [
+  { label: 'src/data/links.json', content: fs.readFileSync(path.join(ROOT_DIR, 'src/data/links.json'), 'utf-8') },
+  { label: 'src/data/catalog.ts', content: fs.readFileSync(path.join(ROOT_DIR, 'src/data/catalog.ts'), 'utf-8') },
+  { label: 'src/utils/routesRegistry.ts', content: fs.readFileSync(path.join(ROOT_DIR, 'src/utils/routesRegistry.ts'), 'utf-8') },
+  { label: 'sitemap.xml', content: sitemapXml },
+  { label: 'llms.txt', content: llmsTxt },
+];
+for (const entry of gateCheckFiles) {
+  const lower = entry.content.toLowerCase();
+  for (const token of blockedSkuTokens) {
+    assertCondition(!lower.includes(token), `SKU bloqueado "${token}" encontrado em ${entry.label}`);
+  }
+}
+
+const landingSeoPairs = [
+  { path: '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/', offerId: 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina' },
+  { path: '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/', offerId: 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402' },
+  { path: '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/', offerId: 'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina' },
+  { path: '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/', offerId: 'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools' },
+  { path: '/manutencao/motosserra-a-gasolina-stihl-ms-162/', offerId: 'motosserra-gasolina-stihl-ms-162' },
+];
+for (const pair of landingSeoPairs) {
+  const prod = getUniqueProductByOfferId(pair.offerId);
+  const expectedImg = prod?.image?.src ? `https://guiadositio.com.br${prod.image.src}` : '';
+  const seo = getRouteSeoMeta(resolveRoute(pair.path));
+  const productLd = seo.jsonLd.find((s) => s['@type'] === 'Product') as { image?: string } | undefined;
+  assertCondition(Boolean(expectedImg), `Landing page sem imagem canônica no catálogo: ${pair.offerId}`);
+  assertCondition(seo.image === expectedImg, `og:image divergente do catálogo em ${pair.path}: ${seo.image} vs ${expectedImg}`);
+  assertCondition(productLd?.image === expectedImg, `JSON-LD Product.image divergente do catálogo em ${pair.path}`);
+}
 
 // 4b. Validate public/_redirects strictly (Cloudflare Workers Assets / Pages rules, avoids error 100324)
 const allowedRedirectCodes = new Set(['200', '301', '302', '303', '307', '308']);
@@ -470,7 +508,15 @@ if (process.argv.includes('--dist')) {
       }
     }
 
-    // Recursive scan of dist text assets for forbidden commission/percentage leaks
+    // Ensure every catalog image exists in dist/
+    for (const p of UNIQUE_PRODUCTS) {
+      if (p.image?.src) {
+        const distImg = path.join(distDir, p.image.src.replace(/^\//, ''));
+        assertCondition(fs.existsSync(distImg), `Imagem canônica ausente em dist/: ${p.image.src}`);
+      }
+    }
+
+    // Recursive scan of dist text assets for forbidden commission/percentage leaks and blocked SKUs
     const scanExtensions = new Set(['.html', '.js', '.css', '.xml', '.txt', '.json']);
     const walk = (dir: string) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -479,7 +525,7 @@ if (process.argv.includes('--dist')) {
           walk(full);
         } else if (scanExtensions.has(path.extname(entry.name))) {
           const text = fs.readFileSync(full, 'utf-8').toLowerCase();
-          for (const forbidden of ['comissão', 'commissionhint', '18%', '20%', '21%', '21,0%', '130,26']) {
+          for (const forbidden of ['comissão', 'commissionhint', '18%', '20%', '21%', '21,0%', '130,26', 'vulcan', 'vsl550']) {
             assertCondition(
               !text.includes(forbidden),
               `Vazamento de "${forbidden}" detectado no bundle/dist: ${path.relative(ROOT_DIR, full)}`

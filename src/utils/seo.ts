@@ -498,8 +498,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   }
 
   if (route.kind === 'nakasaki-78cc') {
-    const nakasakiImage =
-      'https://guiadositio.com.br/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp';
+    const nakasakiSrc = getUniqueProductByOfferId(
+      'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
+    )?.image?.src;
+    const nakasakiImage = nakasakiSrc
+      ? `https://guiadositio.com.br${nakasakiSrc}`
+      : DEFAULT_OG_IMAGE;
     const nakasakiFaqs = [
       {
         question: 'Qual o preço de referência da Roçadeira Nakasaki 2T 78cc 3,8HP?',
@@ -587,8 +591,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   }
 
   if (route.kind === 'mestri-m402') {
-    const mestriImage =
-      'https://guiadositio.com.br/images/produtos/rocadeira-gasolina-52cc-4-em-1-mestri-m-402.webp';
+    const mestriSrc = getUniqueProductByOfferId(
+      'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402'
+    )?.image?.src;
+    const mestriImage = mestriSrc
+      ? `https://guiadositio.com.br${mestriSrc}`
+      : DEFAULT_OG_IMAGE;
     const mestriFaqs = [
       {
         question: 'Qual o preço de referência da Roçadeira Mestri M-402 52cc 4 em 1?',
@@ -676,8 +684,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   }
 
   if (route.kind === 'fortg-fg9130') {
-    const fortgImage =
-      'https://guiadositio.com.br/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp';
+    const fortgSrc = getUniqueProductByOfferId(
+      'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina'
+    )?.image?.src;
+    const fortgImage = fortgSrc
+      ? `https://guiadositio.com.br${fortgSrc}`
+      : DEFAULT_OG_IMAGE;
     const fortgFaqs = [
       {
         question: 'Qual o preço de referência da Roçadeira Fortg FG9130 43cc 2T?',
@@ -765,8 +777,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   }
 
   if (route.kind === 'the-black-tools-52cc') {
-    const tbtImage =
-      'https://guiadositio.com.br/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp';
+    const tbtSrc = getUniqueProductByOfferId(
+      'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools'
+    )?.image?.src;
+    const tbtImage = tbtSrc
+      ? `https://guiadositio.com.br${tbtSrc}`
+      : DEFAULT_OG_IMAGE;
     const tbtFaqs = [
       {
         question: 'Qual o preço de referência da Roçadeira The Black Tools 52cc 4 em 1?',
@@ -854,8 +870,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   }
 
   if (route.kind === 'stihl-ms-162') {
-    const stihlImage =
-      'https://guiadositio.com.br/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp';
+    const stihlSrc = getUniqueProductByOfferId(
+      'motosserra-gasolina-stihl-ms-162'
+    )?.image?.src;
+    const stihlImage = stihlSrc
+      ? `https://guiadositio.com.br${stihlSrc}`
+      : DEFAULT_OG_IMAGE;
     const stihlFaqs = [
       {
         question: 'Qual o preço de referência da Motosserra Stihl MS 162 a gasolina?',

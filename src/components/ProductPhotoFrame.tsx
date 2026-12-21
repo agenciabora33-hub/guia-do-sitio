@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Camera } from 'lucide-react';
 import type { ProductImageMeta } from '../data/catalog';
 
@@ -7,17 +7,57 @@ interface ProductPhotoFrameProps {
   productName: string;
   compact?: boolean;
   priority?: boolean;
+  fallbackSrc?: string;
 }
+
+const DEFAULT_LOCAL_FALLBACK = '/images/brand/logo-416w.webp';
+
+const OPT_SRCSETS: Record<string, { avif: string; webp: string }> = {
+  '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp': {
+    avif: '/images/opt/yosaka-63cc-320w.avif 320w, /images/opt/yosaka-63cc-600w.avif 600w',
+    webp: '/images/opt/yosaka-63cc-320w.webp 320w, /images/opt/yosaka-63cc-600w.webp 600w',
+  },
+  '/images/produtos/rocadeira-knakasaki-75cc-motopoda.webp': {
+    avif: '/images/opt/knakasaki-75cc-320w.avif 320w, /images/opt/knakasaki-75cc-600w.avif 600w',
+    webp: '/images/opt/knakasaki-75cc-320w.webp 320w, /images/opt/knakasaki-75cc-600w.webp 600w',
+  },
+  '/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp': {
+    avif: '/images/opt/nakasaki-78cc-320w.avif 320w, /images/opt/nakasaki-78cc-600w.avif 600w',
+    webp: '/images/opt/nakasaki-78cc-320w.webp 320w, /images/opt/nakasaki-78cc-600w.webp 600w',
+  },
+  '/images/produtos/rocadeira-gasolina-52cc-4-em-1-mestri-m-402.webp': {
+    avif: '/images/opt/mestri-m402-320w.avif 320w, /images/opt/mestri-m402-600w.avif 600w',
+    webp: '/images/opt/mestri-m402-320w.webp 320w, /images/opt/mestri-m402-600w.webp 600w',
+  },
+  '/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp': {
+    avif: '/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w',
+    webp: '/images/opt/fortg-fg9130-320w.webp 320w, /images/opt/fortg-fg9130-600w.webp 600w',
+  },
+  '/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp': {
+    avif: '/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w',
+    webp: '/images/opt/the-black-tools-52cc-320w.webp 320w, /images/opt/the-black-tools-52cc-600w.webp 600w',
+  },
+  '/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp': {
+    avif: '/images/opt/stihl-ms-162-320w.avif 320w, /images/opt/stihl-ms-162-600w.avif 600w',
+    webp: '/images/opt/stihl-ms-162-320w.webp 320w, /images/opt/stihl-ms-162-600w.webp 600w',
+  },
+};
 
 export function ProductPhotoFrame({
   image,
   productName,
   compact = false,
   priority = false,
+  fallbackSrc,
 }: ProductPhotoFrameProps) {
-  const [imageError, setImageError] = useState(false);
+  // 0 = primary (optimized picture if available), 1 = fallbackSrc or raw image.src, 2 = local brand fallback
+  const [stage, setStage] = useState<0 | 1 | 2>(0);
 
-  if (!image || imageError) {
+  useEffect(() => {
+    setStage(0);
+  }, [image?.src, fallbackSrc]);
+
+  if (!image || !image.src) {
     return (
       <figure
         data-image-state="pending"
@@ -42,42 +82,29 @@ export function ProductPhotoFrame({
     );
   }
 
-  const optSet =
-    image.src === '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp'
-      ? {
-          avif: '/images/opt/yosaka-63cc-320w.avif 320w, /images/opt/yosaka-63cc-600w.avif 600w',
-          webp: '/images/opt/yosaka-63cc-320w.webp 320w, /images/opt/yosaka-63cc-600w.webp 600w',
-        }
-      : image.src === '/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp'
-        ? {
-            avif: '/images/opt/nakasaki-78cc-320w.avif 320w, /images/opt/nakasaki-78cc-600w.avif 600w',
-            webp: '/images/opt/nakasaki-78cc-320w.webp 320w, /images/opt/nakasaki-78cc-600w.webp 600w',
-          }
-        : image.src === '/images/produtos/rocadeira-gasolina-52cc-4-em-1-mestri-m-402.webp'
-          ? {
-              avif: '/images/opt/mestri-m402-320w.avif 320w, /images/opt/mestri-m402-600w.avif 600w',
-              webp: '/images/opt/mestri-m402-320w.webp 320w, /images/opt/mestri-m402-600w.webp 600w',
-            }
-          : image.src === '/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp'
-            ? {
-                avif: '/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w',
-                webp: '/images/opt/fortg-fg9130-320w.webp 320w, /images/opt/fortg-fg9130-600w.webp 600w',
-              }
-            : image.src === '/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp'
-              ? {
-                  avif: '/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w',
-                  webp: '/images/opt/the-black-tools-52cc-320w.webp 320w, /images/opt/the-black-tools-52cc-600w.webp 600w',
-                }
-              : image.src === '/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp'
-                ? {
-                    avif: '/images/opt/stihl-ms-162-320w.avif 320w, /images/opt/stihl-ms-162-600w.avif 600w',
-                    webp: '/images/opt/stihl-ms-162-320w.webp 320w, /images/opt/stihl-ms-162-600w.webp 600w',
-                  }
-                : null;
+  const optSet = stage === 0 ? OPT_SRCSETS[image.src] ?? null : null;
+  const currentSrc =
+    stage === 0
+      ? image.src
+      : stage === 1
+        ? fallbackSrc && fallbackSrc !== image.src
+          ? fallbackSrc
+          : DEFAULT_LOCAL_FALLBACK
+        : DEFAULT_LOCAL_FALLBACK;
+
+  const handleError = () => {
+    if (stage === 0) {
+      setStage(fallbackSrc && fallbackSrc !== image.src ? 1 : 2);
+    } else if (stage === 1) {
+      setStage(2);
+    }
+  };
+
   const sizes = compact ? '(max-width: 767px) 240px, 280px' : '(max-width: 1023px) 280px, 420px';
 
   return (
     <figure
+      data-image-state={stage === 2 ? 'fallback' : 'loaded'}
       className={`aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#D6CFC2] bg-white flex items-center justify-center ${
         compact ? 'p-2' : 'p-3'
       }`}
@@ -87,7 +114,7 @@ export function ProductPhotoFrame({
           <source type="image/avif" srcSet={optSet.avif} sizes={sizes} />
           <source type="image/webp" srcSet={optSet.webp} sizes={sizes} />
           <img
-            src={image.src}
+            src={currentSrc}
             alt={image.alt}
             width={image.width}
             height={image.height}
@@ -95,24 +122,25 @@ export function ProductPhotoFrame({
             decoding="async"
             fetchPriority={priority ? 'high' : undefined}
             referrerPolicy="no-referrer"
-            onError={() => setImageError(true)}
+            onError={handleError}
             className="h-full w-full object-contain"
           />
         </picture>
       ) : (
         <img
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
+          src={currentSrc}
+          alt={stage === 2 ? `Guia do Sítio — ${productName}` : image.alt}
+          width={stage === 2 ? 416 : image.width}
+          height={stage === 2 ? 416 : image.height}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={priority ? 'high' : undefined}
           referrerPolicy="no-referrer"
-          onError={() => setImageError(true)}
-          className="h-full w-full object-contain"
+          onError={stage < 2 ? handleError : undefined}
+          className={stage === 2 ? 'max-h-24 max-w-24 object-contain opacity-70' : 'h-full w-full object-contain'}
         />
       )}
     </figure>
   );
 }
+
