@@ -234,6 +234,10 @@ assertCondition(
   indexable.some((r) => r.path === '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/'),
   'Landing page Mestri M-402 deve ser indexável'
 );
+assertCondition(
+  indexable.some((r) => r.path === '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/'),
+  'Landing page Fortg FG9130 deve ser indexável'
+);
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
 
 // 4b. Validate public/_redirects strictly (Cloudflare Workers Assets / Pages rules, avoids error 100324)

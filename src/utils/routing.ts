@@ -18,6 +18,10 @@ export type AppRoute =
       kind: 'mestri-m402';
       path: '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/';
     }
+  | {
+      kind: 'fortg-fg9130';
+      path: '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/';
+    }
   | { kind: 'not-found'; path: string };
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
@@ -25,6 +29,8 @@ export const NAKASAKI_78CC_PATH =
   '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/';
 export const MESTRI_M402_PATH =
   '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/';
+export const FORTG_FG9130_PATH =
+  '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/';
 
 const SLUG_TO_CATEGORY: Record<string, CategoryId> = Object.entries(GUIDE_SLUGS).reduce(
   (acc, [category, slug]) => {
@@ -56,6 +62,7 @@ export function resolveRoute(pathname: string): AppRoute {
   if (path === '/comparativo-equipamentos-rurais/') return { kind: 'comparativo-equipamentos-rurais', path: '/comparativo-equipamentos-rurais/' };
   if (path === NAKASAKI_78CC_PATH) return { kind: 'nakasaki-78cc', path: NAKASAKI_78CC_PATH };
   if (path === MESTRI_M402_PATH) return { kind: 'mestri-m402', path: MESTRI_M402_PATH };
+  if (path === FORTG_FG9130_PATH) return { kind: 'fortg-fg9130', path: FORTG_FG9130_PATH };
 
   if (path.startsWith('/guias/')) {
     const slug = path.slice('/guias/'.length, -1);

@@ -2,7 +2,7 @@ import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import { PILLARS, getAffiliateItemById, getCatalogStats, type PillarId } from './links.ts';
-import { buildCanonicalUrl, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, type AppRoute } from './routing.ts';
+import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
   title: string;
@@ -663,6 +663,95 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: mestriFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'fortg-fg9130') {
+    const fortgImage =
+      'https://guiadositio.com.br/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp';
+    const fortgFaqs = [
+      {
+        question: 'Qual o preço de referência da Roçadeira Fortg FG9130 43cc 2T?',
+        answer:
+          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 1.100,09. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+      },
+      {
+        question: 'O que conferir no anúncio da Fortg FG9130 antes de finalizar a compra?',
+        answer:
+          'Confirme a potência nominal declarada em HP/kW, a lista exata de acessórios de série incluídos (a foto oficial exibe motor laranja FORTG com ponteiras de motopoda, lâmina 3 pontas, aparador de cerca viva e carretel de nylon), o peso montado, o histórico público de avaliações do vendedor específico e as condições vigentes de frete e parcelamento.',
+      },
+      {
+        question: 'Por que a Fortg FG9130 43cc custa mais que roçadeiras de 52cc a 78cc da lista?',
+        answer:
+          'O posicionamento da linha semi-profissional FG9130 prioriza marca conhecida no segmento e previsibilidade de catálogo em vez de menor preço por cilindrada bruta. Se o foco for maior cilindrada por menor valor, compare diretamente com a Nakasaki 78cc (R$ 567,30) e a Knakasaki 75cc (R$ 620,30).',
+      },
+      {
+        question: 'O Guia do Sítio realizou testes físicos com a Fortg FG9130?',
+        answer:
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia nas especificações declaradas na ficha e tabela, na imagem oficial do anúncio e nos pontos objetivos que exigem conferência antes do primeiro uso.',
+      },
+    ];
+
+    return {
+      title: 'Roçadeira Fortg FG9130 43cc 2T: vale a pena para sítio e chácara? | Guia do Sítio',
+      description:
+        'Análise técnica da Roçadeira Fortg FG9130 43cc Semi-Profissional 2T (R$ 1.100,09): o que consta no anúncio, pontos de atenção, prós, contras e comparativo rural.',
+      canonical: buildCanonicalUrl(FORTG_FG9130_PATH),
+      robots: 'index, follow',
+      ogType: 'article',
+      image: fortgImage,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'Roçadeira Fortg FG9130 43cc Semi-Profissional 2T',
+          description:
+            'Roçadeira 2 tempos a gasolina de 43cc da linha semi-profissional Fortg FG9130 para rotinas contínuas de manutenção em sítio e chácara.',
+          image: fortgImage,
+          url: buildCanonicalUrl(FORTG_FG9130_PATH),
+          brand: { '@type': 'Brand', name: 'Fortg' },
+          offers: {
+            '@type': 'Offer',
+            price: 1100.09,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+            url: 'https://meli.la/14Sg84S',
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Manutenção',
+              item: 'https://guiadositio.com.br/manutencao/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Roçadeira Fortg FG9130 43cc 2T',
+              item: buildCanonicalUrl(FORTG_FG9130_PATH),
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: fortgFaqs.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {

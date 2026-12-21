@@ -14,7 +14,13 @@ import {
   type AffiliateItemType,
   type PillarId,
 } from '../utils/links';
-import { getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH } from '../utils/routing';
+import { FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH } from '../utils/routing';
+
+const CUSTOM_PRODUCT_PATHS: Record<string, string> = {
+  'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina': NAKASAKI_78CC_PATH,
+  'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402': MESTRI_M402_PATH,
+  'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina': FORTG_FG9130_PATH,
+};
 
 interface LinksHubPageProps {
   onNavigate: (path: string) => void;
@@ -228,21 +234,12 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
                           ? 'Análise completa auditada'
                           : 'Análise parcial em revisão'}
                       </a>
-                    ) : item.id === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina' ||
-                      item.id === 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402' ? (
+                    ) : CUSTOM_PRODUCT_PATHS[item.id] ? (
                       <a
-                        href={
-                          item.id === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
-                            ? NAKASAKI_78CC_PATH
-                            : MESTRI_M402_PATH
-                        }
+                        href={CUSTOM_PRODUCT_PATHS[item.id]}
                         onClick={(e) => {
                           e.preventDefault();
-                          onNavigate(
-                            item.id === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
-                              ? NAKASAKI_78CC_PATH
-                              : MESTRI_M402_PATH
-                          );
+                          onNavigate(CUSTOM_PRODUCT_PATHS[item.id]);
                         }}
                         className="font-semibold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17]"
                       >
@@ -317,25 +314,13 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
                 >
                   Guia da categoria
                 </a>
-                {(article ||
-                  item.id === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina' ||
-                  item.id === 'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402') && (
+                {(article || CUSTOM_PRODUCT_PATHS[item.id]) && (
                   <a
-                    href={
-                      article
-                        ? getArticlePath(article.slug)
-                        : item.id === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
-                          ? NAKASAKI_78CC_PATH
-                          : MESTRI_M402_PATH
-                    }
+                    href={article ? getArticlePath(article.slug) : CUSTOM_PRODUCT_PATHS[item.id]}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(
-                        article
-                          ? getArticlePath(article.slug)
-                          : item.id === 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina'
-                            ? NAKASAKI_78CC_PATH
-                            : MESTRI_M402_PATH
+                        article ? getArticlePath(article.slug) : CUSTOM_PRODUCT_PATHS[item.id]
                       );
                     }}
                     className="inline-flex items-center min-h-[44px] font-bold text-[#C85A17] no-underline hover:underline focus-visible:underline underline-offset-4"

@@ -2,6 +2,7 @@ import { AboutPage } from '../pages/AboutPage';
 import { ArticlePage } from '../pages/ArticlePage';
 import { ComparativeEquipmentPage } from '../pages/ComparativeEquipmentPage';
 import { ForAIsPage } from '../pages/ForAIsPage';
+import { FortgFG9130Page } from '../pages/FortgFG9130Page';
 import { GuidePage } from '../pages/GuidePage';
 import { HomePage } from '../pages/HomePage';
 import { LinksHubPage } from '../pages/LinksHubPage';
@@ -42,6 +43,8 @@ export function RouteViewServer({
       return <Nakasaki78ccPage onNavigate={onNavigate} />;
     case 'mestri-m402':
       return <MestriM402Page onNavigate={onNavigate} />;
+    case 'fortg-fg9130':
+      return <FortgFG9130Page onNavigate={onNavigate} />;
     case 'not-found':
     default:
       return <NotFoundPage onNavigate={onNavigate} />;

@@ -58,7 +58,12 @@ export function ProductPhotoFrame({
               avif: '/images/opt/mestri-m402-320w.avif 320w, /images/opt/mestri-m402-600w.avif 600w',
               webp: '/images/opt/mestri-m402-320w.webp 320w, /images/opt/mestri-m402-600w.webp 600w',
             }
-          : null;
+          : image.src === '/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp'
+            ? {
+                avif: '/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w',
+                webp: '/images/opt/fortg-fg9130-320w.webp 320w, /images/opt/fortg-fg9130-600w.webp 600w',
+              }
+            : null;
   const sizes = compact ? '(max-width: 767px) 240px, 280px' : '(max-width: 1023px) 280px, 420px';
 
   return (

@@ -16,7 +16,7 @@ import {
   getPillarStats,
   type PillarId,
 } from '../utils/links';
-import { getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH } from '../utils/routing';
+import { FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH } from '../utils/routing';
 
 interface PillarPageProps {
   pillarId: PillarId;
@@ -471,6 +471,44 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                 </div>
               );
             })()}
+            {pillarId === 'manutencao' && (() => {
+              const fortg = getUniqueProductsByPillar(pillarId).find(
+                (p) => p.primaryOfferId === 'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina'
+              );
+              if (!fortg) return null;
+              return (
+                <div className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm flex items-start gap-4">
+                  <div className="w-24 shrink-0">
+                    <ProductPhotoFrame
+                      image={fortg.image}
+                      productName={fortg.confirmedDisplayName}
+                      compact
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="font-bold text-[#1E4D2B]">Roçadeiras a Gasolina</span>
+                      <span className="rounded bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2] px-2 py-0.5 text-xs font-semibold">
+                        R$ 1.100,09
+                      </span>
+                    </div>
+                    <a
+                      href={FORTG_FG9130_PATH}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(FORTG_FG9130_PATH);
+                      }}
+                      className="block font-display text-lg font-bold text-[#1C1B18] hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 leading-snug"
+                    >
+                      Roçadeira Fortg FG9130 43cc 2T
+                    </a>
+                    <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34] line-clamp-3">
+                      Linha semi-profissional para rotinas contínuas de manutenção, checklist do anúncio e comparativo rural.
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </section>
       )}
@@ -520,7 +558,10 @@ export function PillarPage({ pillarId, onNavigate }: PillarPageProps) {
                           : prod.primaryOfferId ===
                               'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402'
                             ? MESTRI_M402_PATH
-                            : null;
+                            : prod.primaryOfferId ===
+                                'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina'
+                              ? FORTG_FG9130_PATH
+                              : null;
                       return targetPath ? (
                         <a
                           href={targetPath}

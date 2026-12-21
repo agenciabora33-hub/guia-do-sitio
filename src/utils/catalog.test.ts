@@ -121,12 +121,13 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core + Yosaka + Knakasaki + Nakasaki 78cc + Mestri M-402 + Para IAs + Comparativo Equipamentos = 13 indexable routes
-  assert.equal(indexable.length, 13);
+  // Core + Yosaka + Knakasaki + Nakasaki 78cc + Mestri M-402 + Fortg FG9130 + Para IAs + Comparativo Equipamentos = 14 indexable routes
+  assert.equal(indexable.length, 14);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/para-ias/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/comparativo-equipamentos-rurais/</loc>'));
   assert.ok(!sitemapXml.includes('/links/'));
@@ -273,6 +274,22 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(mestriSchema.offers.url, 'https://meli.la/2HNuimR');
   assert.ok(mestriSeo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
   assert.ok(mestriSeo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+
+  const fortgRoute = resolveRoute('/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/');
+  assert.equal(fortgRoute.kind, 'fortg-fg9130');
+  const fortgSeo = getRouteSeoMeta(fortgRoute);
+  assert.equal(fortgSeo.robots, 'index, follow');
+  const fortgProduct = getUniqueProductByOfferId('rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina');
+  assert.equal(fortgProduct?.priceInfo?.formattedRange, 'R$ 1.100,09');
+  const fortgSchema = fortgSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    offers: { '@type': string; price: number; priceCurrency: string; url: string };
+  };
+  assert.equal(fortgSchema.offers['@type'], 'Offer');
+  assert.equal(fortgSchema.offers.price, 1100.09);
+  assert.equal(fortgSchema.offers.priceCurrency, 'BRL');
+  assert.equal(fortgSchema.offers.url, 'https://meli.la/14Sg84S');
+  assert.ok(fortgSeo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
+  assert.ok(fortgSeo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
 
   const primary = getAllAffiliateItems().find(
     (item) => item.id === 'rocadeira-2t-gasolina-aparador-motopoda'

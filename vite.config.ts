@@ -26,6 +26,9 @@ function getLcpPreloadTag(routePath: string): string {
   if (routePath === '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/') {
     return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/mestri-m402-320w.avif 320w, /images/opt/mestri-m402-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
   }
+  if (routePath === '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+  }
   return '';
 }
 

@@ -23,6 +23,14 @@ const COMPARATIVE_TABLE_ROWS = [
   },
   {
     category: 'Roçadeira a Gasolina',
+    model: 'Fortg FG9130 43cc Semi-Profissional',
+    articlePath: '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/',
+    spec: '43cc 2T, linha semi-profissional · R$ 1.100,09',
+    application: 'Rotinas contínuas de manutenção em sítio e chácara',
+    property: 'Quem prioriza marca reconhecida e previsibilidade de catálogo',
+  },
+  {
+    category: 'Roçadeira a Gasolina',
     model: 'Knakasaki 75cc 3,6 HP Motopoda',
     articlePath: '/artigos/rocadeira-knakasaki-75cc-motopoda/',
     spec: 'Motor 75cc (3,6 HP declarados) + haste bipartida',
