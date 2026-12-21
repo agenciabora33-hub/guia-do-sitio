@@ -119,6 +119,18 @@ export const ARTICLE_SLUGS = new Set<string>([
   'eletrificador-cerca-fortek-40km',
 ]);
 
+/** Guides explicitly released for Google indexing after editorial review (GSC delta 21/12/2026) */
+export const RELEASED_INDEXABLE_GUIDE_SLUGS = new Set<string>([
+  'bombas-submersas',
+  'geradores-e-estacoes-de-energia',
+]);
+
+/** Articles explicitly released for Google indexing after editorial review (GSC delta 21/12/2026) */
+export const RELEASED_INDEXABLE_ARTICLE_SLUGS = new Set<string>([
+  'eletrificador-cerca-fortek-ef400-2-2km',
+  'bomba-pressurizadora-jst-p300-320w',
+]);
+
 export const AFFILIATE_CATALOG: AffiliateCatalog = rawCatalog as AffiliateCatalog;
 
 /** Map duplicate secondary offer linkId -> primary unified offer linkId (3 unified pairs = 41 unique models) */

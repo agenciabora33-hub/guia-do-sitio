@@ -1,7 +1,14 @@
 import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
-import { PILLARS, getAffiliateItemById, getCatalogStats, type PillarId } from './links.ts';
+import {
+  PILLARS,
+  RELEASED_INDEXABLE_ARTICLE_SLUGS,
+  RELEASED_INDEXABLE_GUIDE_SLUGS,
+  getAffiliateItemById,
+  getCatalogStats,
+  type PillarId,
+} from './links.ts';
 import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, STIHL_MS_162_PATH, THE_BLACK_TOOLS_52CC_PATH, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
@@ -130,7 +137,10 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   if (route.kind === 'guide') {
     const guide = GUIDES_BY_CATEGORY[route.category];
     const pillar = getPillarById(guide.pillar);
-    const robots = guide.indexStatus === 'complete' ? 'index, follow' : 'noindex, follow';
+    const robots =
+      guide.indexStatus === 'complete' || RELEASED_INDEXABLE_GUIDE_SLUGS.has(guide.slug)
+        ? 'index, follow'
+        : 'noindex, follow';
 
     const jsonLd: Record<string, unknown>[] = [
       {
@@ -205,7 +215,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const pillar = getPillarById(article.pillar);
     const guideCanonical = buildCanonicalUrl(getGuidePath(article.category));
     const isYosakaArticle = route.slug === 'rocadeira-2t-aparador-motopoda';
-    const robots = product?.image?.src || product?.indexStatus === 'complete' ? 'index, follow' : 'noindex, follow';
+    const robots =
+      product?.image?.src ||
+      product?.indexStatus === 'complete' ||
+      RELEASED_INDEXABLE_ARTICLE_SLUGS.has(article.slug)
+        ? 'index, follow'
+        : 'noindex, follow';
 
     const seoTitle = isYosakaArticle
       ? 'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
@@ -217,70 +232,70 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const primaryOffer = getAffiliateItemById(article.linkId);
     const offerUrl = primaryOffer?.url ?? canonical;
     const priceInfo = product?.priceInfo;
-    const offerSchema: Record<string, unknown> = priceInfo
-      ? priceInfo.minBrl === priceInfo.maxBrl
-        ? {
-            '@type': 'Offer',
-            price: priceInfo.minBrl,
-            priceCurrency: 'BRL',
-            availability: 'https://schema.org/InStock',
-            url: offerUrl,
-          }
-        : {
-            '@type': 'AggregateOffer',
-            priceCurrency: 'BRL',
-            lowPrice: priceInfo.minBrl,
-            highPrice: priceInfo.maxBrl,
-            availability: 'https://schema.org/InStock',
-            url: offerUrl,
-          }
-      : {
-          '@type': 'Offer',
-          priceCurrency: 'BRL',
-          availability: 'https://schema.org/InStock',
-          url: offerUrl,
-        };
+    const offerCount = 1 + (product?.secondaryOfferIds?.length ?? 0);
 
-    const productSchema: Record<string, unknown> = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product?.confirmedDisplayName ?? article.shortTitle,
-      description: article.metaDescription,
-      image: seoImage,
-      url: canonical,
-      offers: offerSchema,
-    };
+    let productSchema: Record<string, unknown> | null = null;
+    if (priceInfo) {
+      const offerSchema: Record<string, unknown> =
+        priceInfo.minBrl === priceInfo.maxBrl && offerCount === 1
+          ? {
+              '@type': 'Offer',
+              price: priceInfo.minBrl,
+              priceCurrency: 'BRL',
+              availability: 'https://schema.org/InStock',
+              url: offerUrl,
+            }
+          : {
+              '@type': 'AggregateOffer',
+              priceCurrency: 'BRL',
+              lowPrice: priceInfo.minBrl,
+              highPrice: priceInfo.maxBrl,
+              offerCount,
+              availability: 'https://schema.org/InStock',
+              url: offerUrl,
+            };
 
-    if (product?.brand && product.brandStatus === 'confirmada') {
-      productSchema.brand = {
-        '@type': 'Brand',
-        name: product.brand,
+      productSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product?.confirmedDisplayName ?? article.shortTitle,
+        description: article.metaDescription,
+        image: seoImage,
+        url: canonical,
+        offers: offerSchema,
       };
-    }
 
-    if (product?.salesAndReviews) {
-      const ratingMatch = /\d+(?:[.,]\d+)?/.exec(product.salesAndReviews.rating);
-      const parsedRating = ratingMatch ? Number.parseFloat(ratingMatch[0].replace(',', '.')) : NaN;
-      if (
-        Number.isFinite(parsedRating) &&
-        parsedRating > 0 &&
-        parsedRating <= 5 &&
-        product.salesAndReviews.totalRatings > 0
-      ) {
-        productSchema.aggregateRating = {
-          '@type': 'AggregateRating',
-          ratingValue: parsedRating,
-          bestRating: 5,
-          worstRating: 1,
-          ratingCount: product.salesAndReviews.totalRatings,
+      if (product?.brand && product.brandStatus === 'confirmada') {
+        productSchema.brand = {
+          '@type': 'Brand',
+          name: product.brand,
         };
+      }
+
+      if (product?.salesAndReviews) {
+        const ratingMatch = /\d+(?:[.,]\d+)?/.exec(product.salesAndReviews.rating);
+        const parsedRating = ratingMatch ? Number.parseFloat(ratingMatch[0].replace(',', '.')) : NaN;
+        if (
+          Number.isFinite(parsedRating) &&
+          parsedRating > 0 &&
+          parsedRating <= 5 &&
+          product.salesAndReviews.totalRatings > 0
+        ) {
+          productSchema.aggregateRating = {
+            '@type': 'AggregateRating',
+            ratingValue: parsedRating,
+            bestRating: 5,
+            worstRating: 1,
+            ratingCount: product.salesAndReviews.totalRatings,
+          };
+        }
       }
     }
 
     const jsonLd: Record<string, unknown>[] = [
       { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
       { '@context': 'https://schema.org', ...SITE_WEBSITE },
-      productSchema,
+      ...(productSchema ? [productSchema] : []),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',

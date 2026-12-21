@@ -122,10 +122,14 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core + Yosaka + Knakasaki + Nakasaki 78cc + Mestri M-402 + Fortg FG9130 + The Black Tools 52cc + Stihl MS 162 + Para IAs + Comparativo Equipamentos = 16 indexable routes
-  assert.equal(indexable.length, 16);
+  // Core (9) + Yosaka + Knakasaki + 5 Landing Pages + 2 released articles (Fortek EF400, JST P300) + 2 released guides (Bombas Submersas, Geradores) = 20 indexable routes
+  assert.equal(indexable.length, 20);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-ef400-2-2km/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/bomba-pressurizadora-jst-p300-320w/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/bombas-submersas/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/geradores-e-estacoes-de-energia/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/</loc>'));
@@ -137,6 +141,13 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   assert.ok(!sitemapXml.includes('/guias/rocadeiras-a-gasolina/'));
   assert.ok(!llmsTxt.includes('/links/'));
   assert.ok(!llmsTxt.toLowerCase().includes('comissão'));
+
+  // Verify meta robots matches registry for the 4 newly released routes + /links/
+  assert.equal(getRouteSeoMeta(resolveRoute('/artigos/eletrificador-cerca-fortek-ef400-2-2km/')).robots, 'index, follow');
+  assert.equal(getRouteSeoMeta(resolveRoute('/artigos/bomba-pressurizadora-jst-p300-320w/')).robots, 'index, follow');
+  assert.equal(getRouteSeoMeta(resolveRoute('/guias/bombas-submersas/')).robots, 'index, follow');
+  assert.equal(getRouteSeoMeta(resolveRoute('/guias/geradores-e-estacoes-de-energia/')).robots, 'index, follow');
+  assert.equal(getRouteSeoMeta(resolveRoute('/links/')).robots, 'noindex, follow');
 
   for (const r of routes) {
     if (!r.indexable) {
@@ -175,12 +186,40 @@ test('all 8 dedicated articles avoid commission percentages and forbidden simula
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
     assert.ok(seo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
     const productLd = seo.jsonLd.find((s) => s['@type'] === 'Product') as
-      | { offers?: { priceCurrency?: string; availability?: string; url?: string } }
+      | {
+          offers?: {
+            '@type'?: string;
+            price?: number;
+            lowPrice?: number;
+            highPrice?: number;
+            offerCount?: number;
+            priceCurrency?: string;
+            availability?: string;
+            url?: string;
+          };
+        }
       | undefined;
-    assert.ok(productLd, `Missing Product schema on ${article.slug}`);
-    assert.equal(productLd.offers?.priceCurrency, 'BRL');
-    assert.equal(productLd.offers?.availability, 'https://schema.org/InStock');
-    assert.match(productLd.offers?.url ?? '', /^https:\/\/meli\.la\//);
+    if (product.priceInfo) {
+      assert.ok(productLd, `Missing Product schema on priced article ${article.slug}`);
+    }
+    if (productLd) {
+      assert.equal(productLd.offers?.priceCurrency, 'BRL');
+      assert.equal(productLd.offers?.availability, 'https://schema.org/InStock');
+      assert.match(productLd.offers?.url ?? '', /^https:\/\/meli\.la\//);
+      if (productLd.offers?.['@type'] === 'Offer') {
+        assert.ok(typeof productLd.offers.price === 'number' && productLd.offers.price > 0);
+      } else if (productLd.offers?.['@type'] === 'AggregateOffer') {
+        assert.ok(
+          typeof productLd.offers.offerCount === 'number' &&
+            Number.isInteger(productLd.offers.offerCount) &&
+            productLd.offers.offerCount >= 1
+        );
+        assert.ok(
+          typeof productLd.offers.lowPrice === 'number' &&
+            typeof productLd.offers.highPrice === 'number'
+        );
+      }
+    }
 
     const serializedArticle = `${JSON.stringify(article)} ${JSON.stringify(seo)}`.toLowerCase();
     for (const forbidden of forbiddenStrings) {

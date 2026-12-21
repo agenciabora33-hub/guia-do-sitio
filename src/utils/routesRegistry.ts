@@ -1,7 +1,12 @@
 import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId } from '../data/catalog.ts';
 import { ALL_GUIDES } from '../data/guides.ts';
-import { PILLARS, getCatalogStats } from './links.ts';
+import {
+  PILLARS,
+  RELEASED_INDEXABLE_ARTICLE_SLUGS,
+  RELEASED_INDEXABLE_GUIDE_SLUGS,
+  getCatalogStats,
+} from './links.ts';
 import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, normalizePath, STIHL_MS_162_PATH, THE_BLACK_TOOLS_52CC_PATH } from './routing.ts';
 
 export type RouteCategoryKind = 'home' | 'pillar' | 'guide' | 'article' | 'institutional' | 'catalog';
@@ -40,28 +45,30 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
       priority: '0.9',
     })),
     ...ALL_GUIDES.map((guide) => {
-      const indexable = guide.indexStatus === 'complete';
+      const released = RELEASED_INDEXABLE_GUIDE_SLUGS.has(guide.slug);
+      const indexable = guide.indexStatus === 'complete' || released;
       return {
         path: getGuidePath(guide.category),
         kind: 'guide' as const,
         title: guide.title,
         indexable,
         robots: indexable ? ('index, follow' as const) : ('noindex, follow' as const),
-        lastmod: guide.updatedAt,
+        lastmod: released ? '2026-12-21' : guide.updatedAt,
         changefreq: 'weekly' as const,
         priority: indexable ? '0.8' : '0.4',
       };
     }),
     ...ALL_ARTICLES.map((article) => {
       const product = getUniqueProductByOfferId(article.linkId);
-      const indexable = Boolean(product?.image?.src) || product?.indexStatus === 'complete';
+      const released = RELEASED_INDEXABLE_ARTICLE_SLUGS.has(article.slug);
+      const indexable = Boolean(product?.image?.src) || product?.indexStatus === 'complete' || released;
       return {
         path: getArticlePath(article.slug),
         kind: 'article' as const,
         title: article.title,
         indexable,
         robots: indexable ? ('index, follow' as const) : ('noindex, follow' as const),
-        lastmod: article.updatedAt,
+        lastmod: released ? '2026-12-21' : article.updatedAt,
         changefreq: 'weekly' as const,
         priority: indexable ? '0.9' : '0.4',
       };
@@ -214,10 +221,16 @@ ${urlsXml}
 
 export function generateLlmsTxt(): string {
   const stats = getCatalogStats();
-  const indexableGuides = ALL_GUIDES.filter((g) => g.indexStatus === 'complete');
+  const indexableGuides = ALL_GUIDES.filter(
+    (g) => g.indexStatus === 'complete' || RELEASED_INDEXABLE_GUIDE_SLUGS.has(g.slug)
+  );
   const indexableArticles = ALL_ARTICLES.filter((a) => {
     const prod = getUniqueProductByOfferId(a.linkId);
-    return Boolean(prod?.image?.src) || prod?.indexStatus === 'complete';
+    return (
+      Boolean(prod?.image?.src) ||
+      prod?.indexStatus === 'complete' ||
+      RELEASED_INDEXABLE_ARTICLE_SLUGS.has(a.slug)
+    );
   });
 
   const pillarsLines = PILLARS.map(

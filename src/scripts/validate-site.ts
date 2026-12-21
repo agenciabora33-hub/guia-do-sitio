@@ -175,21 +175,56 @@ for (const article of ALL_ARTICLES) {
     `Schema WebSite ausente em ${article.slug}`
   );
   const productLd = seo.jsonLd.find((s) => s['@type'] === 'Product') as
-    | { offers?: { priceCurrency?: string; availability?: string; url?: string } }
+    | {
+        offers?: {
+          '@type'?: string;
+          price?: number;
+          lowPrice?: number;
+          highPrice?: number;
+          offerCount?: number;
+          priceCurrency?: string;
+          availability?: string;
+          url?: string;
+        };
+      }
     | undefined;
-  assertCondition(Boolean(productLd), `Schema Product ausente em ${article.slug}`);
-  assertCondition(
-    productLd?.offers?.priceCurrency === 'BRL',
-    `Product.offers.priceCurrency inválido em ${article.slug}`
-  );
-  assertCondition(
-    productLd?.offers?.availability === 'https://schema.org/InStock',
-    `Product.offers.availability inválido em ${article.slug}`
-  );
-  assertCondition(
-    Boolean(productLd?.offers?.url && /^https:\/\/meli\.la\//.test(productLd.offers.url)),
-    `Product.offers.url inválido em ${article.slug}`
-  );
+  if (product?.priceInfo) {
+    assertCondition(Boolean(productLd), `Schema Product ausente em artigo com preço: ${article.slug}`);
+  }
+  if (productLd) {
+    assertCondition(
+      productLd.offers?.priceCurrency === 'BRL',
+      `Product.offers.priceCurrency inválido em ${article.slug}`
+    );
+    assertCondition(
+      productLd.offers?.availability === 'https://schema.org/InStock',
+      `Product.offers.availability inválido em ${article.slug}`
+    );
+    assertCondition(
+      Boolean(productLd.offers?.url && /^https:\/\/meli\.la\//.test(productLd.offers.url)),
+      `Product.offers.url inválido em ${article.slug}`
+    );
+    if (productLd.offers?.['@type'] === 'Offer') {
+      assertCondition(
+        typeof productLd.offers.price === 'number' && productLd.offers.price > 0,
+        `Offer.price numérico ausente ou inválido em ${article.slug}`
+      );
+    } else if (productLd.offers?.['@type'] === 'AggregateOffer') {
+      assertCondition(
+        typeof productLd.offers.offerCount === 'number' &&
+          Number.isInteger(productLd.offers.offerCount) &&
+          productLd.offers.offerCount >= 1,
+        `AggregateOffer.offerCount inteiro obrigatório ausente/inválido em ${article.slug}`
+      );
+      assertCondition(
+        typeof productLd.offers.lowPrice === 'number' &&
+          typeof productLd.offers.highPrice === 'number',
+        `AggregateOffer lowPrice/highPrice ausentes em ${article.slug}`
+      );
+    } else {
+      fail(`Product.offers.@type inválido em ${article.slug}: ${String(productLd.offers?.['@type'])}`);
+    }
+  }
 }
 
 // Check Methodology FAQs sync
@@ -250,6 +285,26 @@ assertCondition(
 assertCondition(
   indexable.some((r) => r.path === '/manutencao/motosserra-a-gasolina-stihl-ms-162/'),
   'Landing page Stihl MS 162 deve ser indexável'
+);
+assertCondition(
+  indexable.some((r) => r.path === '/artigos/eletrificador-cerca-fortek-ef400-2-2km/'),
+  'Artigo Fortek EF400 deve ser indexável (GSC delta 21/12/2026)'
+);
+assertCondition(
+  indexable.some((r) => r.path === '/artigos/bomba-pressurizadora-jst-p300-320w/'),
+  'Artigo JST P300 deve ser indexável (GSC delta 21/12/2026)'
+);
+assertCondition(
+  indexable.some((r) => r.path === '/guias/bombas-submersas/'),
+  'Guia Bombas Submersas deve ser indexável (GSC delta 21/12/2026)'
+);
+assertCondition(
+  indexable.some((r) => r.path === '/guias/geradores-e-estacoes-de-energia/'),
+  'Guia Geradores e Estações deve ser indexável (GSC delta 21/12/2026)'
+);
+assertCondition(
+  !indexable.some((r) => r.path === '/links/'),
+  '/links/ deve permanecer noindex, follow intencional fora do sitemap'
 );
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
 
@@ -462,6 +517,37 @@ if (process.argv.includes('--dist')) {
           html.includes('<style>') && !html.includes('<link rel="stylesheet"'),
           `CSS bloqueante externo restante ou CSS inline ausente em ${r.path}`
         );
+
+        // Validate every JSON-LD script in dist HTML parses cleanly and satisfies Product offerCount/price rules
+        const jsonLdScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+        for (const match of jsonLdScripts) {
+          let parsed: Record<string, unknown> | null = null;
+          try {
+            parsed = JSON.parse(match[1]) as Record<string, unknown>;
+          } catch {
+            fail(`JSON-LD inválido em ${r.path}`);
+          }
+          if (parsed && parsed['@type'] === 'Product') {
+            const offers = parsed.offers as Record<string, unknown> | undefined;
+            if (!offers) {
+              fail(`Product JSON-LD sem offers em ${r.path}`);
+            } else if (offers['@type'] === 'AggregateOffer') {
+              assertCondition(
+                typeof offers.offerCount === 'number' && Number.isInteger(offers.offerCount) && offers.offerCount >= 1,
+                `AggregateOffer sem offerCount inteiro válido em ${r.path}`
+              );
+              assertCondition(
+                typeof offers.lowPrice === 'number' && typeof offers.highPrice === 'number' && offers.priceCurrency === 'BRL',
+                `AggregateOffer incompleto em ${r.path}`
+              );
+            } else if (offers['@type'] === 'Offer') {
+              assertCondition(
+                typeof offers.price === 'number' && offers.price > 0 && offers.priceCurrency === 'BRL' && typeof offers.url === 'string',
+                `Offer incompleto (price/priceCurrency/url) em ${r.path}`
+              );
+            }
+          }
+        }
 
         const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
         if (bodyMatch) {

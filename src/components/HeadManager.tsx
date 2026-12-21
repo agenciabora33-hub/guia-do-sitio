@@ -22,8 +22,17 @@ export function HeadManager({ route }: HeadManagerProps) {
   useEffect(() => {
     if (initialPathRef.current === null) {
       initialPathRef.current = route.path;
-      // Static prerendered HTML already ships full title, canonical, meta, and JSON-LD for the initial route.
-      if (document.head.querySelector('link[rel="canonical"]') && document.title) {
+      const existingCanonical = document.head
+        .querySelector('link[rel="canonical"]')
+        ?.getAttribute('href');
+      const existingRobots = document.head
+        .querySelector('meta[name="robots"]')
+        ?.getAttribute('content');
+      if (
+        existingCanonical === `https://guiadositio.com.br${route.path}` &&
+        existingRobots &&
+        document.title
+      ) {
         return;
       }
     }
