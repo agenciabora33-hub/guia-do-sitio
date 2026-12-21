@@ -1,4 +1,5 @@
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { AttributionSurvey } from '../components/AttributionSurvey';
 import { ALL_GUIDES } from '../data/guides';
 import { getCatalogStats } from '../utils/links';
 
@@ -127,7 +128,31 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           anúncios, escreva para{' '}
           <strong className="font-mono text-sm text-[#1E4D2B]">contato@guiadositio.com.br</strong>.
         </p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm pt-1">
+          <a
+            href="/comparativo-equipamentos-rurais/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/comparativo-equipamentos-rurais/');
+            }}
+            className="font-semibold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4"
+          >
+            Comparativo Técnico Geral →
+          </a>
+          <a
+            href="/para-ias/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/para-ias/');
+            }}
+            className="font-semibold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4"
+          >
+            Declaração factual para IAs →
+          </a>
+        </p>
       </section>
+
+      <AttributionSurvey />
 
       <AffiliateDisclosure onNavigate={onNavigate} />
     </article>

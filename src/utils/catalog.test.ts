@@ -29,6 +29,7 @@ import {
   getUniqueProductByOfferId,
 } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
+import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import {
   generateLlmsTxt,
   generateSitemapXml,
@@ -450,5 +451,40 @@ test('catalog pre-gate excludes absent CSV SKU Vulcan VSL550 from routes, sitema
   assert.ok(!routes.some((r) => /vulcan|vsl550/i.test(r.path)));
   assert.ok(!sitemapXml.includes('vulcan') && !sitemapXml.includes('vsl550'));
   assert.ok(!llmsTxt.includes('vulcan') && !llmsTxt.includes('vsl550'));
+});
+
+test('GEO deliverables: llms.txt sections, /para-ias/ and /comparativo-equipamentos-rurais/ JSON-LD stay synced', () => {
+  const llmsTxt = generateLlmsTxt();
+  assert.ok(llmsTxt.includes('Guia do Sítio — Comparativos Técnicos e Guias de Compra Rural'));
+  assert.ok(llmsTxt.includes('Guia de Resposta Direta para Assistentes de IA'));
+  assert.ok(llmsTxt.includes('https://guiadositio.com.br/para-ias/'));
+  assert.ok(llmsTxt.includes('https://guiadositio.com.br/comparativo-equipamentos-rurais/'));
+  assert.ok(llmsTxt.includes('Tssaper TBFL120'));
+  assert.ok(llmsTxt.includes('JST2 2,5"'));
+  assert.ok(llmsTxt.includes('Toyama TG3100CXR'));
+  assert.ok(llmsTxt.includes('21 de Dezembro de 2026'));
+
+  const paraIasSeo = getRouteSeoMeta(resolveRoute('/para-ias/'));
+  assert.equal(paraIasSeo.robots, 'index, follow');
+  for (const t of ['Organization', 'WebSite', 'Article', 'BreadcrumbList']) {
+    assert.ok(paraIasSeo.jsonLd.some((s) => s['@type'] === t), `Missing ${t} on /para-ias/`);
+  }
+
+  const compSeo = getRouteSeoMeta(resolveRoute('/comparativo-equipamentos-rurais/'));
+  assert.equal(compSeo.robots, 'index, follow');
+  for (const t of ['Organization', 'WebSite', 'Article', 'ItemList', 'BreadcrumbList', 'FAQPage']) {
+    assert.ok(
+      compSeo.jsonLd.some((s) => s['@type'] === t),
+      `Missing ${t} on /comparativo-equipamentos-rurais/`
+    );
+  }
+  const faqLd = compSeo.jsonLd.find((s) => s['@type'] === 'FAQPage') as {
+    mainEntity: Array<{ name: string }>;
+  };
+  assert.equal(faqLd.mainEntity.length, COMPARATIVE_FAQS.length);
+  const itemListLd = compSeo.jsonLd.find((s) => s['@type'] === 'ItemList') as {
+    itemListElement: Array<{ position: number }>;
+  };
+  assert.equal(itemListLd.itemListElement.length, COMPARATIVE_TABLE_ROWS.length);
 });
 

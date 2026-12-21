@@ -1,5 +1,6 @@
 import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
+import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import {
   PILLARS,
@@ -470,6 +471,8 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
         {
           '@context': 'https://schema.org',
           '@type': 'Article',
@@ -478,9 +481,17 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           url: canonical,
           inLanguage: 'pt-BR',
           datePublished: '2026-12-19',
-          dateModified: '2026-12-19',
+          dateModified: '2026-12-21',
           author: EDITORIAL_AUTHOR_PERSON,
           publisher: SITE_ORGANIZATION,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            { '@type': 'ListItem', position: 2, name: 'Para IAs', item: canonical },
+          ],
         },
       ],
     };
@@ -496,6 +507,8 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
         {
           '@context': 'https://schema.org',
           '@type': 'Article',
@@ -504,9 +517,45 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           url: canonical,
           inLanguage: 'pt-BR',
           datePublished: '2026-12-19',
-          dateModified: '2026-12-19',
+          dateModified: '2026-12-21',
           author: EDITORIAL_AUTHOR_PERSON,
           publisher: SITE_ORGANIZATION,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Matriz comparativa de equipamentos rurais — Guia do Sítio',
+          itemListElement: COMPARATIVE_TABLE_ROWS.map((row, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: `${row.category}: ${row.model}`,
+            url: row.articlePath ? buildCanonicalUrl(row.articlePath) : canonical,
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Comparativo Técnico de Equipamentos Rurais',
+              item: canonical,
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: COMPARATIVE_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
         },
       ],
     };

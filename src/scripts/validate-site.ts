@@ -21,6 +21,7 @@ import {
   getIndexableRoutes,
   getRegisteredRoutes,
 } from '../utils/routesRegistry.ts';
+import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import { getArticlePath, getGuidePath, resolveRoute } from '../utils/routing.ts';
 import { METHODOLOGY_FAQS, getRouteSeoMeta } from '../utils/seo.ts';
 
@@ -237,6 +238,39 @@ assertCondition(
   'FAQPage JSON-LD de /como-avaliamos/ divergente de METHODOLOGY_FAQS'
 );
 
+// Check /para-ias/ & /comparativo-equipamentos-rurais/ GEO JSON-LD sync
+const paraIasSeo = getRouteSeoMeta({ kind: 'para-ias', path: '/para-ias/' });
+for (const reqType of ['Organization', 'WebSite', 'Article', 'BreadcrumbList']) {
+  assertCondition(
+    paraIasSeo.jsonLd.some((s) => s['@type'] === reqType),
+    `Schema ${reqType} ausente em /para-ias/`
+  );
+}
+const compSeo = getRouteSeoMeta({
+  kind: 'comparativo-equipamentos-rurais',
+  path: '/comparativo-equipamentos-rurais/',
+});
+for (const reqType of ['Organization', 'WebSite', 'Article', 'ItemList', 'BreadcrumbList', 'FAQPage']) {
+  assertCondition(
+    compSeo.jsonLd.some((s) => s['@type'] === reqType),
+    `Schema ${reqType} ausente em /comparativo-equipamentos-rurais/`
+  );
+}
+const compFaqLd = compSeo.jsonLd.find((s) => s['@type'] === 'FAQPage') as
+  | { mainEntity: Array<{ name: string }> }
+  | undefined;
+assertCondition(
+  compFaqLd?.mainEntity.length === COMPARATIVE_FAQS.length,
+  'FAQPage JSON-LD de /comparativo-equipamentos-rurais/ divergente de COMPARATIVE_FAQS'
+);
+const compListLd = compSeo.jsonLd.find((s) => s['@type'] === 'ItemList') as
+  | { itemListElement: Array<{ position: number }> }
+  | undefined;
+assertCondition(
+  compListLd?.itemListElement.length === COMPARATIVE_TABLE_ROWS.length,
+  'ItemList JSON-LD de /comparativo-equipamentos-rurais/ divergente de COMPARATIVE_TABLE_ROWS'
+);
+
 // 4. Validate single route registry & sitemap/llms indexation gating
 const registeredRoutes = getRegisteredRoutes();
 const routePaths = new Set<string>();
@@ -307,6 +341,18 @@ assertCondition(
   '/links/ deve permanecer noindex, follow intencional fora do sitemap'
 );
 assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
+assertCondition(
+  llmsTxt.includes('https://guiadositio.com.br/para-ias/'),
+  'Link /para-ias/ ausente em llms.txt'
+);
+assertCondition(
+  llmsTxt.includes('https://guiadositio.com.br/comparativo-equipamentos-rurais/'),
+  'Link /comparativo-equipamentos-rurais/ ausente em llms.txt'
+);
+assertCondition(
+  llmsTxt.includes('Guia de Resposta Direta para Assistentes de IA'),
+  'Seção de resposta direta para IA ausente em llms.txt'
+);
 
 // 4a. Catalog pre-gate: block absent SKUs (Vulcan VSL550) & verify canonical SEO images for dedicated landing pages
 const blockedSkuTokens = ['vulcan', 'vsl550'];
@@ -384,6 +430,12 @@ if (fs.existsSync(publicRobotsPath)) {
       m[1].trim() === 'https://guiadositio.com.br/sitemap.xml',
       `URL de Sitemap inválida em robots.txt: "${m[1].trim()}"`
     );
+  }
+  for (const bot of ['Google-Extended', 'GPTBot', 'ClaudeBot', 'PerplexityBot']) {
+    assertCondition(robotsTxt.includes(bot), `Permissão explícita para ${bot} ausente em robots.txt`);
+  }
+  for (const geoPath of ['/llms.txt', '/para-ias/', '/comparativo-equipamentos-rurais/']) {
+    assertCondition(robotsTxt.includes(geoPath), `Diretiva Allow para ${geoPath} ausente em robots.txt`);
   }
 }
 

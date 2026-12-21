@@ -85,6 +85,18 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/comparativo-equipamentos-rurais/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/comparativo-equipamentos-rurais/');
+                  }}
+                  className="inline-flex items-center min-h-[44px] font-medium no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
+                >
+                  Comparativo Geral
+                </a>
+              </li>
+              <li>
+                <a
                   href="/para-ias/"
                   onClick={(e) => {
                     e.preventDefault();
