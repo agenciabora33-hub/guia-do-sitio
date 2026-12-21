@@ -31,6 +31,14 @@ const COMPARATIVE_TABLE_ROWS = [
   },
   {
     category: 'Roçadeira a Gasolina',
+    model: 'The Black Tools 52cc Lateral 4 em 1',
+    articlePath: '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/',
+    spec: '52cc, 9.500 RPM declarados, tanque 1.200 ml · R$ 581,90',
+    application: 'Roçada lateral, acabamento e tarefas multifuncionais',
+    property: 'Chácaras e sítios buscando kit 4 em 1 na faixa intermediária de entrada',
+  },
+  {
+    category: 'Roçadeira a Gasolina',
     model: 'Knakasaki 75cc 3,6 HP Motopoda',
     articlePath: '/artigos/rocadeira-knakasaki-75cc-motopoda/',
     spec: 'Motor 75cc (3,6 HP declarados) + haste bipartida',

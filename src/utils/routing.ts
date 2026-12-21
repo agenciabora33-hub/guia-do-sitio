@@ -22,6 +22,10 @@ export type AppRoute =
       kind: 'fortg-fg9130';
       path: '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/';
     }
+  | {
+      kind: 'the-black-tools-52cc';
+      path: '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/';
+    }
   | { kind: 'not-found'; path: string };
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
@@ -31,6 +35,8 @@ export const MESTRI_M402_PATH =
   '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/';
 export const FORTG_FG9130_PATH =
   '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/';
+export const THE_BLACK_TOOLS_52CC_PATH =
+  '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/';
 
 const SLUG_TO_CATEGORY: Record<string, CategoryId> = Object.entries(GUIDE_SLUGS).reduce(
   (acc, [category, slug]) => {
@@ -63,6 +69,9 @@ export function resolveRoute(pathname: string): AppRoute {
   if (path === NAKASAKI_78CC_PATH) return { kind: 'nakasaki-78cc', path: NAKASAKI_78CC_PATH };
   if (path === MESTRI_M402_PATH) return { kind: 'mestri-m402', path: MESTRI_M402_PATH };
   if (path === FORTG_FG9130_PATH) return { kind: 'fortg-fg9130', path: FORTG_FG9130_PATH };
+  if (path === THE_BLACK_TOOLS_52CC_PATH) {
+    return { kind: 'the-black-tools-52cc', path: THE_BLACK_TOOLS_52CC_PATH };
+  }
 
   if (path.startsWith('/guias/')) {
     const slug = path.slice('/guias/'.length, -1);

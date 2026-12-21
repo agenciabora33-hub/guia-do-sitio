@@ -29,6 +29,9 @@ function getLcpPreloadTag(routePath: string): string {
   if (routePath === '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/') {
     return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
   }
+  if (routePath === '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+  }
   return '';
 }
 

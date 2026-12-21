@@ -2,7 +2,7 @@ import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import { PILLARS, getAffiliateItemById, getCatalogStats, type PillarId } from './links.ts';
-import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, type AppRoute } from './routing.ts';
+import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, THE_BLACK_TOOLS_52CC_PATH, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
   title: string;
@@ -752,6 +752,95 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: fortgFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'the-black-tools-52cc') {
+    const tbtImage =
+      'https://guiadositio.com.br/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp';
+    const tbtFaqs = [
+      {
+        question: 'Qual o preço de referência da Roçadeira The Black Tools 52cc 4 em 1?',
+        answer:
+          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 581,90. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+      },
+      {
+        question: 'O que conferir no anúncio da The Black Tools 52cc antes de finalizar a compra?',
+        answer:
+          'Confirme a relação nominal de cada acessório e lâmina incluídos no kit (a foto oficial exibe lâmina de 3 pontas, lâmina de 2 pontas, serra circular, carretel de nylon, dosador, chaves, cinta e caixa identificada como BR0520 / 1,55 kW), o peso montado, o histórico público de reclamações do lote e as condições vigentes de frete e parcelamento.',
+      },
+      {
+        question: 'Qual a diferença de preço para a Mestri M-402 52cc 4 em 1?',
+        answer:
+          'A The Black Tools 52cc 4 em 1 (R$ 581,90) fica R$ 66,86 acima da Mestri M-402 52cc 4 em 1 (R$ 515,04) na mesma tabela comparativa. Antes de escolher, compare a rotação nominal declarada (9.500 RPM na The Black Tools), a lista exata de lâminas/ponteiras e a disponibilidade de assistência técnica.',
+      },
+      {
+        question: 'O Guia do Sítio realizou testes físicos com a The Black Tools 52cc?',
+        answer:
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia nas especificações declaradas na ficha e tabela, na imagem oficial do anúncio e nos pontos práticos que exigem conferência antes do primeiro uso.',
+      },
+    ];
+
+    return {
+      title: 'Roçadeira The Black Tools 52cc 4 em 1: vale a pena para sítio e chácara? | Guia do Sítio',
+      description:
+        'Análise técnica da Roçadeira Lateral 4 em 1 52cc The Black Tools (R$ 581,90): 9.500 RPM declarados, tanque 1.200 ml, checklist do anúncio e comparativo rural.',
+      canonical: buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH),
+      robots: 'index, follow',
+      ogType: 'article',
+      image: tbtImage,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'Roçadeira Lateral Gasolina 4 em 1 52cc The Black Tools',
+          description:
+            'Roçadeira lateral a gasolina 52cc 4 em 1 com tanque de 1.200 ml e rotação nominal declarada de 9.500 RPM para tarefas multifuncionais em sítio e chácara.',
+          image: tbtImage,
+          url: buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH),
+          brand: { '@type': 'Brand', name: 'The Black Tools' },
+          offers: {
+            '@type': 'Offer',
+            price: 581.9,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+            url: 'https://meli.la/1EfJTwo',
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Manutenção',
+              item: 'https://guiadositio.com.br/manutencao/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Roçadeira The Black Tools 52cc 4 em 1',
+              item: buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH),
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: tbtFaqs.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {

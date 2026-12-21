@@ -11,6 +11,7 @@ import { MethodologyPage } from '../pages/MethodologyPage';
 import { Nakasaki78ccPage } from '../pages/Nakasaki78ccPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { PillarPage } from '../pages/PillarPage';
+import { TheBlackTools52ccPage } from '../pages/TheBlackTools52ccPage';
 import type { AppRoute } from '../utils/routing';
 
 export function RouteViewServer({
@@ -45,6 +46,8 @@ export function RouteViewServer({
       return <MestriM402Page onNavigate={onNavigate} />;
     case 'fortg-fg9130':
       return <FortgFG9130Page onNavigate={onNavigate} />;
+    case 'the-black-tools-52cc':
+      return <TheBlackTools52ccPage onNavigate={onNavigate} />;
     case 'not-found':
     default:
       return <NotFoundPage onNavigate={onNavigate} />;

@@ -2,7 +2,7 @@ import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId } from '../data/catalog.ts';
 import { ALL_GUIDES } from '../data/guides.ts';
 import { PILLARS, getCatalogStats } from './links.ts';
-import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, normalizePath } from './routing.ts';
+import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, normalizePath, THE_BLACK_TOOLS_52CC_PATH } from './routing.ts';
 
 export type RouteCategoryKind = 'home' | 'pillar' | 'guide' | 'article' | 'institutional' | 'catalog';
 
@@ -146,6 +146,16 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
       changefreq: 'weekly',
       priority: '0.9',
     },
+    {
+      path: THE_BLACK_TOOLS_52CC_PATH,
+      kind: 'article',
+      title: 'Roçadeira The Black Tools 52cc 4 em 1 vale a pena para sítio e chácara?',
+      indexable: true,
+      robots: 'index, follow',
+      lastmod: '2026-12-20',
+      changefreq: 'weekly',
+      priority: '0.9',
+    },
   ];
 
   return routes;
@@ -216,6 +226,7 @@ export function generateLlmsTxt(): string {
     `- Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: vale a pena para sítio e pasto?: ${buildCanonicalUrl(NAKASAKI_78CC_PATH)}`,
     `- Roçadeira Mestri M-402 52cc 4 em 1 vale a pena para sítio e chácara?: ${buildCanonicalUrl(MESTRI_M402_PATH)}`,
     `- Roçadeira Fortg FG9130 43cc 2T vale a pena para sítio e chácara?: ${buildCanonicalUrl(FORTG_FG9130_PATH)}`,
+    `- Roçadeira The Black Tools 52cc 4 em 1 vale a pena para sítio e chácara?: ${buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH)}`,
   ].join('\n');
 
   return `# Guia do Sítio (guiadositio.com.br)

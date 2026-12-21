@@ -63,7 +63,12 @@ export function ProductPhotoFrame({
                 avif: '/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w',
                 webp: '/images/opt/fortg-fg9130-320w.webp 320w, /images/opt/fortg-fg9130-600w.webp 600w',
               }
-            : null;
+            : image.src === '/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp'
+              ? {
+                  avif: '/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w',
+                  webp: '/images/opt/the-black-tools-52cc-320w.webp 320w, /images/opt/the-black-tools-52cc-600w.webp 600w',
+                }
+              : null;
   const sizes = compact ? '(max-width: 767px) 240px, 280px' : '(max-width: 1023px) 280px, 420px';
 
   return (

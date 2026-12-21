@@ -20,6 +20,8 @@ const loadMestriM402Page = () =>
   import('../pages/MestriM402Page').then((m) => ({ default: m.MestriM402Page }));
 const loadFortgFG9130Page = () =>
   import('../pages/FortgFG9130Page').then((m) => ({ default: m.FortgFG9130Page }));
+const loadTheBlackTools52ccPage = () =>
+  import('../pages/TheBlackTools52ccPage').then((m) => ({ default: m.TheBlackTools52ccPage }));
 const loadNotFoundPage = () =>
   import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
 
@@ -34,6 +36,7 @@ const ComparativeEquipmentPage = lazy(loadComparativeEquipmentPage);
 const Nakasaki78ccPage = lazy(loadNakasaki78ccPage);
 const MestriM402Page = lazy(loadMestriM402Page);
 const FortgFG9130Page = lazy(loadFortgFG9130Page);
+const TheBlackTools52ccPage = lazy(loadTheBlackTools52ccPage);
 const NotFoundPage = lazy(loadNotFoundPage);
 
 export async function preloadRouteChunk(route: AppRoute): Promise<void> {
@@ -71,6 +74,9 @@ export async function preloadRouteChunk(route: AppRoute): Promise<void> {
     case 'fortg-fg9130':
       await loadFortgFG9130Page();
       break;
+    case 'the-black-tools-52cc':
+      await loadTheBlackTools52ccPage();
+      break;
     case 'not-found':
       await loadNotFoundPage();
       break;
@@ -106,6 +112,7 @@ export function RouteViewClient({
       {route.kind === 'nakasaki-78cc' && <Nakasaki78ccPage onNavigate={onNavigate} />}
       {route.kind === 'mestri-m402' && <MestriM402Page onNavigate={onNavigate} />}
       {route.kind === 'fortg-fg9130' && <FortgFG9130Page onNavigate={onNavigate} />}
+      {route.kind === 'the-black-tools-52cc' && <TheBlackTools52ccPage onNavigate={onNavigate} />}
       {route.kind === 'not-found' && <NotFoundPage onNavigate={onNavigate} />}
     </Suspense>
   );
