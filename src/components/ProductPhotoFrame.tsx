@@ -68,7 +68,12 @@ export function ProductPhotoFrame({
                   avif: '/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w',
                   webp: '/images/opt/the-black-tools-52cc-320w.webp 320w, /images/opt/the-black-tools-52cc-600w.webp 600w',
                 }
-              : null;
+              : image.src === '/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp'
+                ? {
+                    avif: '/images/opt/stihl-ms-162-320w.avif 320w, /images/opt/stihl-ms-162-600w.avif 600w',
+                    webp: '/images/opt/stihl-ms-162-320w.webp 320w, /images/opt/stihl-ms-162-600w.webp 600w',
+                  }
+                : null;
   const sizes = compact ? '(max-width: 767px) 240px, 280px' : '(max-width: 1023px) 280px, 420px';
 
   return (

@@ -121,14 +121,15 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core + Yosaka + Knakasaki + Nakasaki 78cc + Mestri M-402 + Fortg FG9130 + The Black Tools 52cc + Para IAs + Comparativo Equipamentos = 15 indexable routes
-  assert.equal(indexable.length, 15);
+  // Core + Yosaka + Knakasaki + Nakasaki 78cc + Mestri M-402 + Fortg FG9130 + The Black Tools 52cc + Stihl MS 162 + Para IAs + Comparativo Equipamentos = 16 indexable routes
+  assert.equal(indexable.length, 16);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/motosserra-a-gasolina-stihl-ms-162/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/para-ias/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/comparativo-equipamentos-rurais/</loc>'));
   assert.ok(!sitemapXml.includes('/links/'));
@@ -307,6 +308,22 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(tbtSchema.offers.url, 'https://meli.la/1EfJTwo');
   assert.ok(tbtSeo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
   assert.ok(tbtSeo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
+
+  const stihlRoute = resolveRoute('/manutencao/motosserra-a-gasolina-stihl-ms-162/');
+  assert.equal(stihlRoute.kind, 'stihl-ms-162');
+  const stihlSeo = getRouteSeoMeta(stihlRoute);
+  assert.equal(stihlSeo.robots, 'index, follow');
+  const stihlProduct = getUniqueProductByOfferId('motosserra-gasolina-stihl-ms-162');
+  assert.equal(stihlProduct?.priceInfo?.formattedRange, 'R$ 1.299,90');
+  const stihlSchema = stihlSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    offers: { '@type': string; price: number; priceCurrency: string; url: string };
+  };
+  assert.equal(stihlSchema.offers['@type'], 'Offer');
+  assert.equal(stihlSchema.offers.price, 1299.9);
+  assert.equal(stihlSchema.offers.priceCurrency, 'BRL');
+  assert.equal(stihlSchema.offers.url, 'https://meli.la/2BdoHXe');
+  assert.ok(stihlSeo.jsonLd.some((s) => s['@type'] === 'BreadcrumbList'));
+  assert.ok(stihlSeo.jsonLd.some((s) => s['@type'] === 'FAQPage'));
 
   const primary = getAllAffiliateItems().find(
     (item) => item.id === 'rocadeira-2t-gasolina-aparador-motopoda'

@@ -55,10 +55,18 @@ const COMPARATIVE_TABLE_ROWS = [
   },
   {
     category: 'Motosserra a Gasolina',
-    model: 'Stihl MS 162 / Husqvarna 120',
-    spec: 'Motor 30cc a 40cc, sabre de 14"',
+    model: 'Stihl MS 162',
+    articlePath: '/manutencao/motosserra-a-gasolina-stihl-ms-162/',
+    spec: 'Alimentação a gasolina · R$ 1.299,90',
     application: 'Poda em pomar, lenha e corte de galhos caídos',
     property: 'Pequenas propriedades e áreas de cultivo',
+  },
+  {
+    category: 'Motosserra a Gasolina',
+    model: 'Husqvarna 120 35cc / 14"',
+    spec: 'Motor 35cc, sabre de 14" · R$ 925,00',
+    application: 'Poda leve, lenha e manutenção periódica',
+    property: 'Quem busca marca tradicional por menor valor inicial',
   },
   {
     category: 'Bomba Pressurizadora',

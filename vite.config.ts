@@ -32,6 +32,9 @@ function getLcpPreloadTag(routePath: string): string {
   if (routePath === '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/') {
     return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
   }
+  if (routePath === '/manutencao/motosserra-a-gasolina-stihl-ms-162/') {
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/stihl-ms-162-320w.avif 320w, /images/opt/stihl-ms-162-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+  }
   return '';
 }
 

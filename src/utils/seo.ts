@@ -2,7 +2,7 @@ import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import { PILLARS, getAffiliateItemById, getCatalogStats, type PillarId } from './links.ts';
-import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, THE_BLACK_TOOLS_52CC_PATH, type AppRoute } from './routing.ts';
+import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, STIHL_MS_162_PATH, THE_BLACK_TOOLS_52CC_PATH, type AppRoute } from './routing.ts';
 
 export interface RouteSeoMeta {
   title: string;
@@ -841,6 +841,95 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: tbtFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'stihl-ms-162') {
+    const stihlImage =
+      'https://guiadositio.com.br/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp';
+    const stihlFaqs = [
+      {
+        question: 'Qual o preço de referência da Motosserra Stihl MS 162 a gasolina?',
+        answer:
+          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 1.299,90. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+      },
+      {
+        question: 'O que conferir no anúncio da Stihl MS 162 antes de finalizar a compra?',
+        answer:
+          'Confirme o tamanho exato do sabre e o passo da corrente incluídos no kit, a potência nominal em kW/cv, o peso seco, se a versão enviada corresponde à MS 162 padrão ou à MS 162 C (inscrição exibida na foto oficial), além do histórico público do vendedor e das condições de frete e parcelamento.',
+      },
+      {
+        question: 'Quando vale escolher a Stihl MS 162 frente a modelos mais baratos?',
+        answer:
+          'A Stihl MS 162 faz sentido para quem prioriza marca consolidada, previsibilidade de assistência técnica e valor de revenda no corte de lenha e poda em pequenas propriedades. Se o foco for menor investimento inicial, vale comparar a Husqvarna 120 (R$ 925,00), a Toyama TCS58H (R$ 642,00) ou a Mestri 52cc (R$ 422,72).',
+      },
+      {
+        question: 'O Guia do Sítio realizou testes físicos com a Stihl MS 162?',
+        answer:
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia na identificação do modelo na ficha e tabela, na imagem oficial do anúncio e nos pontos objetivos que exigem conferência antes do primeiro uso.',
+      },
+    ];
+
+    return {
+      title: 'Motosserra Stihl MS 162 a gasolina: vale a pena para sítio e chácara? | Guia do Sítio',
+      description:
+        'Análise técnica da Motosserra a Gasolina Stihl MS 162 (R$ 1.299,90): o que consta no anúncio, pontos de atenção, prós, contras e comparativo rural.',
+      canonical: buildCanonicalUrl(STIHL_MS_162_PATH),
+      robots: 'index, follow',
+      ogType: 'article',
+      image: stihlImage,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...SITE_WEBSITE },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'Motosserra a Gasolina Stihl MS 162',
+          description:
+            'Motosserra a gasolina Stihl MS 162 voltada a corte de lenha, poda e manutenção em sítios e chácaras.',
+          image: stihlImage,
+          url: buildCanonicalUrl(STIHL_MS_162_PATH),
+          brand: { '@type': 'Brand', name: 'Stihl' },
+          offers: {
+            '@type': 'Offer',
+            price: 1299.9,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+            url: 'https://meli.la/2BdoHXe',
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Manutenção',
+              item: 'https://guiadositio.com.br/manutencao/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Motosserra Stihl MS 162',
+              item: buildCanonicalUrl(STIHL_MS_162_PATH),
+            },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: stihlFaqs.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {

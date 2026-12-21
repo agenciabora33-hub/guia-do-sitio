@@ -14,13 +14,14 @@ import {
   type AffiliateItemType,
   type PillarId,
 } from '../utils/links';
-import { FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, THE_BLACK_TOOLS_52CC_PATH } from '../utils/routing';
+import { FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, STIHL_MS_162_PATH, THE_BLACK_TOOLS_52CC_PATH } from '../utils/routing';
 
 const CUSTOM_PRODUCT_PATHS: Record<string, string> = {
   'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina': NAKASAKI_78CC_PATH,
   'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402': MESTRI_M402_PATH,
   'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina': FORTG_FG9130_PATH,
   'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools': THE_BLACK_TOOLS_52CC_PATH,
+  'motosserra-gasolina-stihl-ms-162': STIHL_MS_162_PATH,
 };
 
 interface LinksHubPageProps {

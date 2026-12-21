@@ -26,6 +26,10 @@ export type AppRoute =
       kind: 'the-black-tools-52cc';
       path: '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/';
     }
+  | {
+      kind: 'stihl-ms-162';
+      path: '/manutencao/motosserra-a-gasolina-stihl-ms-162/';
+    }
   | { kind: 'not-found'; path: string };
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
@@ -37,6 +41,8 @@ export const FORTG_FG9130_PATH =
   '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/';
 export const THE_BLACK_TOOLS_52CC_PATH =
   '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/';
+export const STIHL_MS_162_PATH =
+  '/manutencao/motosserra-a-gasolina-stihl-ms-162/';
 
 const SLUG_TO_CATEGORY: Record<string, CategoryId> = Object.entries(GUIDE_SLUGS).reduce(
   (acc, [category, slug]) => {
@@ -72,6 +78,7 @@ export function resolveRoute(pathname: string): AppRoute {
   if (path === THE_BLACK_TOOLS_52CC_PATH) {
     return { kind: 'the-black-tools-52cc', path: THE_BLACK_TOOLS_52CC_PATH };
   }
+  if (path === STIHL_MS_162_PATH) return { kind: 'stihl-ms-162', path: STIHL_MS_162_PATH };
 
   if (path.startsWith('/guias/')) {
     const slug = path.slice('/guias/'.length, -1);
