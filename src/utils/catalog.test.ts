@@ -278,15 +278,40 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const knakasakiRoute = resolveRoute('/artigos/rocadeira-knakasaki-75cc-motopoda/');
   const knakasakiSeo = getRouteSeoMeta(knakasakiRoute);
   const knakasakiProduct = getUniqueProductByOfferId('rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda');
-  assert.equal(knakasakiProduct?.priceInfo?.formattedRange, 'R$ 620,30');
-  assert.equal(knakasakiProduct?.priceInfo?.collectedAtBr, '20/12/2026');
+  assert.equal(knakasakiProduct?.indexStatus, 'complete');
+  assert.equal(knakasakiProduct?.brand, 'KNakasaki');
+  assert.equal(knakasakiProduct?.sku, 'MLB4673674017');
+  assert.equal(knakasakiProduct?.mpn, 'MLB63160825');
+  assert.equal(knakasakiProduct?.priceInfo?.formattedRange, 'R$ 603,98');
+  assert.equal(knakasakiProduct?.priceInfo?.collectedAtBr, '22/12/2026');
+  assert.equal(knakasakiProduct?.salesAndReviews?.totalRatings, 680);
+  assert.equal(knakasakiProduct?.salesAndReviews?.totalComments, 281);
+  assert.equal(knakasakiProduct?.salesAndReviews?.oneStarCount, undefined);
+  assert.equal(knakasakiProduct?.sellerInfo?.storeName, 'Led Home');
   const knakasakiSchema = knakasakiSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    sku?: string;
+    mpn?: string;
+    brand?: { name?: string };
+    aggregateRating?: { ratingValue?: number; ratingCount?: number };
     offers: { '@type': string; price: number; priceCurrency: string; url: string };
   };
+  assert.equal(knakasakiSchema.brand?.name, 'KNakasaki');
+  assert.equal(knakasakiSchema.sku, 'MLB4673674017');
+  assert.equal(knakasakiSchema.mpn, 'MLB63160825');
+  assert.equal(knakasakiSchema.aggregateRating?.ratingValue, 4.6);
+  assert.equal(knakasakiSchema.aggregateRating?.ratingCount, 680);
   assert.equal(knakasakiSchema.offers['@type'], 'Offer');
-  assert.equal(knakasakiSchema.offers.price, 620.3);
+  assert.equal(knakasakiSchema.offers.price, 603.98);
   assert.equal(knakasakiSchema.offers.priceCurrency, 'BRL');
   assert.equal(knakasakiSchema.offers.url, 'https://meli.la/258fLDV');
+  const knakasakiArticleLd = knakasakiSeo.jsonLd.find((s) => s['@type'] === 'Article') as {
+    dateModified?: string;
+  };
+  assert.equal(knakasakiArticleLd.dateModified, '2026-12-22');
+  const knakasakiFaqLd = knakasakiSeo.jsonLd.find((s) => s['@type'] === 'FAQPage') as {
+    mainEntity: unknown[];
+  };
+  assert.equal(knakasakiFaqLd.mainEntity.length, 7);
 
   const nakasakiRoute = resolveRoute('/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/');
   assert.equal(nakasakiRoute.kind, 'nakasaki-78cc');

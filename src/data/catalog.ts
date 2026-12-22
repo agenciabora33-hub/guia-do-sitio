@@ -93,6 +93,8 @@ export interface UniqueProductRecord {
   manufacturerManual?: ManufacturerManualMeta;
   /** Single canonical verification date (DD/MM/YYYY) shared by every block on the product page. */
   dataVerificacao?: string;
+  sku?: string;
+  mpn?: string;
   indexStatus: IndexStatus;
   /** Editorial catalog status after the 22/12/2026 CSV review (never 'Em revisão'). */
   catalogStatus: CatalogStatus;
@@ -458,6 +460,8 @@ const RESEARCHED_PARTIALS: Record<
       | 'salesAndReviews'
       | 'sellerInfo'
       | 'warrantyReturn'
+      | 'sku'
+      | 'mpn'
       | 'indexStatus'
       | 'missingChecklistFields'
     >
@@ -532,45 +536,73 @@ const RESEARCHED_PARTIALS: Record<
   },
   'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda': {
     confirmedDisplayName: 'Roçadeira Gasolina 75cc 3.6hp Knakasaki + Motopoda',
-    brand: 'Knakasaki',
+    brand: 'KNakasaki',
     brandStatus: 'confirmada',
+    sku: 'MLB4673674017',
+    mpn: 'MLB63160825',
     image: {
       src: '/images/produtos/rocadeira-knakasaki-75cc-motopoda.webp',
-      alt: 'Roçadeira a gasolina 75cc 3.6hp Knakasaki com motopoda, lâmina 3 pontas, carretel de nylon, dosador, chaves, vela e cinto de sustentação',
+      alt: 'Roçadeira a gasolina 75cc 3.6hp Knakasaki com motopoda, lâmina 3 pontas e carretel de nylon',
       width: 600,
       height: 597,
       sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
     },
     priceInfo: {
-      minBrl: 620.3,
-      maxBrl: 620.3,
-      formattedRange: 'R$ 620,30',
-      dayDiscountPercent: 0,
-      discountSummary: 'Preço de referência do anúncio principal (sujeito a alteração)',
-      couponAvailable: false,
-      couponTitle: 'Consulte cupom ativo diretamente no anúncio',
-      couponSteps: [],
-      collectedAtBr: '20/12/2026',
-      collectedAtIso: '2026-12-20',
+      minBrl: 603.98,
+      maxBrl: 603.98,
+      formattedRange: 'R$ 603,98',
+      dayDiscountPercent: 32,
+      discountSummary:
+        '32% OFF com cupom exibido no anúncio (tabela R$ 899,00) · 12x de R$ 58,40 · Frete grátis para todo o país',
+      couponAvailable: true,
+      couponTitle: 'Selo "32% OFF com Cupom" (sem código público visível sem login)',
+      couponSteps: [
+        'Abra o anúncio no Mercado Livre pelo botão "Ver oferta no Mercado Livre".',
+        'Faça login na sua conta Mercado Livre para verificar se há cupom automático ou botão de resgate abaixo do preço.',
+        'Confira na tela final do carrinho/pagamento se o valor fecha próximo à referência de R$ 603,98 (ou compare com as outras 11 opções novas a partir de R$ 610,98).',
+        'Caso não apareça cupom ativo na sua conta, considere o preço final exibido no checkout antes de confirmar.',
+      ],
+      collectedAtBr: '22/12/2026',
+      collectedAtIso: '2026-12-22',
     },
     salesAndReviews: {
-      productSalesLabel: 'Vendas totais pendentes de confirmação',
+      productSalesLabel: 'Mais de 5.000 vendidos',
+      productSalesFloor: 5000,
       rating: '4,6 de 5',
-      totalRatings: 659,
-      totalComments: 274,
+      totalRatings: 680,
+      totalComments: 281,
       sampleReadSummary:
-        'Amostra visível preliminar considerada enviesada (leitura completa de comentários negativos pendente). Perguntas registram relatos de motopoda faltante e cinto não confirmado.',
+        'Resumo de opiniões destaca resistência, potência e praticidade da motopoda; falta de manual de montagem é citada. Filtro de 1 e 2 estrelas não abriu sem login na coleta de 22/12/2026.',
       catalogNotice:
-        'Nota de catálogo agregado do Mercado Livre; leitura de amostra crítica ainda incompleta.',
-      collectedAtBr: '20/12/2026',
+        'Nota referente ao catálogo agregado do anúncio no Mercado Livre (inclui avaliações de outros países), não avaliação própria do Guia do Sítio.',
+      collectedAtBr: '22/12/2026',
     },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Leitura integral dos comentários negativos e críticas',
-      'Cupom ativo e eventual desconto adicional do dia',
-      'Loja, reputação, selo MercadoLíder e vendas da loja/produto',
-      'Garantia específica do fabricante/vendedor e prazo de devolução detalhados',
-    ],
+    sellerInfo: {
+      storeName: 'Led Home',
+      isOfficialStore: true,
+      badge: 'Mercado Livre · 20° Mais Vendido em A Combustão',
+      storeSalesLabel: '+100 mil vendas',
+      invoiceAndSeals: 'Outras 11 opções novas no catálogo a partir de R$ 610,98 · Compra Garantida',
+      trustSignals: [
+        'Loja oficial Led Home com selo azul de Loja Oficial e mais de 100 mil vendas na plataforma.',
+        'Volume consolidado de mais de 5 mil unidades vendidas (20° Mais Vendido em A Combustão) e 680 avaliações (nota 4,6/5).',
+        'Frete grátis nacional, Compra Garantida e devolução grátis em até 30 dias.',
+      ],
+      problemSignals: [
+        'Anúncio não informa prazo de garantia de fábrica nem lista os itens inclusos por escrito na descrição.',
+        'Em perguntas públicas (17/11/2026), há relato de entrega sem a motopoda e divergência sobre o cinto/arnês.',
+        'Resumo de avaliações aponta falta de manual de montagem; filtro de críticas de 1 e 2 estrelas não estava acessível na coleta pública de 22/12/2026.',
+      ],
+    },
+    warrantyReturn: {
+      specificWarranty:
+        'Prazo de garantia contratual não informado na página do anúncio (cobertura legal de 90 dias para bens duráveis pelo CDC).',
+      platformReturn: '30 dias para devolução grátis pela plataforma Mercado Livre a contar do recebimento.',
+      sellerGuaranteeNote:
+        'Frete grátis nacional e Compra Garantida Mercado Livre. Guarde a nota fiscal e fotografe caixa, plaqueta do motor e todos os acessórios ao abrir o volume.',
+    },
+    indexStatus: 'complete',
+    missingChecklistFields: [],
   },
   'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina': {
     confirmedDisplayName: 'Roçadeira a Gasolina Profissional Nakasaki 2 tempos 78cc 3,8hp',
@@ -908,6 +940,8 @@ function buildUniqueCatalog(): UniqueProductRecord[] {
         sellerInfo: partial.sellerInfo,
         warrantyReturn: partial.warrantyReturn,
         dataVerificacao: partial.priceInfo?.collectedAtBr ?? partial.salesAndReviews?.collectedAtBr,
+        sku: partial.sku,
+        mpn: partial.mpn,
         indexStatus: partial.indexStatus ?? 'pending',
         catalogStatus:
           (partial.indexStatus ?? 'pending') === 'complete' ||

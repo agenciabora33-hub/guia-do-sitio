@@ -56,7 +56,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
   ],
   buyerPatterns: [
     'Na Yosaka 63cc (249 avaliações e 111 comentários lidos em 20/12/2026), compradores valorizam o custo do conjunto completo e relatam necessidade de aperto da haste e mistura 25:1 exata. Nos relatos de 1 estrela (~3% considerando o número de vendas >500 vendas), aparecem citações isoladas de partida inicial ou conferência de itens.',
-    'Na Knakasaki 75cc (659 avaliações em amostra preliminar), perguntas de compradores registram dúvidas e relatos sobre ausência da motopoda em algumas entregas e falta de confirmação do cinto.',
+    'Na Knakasaki 75cc (680 avaliações / 281 comentários registrados em 22/12/2026, Loja oficial Led Home, +5 mil vendidos), o resumo destaca resistência e potência; falta de manual é ponto recorrente, filtro de 1–2★ não estava acessível sem login e há relato nas perguntas de motopoda faltante.',
     'Nos demais 4 modelos da categoria, coleta de avaliações datadas, preços, fotos e lojas segue pendente de auditoria.',
   ],
   unclearAdsPatterns: [
@@ -100,15 +100,15 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       idealProfile: 'Capim fechado e galhos baixos em pomares.',
       declaredSpecs: {
         motor: '75cc · 2T a gasolina',
-        potencia: '3,6 HP declarados',
-        tanque: 'Tanque pendente · Peso ~9 kg',
-        kit: 'Haste + motopoda ("mais motopoda")',
+        potencia: '3,6 hp declarados',
+        tanque: 'Tanque 1 L · Peso ~9 kg',
+        kit: 'Haste reta rígida 26 mm (9 estrias) + motopoda',
       },
-      accessoriesNote: 'Perguntas relatam motopoda faltante em alguns envios; cinto não confirmado.',
-      warrantyReturnNote: 'Garantia, devolução, loja e preço pendentes de coleta.',
+      accessoriesNote: '3ª foto exibe motopoda, lâmina 3 pontas, carretel, frasco, chaves e cinto simples (divergência com IA sobre cinto); vela instalada.',
+      warrantyReturnNote: 'Garantia contratual não informada (90 dias legais CDC) · Devolução grátis 30 dias · Loja oficial Led Home · R$ 603,98 (22/12/2026).',
       buyerNotes:
-        'Nota preliminar de catálogo 4,6 (659 avaliações / 274 comentários) em amostra enviesada; leitura de críticas pendente.',
-      attentionPoint: 'Relatos de motopoda faltante nas perguntas, cinto não confirmado e peso ~9 kg.',
+        '4,6 de 5 (680 avaliações / 281 comentários em 22/12/2026, +5 mil vendidos); filtro de 1–2★ indisponível na coleta pública.',
+      attentionPoint: 'Sem garantia/manual discriminados, divergência NK-750PRO/cinto e relato de motopoda faltante nas perguntas.',
     },
     {
       linkId: 'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina',

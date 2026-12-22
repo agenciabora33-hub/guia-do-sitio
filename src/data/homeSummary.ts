@@ -149,10 +149,10 @@ export const HOME_OTHER_ARTICLES: HomeOtherArticleCard[] = [
     category: 'rocadeiras-gasolina',
     shortTitle: 'Roçadeira Knakasaki 75cc + Motopoda',
     subtitle:
-      'Preço de referência R$ 620,30 (20/12/2026), 659 avaliações registradas e alertas sobre motopoda faltante e divergências de peso/modelo — leitura crítica e loja em verificação.',
+      'Roçadeira 2 tempos a gasolina Knakasaki 75cc (3,6 hp) com eixo reto rígido de 26 mm e acessório motopoda integrado.',
     image: {
       src: '/images/produtos/rocadeira-knakasaki-75cc-motopoda.webp',
-      alt: 'Roçadeira a gasolina 75cc 3.6hp Knakasaki com motopoda, lâmina 3 pontas, carretel de nylon, dosador, chaves, vela e cinto de sustentação',
+      alt: 'Roçadeira a gasolina 75cc 3.6hp Knakasaki com motopoda, lâmina 3 pontas e carretel de nylon',
       width: 600,
       height: 597,
       sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',

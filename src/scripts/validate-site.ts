@@ -768,6 +768,36 @@ if (process.argv.includes('--dist')) {
                 'Cupom temporário R$ 538 ou data antiga 20/12/2026 vazou na Nakasaki 78cc'
               );
             }
+
+            if (r.path === '/artigos/rocadeira-knakasaki-75cc-motopoda/') {
+              assertCondition(
+                mainTextNormalized.includes(
+                  'Todas as informações foram verificadas em 22/12/2026. Valor do produto R$ 603,98 (sujeito a alteração na data da compra).'
+                ),
+                'Frase exata de 22/12/2026 / R$ 603,98 ausente na Knakasaki 75cc'
+              );
+              assertCondition(
+                mainTextNormalized.includes(
+                  'Percentual de 1★ não divulgado numericamente (escala: +5 mil vendidos)'
+                ),
+                'Status anti-alucinação de 1★ ausente na Knakasaki 75cc'
+              );
+              assertCondition(
+                mainTextNormalized.includes('Led Home') &&
+                  mainTextNormalized.includes('680 avaliações') &&
+                  mainTextNormalized.includes('281 comentários') &&
+                  mainTextNormalized.includes('26 mm') &&
+                  mainTextNormalized.includes('9 estrias') &&
+                  mainTextNormalized.includes('NK-750PRO'),
+                'Dados oficiais de 22/12/2026 incompletos na Knakasaki 75cc'
+              );
+              assertCondition(
+                !mainTextNormalized.includes('620,30') &&
+                  !mainTextNormalized.includes('659 avalia') &&
+                  !mainTextLower.includes('tanque pendente'),
+                'Dados antigos (R$ 620,30 / 659 / Tanque pendente) vazaram na Knakasaki 75cc'
+              );
+            }
           }
         }
 

@@ -272,6 +272,12 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           name: product.brand,
         };
       }
+      if (product?.sku) {
+        productSchema.sku = product.sku;
+      }
+      if (product?.mpn) {
+        productSchema.mpn = product.mpn;
+      }
 
       if (product?.salesAndReviews) {
         const ratingMatch = /\d+(?:[.,]\d+)?/.exec(product.salesAndReviews.rating);

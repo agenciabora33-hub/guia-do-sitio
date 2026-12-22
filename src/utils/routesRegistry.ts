@@ -68,7 +68,7 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
         title: article.title,
         indexable,
         robots: indexable ? ('index, follow' as const) : ('noindex, follow' as const),
-        lastmod: released ? '2026-12-21' : article.updatedAt,
+        lastmod: released && article.updatedAt < '2026-12-21' ? '2026-12-21' : article.updatedAt,
         changefreq: 'weekly' as const,
         priority: indexable ? '0.9' : '0.4',
       };

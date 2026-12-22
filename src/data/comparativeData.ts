@@ -55,8 +55,8 @@ export const COMPARATIVE_TABLE_ROWS: ComparativeRow[] = [
     model: 'Knakasaki 75cc 3,6 HP Motopoda',
     articlePath: '/artigos/rocadeira-knakasaki-75cc-motopoda/',
     offerId: 'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda',
-    spec: 'Motor 75cc (3,6 HP declarados) + haste bipartida',
-    application: 'Limpeza de capim fechado, braquiária e poda de galhos',
+    spec: 'Motor 75cc (3,6 hp), tanque 1 L, ~9 kg, 26 mm / 9 estrias · R$ 603,98',
+    application: 'Limpeza de capim fechado, braquiária e poda de galhos (Loja oficial Led Home)',
     property: 'Sítios de médio porte com rebrota lenhosa e pomar',
   },
   {
