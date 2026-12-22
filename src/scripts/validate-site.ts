@@ -26,6 +26,7 @@ import { getArticlePath, getGuidePath, resolveRoute } from '../utils/routing.ts'
 import { TOP_TRANSPARENCY_TEXT } from '../components/TopTransparencyBar.tsx';
 import { extractVerificationDates } from '../utils/catalogMetrics.ts';
 import { METHODOLOGY_FAQS, getRouteSeoMeta } from '../utils/seo.ts';
+import { searchCatalogEntries } from '../utils/searchIndex.ts';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
 const errors: string[] = [];
@@ -90,6 +91,10 @@ for (const p of UNIQUE_PRODUCTS) {
     Boolean(getCategoryGeneralLink(p.category)),
     `Modelo sem link geral de categoria: ${p.id}`
   );
+  assertCondition(
+    p.catalogStatus === 'publicado' || p.catalogStatus === 'revisado',
+    `Produto sem status editorial "publicado"/"revisado": ${p.id} (${String(p.catalogStatus)})`
+  );
 
   if (p.image?.src) {
     const publicImg = path.join(ROOT_DIR, 'public', p.image.src.replace(/^\//, ''));
@@ -149,6 +154,34 @@ for (const guide of ALL_GUIDES) {
     );
   }
 }
+
+// 3b. Validate global search results compliance (22/12/2026)
+for (const probe of ['Nakasaki ', 'Knakasaki', 'Yosaka', 'Stihl', 'Fortek', 'Toyama', 'roçadeira']) {
+  const hits = searchCatalogEntries(probe);
+  for (const hit of hits) {
+    assertCondition(
+      hit.badge !== 'Em revisão',
+      `Selo "Em revisão" exibido na busca para "${probe}" -> ${hit.title}`
+    );
+    assertCondition(
+      (hit.kind as string) !== 'Modelo no catálogo',
+      `Rótulo antigo "Modelo no catálogo" exibido na busca para "${probe}" -> ${hit.title}`
+    );
+    assertCondition(
+      (hit.kind as string) !== 'Guia comparativo',
+      `Rótulo antigo "Guia comparativo" exibido na busca para "${probe}" -> ${hit.title}`
+    );
+  }
+}
+const nakasakiGuideHit = searchCatalogEntries('Nakasaki ').find(
+  (h) => h.key === 'guide-rocadeiras-a-gasolina'
+);
+assertCondition(
+  Boolean(nakasakiGuideHit) &&
+    nakasakiGuideHit?.kind === 'Guia da categoria' &&
+    !nakasakiGuideHit.subtitle.toLowerCase().includes('comparativo'),
+  '3º resultado da busca "Nakasaki" deve ser "Guia da categoria" sem o termo "Comparativo"'
+);
 
 for (const article of ALL_ARTICLES) {
   const product = getUniqueProductByOfferId(article.linkId);
@@ -785,7 +818,18 @@ if (process.argv.includes('--dist')) {
           walk(full);
         } else if (scanExtensions.has(path.extname(entry.name))) {
           const text = fs.readFileSync(full, 'utf-8').toLowerCase();
-          for (const forbidden of ['commissionhint', '18%', '20%', '21%', '21,0%', '130,26', 'vulcan', 'vsl550']) {
+          for (const forbidden of [
+            'commissionhint',
+            '18%',
+            '20%',
+            '21%',
+            '21,0%',
+            '130,26',
+            'vulcan',
+            'vsl550',
+            'em revisão',
+            'modelo no catálogo',
+          ]) {
             assertCondition(
               !text.includes(forbidden),
               `Vazamento de "${forbidden}" detectado no bundle/dist: ${path.relative(ROOT_DIR, full)}`

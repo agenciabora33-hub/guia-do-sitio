@@ -636,3 +636,35 @@ test('Editorial standardization (22/12/2026): unified dataVerificacao, 1-star-ov
   assert.equal(nakasakiLd.offers?.priceCurrency, 'BRL');
 });
 
+test('global search removes Em revisão, unifies labels, uses Guia da categoria without Comparativo, and trims footer query', () => {
+  for (const prod of UNIQUE_PRODUCTS) {
+    assert.ok(
+      prod.catalogStatus === 'publicado' || prod.catalogStatus === 'revisado',
+      `Unexpected catalogStatus for ${prod.id}: ${String(prod.catalogStatus)}`
+    );
+    const hits = searchCatalogEntries(prod.brand === 'Genérico (marca não confirmada na planilha)' ? prod.confirmedDisplayName.slice(0, 10) : prod.brand);
+    for (const hit of hits) {
+      assert.notEqual(hit.badge, 'Em revisão', `Badge "Em revisão" leaked for query "${prod.brand}"`);
+      assert.notEqual(hit.kind, 'Modelo no catálogo', `Label "Modelo no catálogo" leaked for query "${prod.brand}"`);
+      assert.notEqual(hit.kind, 'Guia comparativo', `Label "Guia comparativo" leaked for query "${prod.brand}"`);
+    }
+  }
+
+  const nakasakiHits = searchCatalogEntries('Nakasaki ');
+  assert.ok(nakasakiHits.length >= 3);
+  const productHits = nakasakiHits.filter((h) => h.key.startsWith('prod-'));
+  assert.equal(productHits.length, 2);
+  for (const ph of productHits) {
+    assert.equal(ph.kind, 'Análise de modelo');
+    assert.notEqual(ph.badge, 'Em revisão');
+  }
+  const guideHit = nakasakiHits.find((h) => h.key === 'guide-rocadeiras-a-gasolina');
+  assert.ok(guideHit, 'Roçadeiras guide hit missing for Nakasaki');
+  assert.equal(guideHit.kind, 'Guia da categoria');
+  assert.ok(
+    guideHit.subtitle.startsWith('Panorama de 6 modelos de roçadeiras a gasolina (43cc a 78cc e kits com motopoda)'),
+    `Unexpected guide subtitle: ${guideHit.subtitle}`
+  );
+  assert.ok(!guideHit.subtitle.toLowerCase().includes('comparativo'));
+});
+

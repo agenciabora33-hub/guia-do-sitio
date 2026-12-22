@@ -34,8 +34,9 @@ export function SearchCatalog({
     }
   }, [query]);
 
-  const normalizedLen = query.trim().length;
-  const hits: SearchHit[] = searchMod && normalizedLen >= 2 ? searchMod.searchCatalogEntries(query) : [];
+  const trimmedQuery = query.trim();
+  const normalizedLen = trimmedQuery.length;
+  const hits: SearchHit[] = searchMod && normalizedLen >= 2 ? searchMod.searchCatalogEntries(trimmedQuery) : [];
 
   const handleSelect = (path: string) => {
     setQuery('');
@@ -87,7 +88,7 @@ export function SearchCatalog({
         >
           {hits.length === 0 ? (
             <div className="p-4 text-base sm:text-sm text-[#3D3A34] flex flex-wrap items-center justify-between gap-2">
-              <span>Nenhum equipamento ou guia encontrado para "{query}".</span>
+              <span>Nenhum equipamento ou guia encontrado para "{trimmedQuery}".</span>
               <a
                 href="/links/"
                 onClick={(e) => {
@@ -118,7 +119,7 @@ export function SearchCatalog({
                         className={`rounded px-2 py-0.5 font-semibold ${
                           hit.isComplete
                             ? 'bg-[#1E4D2B] text-white'
-                            : 'bg-[#FEF6EE] text-[#C85A17] border border-[#D6CFC2]'
+                            : 'bg-[#FEF6EE] text-[#1E4D2B] border border-[#D6CFC2]'
                         }`}
                       >
                         {hit.badge}
@@ -137,7 +138,7 @@ export function SearchCatalog({
           {hits.length > 0 && (
             <div className="bg-[#FAFAF7] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#3D3A34]">
               <span>
-                Mostrando até {hits.length} correspondências para "{query}".
+                Mostrando até {hits.length} correspondências para "{trimmedQuery}".
               </span>
               <a
                 href="/links/"

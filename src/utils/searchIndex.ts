@@ -6,7 +6,7 @@ import { getArticlePath, getGuidePath } from './routing.ts';
 
 export interface SearchHit {
   key: string;
-  kind: 'Pilar' | 'Guia comparativo' | 'Análise de modelo' | 'Modelo no catálogo';
+  kind: 'Pilar' | 'Guia da categoria' | 'Análise de modelo';
   title: string;
   subtitle: string;
   path: string;
@@ -38,11 +38,16 @@ export function searchCatalogEntries(rawQuery: string): SearchHit[] {
         : getGuidePath(prod.category);
       results.push({
         key: `prod-${prod.id}`,
-        kind: prod.articleSlug ? 'Análise de modelo' : 'Modelo no catálogo',
+        kind: 'Análise de modelo',
         title: prod.confirmedDisplayName,
         subtitle: `${CATEGORY_LABELS[prod.category]} · ${prod.ruralUsefulness}`,
         path,
-        badge: prod.indexStatus === 'complete' ? 'Análise completa' : 'Em revisão',
+        badge:
+          prod.indexStatus === 'complete'
+            ? 'Análise completa'
+            : prod.catalogStatus === 'publicado'
+              ? 'Publicado'
+              : 'Revisado',
         isComplete: prod.indexStatus === 'complete',
       });
     }
@@ -69,7 +74,7 @@ export function searchCatalogEntries(rawQuery: string): SearchHit[] {
     if (haystack.includes(normalized)) {
       results.push({
         key: `guide-${guide.slug}`,
-        kind: 'Guia comparativo',
+        kind: 'Guia da categoria',
         title: guide.shortTitle,
         subtitle: guide.metaDescription,
         path: getGuidePath(guide.category),

@@ -11,6 +11,7 @@ import {
 export type BrandStatus = 'confirmada' | 'generico';
 export type ScopeStatus = 'rural' | 'fora-de-escopo';
 export type IndexStatus = 'complete' | 'pending';
+export type CatalogStatus = 'publicado' | 'revisado';
 
 export interface ProductImageMeta {
   src: string;
@@ -93,6 +94,8 @@ export interface UniqueProductRecord {
   /** Single canonical verification date (DD/MM/YYYY) shared by every block on the product page. */
   dataVerificacao?: string;
   indexStatus: IndexStatus;
+  /** Editorial catalog status after the 22/12/2026 CSV review (never 'Em revisão'). */
+  catalogStatus: CatalogStatus;
   missingChecklistFields: string[];
 }
 
@@ -906,6 +909,18 @@ function buildUniqueCatalog(): UniqueProductRecord[] {
         warrantyReturn: partial.warrantyReturn,
         dataVerificacao: partial.priceInfo?.collectedAtBr ?? partial.salesAndReviews?.collectedAtBr,
         indexStatus: partial.indexStatus ?? 'pending',
+        catalogStatus:
+          (partial.indexStatus ?? 'pending') === 'complete' ||
+          Boolean(ARTICLE_SLUG_BY_LINK_ID[item.id]) ||
+          new Set([
+            'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina',
+            'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402',
+            'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina',
+            'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools',
+            'motosserra-gasolina-stihl-ms-162',
+          ]).has(item.id)
+            ? 'publicado'
+            : 'revisado',
         missingChecklistFields: partial.missingChecklistFields ?? [
           'Foto local verificada do produto',
           'Faixa de preço arredondada datada e desconto do dia',

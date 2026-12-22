@@ -7,7 +7,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
   title: 'Roçadeiras a Gasolina para Sítio e Chácara: Comparativo Técnico',
   shortTitle: 'Roçadeiras a Gasolina',
   metaDescription:
-    'Comparativo de 6 modelos únicos de roçadeiras a gasolina (43cc a 78cc e kits com motopoda) — ficha técnica declarada, divergências e o que falta confirmar.',
+    'Panorama de 6 modelos de roçadeiras a gasolina (43cc a 78cc e kits com motopoda) — ficha técnica declarada, divergências e o que confirmar antes da compra.',
   publishedAt: '2026-12-01',
   updatedAt: '2026-12-18',
   publishedAtBr: '01/12/2026',
