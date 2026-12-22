@@ -29,7 +29,7 @@ import {
   getProductVerificationDate,
   getUniqueProductByOfferId,
 } from '../data/catalog.ts';
-import { extractVerificationDates, formatComplaintRatePtBr } from './catalogMetrics.ts';
+import { extractVerificationDates, formatOneStarSalesRatePtBr } from './catalogMetrics.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import {
@@ -529,20 +529,32 @@ test('Mercado Livre Ajuda 30228 / CONAR 2026 compliance: transparency text and z
   }
 });
 
-test('Editorial standardization (22/12/2026): unified dataVerificacao, complaint percentage helper and zero card duplication', () => {
-  // Complaint rate calculation
-  assert.equal(formatComplaintRatePtBr(15, 6, 111), '18,9%');
-  assert.equal(formatComplaintRatePtBr(0, 0, 50), '0,0%');
-  assert.equal(formatComplaintRatePtBr(1, 1, 0), null);
-  assert.equal(formatComplaintRatePtBr(-1, 2, 10), null);
+test('Editorial standardization (22/12/2026): unified dataVerificacao, 1-star-over-sales formula and zero card duplication', () => {
+  // 1-star rating divided strictly by total sales floor (ignores 2-star & read comment sample)
+  const yosakaRate = formatOneStarSalesRatePtBr(15, 500);
+  assert.equal(yosakaRate?.percentLabel, '3%');
+  assert.equal(yosakaRate?.label, '~3% considerando o número de vendas >500 vendas');
+
+  const decimalRate = formatOneStarSalesRatePtBr(7, 500);
+  assert.equal(decimalRate?.label, '~1,4% considerando o número de vendas >500 vendas');
+
+  const highSalesRate = formatOneStarSalesRatePtBr(50, 10000);
+  assert.equal(highSalesRate?.label, '~0,5% considerando o número de vendas >10 mil vendas');
+
+  assert.equal(formatOneStarSalesRatePtBr(1, 0), null);
+  assert.equal(formatOneStarSalesRatePtBr(-1, 500), null);
 
   // Date extraction helper
   assert.deepEqual(
-    extractVerificationDates('Valores verificados em 20/12/2026. Conferidos em 20/12/2026.'),
+    extractVerificationDates(
+      'Todas as informações foram verificadas em 20/12/2026. Conferidos em 20/12/2026.'
+    ),
     ['20/12/2026']
   );
   assert.deepEqual(
-    extractVerificationDates('Valores verificados em 20/12/2026. lidos em 18/12/2026.'),
+    extractVerificationDates(
+      'Todas as informações foram verificadas em 20/12/2026. lidos em 18/12/2026.'
+    ),
     ['20/12/2026', '18/12/2026']
   );
 
@@ -576,19 +588,23 @@ test('Editorial standardization (22/12/2026): unified dataVerificacao, complaint
         !/\d{2}\/\d{2}\/\d{4}/.test(block.subtitle),
         `Hardcoded date left in buyerSentiment subtitle on ${article.slug}: "${block.subtitle}"`
       );
+      assert.ok(
+        !/18,9%|1–2★|2 estrelas/i.test(`${block.subtitle} ${block.summary}`),
+        `Legacy 1–2 star comment ratio leaked in buyerSentiment on ${article.slug}`
+      );
     }
   }
 
-  // Yosaka Row 3 deduplication
+  // Yosaka 1-star-only data & Row 3 deduplication
   const yosaka = getUniqueProductByOfferId('rocadeira-2t-gasolina-aparador-motopoda')!;
   assert.equal(yosaka.salesAndReviews?.oneStarCount, 15);
-  assert.equal(yosaka.salesAndReviews?.twoStarCount, 6);
+  assert.equal(yosaka.salesAndReviews?.productSalesFloor, 500);
   const trustJoined = (yosaka.sellerInfo?.trustSignals ?? []).join(' ').toLowerCase();
   const problemJoined = (yosaka.sellerInfo?.problemSignals ?? []).join(' ').toLowerCase();
   for (const dup of ['policarpo', 'mercadolíder', '50 mil', '500 unidades', '249 avaliações']) {
     assert.ok(!trustJoined.includes(dup), `Duplicate Row 1 metric "${dup}" in Yosaka trustSignals`);
   }
-  for (const dup of ['15 de 1 estrela', '6 de 2 estrelas', '111 comentários']) {
+  for (const dup of ['15 de 1 estrela', '6 de 2 estrelas', '111 comentários', '18,9%']) {
     assert.ok(!problemJoined.includes(dup), `Duplicate Row 2 metric "${dup}" in Yosaka problemSignals`);
   }
 });

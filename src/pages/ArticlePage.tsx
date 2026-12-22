@@ -23,7 +23,7 @@ import { StickyMobileCta } from '../components/StickyMobileCta';
 import { ALL_ARTICLES, ARTICLES_BY_SLUG, getArticleByLinkId } from '../data/articles';
 import { getProductVerificationDate, getUniqueProductByOfferId } from '../data/catalog';
 import { GUIDES_BY_CATEGORY } from '../data/guides';
-import { formatComplaintRatePtBr } from '../utils/catalogMetrics';
+import { formatOneStarSalesRatePtBr } from '../utils/catalogMetrics';
 import {
   AFFILIATE_LINK_ATTRS,
   CATEGORY_LABELS,
@@ -84,13 +84,12 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
 
   const dataVerificacao = getProductVerificationDate(product, article.updatedAtBr);
   const priceLabel = product.priceInfo ? product.priceInfo.formattedRange : 'Preço sob consulta';
-  const complaintRate =
+  const oneStarSalesRate =
     product.salesAndReviews?.oneStarCount !== undefined &&
-    product.salesAndReviews?.twoStarCount !== undefined
-      ? formatComplaintRatePtBr(
+    product.salesAndReviews?.productSalesFloor !== undefined
+      ? formatOneStarSalesRatePtBr(
           product.salesAndReviews.oneStarCount,
-          product.salesAndReviews.twoStarCount,
-          product.salesAndReviews.totalComments
+          product.salesAndReviews.productSalesFloor
         )
       : null;
   const divergentSpecs = article.declaredSpecs.filter((s) => s.isDivergent);
@@ -207,8 +206,8 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
 
                 <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
                   {product.priceInfo
-                    ? `Link de afiliado · Valores verificados em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração de frete e estoque).`
-                    : `Link de afiliado · Dados conferidos em ${dataVerificacao} (valor e frete sujeitos a consulta no anúncio).`}
+                    ? `Todas as informações foram verificadas em ${dataVerificacao}. Valor do produto ${product.priceInfo.formattedRange} (sujeito a alteração na data da compra).`
+                    : `Todas as informações foram verificadas em ${dataVerificacao}. Valor do produto sob consulta no anúncio (sujeito a alteração na data da compra).`}
                 </p>
               </div>
             </div>
@@ -335,28 +334,23 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   ? 'border-2 border-[#1E4D2B] bg-white'
                   : block.kind === 'atencao'
                     ? 'border border-[#D6CFC2] bg-[#FEF6EE]'
-                    : 'border-2 border-[#C85A17] bg-white';
+                    : 'border border-[#D6CFC2] bg-white';
               const titleColor =
                 block.kind === 'positivo'
                   ? 'text-[#1E4D2B]'
                   : block.kind === 'atencao'
                     ? 'text-[#1C1B18]'
-                    : 'text-[#C85A17]';
+                    : 'text-[#3D3A34]';
 
               return (
                 <div key={block.label} className={`rounded-xl ${borderColor} p-5 shadow-sm space-y-2`}>
                   <h3 className={`font-display text-lg font-bold ${titleColor} leading-snug`}>
                     {block.label}
                   </h3>
-                  {block.kind === 'critico' && complaintRate && product.salesAndReviews ? (
-                    <div className="space-y-1">
-                      <p className="text-sm font-bold text-[#C85A17] tabular-nums">
-                        {complaintRate} de avaliações de 1–2★ nos comentários lidos
-                      </p>
-                      <p className="text-xs font-medium text-[#3D3A34] tabular-nums">
-                        Escala do anúncio: {product.salesAndReviews.productSalesLabel}
-                      </p>
-                    </div>
+                  {block.kind === 'critico' && oneStarSalesRate ? (
+                    <p className="text-sm font-medium text-[#3D3A34] tabular-nums">
+                      {oneStarSalesRate.label}
+                    </p>
                   ) : (
                     <p className="text-sm font-semibold text-[#3D3A34]">{block.subtitle}</p>
                   )}
@@ -562,6 +556,30 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
           manual={product.manufacturerManual}
           productName={product.confirmedDisplayName}
         />
+
+        {/* CTA 2 — Intermediário (garante ≥3 CTAs ao longo da página) */}
+        {primaryOfferItem && (
+          <div className="mx-auto max-w-[900px] rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] px-5 py-5 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1">
+              <p className="font-display text-base sm:text-lg font-bold text-[#1C1B18] leading-snug">
+                Quer conferir condições e estoque atualizados?
+              </p>
+              <p className="text-sm text-[#3D3A34] tabular-nums">
+                {product.priceInfo
+                  ? `Valor verificado em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração na data da compra).`
+                  : `Informações verificadas em ${dataVerificacao} (valor sob consulta no anúncio).`}
+              </p>
+            </div>
+            <AffiliateLink
+              item={primaryOfferItem}
+              label="Ver oferta no Mercado Livre"
+              variant="primary"
+              className="w-full sm:w-auto min-h-[50px] shrink-0"
+              pagePath={articlePath}
+              trackingPosition="article-mid-cta"
+            />
+          </div>
+        )}
 
         {/* BLOCO 6 — Checklist de Recebimento, Garantia e Devolução (+ FAQ) */}
         <section aria-labelledby="receipt-checklist-heading" className="mx-auto max-w-[900px] space-y-5">

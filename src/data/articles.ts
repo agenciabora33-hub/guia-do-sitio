@@ -133,7 +133,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
         label: 'Nota de catálogo preliminar',
         subtitle: 'Amostra preliminar com viés de elogios curtos',
         summary:
-          'A nota geral agregada no catálogo é alta, porém a amostra visível coletada até aqui está enviesada para elogios curtos — não substituindo leitura completa das notas 1 e 2 estrelas.',
+          'A nota geral agregada no catálogo é alta, porém a amostra visível coletada até aqui está enviesada para elogios curtos — não substituindo leitura completa das avaliações de 1 estrela.',
       },
       {
         kind: 'atencao',
@@ -147,7 +147,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
         label: 'Amostra de comentários negativos pendente',
         subtitle: 'Pendente de leitura integral antes de liberar indexação',
         summary:
-          'A leitura sistemática dos comentários críticos de 1 e 2 estrelas, além de dados de loja, garantia específica e devolução, ainda está pendente de varredura.',
+          'A leitura sistemática dos relatos de 1 estrela, além de dados de loja, garantia específica e devolução, ainda está pendente de varredura.',
       },
     ],
     worthItList: [

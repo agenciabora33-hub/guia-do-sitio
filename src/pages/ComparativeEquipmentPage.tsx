@@ -38,7 +38,7 @@ export function ComparativeEquipmentPage({ onNavigate }: ComparativeEquipmentPag
           no Brasil, com base em fichas dos anúncios e sínteses públicas de avaliações.
         </p>
         <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
-          Link de afiliado · Dados conferidos em 21/12/2026 (valores e frete sujeitos a alteração no anúncio).
+          Todas as informações foram verificadas em 21/12/2026 (sujeito a alteração na data da compra).
         </p>
       </header>
 

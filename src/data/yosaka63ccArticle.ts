@@ -163,9 +163,9 @@ export const YOSAKA_63CC_ARTICLE: PriorityArticle = {
     {
       kind: 'critico',
       label: 'Críticas e problemas registrados',
-      subtitle: 'Ocorrências objetivas nas avaliações de 1–2★',
+      subtitle: 'Relatos pontuais em avaliações de 1 estrela',
       summary:
-        'Queixas pontuais concentram-se em dificuldade de partida inicial (afogador/carburação), folga ou aquecimento no acoplamento da haste quando mal alinhada e peças faltantes ou trocadas na conferência da caixa.',
+        'Nos relatos de 1 estrela, aparecem citações isoladas de dificuldade na partida inicial ou ausência de item na conferência da caixa.',
     },
   ],
   worthItList: [

@@ -38,8 +38,8 @@ export interface ProductSalesAndReviews {
   rating: string;
   totalRatings: number;
   totalComments: number;
+  productSalesFloor?: number;
   oneStarCount?: number;
-  twoStarCount?: number;
   sampleReadSummary: string;
   catalogNotice: string;
   collectedAtBr: string;
@@ -496,8 +496,8 @@ const RESEARCHED_PARTIALS: Record<
       rating: '4,3 de 5',
       totalRatings: 249,
       totalComments: 111,
+      productSalesFloor: 500,
       oneStarCount: 15,
-      twoStarCount: 6,
       sampleReadSummary: 'Amostra completa de comentários públicos lidos.',
       catalogNotice:
         'Nota referente ao catálogo agregado do anúncio no Mercado Livre (inclui variações de kits próximos), não avaliação própria do Guia do Sítio.',
@@ -733,6 +733,7 @@ const RESEARCHED_PARTIALS: Record<
       rating: '4,7 de 5',
       totalRatings: 0,
       totalComments: 0,
+      productSalesFloor: 10000,
       sampleReadSummary:
         'Nota 4,7 registrada no cartão de catálogo com mais de 10 mil unidades vendidas; contagem exata de avaliações e amostra de comentários positivos/negativos pendentes de leitura.',
       catalogNotice:

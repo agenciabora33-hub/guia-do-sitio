@@ -648,6 +648,9 @@ if (process.argv.includes('--dist')) {
               .replace(/<script[\s\S]*?<\/script>/gi, ' ')
               .replace(/<style[\s\S]*?<\/style>/gi, ' ')
               .replace(/<[^>]+>/g, ' ')
+              .replace(/&gt;/g, '>')
+              .replace(/&lt;/g, '<')
+              .replace(/&amp;/g, '&')
               .replace(/\s+/g, ' ')
               .trim();
             const mainTextLower = mainTextNormalized.toLowerCase();
@@ -655,6 +658,10 @@ if (process.argv.includes('--dist')) {
             assertCondition(
               !mainTextLower.includes('aviso: link de afiliado do mercado livre'),
               `Caixa duplicada InlineAffiliateNotice ainda presente em ${r.path}`
+            );
+            assertCondition(
+              !mainTextLower.includes('link de afiliado'),
+              `Texto duplicado "Link de afiliado" encontrado em <main> de ${r.path}`
             );
 
             const foundDates = extractVerificationDates(mainTextNormalized);
@@ -668,23 +675,36 @@ if (process.argv.includes('--dist')) {
               landingSeoPairs.some((pair) => pair.path === r.path)
             ) {
               assertCondition(
-                mainTextNormalized.includes('Link de afiliado ·'),
-                `Micro-legenda de afiliado/data ausente abaixo do botão em ${r.path}`
+                mainTextNormalized.includes('Todas as informações foram verificadas em'),
+                `Frase obrigatória de verificação ausente abaixo do CTA em ${r.path}`
+              );
+              assertCondition(
+                mainTextNormalized.includes('Valor do produto') &&
+                  mainTextNormalized.includes('(sujeito a alteração na data da compra).'),
+                `Frase obrigatória de valor/ressalva ausente abaixo do CTA em ${r.path}`
               );
               assertCondition(
                 !mainTextLower.includes('registro conferido em'),
                 `Data duplicada "Registro conferido em" ainda presente no card de vendas em ${r.path}`
               );
+
+              const ctaCount = (mainBlock[1].match(/Ver oferta no Mercado Livre/g) || []).length;
+              assertCondition(
+                ctaCount >= 3,
+                `Página de produto ${r.path} possui apenas ${ctaCount} CTA(s) "Ver oferta no Mercado Livre" (mínimo obrigatório: 3)`
+              );
             }
 
             if (r.path === '/artigos/rocadeira-2t-aparador-motopoda/') {
               assertCondition(
-                mainTextNormalized.includes('18,9% de avaliações de 1–2★ nos comentários lidos'),
-                'Percentual calculado de 18,9% ausente no bloco de críticas da Yosaka 63cc'
+                mainTextNormalized.includes('~3% considerando o número de vendas >500 vendas'),
+                'Rótulo obrigatório "~3% considerando o número de vendas >500 vendas" ausente na Yosaka 63cc'
               );
               assertCondition(
-                !mainTextLower.includes('15 comentários de 1 estrela'),
-                'Contagem bruta antiga "15 comentários de 1 estrela" ainda visível na Yosaka 63cc'
+                !mainTextNormalized.includes('18,9%') &&
+                  !mainTextLower.includes('1–2★') &&
+                  !mainTextLower.includes('15 comentários de 1 estrela'),
+                'Percentual antigo (18,9% / 1–2★ / 15 comentários) ainda visível na Yosaka 63cc'
               );
             }
           }

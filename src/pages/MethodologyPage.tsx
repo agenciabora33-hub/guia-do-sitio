@@ -88,7 +88,7 @@ export function MethodologyPage({ onNavigate }: MethodologyPageProps) {
             </h3>
             <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
               Lemos amostras concretas de comentários (anotando quando a nota reflete catálogo
-              agregado) para separar elogios, ajustes obrigatórios e queixas de 1 e 2 estrelas.
+              agregado) para separar elogios, ajustes práticos e relatos pontuais de 1 estrela (percentual calculado sempre sobre o total de vendas informado no anúncio).
             </p>
           </div>
         </div>

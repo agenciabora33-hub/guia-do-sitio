@@ -36,8 +36,7 @@ export function AffiliateDisclosure({
       </p>
       {confirmedDateBr && (
         <p className="text-sm text-[#3D3A34] tabular-nums">
-          Valores verificados em {confirmedDateBr}. Preços, frete e condições podem mudar no anúncio
-          sem aviso prévio.
+          Todas as informações foram verificadas em {confirmedDateBr}. Preços e condições sujeitos a alteração na data da compra.
         </p>
       )}
     </aside>

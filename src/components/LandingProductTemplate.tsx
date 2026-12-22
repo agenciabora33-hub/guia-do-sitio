@@ -164,8 +164,8 @@ export function LandingProductTemplate({
 
                 <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
                   {product.priceInfo
-                    ? `Link de afiliado · Valores verificados em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração de frete e estoque).`
-                    : `Link de afiliado · Dados conferidos em ${dataVerificacao} (valor e frete sujeitos a consulta no anúncio).`}
+                    ? `Todas as informações foram verificadas em ${dataVerificacao}. Valor do produto ${product.priceInfo.formattedRange} (sujeito a alteração na data da compra).`
+                    : `Todas as informações foram verificadas em ${dataVerificacao}. Valor do produto sob consulta no anúncio (sujeito a alteração na data da compra).`}
                 </p>
               </div>
             </div>
@@ -365,6 +365,28 @@ export function LandingProductTemplate({
           manual={product.manufacturerManual}
           productName={product.confirmedDisplayName}
         />
+
+        {/* CTA 2 — Intermediário (garante ≥3 CTAs ao longo da página) */}
+        <div className="mx-auto max-w-[900px] rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] px-5 py-5 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="space-y-1">
+            <p className="font-display text-base sm:text-lg font-bold text-[#1C1B18] leading-snug">
+              Quer conferir condições e estoque atualizados?
+            </p>
+            <p className="text-sm text-[#3D3A34] tabular-nums">
+              {product.priceInfo
+                ? `Valor verificado em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração na data da compra).`
+                : `Informações verificadas em ${dataVerificacao} (valor sob consulta no anúncio).`}
+            </p>
+          </div>
+          <AffiliateLink
+            item={offerItem}
+            label="Ver oferta no Mercado Livre"
+            variant="primary"
+            className="w-full sm:w-auto min-h-[50px] shrink-0"
+            pagePath={pagePath}
+            trackingPosition="landing-mid-cta"
+          />
+        </div>
 
         {/* BLOCO 6 — Checklist de Recebimento, Garantia e Devolução (+ FAQ) */}
         <section aria-labelledby="receipt-heading" className="mx-auto max-w-[900px] space-y-5">

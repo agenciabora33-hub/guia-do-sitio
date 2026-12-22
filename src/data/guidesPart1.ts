@@ -55,7 +55,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
     },
   ],
   buyerPatterns: [
-    'Na Yosaka 63cc (249 avaliações e 111 comentários lidos em 20/12/2026), compradores valorizam o custo do conjunto completo e relatam necessidade de aperto da haste, mistura 25:1 exata e eventuais falhas na partida inicial em 18,9% de avaliações de 1–2★ nos comentários lidos.',
+    'Na Yosaka 63cc (249 avaliações e 111 comentários lidos em 20/12/2026), compradores valorizam o custo do conjunto completo e relatam necessidade de aperto da haste e mistura 25:1 exata. Nos relatos de 1 estrela (~3% considerando o número de vendas >500 vendas), aparecem citações isoladas de partida inicial ou conferência de itens.',
     'Na Knakasaki 75cc (659 avaliações em amostra preliminar), perguntas de compradores registram dúvidas e relatos sobre ausência da motopoda em algumas entregas e falta de confirmação do cinto.',
     'Nos demais 4 modelos da categoria, coleta de avaliações datadas, preços, fotos e lojas segue pendente de auditoria.',
   ],

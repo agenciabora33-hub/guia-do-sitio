@@ -110,7 +110,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
           {guide.metaDescription}
         </p>
         <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
-          Link de afiliado · Dados conferidos em {guide.updatedAtBr} (valores e frete sujeitos a alteração no anúncio).
+          Todas as informações foram verificadas em {guide.updatedAtBr} (sujeito a alteração na data da compra).
         </p>
       </header>
 
