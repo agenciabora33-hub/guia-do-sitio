@@ -10,7 +10,6 @@ import {
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { AuthorByline, AuthorSignatureCard } from '../components/AuthorSignature';
-import { InlineAffiliateNotice } from '../components/InlineAffiliateNotice';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { getArticleByLinkId } from '../data/articles';
 import { getUniqueProductByOfferId } from '../data/catalog';
@@ -107,9 +106,11 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl leading-[1.12]">
           {guide.title}
         </h1>
-        <InlineAffiliateNotice collectedAtBr={guide.updatedAtBr} />
         <p className="max-w-3xl text-base leading-[1.6] text-[#3D3A34]">
           {guide.metaDescription}
+        </p>
+        <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
+          Link de afiliado · Dados conferidos em {guide.updatedAtBr} (valores e frete sujeitos a alteração no anúncio).
         </p>
       </header>
 

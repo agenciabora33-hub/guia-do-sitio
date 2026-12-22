@@ -38,6 +38,8 @@ export interface ProductSalesAndReviews {
   rating: string;
   totalRatings: number;
   totalComments: number;
+  oneStarCount?: number;
+  twoStarCount?: number;
   sampleReadSummary: string;
   catalogNotice: string;
   collectedAtBr: string;
@@ -88,6 +90,8 @@ export interface UniqueProductRecord {
   sellerInfo?: ProductSellerInfo;
   warrantyReturn?: ProductWarrantyReturn;
   manufacturerManual?: ManufacturerManualMeta;
+  /** Single canonical verification date (DD/MM/YYYY) shared by every block on the product page. */
+  dataVerificacao?: string;
   indexStatus: IndexStatus;
   missingChecklistFields: string[];
 }
@@ -462,7 +466,7 @@ const RESEARCHED_PARTIALS: Record<
     brand: 'Yosaka',
     brandStatus: 'confirmada',
     brandScanAudit:
-      'Varredura de 18/12/2026 no anúncio principal (meli.la/16M6krM) confirmou marca Yosaka e ficha de 63cc contra variações comerciais de 75 cc.',
+      'Varredura de 20/12/2026 no anúncio principal (meli.la/16M6krM) confirmou marca Yosaka e ficha de 63cc contra variações comerciais de 75 cc.',
     image: {
       src: '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp',
       alt: 'Roçadeira 2 tempos a gasolina Yosaka 63cc com haste bipartida, ponteira de motopoda acoplável, lâminas e carretel para sítio e chácara',
@@ -492,11 +496,12 @@ const RESEARCHED_PARTIALS: Record<
       rating: '4,3 de 5',
       totalRatings: 249,
       totalComments: 111,
-      sampleReadSummary:
-        'Amostra completa de 111 comentários lidos, incluindo 15 avaliações de 1 estrela e 6 de 2 estrelas',
+      oneStarCount: 15,
+      twoStarCount: 6,
+      sampleReadSummary: 'Amostra completa de comentários públicos lidos.',
       catalogNotice:
         'Nota referente ao catálogo agregado do anúncio no Mercado Livre (inclui variações de kits próximos), não avaliação própria do Guia do Sítio.',
-      collectedAtBr: '18/12/2026',
+      collectedAtBr: '20/12/2026',
     },
     sellerInfo: {
       storeName: 'Policarpo Máquinas',
@@ -505,14 +510,12 @@ const RESEARCHED_PARTIALS: Record<
       storeSalesLabel: 'Mais de 50 mil vendas',
       invoiceAndSeals: 'Loja Oficial com emissão de nota fiscal e Compra Garantida Mercado Livre.',
       trustSignals: [
-        'Loja Oficial Policarpo Máquinas com selo MercadoLíder Platinum e mais de 50 mil vendas na plataforma.',
-        'Volume consolidado de mais de 500 unidades vendidas no anúncio e 249 avaliações de compradores.',
-        'Logística integrada com rastreamento e proteção de devolução grátis em 30 dias pela plataforma.',
+        'Logística integrada com código de rastreamento pelo próprio Mercado Livre.',
+        'Proteção de devolução grátis em até 30 dias pela plataforma a contar do recebimento.',
       ],
       problemSignals: [
-        'Em 111 comentários lidos, 15 de 1 estrela e 6 de 2 estrelas relatam dificuldade na partida inicial (afogador/carburação) ou falta de componente na caixa.',
-        'Anúncio traz divergências entre ficha técnica (63cc / 3 hp / 1,1 L) e título/etiqueta (75 cc / 3.5HP / 1,2 L).',
-        'Assistência técnica presencial da marca varia por cidade; qualquer divergência deve ser registrada antes de abastecer.',
+        'Divergência entre ficha técnica (63cc / 3 hp / 1,1 L) e título ou adesivo em foto (75 cc / 3.5HP / 1,2 L).',
+        'Cobertura de assistência técnica presencial da marca varia por cidade; fotografe itens e plaqueta antes de abastecer.',
       ],
     },
     warrantyReturn: {
@@ -555,8 +558,8 @@ const RESEARCHED_PARTIALS: Record<
       sampleReadSummary:
         'Amostra visível preliminar considerada enviesada (leitura completa de comentários negativos pendente). Perguntas registram relatos de motopoda faltante e cinto não confirmado.',
       catalogNotice:
-        'Nota de catálogo agregado do Mercado Livre (659 avaliações e 274 comentários registrados em coleta preliminar de 18/12/2026); leitura de amostra crítica ainda incompleta.',
-      collectedAtBr: '18/12/2026',
+        'Nota de catálogo agregado do Mercado Livre; leitura de amostra crítica ainda incompleta.',
+      collectedAtBr: '20/12/2026',
     },
     indexStatus: 'pending',
     missingChecklistFields: [
@@ -733,7 +736,7 @@ const RESEARCHED_PARTIALS: Record<
       sampleReadSummary:
         'Nota 4,7 registrada no cartão de catálogo com mais de 10 mil unidades vendidas; contagem exata de avaliações e amostra de comentários positivos/negativos pendentes de leitura.',
       catalogNotice:
-        'Nota de catálogo exibida no cartão do Mercado Livre (coleta parcial em 18/12/2026); amostra detalhada pendente.',
+        'Nota de catálogo exibida no cartão do Mercado Livre; amostra detalhada pendente.',
       collectedAtBr: '18/12/2026',
     },
     indexStatus: 'pending',
@@ -775,7 +778,7 @@ const RESEARCHED_PARTIALS: Record<
       sampleReadSummary:
         'Amostra visível preliminar apenas de notas 5 estrelas em 72 avaliações e 34 comentários; leitura de críticas e notas baixas pendente.',
       catalogNotice:
-        'Nota de catálogo agregado do Mercado Livre registrada em coleta parcial (18/12/2026); leitura de comentários críticos pendente.',
+        'Nota de catálogo agregado do Mercado Livre; leitura de comentários críticos pendente.',
       collectedAtBr: '18/12/2026',
     },
     warrantyReturn: {
@@ -873,6 +876,7 @@ function buildUniqueCatalog(): UniqueProductRecord[] {
         salesAndReviews: partial.salesAndReviews,
         sellerInfo: partial.sellerInfo,
         warrantyReturn: partial.warrantyReturn,
+        dataVerificacao: partial.priceInfo?.collectedAtBr ?? partial.salesAndReviews?.collectedAtBr,
         indexStatus: partial.indexStatus ?? 'pending',
         missingChecklistFields: partial.missingChecklistFields ?? [
           'Foto local verificada do produto',
@@ -917,4 +921,16 @@ export function getCompletedProducts(): UniqueProductRecord[] {
 
 export function getPendingProducts(): UniqueProductRecord[] {
   return UNIQUE_PRODUCTS.filter((p) => p.indexStatus === 'pending');
+}
+
+export function getProductVerificationDate(
+  product: UniqueProductRecord,
+  fallback: string
+): string {
+  return (
+    product.dataVerificacao ??
+    product.priceInfo?.collectedAtBr ??
+    product.salesAndReviews?.collectedAtBr ??
+    fallback
+  );
 }

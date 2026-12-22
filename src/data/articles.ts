@@ -131,7 +131,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'positivo',
         label: 'Nota de catálogo preliminar',
-        subtitle: '4,6 de 5 em 659 avaliações e 274 comentários (coleta parcial 18/12/2026)',
+        subtitle: 'Amostra preliminar com viés de elogios curtos',
         summary:
           'A nota geral agregada no catálogo é alta, porém a amostra visível coletada até aqui está enviesada para elogios curtos — não substituindo leitura completa das notas 1 e 2 estrelas.',
       },
@@ -263,7 +263,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'positivo',
         label: 'Indicador preliminar de catálogo',
-        subtitle: 'Nota 4,7 de 5 no cartão e mais de 10 mil vendidos (18/12/2026)',
+        subtitle: 'Sinal inicial registrado no cartão do anúncio',
         summary:
           'Volume elevado no catálogo (+10 mil vendidos) e média 4,7 de 5 exibida no cartão do produto.',
       },
@@ -373,7 +373,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'atencao',
         label: 'Coleta de avaliações pendente',
-        subtitle: 'Sem varredura registrada até 18/12/2026',
+        subtitle: 'Sem amostra de avaliações registrada até o momento',
         summary:
           'Nota geral, quantidade de vendas e leitura de elogios/reclamações ainda não foram coletadas para a Tssaper TBFL120. Mantemos a página fora do sitemap até completar a pesquisa.',
       },
@@ -464,7 +464,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       'Ainda não realizamos a leitura completa da descrição e ficha do anúncio desta oferta JST2; portanto, itens como metragem de cabo elétrico e voltagem exata não estão assumidos aqui.',
     ],
     unclearAlertPoints: [
-      'Anúncio sem varredura completa registrada até 18/12/2026.',
+      'Anúncio ainda sem varredura técnica completa registrada.',
       'Nunca confunda 32 m de altura máxima com profundidade recomendada se a água ainda precisar subir até uma caixa elevada.',
       'Exige corda ou cabo de aço na alça de sustentação — nunca sustente pelo fio elétrico.',
     ],
@@ -472,7 +472,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'atencao',
         label: 'Pesquisa de avaliações pendente',
-        subtitle: 'Sem amostra coletada até 18/12/2026',
+        subtitle: 'Sem amostra coletada até o momento',
         summary:
           'Nota geral, quantidade de vendas, loja e comentários de compradores ainda aguardam levantamento completo antes de liberar a página para indexação.',
       },
@@ -574,7 +574,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'positivo',
         label: 'Nota preliminar de catálogo',
-        subtitle: '4,8 de 5 em 72 avaliações e 34 comentários (18/12/2026)',
+        subtitle: 'Amostra preliminar concentrada em notas 5',
         summary:
           'Média preliminar elevada na plataforma (4,8 de 5), porém a amostra visível exibida até aqui concentrou apenas avaliações nota 5.',
       },
@@ -688,7 +688,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'atencao',
         label: 'Avaliações e loja pendentes de coleta',
-        subtitle: 'Sem amostra de avaliações registrada até 18/12/2026',
+        subtitle: 'Sem amostra de avaliações registrada até o momento',
         summary:
           'Embora energia em Joules, divergência 2,2 km vs 40 km e ausência de aterramento/solar já estejam verificadas, nota geral e comentários reais seguem pendentes.',
       },
@@ -777,7 +777,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       'Ainda não há auditoria completa da descrição deste anúncio Fortek 40 km. Nenhum dado de Joules, preço ou nota de comprador foi estimado.',
     ],
     unclearAlertPoints: [
-      'Anúncio sem varredura completa registrada até 18/12/2026.',
+      'Anúncio ainda sem varredura técnica completa registrada.',
       'Energia real em Joules ainda precisa ser confirmada antes de recomendar para grandes pastagens.',
       'Exige aterramento dimensionado e protetor contra raios na rede rural.',
     ],
@@ -785,7 +785,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         kind: 'atencao',
         label: 'Coleta de avaliações pendente',
-        subtitle: 'Sem varredura registrada até 18/12/2026',
+        subtitle: 'Sem amostra de avaliações registrada até o momento',
         summary:
           'Nota de catálogo, comentários de compradores, reputação do vendedor e preço datado aguardam coleta antes da indexação.',
       },

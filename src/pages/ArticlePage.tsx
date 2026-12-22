@@ -13,7 +13,6 @@ import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { AuthorByline } from '../components/AuthorSignature';
 import { ExitIntentPopup } from '../components/ExitIntentPopup';
-import { InlineAffiliateNotice } from '../components/InlineAffiliateNotice';
 import { ManufacturerManualSection } from '../components/ManufacturerManualSection';
 import {
   NeutralOtherEquipmentSection,
@@ -22,8 +21,9 @@ import {
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { StickyMobileCta } from '../components/StickyMobileCta';
 import { ALL_ARTICLES, ARTICLES_BY_SLUG, getArticleByLinkId } from '../data/articles';
-import { getUniqueProductByOfferId } from '../data/catalog';
+import { getProductVerificationDate, getUniqueProductByOfferId } from '../data/catalog';
 import { GUIDES_BY_CATEGORY } from '../data/guides';
+import { formatComplaintRatePtBr } from '../utils/catalogMetrics';
 import {
   AFFILIATE_LINK_ATTRS,
   CATEGORY_LABELS,
@@ -82,8 +82,17 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
   const guidePath = getGuidePath(article.category);
   const articlePath = getArticlePath(article.slug);
 
-  const collectedDateBr = product.priceInfo?.collectedAtBr ?? article.updatedAtBr;
+  const dataVerificacao = getProductVerificationDate(product, article.updatedAtBr);
   const priceLabel = product.priceInfo ? product.priceInfo.formattedRange : 'Preço sob consulta';
+  const complaintRate =
+    product.salesAndReviews?.oneStarCount !== undefined &&
+    product.salesAndReviews?.twoStarCount !== undefined
+      ? formatComplaintRatePtBr(
+          product.salesAndReviews.oneStarCount,
+          product.salesAndReviews.twoStarCount,
+          product.salesAndReviews.totalComments
+        )
+      : null;
   const divergentSpecs = article.declaredSpecs.filter((s) => s.isDivergent);
 
   const otherEquipmentItems: NeutralEquipmentCardItem[] = guide.products
@@ -143,9 +152,6 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 {article.title}
               </h1>
 
-              {/* Aviso curto de afiliado + data de conferência logo abaixo do H1 e antes do primeiro botão */}
-              <InlineAffiliateNotice collectedAtBr={collectedDateBr} />
-
               {/* Mobile photo */}
               <div className="lg:hidden pt-1">
                 {primaryOfferItem ? (
@@ -199,12 +205,11 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   ))}
                 </div>
 
-                {product.priceInfo && (
-                  <p className="text-sm leading-[1.5] font-semibold text-[#1E4D2B] tabular-nums">
-                    Valores verificados em {product.priceInfo.collectedAtBr}:{' '}
-                    {product.priceInfo.formattedRange} (sujeito a alteração de frete e estoque).
-                  </p>
-                )}
+                <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
+                  {product.priceInfo
+                    ? `Link de afiliado · Valores verificados em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração de frete e estoque).`
+                    : `Link de afiliado · Dados conferidos em ${dataVerificacao} (valor e frete sujeitos a consulta no anúncio).`}
+                </p>
               </div>
             </div>
 
@@ -249,8 +254,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
               Termômetro do anúncio no Mercado Livre
             </h2>
             <p className="text-sm sm:text-base leading-[1.6] text-[#3D3A34]">
-              Síntese objetiva dos indicadores públicos de loja, vendas e avaliações registrados na
-              coleta de {collectedDateBr}.
+              Indicadores públicos de loja, vendas e avaliações conferidos em {dataVerificacao}.
             </p>
           </div>
 
@@ -289,14 +293,9 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 <span>Volume de vendas</span>
               </div>
               {product.salesAndReviews ? (
-                <>
-                  <p className="font-display text-lg font-bold text-[#1C1B18] tabular-nums">
-                    {product.salesAndReviews.productSalesLabel}
-                  </p>
-                  <p className="text-sm leading-[1.6] text-[#3D3A34]">
-                    Registro conferido em {product.salesAndReviews.collectedAtBr}.
-                  </p>
-                </>
+                <p className="font-display text-lg font-bold text-[#1C1B18] tabular-nums">
+                  {product.salesAndReviews.productSalesLabel}
+                </p>
               ) : (
                 <p className="text-sm leading-[1.6] text-[#3D3A34]">
                   Volume total de vendas ainda não informado de forma pública ou pendente de coleta
@@ -349,7 +348,18 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   <h3 className={`font-display text-lg font-bold ${titleColor} leading-snug`}>
                     {block.label}
                   </h3>
-                  <p className="text-sm font-semibold text-[#3D3A34]">{block.subtitle}</p>
+                  {block.kind === 'critico' && complaintRate && product.salesAndReviews ? (
+                    <div className="space-y-1">
+                      <p className="text-sm font-bold text-[#C85A17] tabular-nums">
+                        {complaintRate} de avaliações de 1–2★ nos comentários lidos
+                      </p>
+                      <p className="text-xs font-medium text-[#3D3A34] tabular-nums">
+                        Escala do anúncio: {product.salesAndReviews.productSalesLabel}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="text-sm font-semibold text-[#3D3A34]">{block.subtitle}</p>
+                  )}
                   <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
                     {block.summary}
                   </p>
@@ -405,12 +415,6 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
             <p className="text-sm font-bold text-[#1E4D2B]">Resumo técnico para decisão</p>
             <p className="text-base leading-[1.6] text-[#1C1B18]">{article.heroVerdict}</p>
             <p className="text-[15px] leading-[1.6] text-[#3D3A34]">{product.ruralUsefulness}</p>
-            {product.priceInfo && (
-              <p className="text-sm font-semibold text-[#1C1B18] pt-1 tabular-nums">
-                Faixa de preço registrada: {product.priceInfo.formattedRange} · Valores verificados
-                em {product.priceInfo.collectedAtBr}.
-              </p>
-            )}
           </div>
 
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -734,7 +738,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
         <AffiliateDisclosure
           onNavigate={onNavigate}
           compact
-          confirmedDateBr={collectedDateBr}
+          confirmedDateBr={dataVerificacao}
         />
       </article>
 
@@ -750,7 +754,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
           <ExitIntentPopup
             productName={product.confirmedDisplayName}
             priceLabel={priceLabel}
-            collectedAtBr={product.priceInfo?.collectedAtBr}
+            collectedAtBr={dataVerificacao}
             image={product.image}
             offerItem={primaryOfferItem}
             pagePath={articlePath}

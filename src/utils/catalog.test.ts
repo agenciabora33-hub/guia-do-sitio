@@ -26,8 +26,10 @@ import { searchCatalogEntries } from './searchIndex.ts';
 import {
   SECTION_4_EXPECTED_OFFERS,
   UNIQUE_PRODUCTS,
+  getProductVerificationDate,
   getUniqueProductByOfferId,
 } from '../data/catalog.ts';
+import { extractVerificationDates, formatComplaintRatePtBr } from './catalogMetrics.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import {
@@ -524,6 +526,70 @@ test('Mercado Livre Ajuda 30228 / CONAR 2026 compliance: transparency text and z
     for (const phrase of bannedComparative) {
       assert.ok(!text.includes(phrase), `Banned comparative phrase "${phrase}" in article ${article.slug}`);
     }
+  }
+});
+
+test('Editorial standardization (22/12/2026): unified dataVerificacao, complaint percentage helper and zero card duplication', () => {
+  // Complaint rate calculation
+  assert.equal(formatComplaintRatePtBr(15, 6, 111), '18,9%');
+  assert.equal(formatComplaintRatePtBr(0, 0, 50), '0,0%');
+  assert.equal(formatComplaintRatePtBr(1, 1, 0), null);
+  assert.equal(formatComplaintRatePtBr(-1, 2, 10), null);
+
+  // Date extraction helper
+  assert.deepEqual(
+    extractVerificationDates('Valores verificados em 20/12/2026. Conferidos em 20/12/2026.'),
+    ['20/12/2026']
+  );
+  assert.deepEqual(
+    extractVerificationDates('Valores verificados em 20/12/2026. lidos em 18/12/2026.'),
+    ['20/12/2026', '18/12/2026']
+  );
+
+  // Single canonical date per product
+  for (const prod of UNIQUE_PRODUCTS) {
+    if (prod.priceInfo && prod.salesAndReviews) {
+      assert.equal(
+        prod.priceInfo.collectedAtBr,
+        prod.salesAndReviews.collectedAtBr,
+        `Divergent price vs reviews date on ${prod.id}`
+      );
+      assert.equal(prod.dataVerificacao, prod.priceInfo.collectedAtBr);
+    } else if (prod.priceInfo) {
+      assert.equal(prod.dataVerificacao, prod.priceInfo.collectedAtBr);
+    } else if (prod.salesAndReviews) {
+      assert.equal(prod.dataVerificacao, prod.salesAndReviews.collectedAtBr);
+    }
+  }
+
+  // Article date & buyerSentiment cleanliness
+  for (const article of ALL_ARTICLES) {
+    const prod = getUniqueProductByOfferId(article.linkId)!;
+    const expectedDate = getProductVerificationDate(prod, article.updatedAtBr);
+    assert.equal(
+      article.updatedAtBr,
+      expectedDate,
+      `Article updatedAtBr diverges from product dataVerificacao on ${article.slug}`
+    );
+    for (const block of article.buyerSentiment) {
+      assert.ok(
+        !/\d{2}\/\d{2}\/\d{4}/.test(block.subtitle),
+        `Hardcoded date left in buyerSentiment subtitle on ${article.slug}: "${block.subtitle}"`
+      );
+    }
+  }
+
+  // Yosaka Row 3 deduplication
+  const yosaka = getUniqueProductByOfferId('rocadeira-2t-gasolina-aparador-motopoda')!;
+  assert.equal(yosaka.salesAndReviews?.oneStarCount, 15);
+  assert.equal(yosaka.salesAndReviews?.twoStarCount, 6);
+  const trustJoined = (yosaka.sellerInfo?.trustSignals ?? []).join(' ').toLowerCase();
+  const problemJoined = (yosaka.sellerInfo?.problemSignals ?? []).join(' ').toLowerCase();
+  for (const dup of ['policarpo', 'mercadolíder', '50 mil', '500 unidades', '249 avaliações']) {
+    assert.ok(!trustJoined.includes(dup), `Duplicate Row 1 metric "${dup}" in Yosaka trustSignals`);
+  }
+  for (const dup of ['15 de 1 estrela', '6 de 2 estrelas', '111 comentários']) {
+    assert.ok(!problemJoined.includes(dup), `Duplicate Row 2 metric "${dup}" in Yosaka problemSignals`);
   }
 });
 

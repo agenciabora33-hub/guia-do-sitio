@@ -24,6 +24,7 @@ import {
 import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import { getArticlePath, getGuidePath, resolveRoute } from '../utils/routing.ts';
 import { TOP_TRANSPARENCY_TEXT } from '../components/TopTransparencyBar.tsx';
+import { extractVerificationDates } from '../utils/catalogMetrics.ts';
 import { METHODOLOGY_FAQS, getRouteSeoMeta } from '../utils/seo.ts';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
@@ -643,6 +644,49 @@ if (process.argv.includes('--dist')) {
               !/<table\b/i.test(mainBlock[1]),
               `Tabela comparativa <table> encontrada dentro de <main> em ${r.path}`
             );
+            const mainTextNormalized = mainBlock[1]
+              .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+              .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            const mainTextLower = mainTextNormalized.toLowerCase();
+
+            assertCondition(
+              !mainTextLower.includes('aviso: link de afiliado do mercado livre'),
+              `Caixa duplicada InlineAffiliateNotice ainda presente em ${r.path}`
+            );
+
+            const foundDates = extractVerificationDates(mainTextNormalized);
+            assertCondition(
+              foundDates.length <= 1,
+              `Datas de verificação divergentes em ${r.path}: ${foundDates.join(', ')}`
+            );
+
+            if (
+              r.path.startsWith('/artigos/') ||
+              landingSeoPairs.some((pair) => pair.path === r.path)
+            ) {
+              assertCondition(
+                mainTextNormalized.includes('Link de afiliado ·'),
+                `Micro-legenda de afiliado/data ausente abaixo do botão em ${r.path}`
+              );
+              assertCondition(
+                !mainTextLower.includes('registro conferido em'),
+                `Data duplicada "Registro conferido em" ainda presente no card de vendas em ${r.path}`
+              );
+            }
+
+            if (r.path === '/artigos/rocadeira-2t-aparador-motopoda/') {
+              assertCondition(
+                mainTextNormalized.includes('18,9% de avaliações de 1–2★ nos comentários lidos'),
+                'Percentual calculado de 18,9% ausente no bloco de críticas da Yosaka 63cc'
+              );
+              assertCondition(
+                !mainTextLower.includes('15 comentários de 1 estrela'),
+                'Contagem bruta antiga "15 comentários de 1 estrela" ainda visível na Yosaka 63cc'
+              );
+            }
           }
         }
 

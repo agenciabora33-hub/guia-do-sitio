@@ -149,23 +149,23 @@ export const YOSAKA_63CC_ARTICLE: PriorityArticle = {
     {
       kind: 'positivo',
       label: 'Pontos positivos recorrentes',
-      subtitle: 'Maioria das 249 avaliações e 111 comentários lidos em 18/12/2026',
+      subtitle: 'Elogios mais citados na experiência prática de compradores',
       summary:
         'Compradores destacam o custo por conjunto completo (roçadeira + motopoda), boa força do motor após regulagem inicial para capim médio e facilidade de guardar a haste bipartida no carro.',
     },
     {
       kind: 'atencao',
       label: 'Pontos de atenção na prática',
-      subtitle: 'Relatos comuns mesmo entre clientes satisfeitos',
+      subtitle: 'Ajustes comuns mesmo entre clientes satisfeitos',
       summary:
         'Exige conferir aperto de parafusos e alinhamento do pino trava antes de ligar, respeitar a mistura 25:1 (40 ml/L), lubrificar a caixa de engrenagens e frequentemente trocar o fio de nylon original por um fio mais espesso.',
     },
     {
       kind: 'critico',
       label: 'Críticas e problemas registrados',
-      subtitle: '15 comentários de 1 estrela e 6 de 2 estrelas (em 111 comentários)',
+      subtitle: 'Ocorrências objetivas nas avaliações de 1–2★',
       summary:
-        'Queixas pontuais concentram-se em dificuldade de partida inicial (afogador/carburação), folga ou aquecimento no acoplamento da haste quando mal alinhada e peças faltantes ou trocados na conferência da caixa.',
+        'Queixas pontuais concentram-se em dificuldade de partida inicial (afogador/carburação), folga ou aquecimento no acoplamento da haste quando mal alinhada e peças faltantes ou trocadas na conferência da caixa.',
     },
   ],
   worthItList: [

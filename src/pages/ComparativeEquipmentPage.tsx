@@ -1,5 +1,4 @@
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
-import { InlineAffiliateNotice } from '../components/InlineAffiliateNotice';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { getUniqueProductByOfferId } from '../data/catalog';
 import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData';
@@ -33,11 +32,13 @@ export function ComparativeEquipmentPage({ onNavigate }: ComparativeEquipmentPag
         <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl lg:text-[2.25rem] leading-[1.12]">
           Guia Técnico de Equipamentos Rurais para Sítios e Chácaras
         </h1>
-        <InlineAffiliateNotice collectedAtBr="21/12/2026" />
         <p className="text-base leading-[1.6] text-[#1C1B18]">
           O Guia do Sítio organiza informações técnicas declaradas de equipamentos para manutenção de
           terreno, pressurização de água, cerca elétrica e geração de energia em propriedades rurais
           no Brasil, com base em fichas dos anúncios e sínteses públicas de avaliações.
+        </p>
+        <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
+          Link de afiliado · Dados conferidos em 21/12/2026 (valores e frete sujeitos a alteração no anúncio).
         </p>
       </header>
 

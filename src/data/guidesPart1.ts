@@ -55,7 +55,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
     },
   ],
   buyerPatterns: [
-    'Na Yosaka 63cc (249 avaliações e 111 comentários lidos em 18/12/2026), compradores valorizam o custo do conjunto completo e relatam necessidade de aperto da haste, mistura 25:1 exata e eventuais falhas na partida inicial em parte das 21 críticas de 1 e 2 estrelas.',
+    'Na Yosaka 63cc (249 avaliações e 111 comentários lidos em 20/12/2026), compradores valorizam o custo do conjunto completo e relatam necessidade de aperto da haste, mistura 25:1 exata e eventuais falhas na partida inicial em 18,9% de avaliações de 1–2★ nos comentários lidos.',
     'Na Knakasaki 75cc (659 avaliações em amostra preliminar), perguntas de compradores registram dúvidas e relatos sobre ausência da motopoda em algumas entregas e falta de confirmação do cinto.',
     'Nos demais 4 modelos da categoria, coleta de avaliações datadas, preços, fotos e lojas segue pendente de auditoria.',
   ],
@@ -90,7 +90,7 @@ export const ROCADEIRAS_GUIDE: TechnicalGuide = {
       accessoriesNote: 'Carretel, lâmina metálica, ponteira motopoda e dosador; modelo de cinto não padronizado.',
       warrantyReturnNote: 'Garantia 3 meses · Devolução 30 dias via Mercado Livre (Policarpo Máquinas).',
       buyerNotes:
-        '4,3 de 5 (249 avaliações, 111 comentários em 18/12/2026); elogios ao custo do conjunto e alertas de aperto/partida inicial.',
+        '4,3 de 5 (249 avaliações, 111 comentários em 20/12/2026); elogios ao custo do conjunto e alertas de aperto/partida inicial.',
       attentionPoint: 'Divergência de ficha (63cc vs. 75 cc) e exigência de mistura 25:1 (40 ml/L).',
     },
     {

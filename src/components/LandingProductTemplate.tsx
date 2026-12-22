@@ -13,7 +13,6 @@ import { AffiliateDisclosure } from './AffiliateDisclosure';
 import { AffiliateLink } from './AffiliateLink';
 import { AuthorByline } from './AuthorSignature';
 import { ExitIntentPopup } from './ExitIntentPopup';
-import { InlineAffiliateNotice } from './InlineAffiliateNotice';
 import { ManufacturerManualSection } from './ManufacturerManualSection';
 import {
   NeutralOtherEquipmentSection,
@@ -21,7 +20,7 @@ import {
 } from './NeutralOtherEquipmentSection';
 import { ProductPhotoFrame } from './ProductPhotoFrame';
 import { StickyMobileCta } from './StickyMobileCta';
-import type { UniqueProductRecord } from '../data/catalog';
+import { getProductVerificationDate, type UniqueProductRecord } from '../data/catalog';
 import { AFFILIATE_LINK_ATTRS, CATEGORY_LABELS, type AffiliateItem } from '../utils/links';
 import { trackOutboundAffiliateClick } from '../utils/tracking';
 
@@ -78,6 +77,7 @@ export function LandingProductTemplate({
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
+  const dataVerificacao = getProductVerificationDate(product, collectedAtBr);
   const priceLabel = product.priceInfo?.formattedRange ?? 'Preço sob consulta';
 
   useEffect(() => {
@@ -135,8 +135,6 @@ export function LandingProductTemplate({
                 {h1}
               </h1>
 
-              <InlineAffiliateNotice collectedAtBr={collectedAtBr} />
-
               <div className="lg:hidden pt-1">
                 <a
                   href={offerItem.url}
@@ -164,12 +162,11 @@ export function LandingProductTemplate({
                   trackingPosition="landing-hero-primary"
                 />
 
-                {product.priceInfo && (
-                  <p className="text-sm leading-[1.5] font-semibold text-[#1E4D2B] tabular-nums">
-                    Valores verificados em {collectedAtBr}: {product.priceInfo.formattedRange}{' '}
-                    (sujeito a alteração de frete e estoque).
-                  </p>
-                )}
+                <p className="text-xs sm:text-sm leading-[1.5] text-[#3D3A34] tabular-nums">
+                  {product.priceInfo
+                    ? `Link de afiliado · Valores verificados em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração de frete e estoque).`
+                    : `Link de afiliado · Dados conferidos em ${dataVerificacao} (valor e frete sujeitos a consulta no anúncio).`}
+                </p>
               </div>
             </div>
 
@@ -205,8 +202,8 @@ export function LandingProductTemplate({
               Termômetro do anúncio no Mercado Livre
             </h2>
             <p className="text-sm sm:text-base leading-[1.6] text-[#3D3A34]">
-              Métricas públicas observadas para este anúncio na coleta de {collectedAtBr}. Campos
-              sem leitura consolidada permanecem sinalizados como pendentes.
+              Indicadores públicos conferidos em {dataVerificacao}. Campos sem leitura consolidada
+              permanecem sinalizados como pendentes.
             </p>
           </div>
 
@@ -287,9 +284,6 @@ export function LandingProductTemplate({
           <div className="rounded-xl border-2 border-[#1E4D2B] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-2">
             <p className="text-sm font-bold text-[#1E4D2B]">Resumo técnico para decisão</p>
             <p className="text-base leading-[1.6] text-[#1C1B18]">{summaryText}</p>
-            <p className="text-sm font-semibold text-[#1C1B18] tabular-nums">
-              Referência de preço: {priceLabel} · Valores verificados em {collectedAtBr}.
-            </p>
           </div>
 
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -507,8 +501,8 @@ export function LandingProductTemplate({
           </nav>
 
           <AuthorByline
-            publishedAtBr={collectedAtBr}
-            updatedAtBr={collectedAtBr}
+            publishedAtBr={dataVerificacao}
+            updatedAtBr={dataVerificacao}
             onNavigate={onNavigate}
             extraLabel={CATEGORY_LABELS[product.category]}
             hideDates
@@ -518,7 +512,7 @@ export function LandingProductTemplate({
         <AffiliateDisclosure
           onNavigate={onNavigate}
           compact
-          confirmedDateBr={collectedAtBr}
+          confirmedDateBr={dataVerificacao}
         />
       </article>
 
@@ -532,7 +526,7 @@ export function LandingProductTemplate({
       <ExitIntentPopup
         productName={product.confirmedDisplayName}
         priceLabel={priceLabel}
-        collectedAtBr={collectedAtBr}
+        collectedAtBr={dataVerificacao}
         image={product.image}
         offerItem={offerItem}
         pagePath={pagePath}
