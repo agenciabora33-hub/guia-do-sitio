@@ -6,7 +6,6 @@ import { getArticleByLinkId } from '../data/articles';
 import { getUniqueProductByOfferId } from '../data/catalog';
 import {
   CATEGORY_LABELS,
-  DUPLICATE_OFFER_TO_PRIMARY,
   PILLARS,
   filterAffiliateItems,
   getCatalogStats,
@@ -154,129 +153,8 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
         </p>
       </section>
 
-      {/* Desktop Table */}
-      <div className="hidden md:block overflow-hidden rounded-xl border border-[#D6CFC2] bg-white shadow-sm">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-[#D6CFC2] bg-[#FAFAF7] text-sm font-bold text-[#3D3A34]">
-              <th className="px-4 py-3">Item catalogado</th>
-              <th className="px-4 py-3">Categoria e guia</th>
-              <th className="px-4 py-3">Status editorial</th>
-              <th className="px-4 py-3 text-right">Mercado Livre</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#D6CFC2] text-sm">
-            {filteredItems.map((item) => {
-              const product = item.type === 'product' ? getUniqueProductByOfferId(item.id) : undefined;
-              const article = product ? getArticleByLinkId(product.primaryOfferId) : undefined;
-              const isSecondaryOffer = Boolean(DUPLICATE_OFFER_TO_PRIMARY[item.id]);
-              const guidePath = getGuidePath(item.category);
-
-              return (
-                <tr key={item.id} className="bg-white align-top">
-                  <td className="px-4 py-3.5 space-y-1 max-w-[360px]">
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <span
-                        className={`rounded px-2 py-0.5 font-semibold ${
-                          item.type === 'category'
-                            ? 'bg-[#FEF6EE] text-[#C85A17]'
-                            : 'bg-[#FAFAF7] text-[#1E4D2B] border border-[#D6CFC2]'
-                        }`}
-                      >
-                        {item.type === 'category' ? 'Catálogo geral' : 'Oferta de modelo'}
-                      </span>
-                      {isSecondaryOffer && (
-                        <span className="rounded bg-[#FAFAF7] border border-[#D6CFC2] px-2 py-0.5 text-[#3D3A34] font-medium">
-                          2ª oferta do mesmo modelo
-                        </span>
-                      )}
-                    </div>
-                    <p className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-                      {getCleanDisplayName(item)}
-                    </p>
-                    {product?.brandStatus === 'generico' && (
-                      <p className="text-xs font-bold text-[#C85A17]">
-                        Marca não informada na ficha
-                      </p>
-                    )}
-                    {product?.scopeStatus === 'fora-de-escopo' && (
-                      <p className="text-xs font-bold text-[#C85A17]">
-                        Escopo veicular / predial
-                      </p>
-                    )}
-                  </td>
-
-                  <td className="px-4 py-3.5 text-sm space-y-1">
-                    <p className="font-semibold text-[#1C1B18]">
-                      {CATEGORY_LABELS[item.category]}
-                    </p>
-                    <a
-                      href={guidePath}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(guidePath);
-                      }}
-                      className="inline-block font-semibold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17]"
-                    >
-                      Abrir guia da categoria
-                    </a>
-                  </td>
-
-                  <td className="px-4 py-3.5 text-sm space-y-1">
-                    {article ? (
-                      <a
-                        href={getArticlePath(article.slug)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(getArticlePath(article.slug));
-                        }}
-                        className="font-semibold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17]"
-                      >
-                        {product?.indexStatus === 'complete'
-                          ? 'Análise completa auditada'
-                          : 'Análise parcial em revisão'}
-                      </a>
-                    ) : CUSTOM_PRODUCT_PATHS[item.id] ? (
-                      <a
-                        href={CUSTOM_PRODUCT_PATHS[item.id]}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(CUSTOM_PRODUCT_PATHS[item.id]);
-                        }}
-                        className="font-semibold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17]"
-                      >
-                        Abrir análise técnica
-                      </a>
-                    ) : (
-                      <span className="text-[#3D3A34]">
-                        {item.type === 'category'
-                          ? 'Link geral da categoria'
-                          : product?.priceInfo
-                            ? `Dados parciais (${product.priceInfo.collectedAtBr})`
-                            : 'Listagem em revisão'}
-                      </span>
-                    )}
-                  </td>
-
-                  <td className="px-4 py-3.5 text-right">
-                    <AffiliateLink
-                      item={item}
-                      label={item.type === 'category' ? 'Ver categoria' : 'Ver oferta'}
-                      variant={item.type === 'category' ? 'secondary' : 'primary'}
-                      className="!min-h-[44px] !px-3.5 !py-2 !text-xs"
-                      pagePath="/links/"
-                      trackingPosition="links-hub-table"
-                    />
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Mobile Stacked Cards */}
-      <div className="grid gap-4 md:hidden">
+      {/* Responsive Neutral Card Grid (zero product tables) */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredItems.map((item) => {
           const product = item.type === 'product' ? getUniqueProductByOfferId(item.id) : undefined;
           const article = product ? getArticleByLinkId(product.primaryOfferId) : undefined;

@@ -64,7 +64,7 @@ export const YOSAKA_63CC_ARTICLE: PriorityArticle = {
   ],
   quickVerdictParagraphs: [
     'Para proprietários de chácaras pequenas e médias que alternam manutenção de aceiros, entorno de cercas e poda eventual de galhos baixos em pomares, o kit Yosaka 2T resolve duas frentes ocupando o espaço de uma única máquina no galpão.',
-    'Ele não substitui uma roçadeira florestal pesada nem uma motosserra dedicada para corte diário de toras. O ganho está na multifuncionalidade com investimento menor do que manter dois motores separados — desde que faça a conferência inicial de parafusos, lubrificação e mistura 25:1.',
+    'Ele não substitui uma roçadeira florestal pesada nem uma motosserra dedicada para corte diário de toras. A proposta é concentrar múltiplas frentes de trabalho em um único motor — desde que o comprador faça a conferência inicial de parafusos, lubrificação e mistura 25:1.',
   ],
   declaredSpecs: [
     {
@@ -135,7 +135,7 @@ export const YOSAKA_63CC_ARTICLE: PriorityArticle = {
     'Cobertura de assistência técnica presencial Yosaka fora dos grandes centros',
   ],
   adAnalysisParagraphs: [
-    'A leitura completa do anúncio vendido pela loja oficial Policarpo Máquinas mostra um kit focado em custo-benefício para pequenas propriedades, reunindo motor 2T, haste bipartida e ponteira de motopoda no mesmo pacote.',
+    'A leitura completa do anúncio vendido pela loja oficial Policarpo Máquinas apresenta um kit multifuncional para pequenas propriedades, reunindo motor 2T, haste bipartida e ponteira de motopoda no mesmo pacote.',
     'O ponto de maior atenção na descrição é a coexistência de especificações diferentes entre título, foto de etiqueta e tabela técnica: 63cc na ficha frente a 75 cc no título, 3 hp frente a adesivo 3.5HP e tanque entre 1,1 L e 1,2 L. Além disso, fotos ilustrativas não padronizam o modelo do cinto de sustentação enviado.',
   ],
   unclearAlertPoints: [
@@ -171,7 +171,7 @@ export const YOSAKA_63CC_ARTICLE: PriorityArticle = {
   worthItList: [
     'Você precisa alternar roçada ao redor de cercas/pomar e poda ocasional de galhos até média altura.',
     'Seu terreno tem até cerca de 1,5 hectare com manutenção mensal ou quinzenal, não diária.',
-    'Você prefere ter um único motor para guardar e manter em dia em vez de duas máquinas paradas.',
+    'Você prefere concentrar manutenção e armazenamento em um único motor multifuncional.',
     'Você está disposto a fazer a conferência de montagem, aperto e mistura 25:1 antes do primeiro giro.',
   ],
   notWorthItList: [

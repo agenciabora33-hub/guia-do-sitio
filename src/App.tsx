@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { HeadManager } from './components/HeadManager';
 import { Header } from './components/Header';
 import { RouteViewClient } from './components/RouteViewClient';
+import { TopTransparencyBar } from './components/TopTransparencyBar';
 import { type AppRoute, normalizePath, resolveRoute } from './utils/routing';
 
 interface AppProps {
@@ -68,6 +69,7 @@ export default function App({ initialPath, renderRoute }: AppProps) {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#1C1B18]">
       <HeadManager route={route} />
+      <TopTransparencyBar />
       <Header currentPath={route.path} onNavigate={navigate} />
 
       <main className="flex-1">

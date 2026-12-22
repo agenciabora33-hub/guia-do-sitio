@@ -22,7 +22,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <LogoMark inverted />
             </a>
             <p className="text-base sm:text-sm leading-[1.6] text-[#FAFAF7]">
-              Portal editorial e comparativo para proprietários e gestores de sítios, chácaras e
+              Portal editorial de guias técnicos para proprietários e gestores de sítios, chácaras e
               pequenas propriedades rurais no Brasil.
             </p>
             <p className="text-sm leading-[1.6] text-[#F1EEE7]">
@@ -92,7 +92,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="inline-flex items-center min-h-[44px] font-medium no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
                 >
-                  Comparativo Geral
+                  Guia Técnico Geral
                 </a>
               </li>
               <li>

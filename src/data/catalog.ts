@@ -59,6 +59,13 @@ export interface ProductWarrantyReturn {
   sellerGuaranteeNote: string;
 }
 
+export interface ManufacturerManualMeta {
+  sourceLabel: string;
+  capacities?: string[];
+  initialUseAndMaintenance?: string[];
+  safetyAndPpe?: string[];
+}
+
 export interface UniqueProductRecord {
   id: string;
   primaryOfferId: string;
@@ -80,6 +87,7 @@ export interface UniqueProductRecord {
   salesAndReviews?: ProductSalesAndReviews;
   sellerInfo?: ProductSellerInfo;
   warrantyReturn?: ProductWarrantyReturn;
+  manufacturerManual?: ManufacturerManualMeta;
   indexStatus: IndexStatus;
   missingChecklistFields: string[];
 }

@@ -18,10 +18,10 @@ export function AffiliateDisclosure({
     >
       <p>
         <strong className="font-bold text-[#1E4D2B]">Transparência editorial:</strong>{' '}
-        Nossos comparativos baseiam-se exclusivamente em fichas técnicas declaradas, reputação de
-        loja e padrões recorrentes em avaliações de compradores verificados, sem simulação de
-        testes presenciais. O Guia do Sítio participa do programa de afiliados do Mercado Livre e
-        pode receber remuneração por compras qualificadas, sem custo adicional ao comprador.{' '}
+        Nossos guias técnicos reúnem exclusivamente especificações declaradas, reputação de loja,
+        dados de vendas e síntese de avaliações públicas de compradores, sem simulação de testes
+        presenciais. O Guia do Sítio participa do Programa de Afiliados do Mercado Livre e pode
+        receber comissão por compras qualificadas, sem custo extra para você.{' '}
         <a
           href="/como-avaliamos/"
           onClick={(e) => {
@@ -36,7 +36,8 @@ export function AffiliateDisclosure({
       </p>
       {confirmedDateBr && (
         <p className="text-sm text-[#3D3A34] tabular-nums">
-          {confirmedDateBr} — preço, desconto e condições confirmados nessa data.
+          Valores verificados em {confirmedDateBr}. Preços, frete e condições podem mudar no anúncio
+          sem aviso prévio.
         </p>
       )}
     </aside>

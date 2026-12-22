@@ -572,7 +572,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       {
         question: 'Qual o preço de referência da Roçadeira Nakasaki 2T 78cc 3,8HP?',
         answer:
-          'O preço de referência registrado para o anúncio principal no Mercado Livre é de R$ 567,30. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+          'O valor verificado em 20/12/2026 para o anúncio principal no Mercado Livre é de R$ 567,30. Preço, frete e parcelamento podem mudar conforme região, estoque e condições vigentes do vendedor.',
       },
       {
         question: 'O que conferir no anúncio da Nakasaki 78cc antes de finalizar a compra?',
@@ -580,21 +580,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           'Confirme a relação exata de lâminas e carretel incluídos no kit, o peso seco montado, o comprimento do eixo/guidão, a disponibilidade de peças de reposição na sua região e as condições vigentes de frete e parcelamento.',
       },
       {
-        question: 'Quando vale escolher a Nakasaki 78cc em vez de um kit com motopoda?',
+        question: 'Para qual tipo de trabalho a Nakasaki 78cc é indicada segundo o anúncio?',
         answer:
-          'A Nakasaki 78cc faz mais sentido quando a prioridade é força bruta para derrubar mato alto e capoeira densa ao nível do solo. Se você também precisa de poda aérea de galhos no pomar, vale comparar os kits com motopoda como a Knakasaki 75cc ou a Yosaka 63cc.',
+          'A proposta declarada pelo vendedor é voltada a roçada ao nível do solo em mato alto, capoeira densa e limpeza de bordas em sítios e chácaras, utilizando motor 2 tempos a gasolina de 78cc e 3,8 HP declarados.',
       },
       {
         question: 'O Guia do Sítio realizou teste físico de campo na Nakasaki 78cc?',
         answer:
-          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise reúne apenas especificações declaradas no anúncio principal, imagem oficial e checagem objetiva dos itens que precisam ser confirmados antes do primeiro corte.',
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura reúne apenas especificações declaradas no anúncio principal, imagem oficial e checagem objetiva dos itens que precisam ser confirmados antes do primeiro corte.',
       },
     ];
 
     return {
-      title: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: vale a pena? | Guia do Sítio',
+      title: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: ficha técnica e análise | Guia do Sítio',
       description:
-        'Análise técnica da Roçadeira Nakasaki 2T 78cc 3,8HP a gasolina (referência R$ 567,30): o que consta no anúncio, pontos de atenção, prós, contras e comparativo rural.',
+        'Leitura técnica da Roçadeira Nakasaki 2T 78cc 3,8HP a gasolina (R$ 567,30 em 20/12/2026): ficha declarada, alertas do anúncio, checklist e garantia.',
       canonical: buildCanonicalUrl(NAKASAKI_78CC_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -665,7 +665,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       {
         question: 'Qual o preço de referência da Roçadeira Mestri M-402 52cc 4 em 1?',
         answer:
-          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 515,04. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+          'O valor verificado em 20/12/2026 no anúncio principal do Mercado Livre é de R$ 515,04. Valores, frete e parcelamento podem mudar conforme região, estoque e condições do vendedor.',
       },
       {
         question: 'O que conferir no anúncio da Mestri M-402 antes de finalizar a compra?',
@@ -673,21 +673,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           'Confirme a lista exata de todas as ponteiras e acessórios incluídos no kit 4 em 1, o peso total montado, a proporção de mistura gasolina/óleo 2T indicada no manual, a disponibilidade de assistência técnica local e a identificação exata na caixa (a foto exibida no anúncio traz a inscrição MT402 e 2,8 kW).',
       },
       {
-        question: 'Qual a diferença prática entre a Mestri M-402 52cc e modelos de 75cc–78cc?',
+        question: 'Para qual rotina de manutenção a Mestri M-402 52cc 4 em 1 é declarada?',
         answer:
-          'A Mestri M-402 52cc foca em preço de entrada e versatilidade para roçada lateral e acabamento em chácaras menores. Para mato lenhoso denso e pastagem fechada com uso contínuo, modelos de maior cilindrada declarada como a Nakasaki 78cc ou a Knakasaki 75cc oferecem apelo de torque superior.',
+          'O anúncio posiciona a Mestri M-402 52cc 4 em 1 para tarefas variadas em chácaras e sítios, como roçada lateral, acabamento de bordas e limpeza de áreas mistas com um conjunto multifuncional.',
       },
       {
         question: 'O Guia do Sítio realizou testes físicos com a Mestri M-402?',
         answer:
-          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia nas especificações declaradas no anúncio principal, imagem oficial e nos pontos práticos que exigem conferência antes do primeiro corte.',
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura se baseia nas especificações declaradas no anúncio principal, imagem oficial e nos pontos práticos que exigem conferência antes do primeiro corte.',
       },
     ];
 
     return {
-      title: 'Roçadeira Mestri M-402 52cc 4 em 1: vale a pena para sítio e chácara? | Guia do Sítio',
+      title: 'Roçadeira Mestri M-402 52cc 4 em 1: ficha técnica e análise | Guia do Sítio',
       description:
-        'Análise técnica da Roçadeira a Gasolina 52cc Lateral 4 em 1 Mestri M-402 (R$ 515,04): tanque 1.200 ml, 1.450 W declarados, checklist do anúncio e comparativo rural.',
+        'Leitura técnica da Roçadeira a Gasolina 52cc Lateral 4 em 1 Mestri M-402 (R$ 515,04 em 20/12/2026): tanque 1.200 ml, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(MESTRI_M402_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -758,7 +758,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       {
         question: 'Qual o preço de referência da Roçadeira Fortg FG9130 43cc 2T?',
         answer:
-          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 1.100,09. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+          'O valor verificado em 20/12/2026 no anúncio principal do Mercado Livre é de R$ 1.100,09. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
       },
       {
         question: 'O que conferir no anúncio da Fortg FG9130 antes de finalizar a compra?',
@@ -766,21 +766,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           'Confirme a potência nominal declarada em HP/kW, a lista exata de acessórios de série incluídos (a foto oficial exibe motor laranja FORTG com ponteiras de motopoda, lâmina 3 pontas, aparador de cerca viva e carretel de nylon), o peso montado, o histórico público de avaliações do vendedor específico e as condições vigentes de frete e parcelamento.',
       },
       {
-        question: 'Por que a Fortg FG9130 43cc custa mais que roçadeiras de 52cc a 78cc da lista?',
+        question: 'Qual o perfil de uso declarado para a linha semi-profissional Fortg FG9130 43cc?',
         answer:
-          'O posicionamento da linha semi-profissional FG9130 prioriza marca conhecida no segmento e previsibilidade de catálogo em vez de menor preço por cilindrada bruta. Se o foco for maior cilindrada por menor valor, compare diretamente com a Nakasaki 78cc (R$ 567,30) e a Knakasaki 75cc (R$ 620,30).',
+          'O anúncio identifica o modelo FG9130 como equipamento 2 tempos a gasolina de 43cc com posicionamento semi-profissional, voltado a rotinas frequentes de manutenção em chácaras e sítios.',
       },
       {
         question: 'O Guia do Sítio realizou testes físicos com a Fortg FG9130?',
         answer:
-          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia nas especificações declaradas na ficha e tabela, na imagem oficial do anúncio e nos pontos objetivos que exigem conferência antes do primeiro uso.',
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura se baseia nas especificações declaradas na ficha e tabela, na imagem oficial do anúncio e nos pontos objetivos que exigem conferência antes do primeiro uso.',
       },
     ];
 
     return {
-      title: 'Roçadeira Fortg FG9130 43cc 2T: vale a pena para sítio e chácara? | Guia do Sítio',
+      title: 'Roçadeira Fortg FG9130 43cc 2T: ficha técnica e análise | Guia do Sítio',
       description:
-        'Análise técnica da Roçadeira Fortg FG9130 43cc Semi-Profissional 2T (R$ 1.100,09): o que consta no anúncio, pontos de atenção, prós, contras e comparativo rural.',
+        'Leitura técnica da Roçadeira Fortg FG9130 43cc Semi-Profissional 2T (R$ 1.100,09 em 20/12/2026): ficha declarada, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(FORTG_FG9130_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -851,7 +851,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       {
         question: 'Qual o preço de referência da Roçadeira The Black Tools 52cc 4 em 1?',
         answer:
-          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 581,90. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+          'O valor verificado em 20/12/2026 no anúncio principal do Mercado Livre é de R$ 581,90. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
       },
       {
         question: 'O que conferir no anúncio da The Black Tools 52cc antes de finalizar a compra?',
@@ -859,21 +859,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           'Confirme a relação nominal de cada acessório e lâmina incluídos no kit (a foto oficial exibe lâmina de 3 pontas, lâmina de 2 pontas, serra circular, carretel de nylon, dosador, chaves, cinta e caixa identificada como BR0520 / 1,55 kW), o peso montado, o histórico público de reclamações do lote e as condições vigentes de frete e parcelamento.',
       },
       {
-        question: 'Qual a diferença de preço para a Mestri M-402 52cc 4 em 1?',
+        question: 'Quais dados técnicos aparecem declarados no anúncio da The Black Tools 52cc?',
         answer:
-          'A The Black Tools 52cc 4 em 1 (R$ 581,90) fica R$ 66,86 acima da Mestri M-402 52cc 4 em 1 (R$ 515,04) na mesma tabela comparativa. Antes de escolher, compare a rotação nominal declarada (9.500 RPM na The Black Tools), a lista exata de lâminas/ponteiras e a disponibilidade de assistência técnica.',
+          'Na ficha consultada constam cilindrada de 52cc, configuração lateral 4 em 1, tanque de 1.200 ml e rotação nominal de 9.500 RPM. A imagem da caixa traz ainda a marcação BR0520 e 1,55 kW, que devem ser confirmados no recebimento.',
       },
       {
         question: 'O Guia do Sítio realizou testes físicos com a The Black Tools 52cc?',
         answer:
-          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia nas especificações declaradas na ficha e tabela, na imagem oficial do anúncio e nos pontos práticos que exigem conferência antes do primeiro uso.',
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura se baseia nas especificações declaradas na ficha e tabela, na imagem oficial do anúncio e nos pontos práticos que exigem conferência antes do primeiro uso.',
       },
     ];
 
     return {
-      title: 'Roçadeira The Black Tools 52cc 4 em 1: vale a pena para sítio e chácara? | Guia do Sítio',
+      title: 'Roçadeira The Black Tools 52cc 4 em 1: ficha técnica e análise | Guia do Sítio',
       description:
-        'Análise técnica da Roçadeira Lateral 4 em 1 52cc The Black Tools (R$ 581,90): 9.500 RPM declarados, tanque 1.200 ml, checklist do anúncio e comparativo rural.',
+        'Leitura técnica da Roçadeira Lateral 4 em 1 52cc The Black Tools (R$ 581,90 em 20/12/2026): 9.500 RPM, tanque 1.200 ml e checklist do anúncio.',
       canonical: buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -944,7 +944,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       {
         question: 'Qual o preço de referência da Motosserra Stihl MS 162 a gasolina?',
         answer:
-          'O preço de referência registrado no anúncio principal do Mercado Livre é de R$ 1.299,90. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
+          'O valor verificado em 20/12/2026 no anúncio principal do Mercado Livre é de R$ 1.299,90. Valores, frete e parcelamento podem mudar conforme região, estoque e campanhas do vendedor.',
       },
       {
         question: 'O que conferir no anúncio da Stihl MS 162 antes de finalizar a compra?',
@@ -952,21 +952,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           'Confirme o tamanho exato do sabre e o passo da corrente incluídos no kit, a potência nominal em kW/cv, o peso seco, se a versão enviada corresponde à MS 162 padrão ou à MS 162 C (inscrição exibida na foto oficial), além do histórico público do vendedor e das condições de frete e parcelamento.',
       },
       {
-        question: 'Quando vale escolher a Stihl MS 162 frente a modelos mais baratos?',
+        question: 'Para quais tarefas a Motosserra Stihl MS 162 é voltada?',
         answer:
-          'A Stihl MS 162 faz sentido para quem prioriza marca consolidada, previsibilidade de assistência técnica e valor de revenda no corte de lenha e poda em pequenas propriedades. Se o foco for menor investimento inicial, vale comparar a Husqvarna 120 (R$ 925,00), a Toyama TCS58H (R$ 642,00) ou a Mestri 52cc (R$ 422,72).',
+          'A linha MS 162 da Stihl é voltada a corte de lenha, poda de galhos e manutenção residencial ou rural em pequenas propriedades, utilizando motor a gasolina para autonomia fora da rede elétrica.',
       },
       {
         question: 'O Guia do Sítio realizou testes físicos com a Stihl MS 162?',
         answer:
-          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta análise se baseia na identificação do modelo na ficha e tabela, na imagem oficial do anúncio e nos pontos objetivos que exigem conferência antes do primeiro uso.',
+          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura se baseia na identificação do modelo na ficha e tabela, na imagem oficial do anúncio e nos pontos objetivos que exigem conferência antes do primeiro uso.',
       },
     ];
 
     return {
-      title: 'Motosserra Stihl MS 162 a gasolina: vale a pena para sítio e chácara? | Guia do Sítio',
+      title: 'Motosserra Stihl MS 162 a gasolina: ficha técnica e análise | Guia do Sítio',
       description:
-        'Análise técnica da Motosserra a Gasolina Stihl MS 162 (R$ 1.299,90): o que consta no anúncio, pontos de atenção, prós, contras e comparativo rural.',
+        'Leitura técnica da Motosserra a Gasolina Stihl MS 162 (R$ 1.299,90 em 20/12/2026): ficha declarada, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(STIHL_MS_162_PATH),
       robots: 'index, follow',
       ogType: 'article',

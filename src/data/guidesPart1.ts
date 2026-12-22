@@ -203,7 +203,7 @@ export const MOTOSSERRAS_GUIDE: TechnicalGuide = {
   updatedAtBr: '18/12/2026',
   indexStatus: 'pending',
   directAnswer:
-    'Para podas em pomar, galhos caídos e lenha leve no sítio, modelos leves de entrada (como Husqvarna 120 35cc sabre 14" e Stihl MS 162) oferecem melhor controle com menor peso. Já o corte de toras grossas e desdobro frequente pede sabres de 18" a 20" com motores acima de 50cc (Toyama TCS58H, Mestri 52cc ou Husqvarna 61).',
+    'Para podas em pomar, galhos caídos e lenha leve no sítio, modelos de entrada (como Husqvarna 120 35cc sabre 14" e Stihl MS 162) priorizam manuseio leve e controle ágil. Já o corte de toras grossas e desdobro frequente pede sabres de 18" a 20" com motores acima de 50cc (Toyama TCS58H, Mestri 52cc ou Husqvarna 61).',
   idealFor: [
     'Poda de árvores frutíferas e limpeza após chuvas e ventos no sítio.',
     'Corte de lenha para fogão a lenha, forno ou aquecimento.',

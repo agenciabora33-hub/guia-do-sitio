@@ -58,7 +58,7 @@ export const HOME_GUIDE_CARDS: HomeGuideCard[] = [
     shortTitle: 'Motosserras a Gasolina',
     title: 'Motosserras a Gasolina para Sítio: Poda, Lenha e Corte Rural',
     directAnswer:
-      'Para podas em pomar, galhos caídos e lenha leve no sítio, modelos leves de entrada (como Husqvarna 120 35cc sabre 14" e Stihl MS 162) oferecem melhor controle com menor peso. Já o corte de toras grossas e desdobro frequente pede sabres de 18" a 20" com motores acima de 50cc (Toyama TCS58H, Mestri 52cc ou Husqvarna 61).',
+      'Para podas em pomar, galhos caídos e lenha leve no sítio, modelos de entrada (como Husqvarna 120 35cc sabre 14" e Stihl MS 162) priorizam manuseio leve e controle ágil. Já o corte de toras grossas e desdobro frequente pede sabres de 18" a 20" com motores acima de 50cc (Toyama TCS58H, Mestri 52cc ou Husqvarna 61).',
     indexStatus: 'pending',
     productCount: 5,
   },
@@ -258,7 +258,7 @@ export const HOME_LANDING_PAGES: HomeLandingPageCard[] = [
     shortTitle: 'Roçadeira The Black Tools 52cc 4 em 1',
     priceRange: 'R$ 581,90',
     subtitle:
-      'Kit lateral 4 em 1 com tanque de 1.200 ml e 9.500 RPM declarados. Preço de referência de 20/12/2026 e comparação com a Mestri M-402.',
+      'Kit lateral 4 em 1 com tanque de 1.200 ml e 9.500 RPM declarados. Valor verificado em 20/12/2026 e alertas de conferência do anúncio.',
     image: {
       src: '/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp',
       alt: 'Roçadeira lateral a gasolina 52cc 4 em 1 The Black Tools amarela e preta com lâminas, serra circular, carretel de nylon, dosador, ferramentas, cinta e caixa original',

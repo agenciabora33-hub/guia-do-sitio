@@ -33,10 +33,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h1>
 
             <p className="text-base leading-[1.6] text-[#3D3A34]">
-              Organizamos os melhores produtos do Mercado Livre cruzando especificações declaradas,
-              reputação de loja, número de vendas, elogios, principais reclamações, garantia e
-              leitura de avaliações reais. Cada review tem todas as informações que você realmente
-              precisa.
+              Organizamos equipamentos do Mercado Livre reunindo especificações declaradas,
+              reputação da loja, volume de vendas, elogios, principais reclamações, garantia e
+              leitura de avaliações públicas. Cada guia reúne os dados que você precisa conferir
+              antes da compra.
             </p>
 
             {/* Primary CTA + Discrete Secondary Links */}
@@ -130,11 +130,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section aria-labelledby="guides-heading" className="space-y-5">
         <div className="space-y-1.5">
           <h2 id="guides-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
-            Guias comparativos por categoria
+            Guias técnicos por categoria
           </h2>
           <p className="text-base leading-[1.6] text-[#3D3A34]">
-            Comparações lado a lado para escolher faixa de potência, vazão ou alcance conforme o
-            porte da propriedade.
+            Fichas organizadas por categoria para conferir potência declarada, vazão ou alcance
+            conforme o porte da propriedade.
           </p>
         </div>
 

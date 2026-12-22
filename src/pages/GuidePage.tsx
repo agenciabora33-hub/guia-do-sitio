@@ -10,6 +10,7 @@ import {
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { AuthorByline, AuthorSignatureCard } from '../components/AuthorSignature';
+import { InlineAffiliateNotice } from '../components/InlineAffiliateNotice';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { getArticleByLinkId } from '../data/articles';
 import { getUniqueProductByOfferId } from '../data/catalog';
@@ -78,7 +79,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
           publishedAtBr={guide.publishedAtBr}
           updatedAtBr={guide.updatedAtBr}
           onNavigate={onNavigate}
-          extraLabel={`${categoryStats.uniqueModelCount} modelos únicos comparados`}
+          extraLabel={`${categoryStats.uniqueModelCount} equipamentos catalogados`}
         />
       </div>
 
@@ -93,7 +94,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
             <span>Guia em atualização editorial</span>
           </div>
           <p className="text-base sm:text-sm leading-[1.6] text-[#1C1B18]">
-            A estrutura técnica e as diferenças entre faixas já estão prontas, mas parte dos modelos
+            A estrutura técnica e as faixas de uso já estão organizadas, mas parte dos modelos
             listados ainda aguarda verificação de foto oficial, faixa de preço datada, reputação da
             loja e avaliações. Campos sem coleta exibem explicitamente &quot;Pendente de
             verificação&quot;.
@@ -106,6 +107,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl leading-[1.12]">
           {guide.title}
         </h1>
+        <InlineAffiliateNotice collectedAtBr={guide.updatedAtBr} />
         <p className="max-w-3xl text-base leading-[1.6] text-[#3D3A34]">
           {guide.metaDescription}
         </p>
@@ -117,7 +119,7 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         className="rounded-xl border-2 border-[#1E4D2B] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-4"
       >
         <h2 id="direct-answer-heading" className="font-display text-xl font-bold text-[#1E4D2B] leading-snug">
-          Para quem é cada faixa e resumo técnico direto
+          Resumo técnico por faixa de uso
         </h2>
         <p className="text-base leading-[1.6] text-[#1C1B18]">{guide.directAnswer}</p>
         <ul className="space-y-2 border-t border-[#D6CFC2] pt-4 text-base sm:text-sm leading-[1.6] text-[#1C1B18] list-disc pl-5">
@@ -127,139 +129,22 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         </ul>
       </section>
 
-      <AffiliateDisclosure onNavigate={onNavigate} compact />
+      <AffiliateDisclosure onNavigate={onNavigate} compact confirmedDateBr={guide.updatedAtBr} />
 
-      {/* Comparison Matrix (Desktop Table + Mobile Cards) */}
-      <section aria-labelledby="comparison-table-heading" className="space-y-4">
+      {/* Neutral Equipment Catalog Cards (Zero comparison tables) */}
+      <section aria-labelledby="catalog-cards-heading" className="space-y-4">
         <div className="space-y-1.5">
-          <h2 id="comparison-table-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
-            Tabela comparativa dos {guide.products.length} modelos únicos catalogados
+          <h2 id="catalog-cards-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
+            Equipamentos catalogados desta categoria ({guide.products.length} modelos únicos)
           </h2>
           <p className="text-base leading-[1.6] text-[#3D3A34]">
-            Cada modelo unifica eventuais anúncios duplicados em uma entrada única com foto,
-            especificação declarada, preço datado, garantia/acessórios e alerta real.
+            Fichas individuais com foto, especificação declarada pelo vendedor, valor datado,
+            garantia/acessórios e alerta objetivo de cada anúncio.
           </p>
         </div>
 
-        {/* Desktop Table */}
-        <div className="hidden lg:block overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#D6CFC2] bg-[#FAFAF7] text-sm font-bold text-[#3D3A34]">
-                <th className="px-4 py-3 w-[112px]">Foto</th>
-                <th className="px-4 py-3">Modelo e perfil</th>
-                <th className="px-4 py-3">Especificação</th>
-                <th className="px-4 py-3">Preço, avaliação e garantia</th>
-                <th className="px-4 py-3">Ponto de atenção</th>
-                <th className="px-4 py-3 text-right">Ofertas</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#D6CFC2] text-sm">
-              {guide.products.map((entry) => {
-                const product = getUniqueProductByOfferId(entry.linkId);
-                const primaryItem = getAffiliateItemById(entry.linkId);
-                const secondaryItems = (product?.secondaryOfferIds ?? [])
-                  .map((id) => getAffiliateItemById(id))
-                  .filter((i): i is NonNullable<typeof i> => Boolean(i));
-                const article = getArticleByLinkId(entry.linkId);
-
-                return (
-                  <tr key={entry.linkId} className="bg-white align-top">
-                    <td className="px-4 py-4">
-                      <ProductPhotoFrame
-                        image={product?.image}
-                        productName={entry.shortName}
-                        compact
-                      />
-                    </td>
-                    <td className="px-4 py-4 space-y-1.5 max-w-[260px]">
-                      <span className="inline-block rounded bg-[#FEF6EE] border border-[#D6CFC2] px-2.5 py-0.5 text-xs font-bold text-[#1E4D2B]">
-                        {entry.bestForBadge}
-                      </span>
-                      <div>
-                        {article ? (
-                          <a
-                            href={getArticlePath(article.slug)}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              onNavigate(getArticlePath(article.slug));
-                            }}
-                            className="font-display text-lg font-bold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4 hover:text-[#C85A17] leading-snug"
-                          >
-                            {entry.shortName}
-                          </a>
-                        ) : (
-                          <p className="font-display text-lg font-bold text-[#1C1B18] leading-snug">{entry.shortName}</p>
-                        )}
-                      </div>
-                      <p className="text-sm font-normal text-[#3D3A34] leading-[1.5]">
-                        {product?.brand ?? 'Marca a confirmar'} · {entry.idealProfile}
-                      </p>
-                      {product?.brandStatus === 'generico' && (
-                        <p className="text-xs font-bold text-[#C85A17]">
-                          Marca não informada na ficha
-                        </p>
-                      )}
-                      {product?.scopeStatus === 'fora-de-escopo' && (
-                        <p className="text-xs font-bold text-[#C85A17]">
-                          Escopo veicular / predial
-                        </p>
-                      )}
-                    </td>
-                    <td className="px-4 py-4 text-sm font-normal text-[#3D3A34] space-y-1 leading-[1.5]">
-                      {guide.tableColumns.map((col) => (
-                        <p key={col.key}>
-                          <strong className="font-semibold text-[#1C1B18]">{col.label}:</strong>{' '}
-                          {entry.declaredSpecs[col.key] ?? 'Pendente de verificação'}
-                        </p>
-                      ))}
-                      <p className="text-[#3D3A34]">{entry.accessoriesNote}</p>
-                    </td>
-                    <td className="px-4 py-4 text-sm font-normal text-[#3D3A34] space-y-1 leading-[1.5]">
-                      <p className="text-base font-bold text-[#1C1B18] tabular-nums">
-                        {product?.priceInfo
-                          ? `${product.priceInfo.formattedRange} (${product.priceInfo.collectedAtBr})`
-                          : 'Faixa de preço pendente'}
-                      </p>
-                      <p className="text-[#3D3A34]">{entry.buyerNotes}</p>
-                      <p className="font-semibold text-[#1E4D2B]">{entry.warrantyReturnNote}</p>
-                    </td>
-                    <td className="px-4 py-4 text-sm font-normal leading-[1.6] text-[#3D3A34] max-w-[230px]">
-                      {entry.attentionPoint}
-                    </td>
-                    <td className="px-4 py-4 text-right space-y-2">
-                      {primaryItem && (
-                        <AffiliateLink
-                          item={primaryItem}
-                          label="Ver oferta"
-                          variant="primary"
-                          className="!min-h-[44px] !px-3.5 !py-2 !text-xs"
-                          pagePath={guidePath}
-                          trackingPosition="guide-table-primary"
-                        />
-                      )}
-                      {secondaryItems.map((secItem) => (
-                        <div key={secItem.id}>
-                          <AffiliateLink
-                            item={secItem}
-                            label="Oferta alternativa"
-                            variant="subtle"
-                            className="!min-h-[36px] !text-xs"
-                            pagePath={guidePath}
-                            trackingPosition="guide-table-secondary"
-                          />
-                        </div>
-                      ))}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile / Tablet Stacked Model Cards */}
-        <div className="grid gap-4 lg:hidden">
+        {/* Responsive Independent Model Cards */}
+        <div className="grid gap-4 md:grid-cols-2">
           {guide.products.map((entry) => {
             const product = getUniqueProductByOfferId(entry.linkId);
             const primaryItem = getAffiliateItemById(entry.linkId);

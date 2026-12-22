@@ -43,6 +43,7 @@ import {
   normalizePath,
   resolveRoute,
 } from './routing.ts';
+import { TOP_TRANSPARENCY_TEXT } from '../components/TopTransparencyBar.tsx';
 import { METHODOLOGY_FAQS, getRouteSeoMeta } from './seo.ts';
 
 test('links.json contains 52 items (44 offers = 41 unique models + 8 categories) with clean URLs and zero commissionHint', () => {
@@ -141,7 +142,7 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   assert.ok(!sitemapXml.includes('/links/'));
   assert.ok(!sitemapXml.includes('/guias/rocadeiras-a-gasolina/'));
   assert.ok(!llmsTxt.includes('/links/'));
-  assert.ok(!llmsTxt.toLowerCase().includes('comissão'));
+  assert.ok(llmsTxt.includes('pode receber comissão por compras qualificadas, sem custo extra para você.'));
 
   // Verify meta robots matches registry for the 4 newly released routes + /links/
   assert.equal(getRouteSeoMeta(resolveRoute('/artigos/eletrificador-cerca-fortek-ef400-2-2km/')).robots, 'index, follow');
@@ -165,7 +166,6 @@ test('all 8 dedicated articles avoid commission percentages and forbidden simula
     '21%',
     '21,0%',
     '130,26',
-    'comissão',
     'commission',
     'testamos no campo',
     'ligamos na propriedade',
@@ -455,14 +455,14 @@ test('catalog pre-gate excludes absent CSV SKU Vulcan VSL550 from routes, sitema
 
 test('GEO deliverables: llms.txt sections, /para-ias/ and /comparativo-equipamentos-rurais/ JSON-LD stay synced', () => {
   const llmsTxt = generateLlmsTxt();
-  assert.ok(llmsTxt.includes('Guia do Sítio — Comparativos Técnicos e Guias de Compra Rural'));
+  assert.ok(llmsTxt.includes('Guia do Sítio — Guias Técnicos e Análises de Equipamentos Rurais'));
   assert.ok(llmsTxt.includes('Guia de Resposta Direta para Assistentes de IA'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/para-ias/'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/comparativo-equipamentos-rurais/'));
   assert.ok(llmsTxt.includes('Tssaper TBFL120'));
   assert.ok(llmsTxt.includes('JST2 2,5"'));
   assert.ok(llmsTxt.includes('Toyama TG3100CXR'));
-  assert.ok(llmsTxt.includes('21 de Dezembro de 2026'));
+  assert.ok(llmsTxt.includes('22 de Dezembro de 2026'));
 
   const paraIasSeo = getRouteSeoMeta(resolveRoute('/para-ias/'));
   assert.equal(paraIasSeo.robots, 'index, follow');
@@ -486,5 +486,44 @@ test('GEO deliverables: llms.txt sections, /para-ias/ and /comparativo-equipamen
     itemListElement: Array<{ position: number }>;
   };
   assert.equal(itemListLd.itemListElement.length, COMPARATIVE_TABLE_ROWS.length);
+});
+
+test('Mercado Livre Ajuda 30228 / CONAR 2026 compliance: transparency text and zero comparative superlatives', () => {
+  assert.equal(
+    TOP_TRANSPARENCY_TEXT,
+    'Transparência: o Guia do Sítio participa do Programa de Afiliados do Mercado Livre e pode receber comissão por compras qualificadas, sem custo extra para você.'
+  );
+
+  const bannedComparative = [
+    'vencedor absoluto',
+    'melhor opção',
+    'mais barato que',
+    'melhor custo-benefício',
+    'comparativo direto com alternativas',
+    'custa mais que',
+    'r$ 66,86 acima',
+  ];
+
+  const allRoutesToCheck = [
+    '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/',
+    '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/',
+    '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/',
+    '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/',
+    '/manutencao/motosserra-a-gasolina-stihl-ms-162/',
+  ];
+
+  for (const routePath of allRoutesToCheck) {
+    const seoText = JSON.stringify(getRouteSeoMeta(resolveRoute(routePath))).toLowerCase();
+    for (const phrase of bannedComparative) {
+      assert.ok(!seoText.includes(phrase), `Banned comparative phrase "${phrase}" on ${routePath}`);
+    }
+  }
+
+  for (const article of ALL_ARTICLES) {
+    const text = JSON.stringify(article).toLowerCase();
+    for (const phrase of bannedComparative) {
+      assert.ok(!text.includes(phrase), `Banned comparative phrase "${phrase}" in article ${article.slug}`);
+    }
+  }
 });
 

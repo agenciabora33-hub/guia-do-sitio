@@ -327,7 +327,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       { label: 'Ponto crítico', text: 'Varredura completa pendente; exige confirmação de tensão.' },
     ],
     quickVerdictParagraphs: [
-      'Este registro consolida os dois links da Tssaper TBFL120 em um único modelo editorial (oferta principal e alternativa no Mercado Livre) para evitar duplicidade no comparativo.',
+      'Este registro consolida os dois links da Tssaper TBFL120 em um único modelo editorial (oferta principal e alternativa no Mercado Livre) para evitar duplicidade no catálogo.',
       'Os dados disponíveis até esta edição restringem-se ao título da planilha (120 W, 1.600 L/h, água quente e fria para torneiras e chuveiros). A varredura completa do anúncio, fotos, vendedor, preços, cupom e amostra de avaliações está pendente.',
     ],
     declaredSpecs: [
@@ -761,7 +761,7 @@ export const ALL_ARTICLES: PriorityArticle[] = [
       {
         label: 'Energia em Joules',
         value: 'Pendente de verificação na etiqueta/manual',
-        meaning: 'Em cercas rurais, Joules liberados medem melhor a força que quilômetros nominais.',
+        meaning: 'Em cercas rurais, a energia liberada em Joules indica a força de pulso com mais precisão técnica do que quilômetros nominais.',
       },
     ],
     includedItems: [

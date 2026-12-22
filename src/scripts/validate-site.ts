@@ -23,6 +23,7 @@ import {
 } from '../utils/routesRegistry.ts';
 import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import { getArticlePath, getGuidePath, resolveRoute } from '../utils/routing.ts';
+import { TOP_TRANSPARENCY_TEXT } from '../components/TopTransparencyBar.tsx';
 import { METHODOLOGY_FAQS, getRouteSeoMeta } from '../utils/seo.ts';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '../..');
@@ -119,10 +120,9 @@ for (const p of UNIQUE_PRODUCTS) {
   }
 }
 
-// 3. Validate all 8 guides & 8 articles + no simulated tests / no commission leakage
+// 3. Validate all 8 guides & 8 articles + no simulated tests / no commission percentages or values
 const forbiddenTokens = [
   'commissionhint',
-  'comissão',
   'commission',
   '18%',
   '20%',
@@ -340,7 +340,10 @@ assertCondition(
   !indexable.some((r) => r.path === '/links/'),
   '/links/ deve permanecer noindex, follow intencional fora do sitemap'
 );
-assertCondition(!llmsTxt.toLowerCase().includes('comissão'), 'Palavra "comissão" encontrada em llms.txt');
+assertCondition(
+  llmsTxt.includes('pode receber comissão por compras qualificadas, sem custo extra para você.'),
+  'Aviso de transparência de afiliados ausente em llms.txt'
+);
 assertCondition(
   llmsTxt.includes('https://guiadositio.com.br/para-ias/'),
   'Link /para-ias/ ausente em llms.txt'
@@ -603,15 +606,42 @@ if (process.argv.includes('--dist')) {
 
         const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
         if (bodyMatch) {
-          const visibleText = bodyMatch[1]
+          const normalizedVisibleText = bodyMatch[1]
             .replace(/<script[\s\S]*?<\/script>/gi, ' ')
             .replace(/<style[\s\S]*?<\/style>/gi, ' ')
             .replace(/<[^>]+>/g, ' ')
-            .toLowerCase();
+            .replace(/\s+/g, ' ')
+            .trim();
+          const visibleText = normalizedVisibleText.toLowerCase();
+          assertCondition(
+            normalizedVisibleText.includes(TOP_TRANSPARENCY_TEXT),
+            `Barra de transparência obrigatória ausente ou divergente em ${r.path}`
+          );
           for (const leakedDirective of ['nofollow', 'sponsored', 'noindex', 'rel=']) {
             assertCondition(
               !visibleText.includes(leakedDirective),
               `Texto técnico visível "${leakedDirective}" encontrado no corpo renderizado de ${r.path}`
+            );
+          }
+          for (const comparativePhrase of [
+            'vencedor absoluto',
+            'melhor opção',
+            'mais barato que',
+            'melhor custo-benefício',
+            'comparativo direto com alternativas',
+            'custa mais que',
+            'r$ 66,86 acima',
+          ]) {
+            assertCondition(
+              !visibleText.includes(comparativePhrase),
+              `Linguagem comparativa proibida "${comparativePhrase}" encontrada em ${r.path}`
+            );
+          }
+          const mainBlock = bodyMatch[1].match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+          if (mainBlock) {
+            assertCondition(
+              !/<table\b/i.test(mainBlock[1]),
+              `Tabela comparativa <table> encontrada dentro de <main> em ${r.path}`
             );
           }
         }
@@ -663,7 +693,7 @@ if (process.argv.includes('--dist')) {
           walk(full);
         } else if (scanExtensions.has(path.extname(entry.name))) {
           const text = fs.readFileSync(full, 'utf-8').toLowerCase();
-          for (const forbidden of ['comissão', 'commissionhint', '18%', '20%', '21%', '21,0%', '130,26', 'vulcan', 'vsl550']) {
+          for (const forbidden of ['commissionhint', '18%', '20%', '21%', '21,0%', '130,26', 'vulcan', 'vsl550']) {
             assertCondition(
               !text.includes(forbidden),
               `Vazamento de "${forbidden}" detectado no bundle/dist: ${path.relative(ROOT_DIR, full)}`
