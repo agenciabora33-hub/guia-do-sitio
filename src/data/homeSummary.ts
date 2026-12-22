@@ -210,10 +210,10 @@ export const HOME_LANDING_PAGES: HomeLandingPageCard[] = [
     shortTitle: 'Roçadeira Nakasaki 2T 78cc 3,8HP',
     priceRange: 'R$ 567,30',
     subtitle:
-      'Alta cilindrada declarada (78cc / 3,8HP) para mato alto e capoeira densa. Preço de referência de 20/12/2026 e checklist do anúncio.',
+      'Loja oficial Led Tools (Envio FULL, nota 4,7 em 1.097 avaliações), tanque 1 L e ficha completa verificada em 22/12/2026.',
     image: {
       src: '/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp',
-      alt: 'Roçadeira Nakasaki 2 tempos 78cc 3,8HP profissional a gasolina em operação de roçada de capim alto com guidão aberto',
+      alt: 'Roçadeira a gasolina profissional Nakasaki 2 tempos 78cc 3,8hp em operação de roçada de capim alto com guidão aberto',
       width: 600,
       height: 600,
       sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',

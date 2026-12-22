@@ -1,4 +1,9 @@
-import { LandingProductTemplate, type LandingFaqItem, type LandingSpecItem } from '../components/LandingProductTemplate';
+import {
+  LandingProductTemplate,
+  type LandingFaqItem,
+  type LandingSentimentBlock,
+  type LandingSpecItem,
+} from '../components/LandingProductTemplate';
 import type { NeutralEquipmentCardItem } from '../components/NeutralOtherEquipmentSection';
 import { getUniqueProductByOfferId } from '../data/catalog';
 import { getAffiliateItemById } from '../utils/links';
@@ -12,83 +17,134 @@ export const NAKASAKI_78CC_OFFER_ID = 'rocadeira-nakasaki-2t-78cc-3-8hp-profissi
 
 export const NAKASAKI_78CC_FAQS: LandingFaqItem[] = [
   {
-    question: 'Qual o preço de referência da Roçadeira Nakasaki 2T 78cc 3,8HP?',
+    question: 'Qual o preço verificado da Roçadeira Nakasaki 2T 78cc 3,8HP?',
     answer:
-      'O valor verificado em 20/12/2026 para o anúncio principal no Mercado Livre é de R$ 567,30. Preço, frete e parcelamento podem mudar conforme região, estoque e condições vigentes do vendedor.',
+      'Na verificação de 22/12/2026, o anúncio oficial da loja Led Tools no Mercado Livre exibe R$ 567,30 (parcelamento exibido em 10x R$ 56,73 sem juros, sobre preço cheio riscado de R$ 769). Preços, frete e campanhas podem mudar na data da compra.',
   },
   {
-    question: 'O que conferir no anúncio da Nakasaki 78cc antes de finalizar a compra?',
+    question: 'Qual a mistura de óleo recomendada na descrição da Nakasaki 78cc?',
     answer:
-      'Confirme a relação exata de lâminas e carretel incluídos no kit, o peso seco montado, o comprimento do eixo/guidão, a disponibilidade de peças de reposição na sua região e as condições vigentes de frete e parcelamento.',
+      'A descrição do anúncio recomenda 1 litro de gasolina para 40 ml de óleo 2 tempos (API-TC / Lubrax) e inclui o alerta expresso do vendedor para não utilizar óleo Stihl ou Castrol neste motor.',
   },
   {
-    question: 'Para qual tipo de trabalho a Nakasaki 78cc é indicada segundo o anúncio?',
+    question: 'Quais itens acompanham o kit segundo a descrição do anúncio?',
     answer:
-      'A proposta declarada pelo vendedor é voltada a roçada ao nível do solo em mato alto, capoeira densa e limpeza de bordas em sítios e chácaras, utilizando motor 2 tempos a gasolina de 78cc e 3,8 HP declarados.',
+      'Constam na descrição: 1x roçadeira lateral 78cc Nakasaki, 1x lâmina 3 pontas, 1x carretel de nylon, 1x cinto de sustentação, 1x galão de mistura, 1x óculos de proteção, 1x óleo 2 tempos Lubrax 200 ml e 1x kit de montagem com parafusos, chaves e ferramentas.',
   },
   {
-    question: 'O Guia do Sítio realizou teste físico de campo na Nakasaki 78cc?',
+    question: 'Qual a garantia e política de devolução informadas?',
     answer:
-      'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura reúne apenas especificações declaradas no anúncio principal, imagem oficial e checagem objetiva dos itens que precisam ser confirmados antes do primeiro corte.',
+      'O vendedor declara 3 meses de garantia na descrição do anúncio, além de Envio FULL, devolução grátis em 30 dias e Compra Garantida pela plataforma Mercado Livre. Guarde a NF-e emitida pela loja oficial Led Tools.',
+  },
+  {
+    question: 'Qual é o percentual de avaliações de 1 estrela deste anúncio?',
+    answer:
+      'Percentual de 1★ não divulgado numericamente na coleta de 22/12/2026 (escala: +1000 vendidos). Não publicamos estimativas quando a captura do anúncio não exibe a contagem exata.',
+  },
+];
+
+const BUYER_SENTIMENT: LandingSentimentBlock[] = [
+  {
+    kind: 'positivo',
+    label: 'Pontos positivos recorrentes',
+    subtitle: 'Elogios práticos ao conjunto e uso em campo',
+    summary:
+      'Comentários no anúncio costumam destacar o conjunto pronto para iniciar a roçada (com óleo 2T Lubrax, óculos e galão inclusos) e o desempenho da motorização 2T em mato alto.',
+  },
+  {
+    kind: 'atencao',
+    label: 'Pontos de atenção na prática',
+    subtitle: 'Cuidados de montagem, mistura e conferência inicial',
+    summary:
+      'Exige conferir aperto dos parafusos da haste bipartida (26×8 mm, 9 estrias), seguir a proporção 1 L de gasolina para 40 ml de óleo 2T API-TC / Lubrax e respeitar o uso completo de EPIs.',
+  },
+  {
+    kind: 'critico',
+    label: 'Críticas e problemas registrados',
+    subtitle: 'Percentual de 1★ não divulgado numericamente na coleta de 22/12/2026 (escala: +1000 vendidos)',
+    summary:
+      'A captura oficial desta coleta não exibiu o número exato de avaliações de 1 estrela; portanto, nenhum percentual foi estimado ou inventado.',
   },
 ];
 
 const DECLARED_SPECS: LandingSpecItem[] = [
   {
-    label: 'Cilindrada declarada',
-    value: '78cc',
-    support: 'Porte declarado para limpeza de mato fechado e capoeira densa.',
+    label: 'Marca / Motor',
+    value: 'KNakasaki · 2T · 78 cc · 3,8 hp',
+    support: 'Rotação máxima declarada de até 10.000 RPM.',
   },
   {
-    label: 'Potência declarada',
-    value: '3,8 HP',
-    support: 'Informação declarada no título do anúncio principal.',
+    label: 'Tanque de combustível',
+    value: '1 L',
+    support: 'Capacidade declarada na ficha técnica do anúncio.',
   },
   {
-    label: 'Arquitetura do motor',
-    value: '2 tempos a gasolina',
-    support: 'Exige mistura gasolina/óleo 2T conforme manual oficial do equipamento.',
+    label: 'Mistura recomendada',
+    value: '1 L : 40 ml (API-TC / Lubrax)',
+    support: 'Observação do vendedor: não utilizar óleo Stihl/Castrol neste motor.',
   },
   {
-    label: 'Valor verificado',
+    label: 'Tubo / Eixo',
+    value: 'Bipartido · 26×8 mm · 9 estrias',
+    support: 'Facilita transporte e armazenamento entre áreas do sítio.',
+  },
+  {
+    label: 'Transmissão',
+    value: 'Encaixe 26,4 mm · rosca M10',
+    support: 'Especificação útil para conferência de ponteiras e reposição.',
+  },
+  {
+    label: 'Carburador',
+    value: 'Tipo diafragma',
+    support: 'Padrão comum em motores portáteis 2 tempos a gasolina.',
+  },
+  {
+    label: 'Rotação das lâminas',
+    value: 'Anti-horária',
+    support: 'Sentido observado na posição de trabalho do operador.',
+  },
+  {
+    label: 'Preço verificado',
     value: 'R$ 567,30',
-    support: 'Conferido em 20/12/2026; sujeito a alteração por estoque, frete ou parcelamento.',
+    support: 'Parcelamento exibido: 10x R$ 56,73 sem juros (preço cheio riscado R$ 769).',
   },
 ];
 
 const FIT_POINTS = [
-  'Configuração declarada de 78cc e 3,8 HP voltada a limpeza de mato alto e capoeira densa.',
-  'Motor 2 tempos a gasolina com autonomia de campo sem depender de rede elétrica.',
-  'Acesso direto ao anúncio ativo no Mercado Livre para conferir estoque e condições atuais.',
+  'Motorização 2 tempos declarada de 78 cc e 3,8 hp (até 10.000 RPM) voltada a mato alto e limpeza de bordas em sítios e chácaras.',
+  'Conjunto entregue com acessórios de partida: lâmina 3 pontas, carretel de nylon, cinto, galão, óculos e óleo 2T Lubrax 200 ml.',
+  'Logística Envio FULL, NF-e verificada da loja oficial Led Tools, devolução grátis em 30 dias e Compra Garantida Mercado Livre.',
 ];
 
 const ATTENTION_POINTS = [
-  'Maior exigência física em jornadas longas devido ao porte de um motor 2T de 78cc.',
-  'Necessidade de conferir acessórios incluídos, marca estampada na caixa e pós-venda antes do pedido.',
-  'Exige uso de mistura correta gasolina/óleo 2T e EPIs completos durante toda a operação.',
+  'Seguir estritamente a recomendação do vendedor quanto ao óleo 2 tempos (API-TC / Lubrax na proporção 1 L para 40 ml, evitando óleo Stihl/Castrol).',
+  'Usar EPIs obrigatórios durante toda a roçada: óculos incluso na caixa, além de protetor auricular, botas e calça comprida recomendados.',
+  'Em jornadas longas, planejar pausas e ajuste adequado do cinto de sustentação devido ao porte do conjunto 78 cc.',
 ];
 
 const AD_PRESENT_ITEMS = [
-  'Cilindrada declarada de 78cc no título e ficha principal.',
-  'Potência declarada de 3,8HP para limpeza pesada.',
-  'Arquitetura 2 tempos a gasolina.',
-  'Oferta vinculada ao valor verificado de R$ 567,30 em 20/12/2026.',
-  'Imagem oficial do anúncio (alerta visual: a arte exibida traz a identidade LED.TOOLS; confirme marca e série na caixa no recebimento).',
+  '1x Roçadeira lateral 78cc Nakasaki (motor 2T, 3,8 hp, até 10.000 RPM).',
+  '1x Lâmina 3 pontas e 1x carretel de nylon.',
+  '1x Cinto de sustentação, 1x galão de mistura e 1x óculos de proteção.',
+  '1x Óleo 2 tempos Lubrax 200 ml.',
+  '1x Kit de montagem (parafusos, chaves e ferramentas).',
+  'Garantia de 3 meses declarada pelo vendedor, NF-e verificada e Envio FULL.',
 ];
 
 const AD_MISSING_ITEMS = [
-  'Relação exata de lâminas e carretel inclusos no kit.',
-  'Peso seco montado do conjunto.',
-  'Comprimento exato do eixo e largura do guidão.',
-  'Divergência visual entre o nome Nakasaki no título e a marca LED.TOOLS na foto oficial.',
-  'Procedência, manual oficial e oferta de peças de reposição na sua região.',
+  'Atenção ao óleo recomendado na descrição: evitar óleo Stihl/Castrol conforme alerta expresso do vendedor.',
+  'Checagem da gravação da cilindrada e etiqueta no motor ao abrir a caixa antes de abastecer.',
+  'Peso seco montado e comprimento total do conjunto não constavam detalhados na ficha desta captura.',
+  'Manual oficial completo em PDF do fabricante não anexado na base — não inventamos procedimentos fora da descrição.',
+  'Contagem numérica exata de avaliações de 1 estrela não divulgada na captura desta coleta.',
 ];
 
 const RECEIPT_CHECKLIST = [
-  'Confira se a marca e o modelo gravados na caixa e no motor correspondem ao anúncio comprado.',
-  'Verifique lâminas, carretel de nylon, cinta de sustentação, chaves e dosador de mistura antes de abastecer.',
-  'Inspecione mangueiras de combustível, gatilho de aceleração, proteção de lâmina e parafusos de fixação.',
-  'Guarde nota fiscal, manual e embalagem original até concluir a primeira checagem funcional.',
+  'Confira se todos os 8 itens descritos vieram na caixa (roçadeira, lâmina 3 pontas, carretel, cinto, galão, óculos, óleo Lubrax 200 ml e kit de montagem).',
+  'Verifique a etiqueta e a gravação da cilindrada no motor antes de abastecer combustível.',
+  'Cheque o encaixe e o aperto dos parafusos da haste bipartida (26×8 mm, 9 estrias), guidão, transmissão (rosca M10) e proteção de lâmina.',
+  'Prepare a mistura de 1 L de gasolina para 40 ml de óleo 2 tempos API-TC / Lubrax e utilize óculos, protetor auricular, botas e calça comprida.',
+  'Guarde a nota fiscal (NF-e) da loja oficial Led Tools e acione a devolução grátis em até 30 dias se houver falta de item ou divergência.',
 ];
 
 export function Nakasaki78ccPage({ onNavigate }: Nakasaki78ccPageProps) {
@@ -133,9 +189,10 @@ export function Nakasaki78ccPage({ onNavigate }: Nakasaki78ccPageProps) {
       pagePath={NAKASAKI_78CC_PATH}
       guidePath="/guias/rocadeiras-a-gasolina/"
       shortTitle="Nakasaki 2T 78cc 3,8HP"
-      h1="Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: ficha técnica e análise do anúncio"
-      collectedAtBr="20/12/2026"
-      summaryText="Segundo as informações declaradas pelo vendedor, a Nakasaki 78cc 3,8HP é uma roçadeira lateral 2 tempos a gasolina voltada a mato alto, capoeira densa e limpeza de bordas. Antes da compra, é indispensável confirmar a lista exata de lâminas e carretel, o peso montado, a marca exibida na embalagem (foto mostra LED.TOOLS) e a disponibilidade de peças de reposição na sua região."
+      h1="Roçadeira a Gasolina Profissional Nakasaki 2T 78cc 3,8hp: ficha técnica e análise do anúncio"
+      collectedAtBr="22/12/2026"
+      summaryText="Anunciada pela loja oficial Led Tools (+100 mil vendas, Envio FULL e NF-e verificada), a Roçadeira KNakasaki 2T 78cc 3,8hp declara motor até 10.000 RPM, tanque de 1 L, haste bipartida de 26×8 mm (9 estrias) e kit com óleo 2T Lubrax 200 ml e óculos de proteção. Antes de ligar, confira os 8 itens da caixa, valide a etiqueta de cilindrada e siga a mistura de 1 L de gasolina para 40 ml de óleo 2T API-TC / Lubrax."
+      buyerSentiment={BUYER_SENTIMENT}
       specs={DECLARED_SPECS}
       fitPoints={FIT_POINTS}
       attentionPoints={ATTENTION_POINTS}

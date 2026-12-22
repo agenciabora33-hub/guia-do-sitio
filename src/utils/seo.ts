@@ -570,31 +570,36 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       : DEFAULT_OG_IMAGE;
     const nakasakiFaqs = [
       {
-        question: 'Qual o preço de referência da Roçadeira Nakasaki 2T 78cc 3,8HP?',
+        question: 'Qual o preço verificado da Roçadeira Nakasaki 2T 78cc 3,8HP?',
         answer:
-          'O valor verificado em 20/12/2026 para o anúncio principal no Mercado Livre é de R$ 567,30. Preço, frete e parcelamento podem mudar conforme região, estoque e condições vigentes do vendedor.',
+          'Na verificação de 22/12/2026, o anúncio oficial da loja Led Tools no Mercado Livre exibe R$ 567,30 (parcelamento exibido em 10x R$ 56,73 sem juros, sobre preço cheio riscado de R$ 769). Preços, frete e campanhas podem mudar na data da compra.',
       },
       {
-        question: 'O que conferir no anúncio da Nakasaki 78cc antes de finalizar a compra?',
+        question: 'Qual a mistura de óleo recomendada na descrição da Nakasaki 78cc?',
         answer:
-          'Confirme a relação exata de lâminas e carretel incluídos no kit, o peso seco montado, o comprimento do eixo/guidão, a disponibilidade de peças de reposição na sua região e as condições vigentes de frete e parcelamento.',
+          'A descrição do anúncio recomenda 1 litro de gasolina para 40 ml de óleo 2 tempos (API-TC / Lubrax) e inclui o alerta expresso do vendedor para não utilizar óleo Stihl ou Castrol neste motor.',
       },
       {
-        question: 'Para qual tipo de trabalho a Nakasaki 78cc é indicada segundo o anúncio?',
+        question: 'Quais itens acompanham o kit segundo a descrição do anúncio?',
         answer:
-          'A proposta declarada pelo vendedor é voltada a roçada ao nível do solo em mato alto, capoeira densa e limpeza de bordas em sítios e chácaras, utilizando motor 2 tempos a gasolina de 78cc e 3,8 HP declarados.',
+          'Constam na descrição: 1x roçadeira lateral 78cc Nakasaki, 1x lâmina 3 pontas, 1x carretel de nylon, 1x cinto de sustentação, 1x galão de mistura, 1x óculos de proteção, 1x óleo 2 tempos Lubrax 200 ml e 1x kit de montagem com parafusos, chaves e ferramentas.',
       },
       {
-        question: 'O Guia do Sítio realizou teste físico de campo na Nakasaki 78cc?',
+        question: 'Qual a garantia e política de devolução informadas?',
         answer:
-          'Não. O Guia do Sítio não simula testes presenciais de campo. Esta leitura reúne apenas especificações declaradas no anúncio principal, imagem oficial e checagem objetiva dos itens que precisam ser confirmados antes do primeiro corte.',
+          'O vendedor declara 3 meses de garantia na descrição do anúncio, além de Envio FULL, devolução grátis em 30 dias e Compra Garantida pela plataforma Mercado Livre. Guarde a NF-e emitida pela loja oficial Led Tools.',
+      },
+      {
+        question: 'Qual é o percentual de avaliações de 1 estrela deste anúncio?',
+        answer:
+          'Percentual de 1★ não divulgado numericamente na coleta de 22/12/2026 (escala: +1000 vendidos). Não publicamos estimativas quando a captura do anúncio não exibe a contagem exata.',
       },
     ];
 
     return {
-      title: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: ficha técnica e análise | Guia do Sítio',
+      title: 'Roçadeira a Gasolina Profissional Nakasaki 2T 78cc 3,8hp: ficha técnica e análise | Guia do Sítio',
       description:
-        'Leitura técnica da Roçadeira Nakasaki 2T 78cc 3,8HP a gasolina (R$ 567,30 em 20/12/2026): ficha declarada, alertas do anúncio, checklist e garantia.',
+        'Análise da Roçadeira KNakasaki 2T 78cc 3,8hp (R$ 567,30 em 22/12/2026): loja oficial Led Tools, Envio FULL, nota 4,7 (1.097 avaliações), ficha técnica e alertas.',
       canonical: buildCanonicalUrl(NAKASAKI_78CC_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -605,12 +610,19 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         {
           '@context': 'https://schema.org',
           '@type': 'Product',
-          name: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina',
+          name: 'Roçadeira a Gasolina Profissional Nakasaki 2 tempos 78cc 3,8hp',
           description:
-            'Roçadeira 2 tempos a gasolina de 78cc e 3,8HP declarados voltada para mato alto, capoeira densa e limpeza de bordas.',
+            'Roçadeira lateral 2 tempos a gasolina de 78 cc e 3,8 hp (até 10.000 RPM), tanque de 1 L, haste bipartida 26×8 mm (9 estrias) e kit com óleo 2T Lubrax 200 ml.',
           image: nakasakiImage,
           url: buildCanonicalUrl(NAKASAKI_78CC_PATH),
-          brand: { '@type': 'Brand', name: 'Nakasaki' },
+          brand: { '@type': 'Brand', name: 'KNakasaki' },
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: 4.7,
+            ratingCount: 1097,
+            bestRating: 5,
+            worstRating: 1,
+          },
           offers: {
             '@type': 'Offer',
             price: 567.3,

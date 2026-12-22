@@ -707,6 +707,34 @@ if (process.argv.includes('--dist')) {
                 'Percentual antigo (18,9% / 1–2★ / 15 comentários) ainda visível na Yosaka 63cc'
               );
             }
+
+            if (r.path === '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/') {
+              assertCondition(
+                mainTextNormalized.includes(
+                  'Todas as informações foram verificadas em 22/12/2026. Valor do produto R$ 567,30 (sujeito a alteração na data da compra).'
+                ),
+                'Frase exata de 22/12/2026 / R$ 567,30 ausente na Nakasaki 78cc'
+              );
+              assertCondition(
+                mainTextNormalized.includes(
+                  'Percentual de 1★ não divulgado numericamente na coleta de 22/12/2026 (escala: +1000 vendidos)'
+                ),
+                'Status anti-alucinação de 1★ ausente na Nakasaki 78cc'
+              );
+              assertCondition(
+                mainTextNormalized.includes('Led Tools') &&
+                  mainTextNormalized.includes('Envio FULL') &&
+                  mainTextNormalized.includes('1.097 avaliações') &&
+                  mainTextNormalized.includes('481 comentários') &&
+                  mainTextNormalized.includes('API-TC') &&
+                  mainTextNormalized.includes('Lubrax'),
+                'Dados oficiais de 22/12/2026 incompletos na Nakasaki 78cc'
+              );
+              assertCondition(
+                !mainTextNormalized.includes('538') && !mainTextNormalized.includes('20/12/2026'),
+                'Cupom temporário R$ 538 ou data antiga 20/12/2026 vazou na Nakasaki 78cc'
+              );
+            }
           }
         }
 

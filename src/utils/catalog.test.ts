@@ -607,5 +607,32 @@ test('Editorial standardization (22/12/2026): unified dataVerificacao, 1-star-ov
   for (const dup of ['15 de 1 estrela', '6 de 2 estrelas', '111 comentários', '18,9%']) {
     assert.ok(!problemJoined.includes(dup), `Duplicate Row 2 metric "${dup}" in Yosaka problemSignals`);
   }
+
+  // Nakasaki 78cc (22/12/2026): official data & anti-hallucination 1-star guard
+  const nakasaki = getUniqueProductByOfferId('rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina')!;
+  assert.equal(nakasaki.brand, 'KNakasaki');
+  assert.equal(nakasaki.dataVerificacao, '22/12/2026');
+  assert.equal(nakasaki.indexStatus, 'complete');
+  assert.equal(nakasaki.sellerInfo?.storeName, 'Led Tools');
+  assert.equal(nakasaki.sellerInfo?.storeSalesLabel, '+100 mil vendas');
+  assert.equal(nakasaki.salesAndReviews?.rating, '4,7 de 5');
+  assert.equal(nakasaki.salesAndReviews?.totalRatings, 1097);
+  assert.equal(nakasaki.salesAndReviews?.totalComments, 481);
+  assert.equal(nakasaki.salesAndReviews?.productSalesFloor, 1000);
+  assert.equal(nakasaki.salesAndReviews?.oneStarCount, undefined);
+  assert.equal(nakasaki.warrantyReturn?.specificWarranty, '3 meses de garantia do vendedor (conforme descrição do anúncio).');
+  const nakasakiSeo = getRouteSeoMeta(
+    resolveRoute('/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/')
+  );
+  const nakasakiLd = nakasakiSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
+    brand?: { name?: string };
+    aggregateRating?: { ratingValue?: number; ratingCount?: number };
+    offers?: { price?: number; priceCurrency?: string };
+  };
+  assert.equal(nakasakiLd.brand?.name, 'KNakasaki');
+  assert.equal(nakasakiLd.aggregateRating?.ratingValue, 4.7);
+  assert.equal(nakasakiLd.aggregateRating?.ratingCount, 1097);
+  assert.equal(nakasakiLd.offers?.price, 567.3);
+  assert.equal(nakasakiLd.offers?.priceCurrency, 'BRL');
 });
 

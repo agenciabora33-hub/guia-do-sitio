@@ -21,6 +21,7 @@ import {
 import { ProductPhotoFrame } from './ProductPhotoFrame';
 import { StickyMobileCta } from './StickyMobileCta';
 import { getProductVerificationDate, type UniqueProductRecord } from '../data/catalog';
+import { formatOneStarSalesRatePtBr } from '../utils/catalogMetrics';
 import { AFFILIATE_LINK_ATTRS, CATEGORY_LABELS, type AffiliateItem } from '../utils/links';
 import { trackOutboundAffiliateClick } from '../utils/tracking';
 
@@ -35,6 +36,13 @@ export interface LandingFaqItem {
   answer: string;
 }
 
+export interface LandingSentimentBlock {
+  kind: 'positivo' | 'atencao' | 'critico';
+  label: string;
+  subtitle: string;
+  summary: string;
+}
+
 interface LandingProductTemplateProps {
   product: UniqueProductRecord;
   offerItem: AffiliateItem;
@@ -44,6 +52,7 @@ interface LandingProductTemplateProps {
   h1: string;
   collectedAtBr: string;
   summaryText: string;
+  buyerSentiment?: LandingSentimentBlock[];
   specs: LandingSpecItem[];
   adPresentItems: string[];
   adMissingItems: string[];
@@ -64,6 +73,7 @@ export function LandingProductTemplate({
   h1,
   collectedAtBr,
   summaryText,
+  buyerSentiment,
   specs,
   adPresentItems,
   adMissingItems,
@@ -79,6 +89,14 @@ export function LandingProductTemplate({
   const heroRef = useRef<HTMLElement | null>(null);
   const dataVerificacao = getProductVerificationDate(product, collectedAtBr);
   const priceLabel = product.priceInfo?.formattedRange ?? 'Preço sob consulta';
+  const oneStarSalesRate =
+    product.salesAndReviews?.oneStarCount !== undefined &&
+    product.salesAndReviews?.productSalesFloor !== undefined
+      ? formatOneStarSalesRatePtBr(
+          product.salesAndReviews.oneStarCount,
+          product.salesAndReviews.productSalesFloor
+        )
+      : null;
 
   useEffect(() => {
     if (typeof window === 'undefined' || !heroRef.current) return;
@@ -215,10 +233,22 @@ export function LandingProductTemplate({
               </div>
               {product.sellerInfo ? (
                 <>
-                  <p className="font-display text-lg font-bold text-[#1C1B18]">
+                  <p className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
                     {product.sellerInfo.storeName}
                   </p>
-                  <p className="text-sm text-[#3D3A34]">{product.sellerInfo.badge}</p>
+                  <p className="text-sm leading-[1.6] text-[#3D3A34]">
+                    {product.sellerInfo.badge}
+                  </p>
+                  {product.sellerInfo.storeSalesLabel && (
+                    <p className="text-sm font-semibold text-[#1C1B18] tabular-nums">
+                      {product.sellerInfo.storeSalesLabel}
+                    </p>
+                  )}
+                  {product.sellerInfo.invoiceAndSeals && (
+                    <p className="text-xs leading-[1.5] text-[#3D3A34]">
+                      {product.sellerInfo.invoiceAndSeals}
+                    </p>
+                  )}
                 </>
               ) : (
                 <p className="text-sm leading-[1.6] text-[#3D3A34]">
@@ -248,13 +278,19 @@ export function LandingProductTemplate({
             <div className="rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] p-5 shadow-sm space-y-2">
               <div className="flex items-center gap-2 text-sm font-bold text-[#C85A17]">
                 <Star className="h-4 w-4 fill-[#C85A17] text-[#C85A17] shrink-0" aria-hidden="true" />
-                <span>Nota média e avaliações</span>
+                <span>Nota média e amostra</span>
               </div>
               {product.salesAndReviews ? (
-                <p className="text-sm leading-[1.6] text-[#1C1B18]">
-                  <strong>{product.salesAndReviews.rating}</strong> ·{' '}
-                  {product.salesAndReviews.totalRatings} avaliações ({product.salesAndReviews.sampleReadSummary})
-                </p>
+                <>
+                  <p className="font-display text-lg font-bold text-[#1C1B18] tabular-nums">
+                    {product.salesAndReviews.rating} ·{' '}
+                    {product.salesAndReviews.totalRatings.toLocaleString('pt-BR')} avaliações
+                  </p>
+                  <p className="text-sm leading-[1.6] text-[#3D3A34]">
+                    {product.salesAndReviews.totalComments.toLocaleString('pt-BR')} comentários
+                    públicos. {product.salesAndReviews.catalogNotice}
+                  </p>
+                </>
               ) : (
                 <p className="text-sm leading-[1.6] text-[#3D3A34]">
                   Síntese de elogios e reclamações reais ainda em coleta para este anúncio
@@ -264,6 +300,73 @@ export function LandingProductTemplate({
               )}
             </div>
           </div>
+
+          {buyerSentiment && buyerSentiment.length > 0 && (
+            <div className="grid gap-4 md:grid-cols-3">
+              {buyerSentiment.map((block) => {
+                const borderColor =
+                  block.kind === 'positivo'
+                    ? 'border-2 border-[#1E4D2B] bg-white'
+                    : block.kind === 'atencao'
+                      ? 'border border-[#D6CFC2] bg-[#FEF6EE]'
+                      : 'border border-[#D6CFC2] bg-white';
+                const titleColor =
+                  block.kind === 'positivo'
+                    ? 'text-[#1E4D2B]'
+                    : block.kind === 'atencao'
+                      ? 'text-[#1C1B18]'
+                      : 'text-[#3D3A34]';
+
+                return (
+                  <div
+                    key={block.label}
+                    className={`rounded-xl ${borderColor} p-5 shadow-sm space-y-2`}
+                  >
+                    <h3 className={`font-display text-lg font-bold ${titleColor} leading-snug`}>
+                      {block.label}
+                    </h3>
+                    {block.kind === 'critico' && oneStarSalesRate ? (
+                      <p className="text-sm font-medium text-[#3D3A34] tabular-nums">
+                        {oneStarSalesRate.label}
+                      </p>
+                    ) : (
+                      <p className="text-sm font-semibold text-[#3D3A34]">{block.subtitle}</p>
+                    )}
+                    <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
+                      {block.summary}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {product.sellerInfo &&
+            (product.sellerInfo.trustSignals.length > 0 ||
+              product.sellerInfo.problemSignals.length > 0) && (
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl border border-[#1E4D2B]/40 bg-white p-5 shadow-sm space-y-2.5">
+                  <h3 className="font-display text-base font-bold text-[#1E4D2B]">
+                    Sinais de confiança observados no anúncio
+                  </h3>
+                  <ul className="space-y-1.5 text-sm leading-[1.6] text-[#1C1B18] list-disc pl-5">
+                    {product.sellerInfo.trustSignals.map((sig) => (
+                      <li key={sig}>{sig}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-xl border border-[#C85A17]/50 bg-[#FEF6EE] p-5 shadow-sm space-y-2.5">
+                  <h3 className="font-display text-base font-bold text-[#C85A17]">
+                    Sinais de atenção do anúncio
+                  </h3>
+                  <ul className="space-y-1.5 text-sm leading-[1.6] text-[#1C1B18] list-disc pl-5">
+                    {product.sellerInfo.problemSignals.map((sig) => (
+                      <li key={sig}>{sig}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
         </section>
 
         {/* BLOCO 3 — Ficha Técnica Individual & Perfil de Uso */}
