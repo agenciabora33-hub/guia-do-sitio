@@ -2,6 +2,11 @@ import { ALL_ARTICLES } from '../data/articles.ts';
 import { getUniqueProductByOfferId } from '../data/catalog.ts';
 import { ALL_GUIDES } from '../data/guides.ts';
 import {
+  BRAND_GUIDES,
+  INSTITUTIONAL_PAGES,
+  TECH_GUIDES,
+} from '../data/techAndBrandGuides.ts';
+import {
   PILLARS,
   RELEASED_INDEXABLE_ARTICLE_SLUGS,
   RELEASED_INDEXABLE_GUIDE_SLUGS,
@@ -30,7 +35,7 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
       title: 'Guia do Sítio — Início',
       indexable: true,
       robots: 'index, follow',
-      lastmod: '2026-12-18',
+      lastmod: '2026-12-24',
       changefreq: 'weekly',
       priority: '1.0',
     },
@@ -76,12 +81,12 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
     {
       path: '/links/',
       kind: 'catalog',
-      title: 'Catálogo de Links e Busca Rápida',
-      indexable: false,
-      robots: 'noindex, follow',
-      lastmod: '2026-12-18',
+      title: 'Central de Consulta Rápida e Catálogo',
+      indexable: true,
+      robots: 'index, follow',
+      lastmod: '2026-12-24',
       changefreq: 'weekly',
-      priority: '0.3',
+      priority: '0.7',
     },
     {
       path: '/sobre/',
@@ -129,7 +134,7 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
       title: 'Roçadeira Nakasaki 2T 78cc 3,8HP Profissional Gasolina: vale a pena para sítio e pasto?',
       indexable: true,
       robots: 'index, follow',
-      lastmod: '2026-12-20',
+      lastmod: '2026-12-22',
       changefreq: 'weekly',
       priority: '0.9',
     },
@@ -173,6 +178,36 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
       changefreq: 'weekly',
       priority: '0.9',
     },
+    ...INSTITUTIONAL_PAGES.map((p) => ({
+      path: p.path,
+      kind: 'institutional' as const,
+      title: p.title,
+      indexable: true,
+      robots: 'index, follow' as const,
+      lastmod: p.updatedAt,
+      changefreq: 'monthly' as const,
+      priority: '0.5',
+    })),
+    ...TECH_GUIDES.map((g) => ({
+      path: `/guias/${g.slug}/`,
+      kind: 'guide' as const,
+      title: g.title,
+      indexable: true,
+      robots: 'index, follow' as const,
+      lastmod: g.updatedAt,
+      changefreq: 'monthly' as const,
+      priority: '0.8',
+    })),
+    ...BRAND_GUIDES.map((b) => ({
+      path: `/guias/${b.slug}/`,
+      kind: 'guide' as const,
+      title: b.title,
+      indexable: true,
+      robots: 'index, follow' as const,
+      lastmod: b.updatedAt,
+      changefreq: 'monthly' as const,
+      priority: '0.7',
+    })),
   ];
 
   return routes;
@@ -302,6 +337,18 @@ ${articlesLines}
 ## Guias Técnicos Indexados
 ${guidesLines}
 
-Data de auditoria e validação factual dos dados: 22 de Dezembro de 2026.
+## Guias de Decisão por Tecnologia (X vs Y conceitual)
+${TECH_GUIDES.map((g) => `- ${g.title}: https://guiadositio.com.br/guias/${g.slug}/`).join('\n')}
+
+## Índices por Marca (2+ modelos ativos)
+${BRAND_GUIDES.map((b) => `- ${b.title}: https://guiadositio.com.br/guias/${b.slug}/`).join('\n')}
+
+## Transparência e Institucional
+- Catálogo e Bio (@guiadositio): https://guiadositio.com.br/links/
+- Política de Afiliados: https://guiadositio.com.br/politica-de-afiliados/
+- Contato Editorial: https://guiadositio.com.br/contato/
+- Política de Privacidade: https://guiadositio.com.br/privacidade/
+
+Data de auditoria e validação factual dos dados: 24 de Dezembro de 2026.
 `;
 }

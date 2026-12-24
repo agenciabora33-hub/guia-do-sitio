@@ -119,36 +119,44 @@ export function Footer({ onNavigate }: FooterProps) {
                   Catálogo de Links
                 </a>
               </li>
-              <li className="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#F1EEE7]">
+              <li>
                 <a
-                  href="/sobre/#privacidade"
+                  href="/politica-de-afiliados/"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/sobre/');
+                    onNavigate('/politica-de-afiliados/');
+                  }}
+                  className="inline-flex items-center min-h-[44px] font-medium no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
+                >
+                  Política de Afiliados
+                </a>
+              </li>
+              <li className="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#F1EEE7]">
+                <a
+                  href="/privacidade/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/privacidade/');
                   }}
                   className="inline-flex items-center min-h-[44px] no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
                 >
                   Privacidade
                 </a>
                 <a
-                  href="/sobre/#termos"
+                  href="/contato/"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/sobre/');
-                  }}
-                  className="inline-flex items-center min-h-[44px] no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
-                >
-                  Termos de uso
-                </a>
-                <a
-                  href="/sobre/#contato"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/sobre/');
+                    onNavigate('/contato/');
                   }}
                   className="inline-flex items-center min-h-[44px] no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
                 >
                   Contato
+                </a>
+                <a
+                  href="/sitemap.xml"
+                  className="inline-flex items-center min-h-[44px] no-underline hover:text-white hover:underline focus-visible:underline underline-offset-4"
+                >
+                  Sitemap
                 </a>
               </li>
             </ul>

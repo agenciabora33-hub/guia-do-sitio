@@ -24,6 +24,12 @@ const loadTheBlackTools52ccPage = () =>
   import('../pages/TheBlackTools52ccPage').then((m) => ({ default: m.TheBlackTools52ccPage }));
 const loadStihlMS162Page = () =>
   import('../pages/StihlMS162Page').then((m) => ({ default: m.StihlMS162Page }));
+const loadInstitutionalPage = () =>
+  import('../pages/InstitutionalPage').then((m) => ({ default: m.InstitutionalPage }));
+const loadTechGuidePage = () =>
+  import('../pages/TechGuidePage').then((m) => ({ default: m.TechGuidePage }));
+const loadBrandGuidePage = () =>
+  import('../pages/BrandGuidePage').then((m) => ({ default: m.BrandGuidePage }));
 const loadNotFoundPage = () =>
   import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
 
@@ -40,6 +46,9 @@ const MestriM402Page = lazy(loadMestriM402Page);
 const FortgFG9130Page = lazy(loadFortgFG9130Page);
 const TheBlackTools52ccPage = lazy(loadTheBlackTools52ccPage);
 const StihlMS162Page = lazy(loadStihlMS162Page);
+const InstitutionalPage = lazy(loadInstitutionalPage);
+const TechGuidePage = lazy(loadTechGuidePage);
+const BrandGuidePage = lazy(loadBrandGuidePage);
 const NotFoundPage = lazy(loadNotFoundPage);
 
 export async function preloadRouteChunk(route: AppRoute): Promise<void> {
@@ -83,6 +92,15 @@ export async function preloadRouteChunk(route: AppRoute): Promise<void> {
     case 'stihl-ms-162':
       await loadStihlMS162Page();
       break;
+    case 'institutional':
+      await loadInstitutionalPage();
+      break;
+    case 'tech-guide':
+      await loadTechGuidePage();
+      break;
+    case 'brand-guide':
+      await loadBrandGuidePage();
+      break;
     case 'not-found':
       await loadNotFoundPage();
       break;
@@ -120,6 +138,13 @@ export function RouteViewClient({
       {route.kind === 'fortg-fg9130' && <FortgFG9130Page onNavigate={onNavigate} />}
       {route.kind === 'the-black-tools-52cc' && <TheBlackTools52ccPage onNavigate={onNavigate} />}
       {route.kind === 'stihl-ms-162' && <StihlMS162Page onNavigate={onNavigate} />}
+      {route.kind === 'institutional' && (
+        <InstitutionalPage slug={route.slug} onNavigate={onNavigate} />
+      )}
+      {route.kind === 'tech-guide' && <TechGuidePage slug={route.slug} onNavigate={onNavigate} />}
+      {route.kind === 'brand-guide' && (
+        <BrandGuidePage slug={route.slug} onNavigate={onNavigate} />
+      )}
       {route.kind === 'not-found' && <NotFoundPage onNavigate={onNavigate} />}
     </Suspense>
   );

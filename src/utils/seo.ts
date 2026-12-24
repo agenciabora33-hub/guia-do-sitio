@@ -3,6 +3,11 @@ import { getUniqueProductByOfferId, UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { COMPARATIVE_FAQS, COMPARATIVE_TABLE_ROWS } from '../data/comparativeData.ts';
 import { ALL_GUIDES, GUIDES_BY_CATEGORY } from '../data/guides.ts';
 import {
+  BRAND_GUIDE_BY_SLUG,
+  INSTITUTIONAL_BY_SLUG,
+  TECH_GUIDE_BY_SLUG,
+} from '../data/techAndBrandGuides.ts';
+import {
   PILLARS,
   RELEASED_INDEXABLE_ARTICLE_SLUGS,
   RELEASED_INDEXABLE_GUIDE_SLUGS,
@@ -46,8 +51,86 @@ export const SITE_ORGANIZATION = {
   name: 'Guia do Sítio',
   url: 'https://guiadositio.com.br/',
   logo: 'https://guiadositio.com.br/images/brand/logo-416w.jpg',
+  sameAs: ['https://www.instagram.com/guiadositio/'],
   description:
-    'Portal editorial e comparativo independente voltado para proprietários e gestores de sítios, chácaras e propriedades rurais no Brasil.',
+    'Portal editorial independente voltado para proprietários e gestores de sítios, chácaras e propriedades rurais no Brasil.',
+};
+
+const GUIDE_SEO_OVERRIDES: Record<string, { title: string; description?: string }> = {
+  'rocadeiras-a-gasolina': {
+    title: 'Roçadeiras a Gasolina para Sítio | Guia do Sítio',
+  },
+  'motosserras-a-gasolina': {
+    title: 'Motosserras a Gasolina para Sítio | Guia do Sítio',
+  },
+  'cortadores-e-tratores-de-grama': {
+    title: 'Cortadores e Tratores de Grama | Guia do Sítio',
+  },
+  'pulverizadores-rurais': {
+    title: 'Pulverizadores Rurais para Sítio | Guia do Sítio',
+  },
+  'bombas-pressurizadoras': {
+    title: 'Bombas Pressurizadoras para Sítio | Guia do Sítio',
+  },
+  'bombas-submersas': {
+    title: 'Bombas Submersas para Poço Rural | Guia do Sítio',
+  },
+  'cerca-eletrica-rural': {
+    title: 'Cerca Elétrica Rural: Guia Técnico | Guia do Sítio',
+    description:
+      'Eletrificadores de cerca elétrica rural (2,2 km a 50 km): potência, alcance nominal, aterramento e o que confirmar antes de comprar no Mercado Livre.',
+  },
+  'geradores-e-estacoes-de-energia': {
+    title: 'Geradores e Estações de Energia | Guia do Sítio',
+    description:
+      'Geradores a gasolina e estações portáteis para sítios: potência nominal, tipo de onda, autonomia e partidas para conferir antes da compra.',
+  },
+};
+
+const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description?: string }> = {
+  'rocadeira-2t-aparador-motopoda': {
+    title: 'Roçadeira Yosaka 63cc + Motopoda vale a pena? | Guia do Sítio',
+    description:
+      'Análise da Roçadeira Yosaka 63cc com aparador e motopoda: ficha técnica declarada, divergências do anúncio, avaliações verificadas e checklist.',
+  },
+  'rocadeira-knakasaki-75cc-motopoda': {
+    title: 'Roçadeira Knakasaki 75cc + Motopoda é boa? | Guia do Sítio',
+    description:
+      'Análise da Knakasaki 75cc 3,6HP com motopoda (R$ 603,98 em 22/12/2026): loja Led Home, 680 avaliações, ficha técnica e alertas do anúncio.',
+  },
+  'bomba-pressurizadora-jst-p300-320w': {
+    title: 'Bomba Pressurizadora JST P300 320W é boa? | Guia do Sítio',
+  },
+  'bomba-pressurizadora-tssaper-tbfl120-120w': {
+    title: 'Bomba Tssaper TBFL120 120W vale a pena? | Guia do Sítio',
+    description:
+      'Análise da bomba pressurizadora Tssaper TBFL120 120W (1600 L/h): uso com fluxostato em chuveiro, água quente/fria e pontos para confirmar antes.',
+  },
+  'bomba-submersa-caneta-jst2-1-4hp': {
+    title: 'Bomba Caneta JST2 2,5" 1/4HP vale a pena? | Guia do Sítio',
+    description:
+      'Análise da bomba submersa caneta JST2 2,5" 1/4HP (50 L/min, 32 m): diâmetro mínimo de poço tubular, ficha declarada e checklist de recebimento.',
+  },
+  'gerador-toyama-tg3100cxr-3-1kw': {
+    title: 'Gerador Toyama TG3100CXR 3,1 kW é bom? | Guia do Sítio',
+  },
+  'eletrificador-cerca-fortek-ef400-2-2km': {
+    title: 'Eletrificador Fortek EF400 2,2 km é bom? | Guia do Sítio',
+    description:
+      'Análise do eletrificador de cerca Fortek EF400 (2,2 km): perfil para hortas, pequenos piquetes e chácaras, ficha declarada e pontos de atenção.',
+  },
+  'eletrificador-cerca-fortek-40km': {
+    title: 'Eletrificador Fortek 40 km vale a pena? | Guia do Sítio',
+    description:
+      'Análise do eletrificador Fortek 40 km bivolt (127/220V): alcance nominal, exigência de aterramento, cuidados de instalação e checklist rural.',
+  },
+};
+
+const PILLAR_DESCRIPTION_OVERRIDES: Partial<Record<PillarId, string>> = {
+  'agua-irrigacao':
+    'Bombas pressurizadoras para a sede rural e bombas submersas para poço e drenagem, organizadas por vazão (L/h), altura manométrica (mca) e tensão.',
+  'cerca-energia':
+    'Eletrificadores de cerca elétrica rural, geradores a gasolina e estações portáteis organizados por alcance, energia de pulso (Joules) e potência.',
 };
 
 export const SITE_WEBSITE = {
@@ -105,9 +188,10 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
 
   if (route.kind === 'pillar') {
     const pillar = getPillarById(route.pillar);
+    const description = PILLAR_DESCRIPTION_OVERRIDES[route.pillar] ?? pillar.description;
     return {
       title: `${pillar.title} | Guia do Sítio`,
-      description: pillar.description,
+      description,
       canonical,
       robots: 'index, follow',
       ogType: 'website',
@@ -198,9 +282,10 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       });
     }
 
+    const guideOverride = GUIDE_SEO_OVERRIDES[guide.slug];
     return {
-      title: `${guide.title} | Guia do Sítio`,
-      description: guide.metaDescription,
+      title: guideOverride?.title ?? `${guide.title} | Guia do Sítio`,
+      description: guideOverride?.description ?? guide.metaDescription,
       canonical,
       robots,
       ogType: 'article',
@@ -223,9 +308,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         ? 'index, follow'
         : 'noindex, follow';
 
-    const seoTitle = isYosakaArticle
-      ? 'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
-      : `${article.title} | Guia do Sítio`;
+    const articleOverride = ARTICLE_SEO_OVERRIDES[article.slug];
+    const seoTitle = articleOverride?.title ?? `${article.title} | Guia do Sítio`;
+    const seoDescription = articleOverride?.description ?? article.metaDescription;
     const seoImage = product?.image?.src
       ? `https://guiadositio.com.br${product.image.src}`
       : DEFAULT_OG_IMAGE;
@@ -380,7 +465,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
 
     return {
       title: seoTitle,
-      description: article.metaDescription,
+      description: seoDescription,
       canonical,
       robots,
       ogType: 'article',
@@ -392,9 +477,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   if (route.kind === 'links') {
     return {
       title: 'Central de Consulta Rápida e Catálogo | Guia do Sítio',
-      description: `Consulte e filtre ${UNIQUE_PRODUCTS.length} modelos únicos (${stats.totalOffers} ofertas e ${stats.totalCategories} categorias gerais) organizados nos 4 pilares rurais.`,
+      description: `Consulte e filtre ${UNIQUE_PRODUCTS.length} modelos únicos (${stats.totalOffers} ofertas em ${stats.totalCategories} categorias) organizados nos 4 pilares rurais com fichas técnicas e links oficiais.`,
       canonical,
-      robots: 'noindex, follow',
+      robots: 'index, follow',
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -408,7 +493,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Sobre o Guia do Sítio e Cláudio Ribeiro | Guia do Sítio',
       description:
-        'Conheça a missão editorial do Guia do Sítio, a atuação de Cláudio Ribeiro, nossos canais de contato, privacidade, termos e política transparente de afiliados.',
+        'Conheça a missão editorial do Guia do Sítio, a atuação de Cláudio Ribeiro, nossos canais de contato, privacidade e política transparente de afiliados.',
       canonical,
       robots: 'index, follow',
       ogType: 'website',
@@ -432,7 +517,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Como Avaliamos os Equipamentos | Guia do Sítio',
       description:
-        'Metodologia editorial transparente: leitura de fichas técnicas declaradas, faixa de preço datada, reputação da loja, garantia e análise de avaliações verificadas.',
+        'Metodologia editorial transparente: fichas técnicas declaradas, faixa de preço datada, reputação da loja, garantia e avaliações verificadas.',
       canonical,
       robots: 'index, follow',
       ogType: 'article',
@@ -505,9 +590,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
 
   if (route.kind === 'comparativo-equipamentos-rurais') {
     return {
-      title: 'Comparativo Técnico de Equipamentos Rurais para Sítios e Chácaras | Guia do Sítio',
+      title: 'Guia Técnico de Equipamentos Rurais | Guia do Sítio',
       description:
-        'Matriz comparativa completa de roçadeiras, motosserras, bombas pressurizadoras, submersas, pulverizadores, eletrificadores e geradores para propriedades rurais.',
+        'Visão técnica de roçadeiras, motosserras, bombas pressurizadoras, submersas, pulverizadores, eletrificadores e geradores para propriedades rurais.',
       canonical,
       robots: 'index, follow',
       ogType: 'article',
@@ -603,9 +688,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     ];
 
     return {
-      title: 'Roçadeira a Gasolina Profissional Nakasaki 2T 78cc 3,8hp: ficha técnica e análise | Guia do Sítio',
+      title: 'Roçadeira Nakasaki 2T 78cc 3,8HP é boa? | Guia do Sítio',
       description:
-        'Análise da Roçadeira KNakasaki 2T 78cc 3,8hp (R$ 567,30 em 22/12/2026): loja oficial Led Tools, Envio FULL, nota 4,7 (1.097 avaliações), ficha técnica e alertas.',
+        'Análise da Nakasaki 2T 78cc 3,8hp (R$ 567,30 em 22/12/2026): loja Led Tools, Envio FULL, nota 4,7 (1.097 avaliações), ficha técnica e alertas.',
       canonical: buildCanonicalUrl(NAKASAKI_78CC_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -703,7 +788,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     ];
 
     return {
-      title: 'Roçadeira Mestri M-402 52cc 4 em 1: ficha técnica e análise | Guia do Sítio',
+      title: 'Roçadeira Mestri M-402 52cc 4 em 1 é boa? | Guia do Sítio',
       description:
         'Leitura técnica da Roçadeira a Gasolina 52cc Lateral 4 em 1 Mestri M-402 (R$ 515,04 em 20/12/2026): tanque 1.200 ml, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(MESTRI_M402_PATH),
@@ -796,7 +881,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     ];
 
     return {
-      title: 'Roçadeira Fortg FG9130 43cc 2T: ficha técnica e análise | Guia do Sítio',
+      title: 'Roçadeira Fortg FG9130 43cc 2T é boa? | Guia do Sítio',
       description:
         'Leitura técnica da Roçadeira Fortg FG9130 43cc Semi-Profissional 2T (R$ 1.100,09 em 20/12/2026): ficha declarada, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(FORTG_FG9130_PATH),
@@ -889,7 +974,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     ];
 
     return {
-      title: 'Roçadeira The Black Tools 52cc 4 em 1: ficha técnica e análise | Guia do Sítio',
+      title: 'Roçadeira The Black Tools 52cc é boa? | Guia do Sítio',
       description:
         'Leitura técnica da Roçadeira Lateral 4 em 1 52cc The Black Tools (R$ 581,90 em 20/12/2026): 9.500 RPM, tanque 1.200 ml e checklist do anúncio.',
       canonical: buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH),
@@ -982,9 +1067,9 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     ];
 
     return {
-      title: 'Motosserra Stihl MS 162 a gasolina: ficha técnica e análise | Guia do Sítio',
+      title: 'Motosserra Stihl MS 162 a gasolina é boa? | Guia do Sítio',
       description:
-        'Leitura técnica da Motosserra a Gasolina Stihl MS 162 (R$ 1.299,90 em 20/12/2026): ficha declarada, alertas do anúncio e checklist.',
+        'Leitura técnica da Motosserra a Gasolina Stihl MS 162 (R$ 1.299,90 em 20/12/2026): ficha declarada, alertas do anúncio e checklist de recebimento.',
       canonical: buildCanonicalUrl(STIHL_MS_162_PATH),
       robots: 'index, follow',
       ogType: 'article',
@@ -1039,6 +1124,109 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               text: faq.answer,
             },
           })),
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'institutional') {
+    const page = INSTITUTIONAL_BY_SLUG.get(route.slug)!;
+    return {
+      title: page.seoTitle,
+      description: page.seoDescription,
+      canonical,
+      robots: 'index, follow',
+      ogType: 'website',
+      image: DEFAULT_OG_IMAGE,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        { '@context': 'https://schema.org', ...EDITORIAL_AUTHOR_PERSON },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            { '@type': 'ListItem', position: 2, name: page.shortTitle, item: canonical },
+          ],
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'tech-guide') {
+    const guide = TECH_GUIDE_BY_SLUG.get(route.slug)!;
+    const pillar = getPillarById(guide.pillar);
+    return {
+      title: guide.seoTitle,
+      description: guide.seoDescription,
+      canonical,
+      robots: 'index, follow',
+      ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: guide.title,
+          description: guide.seoDescription,
+          url: canonical,
+          inLanguage: 'pt-BR',
+          datePublished: guide.publishedAt,
+          dateModified: guide.updatedAt,
+          author: EDITORIAL_AUTHOR_PERSON,
+          publisher: SITE_ORGANIZATION,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            { '@type': 'ListItem', position: 2, name: pillar.shortTitle, item: buildCanonicalUrl(pillar.path) },
+            { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: canonical },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: guide.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        },
+      ],
+    };
+  }
+
+  if (route.kind === 'brand-guide') {
+    const brandGuide = BRAND_GUIDE_BY_SLUG.get(route.slug)!;
+    return {
+      title: brandGuide.seoTitle,
+      description: brandGuide.seoDescription,
+      canonical,
+      robots: 'index, follow',
+      ogType: 'article',
+      image: DEFAULT_OG_IMAGE,
+      jsonLd: [
+        { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: brandGuide.title,
+          description: brandGuide.seoDescription,
+          url: canonical,
+          inLanguage: 'pt-BR',
+          isPartOf: { '@id': 'https://guiadositio.com.br/#website' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://guiadositio.com.br/' },
+            { '@type': 'ListItem', position: 2, name: 'Catálogo', item: 'https://guiadositio.com.br/links/' },
+            { '@type': 'ListItem', position: 3, name: brandGuide.shortTitle, item: canonical },
+          ],
         },
       ],
     };

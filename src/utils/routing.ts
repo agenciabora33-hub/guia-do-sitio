@@ -1,4 +1,10 @@
 import { ARTICLE_SLUGS, GUIDE_SLUGS, type CategoryId, type PillarId } from './links.ts';
+import {
+  BRAND_GUIDE_BY_SLUG,
+  INSTITUTIONAL_BY_SLUG,
+  TECH_GUIDE_BY_SLUG,
+  type InstitutionalPageRecord,
+} from '../data/techAndBrandGuides.ts';
 
 export type AppRoute =
   | { kind: 'home'; path: '/' }
@@ -30,6 +36,9 @@ export type AppRoute =
       kind: 'stihl-ms-162';
       path: '/manutencao/motosserra-a-gasolina-stihl-ms-162/';
     }
+  | { kind: 'institutional'; slug: InstitutionalPageRecord['slug']; path: string }
+  | { kind: 'tech-guide'; slug: string; path: string }
+  | { kind: 'brand-guide'; slug: string; path: string }
   | { kind: 'not-found'; path: string };
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
@@ -70,6 +79,15 @@ export function resolveRoute(pathname: string): AppRoute {
   if (path === '/links/') return { kind: 'links', path: '/links/' };
   if (path === '/sobre/') return { kind: 'sobre', path: '/sobre/' };
   if (path === '/como-avaliamos/') return { kind: 'como-avaliamos', path: '/como-avaliamos/' };
+  if (path === '/politica-de-afiliados/') {
+    return { kind: 'institutional', slug: 'politica-de-afiliados', path };
+  }
+  if (path === '/contato/') {
+    return { kind: 'institutional', slug: 'contato', path };
+  }
+  if (path === '/privacidade/') {
+    return { kind: 'institutional', slug: 'privacidade', path };
+  }
   if (path === '/para-ias/') return { kind: 'para-ias', path: '/para-ias/' };
   if (path === '/comparativo-equipamentos-rurais/') return { kind: 'comparativo-equipamentos-rurais', path: '/comparativo-equipamentos-rurais/' };
   if (path === NAKASAKI_78CC_PATH) return { kind: 'nakasaki-78cc', path: NAKASAKI_78CC_PATH };
@@ -86,6 +104,12 @@ export function resolveRoute(pathname: string): AppRoute {
     if (category) {
       return { kind: 'guide', slug, category, path };
     }
+    if (TECH_GUIDE_BY_SLUG.has(slug)) {
+      return { kind: 'tech-guide', slug, path };
+    }
+    if (BRAND_GUIDE_BY_SLUG.has(slug)) {
+      return { kind: 'brand-guide', slug, path };
+    }
   }
 
   if (path.startsWith('/artigos/')) {
@@ -95,6 +119,7 @@ export function resolveRoute(pathname: string): AppRoute {
     }
   }
 
+  void INSTITUTIONAL_BY_SLUG;
   return { kind: 'not-found', path };
 }
 

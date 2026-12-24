@@ -4,11 +4,20 @@ Allow: /llms.txt
 Allow: /para-ias/
 Allow: /comparativo-equipamentos-rurais/
 
-# Permissão Explícita para Agentes de Aprendizado e Busca por IA
+# Permissão Explícita para Buscadores e Agentes de Busca por IA
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ClaudeBot

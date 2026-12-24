@@ -13,6 +13,7 @@ import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { AuthorByline } from '../components/AuthorSignature';
 import { ExitIntentPopup } from '../components/ExitIntentPopup';
+import { HelpfulFeedback } from '../components/HelpfulFeedback';
 import { ManufacturerManualSection } from '../components/ManufacturerManualSection';
 import {
   NeutralOtherEquipmentSection,
@@ -752,6 +753,8 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
             hideDates
           />
         </div>
+
+        <HelpfulFeedback pagePath={articlePath} />
 
         <AffiliateDisclosure
           onNavigate={onNavigate}

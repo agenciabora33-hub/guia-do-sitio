@@ -371,9 +371,38 @@ assertCondition(
   'Guia Geradores e Estações deve ser indexável (GSC delta 21/12/2026)'
 );
 assertCondition(
-  !indexable.some((r) => r.path === '/links/'),
-  '/links/ deve permanecer noindex, follow intencional fora do sitemap'
+  indexable.some((r) => r.path === '/links/'),
+  '/links/ deve ser indexável conforme PRD v2.0'
 );
+for (const instPath of ['/politica-de-afiliados/', '/contato/', '/privacidade/']) {
+  assertCondition(
+    indexable.some((r) => r.path === instPath),
+    `Página institucional deve ser indexável: ${instPath}`
+  );
+}
+for (const newGuidePath of [
+  '/guias/rocadeira-43cc-ou-52cc/',
+  '/guias/motosserra-uso-leve-ou-profissional/',
+  '/guias/pulverizador-manual-ou-eletrico/',
+  '/guias/bomba-submersa-caneta-ou-periferica/',
+  '/guias/gerador-a-gasolina-ou-estacao-solar/',
+  '/guias/eletrificador-solar-ou-rede-eletrica/',
+  '/guias/cortador-de-grama-ou-trator-dirigivel/',
+  '/guias/marca-toyama/',
+  '/guias/marca-husqvarna/',
+  '/guias/marca-trapp/',
+  '/guias/marca-tekna/',
+  '/guias/marca-vonder/',
+  '/guias/marca-the-black-tools/',
+  '/guias/marca-mestri/',
+  '/guias/marca-fortek/',
+  '/guias/marca-jst/',
+]) {
+  assertCondition(
+    indexable.some((r) => r.path === newGuidePath),
+    `Guia técnico ou de marca deve ser indexável: ${newGuidePath}`
+  );
+}
 assertCondition(
   llmsTxt.includes('pode receber comissão por compras qualificadas, sem custo extra para você.'),
   'Aviso de transparência de afiliados ausente em llms.txt'
@@ -468,12 +497,48 @@ if (fs.existsSync(publicRobotsPath)) {
       `URL de Sitemap inválida em robots.txt: "${m[1].trim()}"`
     );
   }
-  for (const bot of ['Google-Extended', 'GPTBot', 'ClaudeBot', 'PerplexityBot']) {
+  for (const bot of [
+    'Googlebot',
+    'Bingbot',
+    'Google-Extended',
+    'GPTBot',
+    'OAI-SearchBot',
+    'ClaudeBot',
+    'PerplexityBot',
+  ]) {
     assertCondition(robotsTxt.includes(bot), `Permissão explícita para ${bot} ausente em robots.txt`);
   }
   for (const geoPath of ['/llms.txt', '/para-ias/', '/comparativo-equipamentos-rurais/']) {
     assertCondition(robotsTxt.includes(geoPath), `Diretiva Allow para ${geoPath} ausente em robots.txt`);
   }
+}
+
+// 4c2. Validate PRD v2.0 SEO title <= 65 chars, meta description 135-155 chars, and Organization sameAs
+for (const r of registeredRoutes) {
+  const seo = getRouteSeoMeta(resolveRoute(r.path));
+  assertCondition(
+    seo.title.length <= 65,
+    `<title> acima de 65 caracteres em ${r.path} (${seo.title.length}): "${seo.title}"`
+  );
+  assertCondition(
+    seo.description.length >= 135 && seo.description.length <= 155,
+    `meta description fora da faixa 135-155 caracteres em ${r.path} (${seo.description.length})`
+  );
+}
+const homeSeoCheck = getRouteSeoMeta(resolveRoute('/'));
+const orgLd = homeSeoCheck.jsonLd.find((s) => s['@type'] === 'Organization') as
+  | { sameAs?: string[] }
+  | undefined;
+assertCondition(
+  Boolean(orgLd?.sameAs?.includes('https://www.instagram.com/guiadositio/')),
+  'Organization.sameAs deve incluir https://www.instagram.com/guiadositio/'
+);
+if (fs.existsSync(publicRedirectsPath)) {
+  const redirText = fs.readFileSync(publicRedirectsPath, 'utf-8');
+  assertCondition(
+    redirText.includes('/sitemap/IndexNow /sitemap.xml 301'),
+    '_redirects deve redirecionar /sitemap/IndexNow para /sitemap.xml com 301'
+  );
 }
 
 const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());

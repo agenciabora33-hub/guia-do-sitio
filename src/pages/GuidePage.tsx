@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Info,
   ShieldCheck,
@@ -10,10 +12,13 @@ import {
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { AuthorByline, AuthorSignatureCard } from '../components/AuthorSignature';
+import { HelpfulFeedback } from '../components/HelpfulFeedback';
+import { MobileGuideBar } from '../components/MobileGuideBar';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { getArticleByLinkId } from '../data/articles';
 import { getUniqueProductByOfferId } from '../data/catalog';
 import { GUIDES_BY_CATEGORY } from '../data/guides';
+import { HOME_LANDING_PAGES } from '../data/homeSummary';
 import {
   CATEGORY_LABELS,
   PILLARS,
@@ -36,9 +41,17 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
   const categoryStats = getCategoryStats(category);
   const guidePath = getGuidePath(category);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollCarousel = (direction: -1 | 1) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 300, behavior: 'smooth' });
+  };
 
   return (
-    <article className="mx-auto max-w-[1120px] min-w-0 px-4 py-8 sm:px-6 lg:py-10 space-y-10">
+    <>
+      <article className="mx-auto max-w-[1120px] min-w-0 px-4 pt-8 pb-24 sm:px-6 lg:py-10 space-y-10">
       {/* Breadcrumb + Author Byline */}
       <div className="space-y-2">
         <nav
@@ -132,11 +145,94 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
 
       <AffiliateDisclosure onNavigate={onNavigate} compact confirmedDateBr={guide.updatedAtBr} />
 
+      {/* Horizontal Carousel of Analyzed Models (PRD v2.0 Section 5.3) */}
+      {guide.products.length > 1 && (
+        <section aria-labelledby="guide-carousel-heading" className="space-y-3 scroll-mt-24">
+          <div className="flex items-center justify-between gap-3">
+            <h2
+              id="guide-carousel-heading"
+              className="font-display text-xl sm:text-2xl font-extrabold text-[#1C1B18] leading-snug scroll-mt-24"
+            >
+              Modelos analisados nesta categoria
+            </h2>
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                aria-label="Rolar modelos para a esquerda"
+                onClick={() => scrollCarousel(-1)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6CFC2] bg-white text-[#1E4D2B] hover:border-[#1E4D2B] cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Rolar modelos para a direita"
+                onClick={() => scrollCarousel(1)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6CFC2] bg-white text-[#1E4D2B] hover:border-[#1E4D2B] cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={carouselRef}
+            className="flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"
+          >
+            {guide.products.map((entry) => {
+              const product = getUniqueProductByOfferId(entry.linkId);
+              const article = getArticleByLinkId(entry.linkId);
+              const landing = HOME_LANDING_PAGES.find((lp) => lp.offerId === entry.linkId);
+              const hasFullAnalysis = Boolean(article || landing);
+              const targetHref = article
+                ? getArticlePath(article.slug)
+                : landing
+                  ? landing.path
+                  : `#modelo-${entry.linkId}`;
+
+              return (
+                <a
+                  key={`carousel-${entry.linkId}`}
+                  href={targetHref}
+                  onClick={(e) => {
+                    if (hasFullAnalysis) {
+                      e.preventDefault();
+                      onNavigate(targetHref);
+                    }
+                  }}
+                  className="snap-start shrink-0 w-[250px] sm:w-[270px] rounded-xl border border-[#D6CFC2] bg-white p-4 shadow-sm hover:border-[#1E4D2B] transition-colors flex flex-col justify-between gap-3 no-underline"
+                >
+                  <div className="space-y-2.5">
+                    <span className="inline-block rounded bg-[#FEF6EE] border border-[#D6CFC2] px-2 py-0.5 text-xs font-bold text-[#1E4D2B]">
+                      {entry.bestForBadge}
+                    </span>
+                    <p className="font-display text-base font-bold text-[#1C1B18] leading-snug line-clamp-2">
+                      {entry.shortName}
+                    </p>
+                  </div>
+                  <div className="space-y-1 border-t border-[#D6CFC2]/70 pt-2.5">
+                    <p className="text-sm font-semibold text-[#1E4D2B] tabular-nums">
+                      {product?.priceInfo
+                        ? `${product.priceInfo.formattedRange} · ${product.priceInfo.collectedAtBr}`
+                        : 'Preço sob consulta'}
+                    </p>
+                    <p className="text-xs font-semibold text-[#C85A17] inline-flex items-center gap-1">
+                      <span>{hasFullAnalysis ? 'Ler análise' : 'Ver ficha abaixo'}</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Neutral Equipment Catalog Cards (Zero comparison tables) */}
       <section aria-labelledby="catalog-cards-heading" className="space-y-4">
         <div className="space-y-1.5">
           <h2 id="catalog-cards-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18] leading-snug">
-            Equipamentos catalogados desta categoria ({guide.products.length} modelos únicos)
+            Fichas individuais desta categoria ({guide.products.length} modelos únicos)
           </h2>
           <p className="text-base leading-[1.6] text-[#3D3A34]">
             Fichas individuais com foto, especificação declarada pelo vendedor, valor datado,
@@ -157,7 +253,8 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
             return (
               <div
                 key={entry.linkId}
-                className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm space-y-4"
+                id={`modelo-${entry.linkId}`}
+                className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm space-y-4 scroll-mt-24"
               >
                 <div className="flex items-start gap-3.5">
                   <div className="w-24 shrink-0">
@@ -374,8 +471,26 @@ export function GuidePage({ category, onNavigate }: GuidePageProps) {
         </a>
       </div>
 
-      <AuthorSignatureCard updatedAtBr={guide.updatedAtBr} onNavigate={onNavigate} />
-      <AffiliateDisclosure onNavigate={onNavigate} compact />
-    </article>
+      <HelpfulFeedback pagePath={guidePath} />
+
+        <AuthorSignatureCard updatedAtBr={guide.updatedAtBr} onNavigate={onNavigate} />
+        <AffiliateDisclosure onNavigate={onNavigate} compact />
+      </article>
+
+      <MobileGuideBar
+        itemCount={guide.products.length}
+        itemsTargetHref="#catalog-cards-heading"
+        indexItems={[
+          { label: 'Resumo técnico por faixa', href: '#direct-answer-heading' },
+          ...(guide.products.length > 1
+            ? [{ label: 'Modelos analisados (carrossel)', href: '#guide-carousel-heading' }]
+            : []),
+          { label: `Fichas individuais (${guide.products.length})`, href: '#catalog-cards-heading' },
+          { label: 'Como dimensionar', href: '#sizing-scenarios-heading' },
+          ...(guide.faqs.length > 0 ? [{ label: 'Perguntas frequentes', href: '#guide-faq-heading' }] : []),
+        ]}
+        onNavigate={onNavigate}
+      />
+    </>
   );
 }

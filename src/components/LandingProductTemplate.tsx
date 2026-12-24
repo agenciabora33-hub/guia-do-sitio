@@ -13,6 +13,7 @@ import { AffiliateDisclosure } from './AffiliateDisclosure';
 import { AffiliateLink } from './AffiliateLink';
 import { AuthorByline } from './AuthorSignature';
 import { ExitIntentPopup } from './ExitIntentPopup';
+import { HelpfulFeedback } from './HelpfulFeedback';
 import { ManufacturerManualSection } from './ManufacturerManualSection';
 import {
   NeutralOtherEquipmentSection,
@@ -633,6 +634,8 @@ export function LandingProductTemplate({
             hideDates
           />
         </div>
+
+        <HelpfulFeedback pagePath={pagePath} />
 
         <AffiliateDisclosure
           onNavigate={onNavigate}

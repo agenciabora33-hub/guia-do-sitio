@@ -46,6 +46,7 @@ import {
   resolveRoute,
 } from './routing.ts';
 import { TOP_TRANSPARENCY_TEXT } from '../components/TopTransparencyBar.tsx';
+import { buildHelpfulFeedbackKey, isValidHelpfulVote } from './helpfulFeedback.ts';
 import { METHODOLOGY_FAQS, getRouteSeoMeta } from './seo.ts';
 
 test('links.json contains 52 items (44 offers = 41 unique models + 8 categories) with clean URLs and zero commissionHint', () => {
@@ -126,8 +127,8 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Core (9) + Yosaka + Knakasaki + 5 Landing Pages + 2 released articles (Fortek EF400, JST P300) + 2 released guides (Bombas Submersas, Geradores) = 20 indexable routes
-  assert.equal(indexable.length, 20);
+  // Prior (20) + /links/ (1) + institutional (3) + tech X-vs-Y guides (7) + brand guides (9) = 40 indexable routes
+  assert.equal(indexable.length, 40);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-ef400-2-2km/</loc>'));
@@ -141,17 +142,52 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/motosserra-a-gasolina-stihl-ms-162/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/para-ias/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/comparativo-equipamentos-rurais/</loc>'));
-  assert.ok(!sitemapXml.includes('/links/'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/links/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/politica-de-afiliados/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/contato/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/privacidade/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/rocadeira-43cc-ou-52cc/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/marca-toyama/</loc>'));
   assert.ok(!sitemapXml.includes('/guias/rocadeiras-a-gasolina/'));
-  assert.ok(!llmsTxt.includes('/links/'));
+  assert.ok(llmsTxt.includes('https://guiadositio.com.br/links/'));
+  assert.ok(llmsTxt.includes('https://guiadositio.com.br/politica-de-afiliados/'));
+  assert.ok(llmsTxt.includes('https://guiadositio.com.br/guias/rocadeira-43cc-ou-52cc/'));
+  assert.ok(llmsTxt.includes('https://guiadositio.com.br/guias/marca-toyama/'));
   assert.ok(llmsTxt.includes('pode receber comissão por compras qualificadas, sem custo extra para você.'));
 
-  // Verify meta robots matches registry for the 4 newly released routes + /links/
+  // Verify meta robots matches registry for released routes + /links/
   assert.equal(getRouteSeoMeta(resolveRoute('/artigos/eletrificador-cerca-fortek-ef400-2-2km/')).robots, 'index, follow');
   assert.equal(getRouteSeoMeta(resolveRoute('/artigos/bomba-pressurizadora-jst-p300-320w/')).robots, 'index, follow');
   assert.equal(getRouteSeoMeta(resolveRoute('/guias/bombas-submersas/')).robots, 'index, follow');
   assert.equal(getRouteSeoMeta(resolveRoute('/guias/geradores-e-estacoes-de-energia/')).robots, 'index, follow');
-  assert.equal(getRouteSeoMeta(resolveRoute('/links/')).robots, 'noindex, follow');
+  assert.equal(getRouteSeoMeta(resolveRoute('/links/')).robots, 'index, follow');
+
+  const wave2Routes = [
+    { path: '/politica-de-afiliados/', kind: 'institutional' },
+    { path: '/contato/', kind: 'institutional' },
+    { path: '/privacidade/', kind: 'institutional' },
+    { path: '/guias/rocadeira-43cc-ou-52cc/', kind: 'tech-guide' },
+    { path: '/guias/motosserra-uso-leve-ou-profissional/', kind: 'tech-guide' },
+    { path: '/guias/pulverizador-manual-ou-eletrico/', kind: 'tech-guide' },
+    { path: '/guias/bomba-submersa-caneta-ou-periferica/', kind: 'tech-guide' },
+    { path: '/guias/gerador-a-gasolina-ou-estacao-solar/', kind: 'tech-guide' },
+    { path: '/guias/eletrificador-solar-ou-rede-eletrica/', kind: 'tech-guide' },
+    { path: '/guias/cortador-de-grama-ou-trator-dirigivel/', kind: 'tech-guide' },
+    { path: '/guias/marca-toyama/', kind: 'brand-guide' },
+    { path: '/guias/marca-husqvarna/', kind: 'brand-guide' },
+    { path: '/guias/marca-trapp/', kind: 'brand-guide' },
+    { path: '/guias/marca-tekna/', kind: 'brand-guide' },
+    { path: '/guias/marca-vonder/', kind: 'brand-guide' },
+    { path: '/guias/marca-the-black-tools/', kind: 'brand-guide' },
+    { path: '/guias/marca-mestri/', kind: 'brand-guide' },
+    { path: '/guias/marca-fortek/', kind: 'brand-guide' },
+    { path: '/guias/marca-jst/', kind: 'brand-guide' },
+  ];
+  for (const w of wave2Routes) {
+    const resolved = resolveRoute(w.path);
+    assert.equal(resolved.kind, w.kind, `Route kind mismatch for ${w.path}`);
+    assert.equal(getRouteSeoMeta(resolved).robots, 'index, follow', `Robots mismatch for ${w.path}`);
+  }
 
   for (const r of routes) {
     if (!r.indexable) {
@@ -242,7 +278,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(seo.robots, 'index, follow');
   assert.equal(
     seo.title,
-    'Roçadeira 2 Tempos Aparador + Motopoda Yosaka 63cc: vale a pena? | Guia do Sítio'
+    'Roçadeira Yosaka 63cc + Motopoda vale a pena? | Guia do Sítio'
   );
   assert.equal(
     seo.canonical,
@@ -252,7 +288,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
     seo.image,
     'https://guiadositio.com.br/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp'
   );
-  assert.ok(seo.description.includes('249 avaliações'));
+  assert.ok(seo.description.includes('Yosaka 63cc'));
 
   const yosakaProduct = getUniqueProductByOfferId('rocadeira-2t-gasolina-aparador-motopoda');
   assert.equal(yosakaProduct?.indexStatus, 'complete');
@@ -489,7 +525,7 @@ test('GEO deliverables: llms.txt sections, /para-ias/ and /comparativo-equipamen
   assert.ok(llmsTxt.includes('Tssaper TBFL120'));
   assert.ok(llmsTxt.includes('JST2 2,5"'));
   assert.ok(llmsTxt.includes('Toyama TG3100CXR'));
-  assert.ok(llmsTxt.includes('22 de Dezembro de 2026'));
+  assert.ok(llmsTxt.includes('24 de Dezembro de 2026'));
 
   const paraIasSeo = getRouteSeoMeta(resolveRoute('/para-ias/'));
   assert.equal(paraIasSeo.robots, 'index, follow');
@@ -693,3 +729,31 @@ test('global search removes Em revisão, unifies labels, uses Guia da categoria 
   assert.ok(!guideHit.subtitle.toLowerCase().includes('comparativo'));
 });
 
+test('PRD v2.0 SEO limits (title <= 65, description 135-155, Instagram sameAs) and helpfulFeedback helpers', () => {
+  for (const r of getRegisteredRoutes()) {
+    const seo = getRouteSeoMeta(resolveRoute(r.path));
+    assert.ok(
+      seo.title.length <= 65,
+      `Title too long on ${r.path} (${seo.title.length}): ${seo.title}`
+    );
+    assert.ok(
+      seo.description.length >= 135 && seo.description.length <= 155,
+      `Description out of 135-155 range on ${r.path} (${seo.description.length}): ${seo.description}`
+    );
+  }
+
+  const homeOrg = getRouteSeoMeta(resolveRoute('/')).jsonLd.find(
+    (s) => s['@type'] === 'Organization'
+  ) as { sameAs?: string[] } | undefined;
+  assert.ok(homeOrg?.sameAs?.includes('https://www.instagram.com/guiadositio/'));
+
+  assert.equal(
+    buildHelpfulFeedbackKey('/guias//rocadeiras-a-gasolina/ '),
+    'guia_do_sitio_helpful_v1:/guias/rocadeiras-a-gasolina/'
+  );
+  assert.equal(buildHelpfulFeedbackKey('   '), 'guia_do_sitio_helpful_v1:/');
+  assert.equal(isValidHelpfulVote('sim'), true);
+  assert.equal(isValidHelpfulVote('nao'), true);
+  assert.equal(isValidHelpfulVote('talvez'), false);
+  assert.equal(isValidHelpfulVote(null), false);
+});

@@ -27,7 +27,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D6CFC2] bg-[#FAFAF7]/98 shadow-xs backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#D6CFC2] bg-[#FAFAF7]/90 shadow-xs backdrop-blur-md">
       <div className="mx-auto flex min-h-[60px] max-w-6xl items-center justify-between gap-3 px-3.5 sm:gap-4 sm:px-6">
         {/* Zone 1: Brand wordmark */}
         <a
