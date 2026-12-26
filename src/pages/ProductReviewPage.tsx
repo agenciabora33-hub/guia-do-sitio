@@ -1,0 +1,328 @@
+import { useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  FileText,
+  Info,
+  ThumbsDown,
+  ThumbsUp,
+  UserCheck,
+  UserX,
+} from 'lucide-react';
+import { CATEGORY_BY_SLUG, PRODUCT_BY_SLUG } from '../data/catalog';
+import { renderInlineMarkdown } from '../utils/formatRichText';
+import { getCategoryPath } from '../utils/routing';
+import { getProductFaqs } from '../utils/seo';
+
+interface ProductReviewPageProps {
+  slug: string;
+  onNavigate: (path: string) => void;
+}
+
+export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) {
+  const product = PRODUCT_BY_SLUG.get(slug);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  if (!product) return null;
+
+  const category = CATEGORY_BY_SLUG.get(product.categorySlug);
+  const categoryPath = category ? getCategoryPath(category.slug) : '/';
+  const faqs = getProductFaqs(product);
+
+  return (
+    <article className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 lg:py-12">
+      {/* Breadcrumb */}
+      <nav
+        aria-label="Caminho de navegação"
+        className="flex flex-wrap items-center gap-1.5 text-sm text-[#4A4E47]"
+      >
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="font-medium text-[#4A4E47] hover:text-[#1E4D2B] hover:underline underline-offset-4 no-underline"
+        >
+          Início
+        </a>
+        {category && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a
+              href={categoryPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(categoryPath);
+              }}
+              className="font-medium text-[#4A4E47] hover:text-[#1E4D2B] hover:underline underline-offset-4 no-underline"
+            >
+              {category.name}
+            </a>
+          </>
+        )}
+        <span aria-hidden="true">/</span>
+        <span className="font-bold text-[#1C1B18]">{product.name}</span>
+      </nav>
+
+      {/* Hero: H1 + summaryAnswer + real .webp + price with date + exact CTA */}
+      <header className="grid items-center gap-8 rounded-2xl border border-[#E6E6DF] bg-white p-6 sm:p-8 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-white p-3 border border-[#F2F2EC]">
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="h-full w-full rounded-xl bg-white object-contain"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-7">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+            <span className="text-[#1E4D2B]">{product.brand}</span>
+            {category && (
+              <>
+                <span className="text-[#D6CFC2]">·</span>
+                <a
+                  href={categoryPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(categoryPath);
+                  }}
+                  className="text-[#C85A17] hover:underline no-underline"
+                >
+                  {category.name}
+                </a>
+              </>
+            )}
+          </div>
+
+          <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-[#1C1B18] sm:text-3xl lg:text-4xl">
+            {product.name}
+          </h1>
+
+          <p className="text-base leading-[1.65] text-[#323630]">{product.summaryAnswer}</p>
+
+          <div className="rounded-xl bg-[#FEF6EE] px-4 py-3 border border-[#E6E6DF]">
+            <p className="tabular-nums text-sm leading-snug text-[#1C1B18] sm:text-base">
+              <strong className="font-display text-xl font-extrabold text-[#1E4D2B]">
+                {product.price}
+              </strong>{' '}
+              <span className="font-medium text-[#4A4E47]">
+                em {product.priceDate} — confirme o valor atual no anúncio
+              </span>
+            </p>
+          </div>
+
+          <div className="pt-1">
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3.5 text-base font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] sm:w-auto no-underline"
+            >
+              <span>Valor Atual no Mercado Livre</span>
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Quick decision blocks: Prós, Contras, Para quem é indicado, Quem não deve comprar */}
+      <section aria-label="Resumo prático de decisão" className="grid gap-5 md:grid-cols-2">
+        <div className="rounded-2xl border border-[#E6E6DF] bg-white p-6 space-y-3">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-[#1E4D2B]">
+            <ThumbsUp className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Prós</span>
+          </h2>
+          <ul className="space-y-2.5 text-[15px] leading-relaxed text-[#323630]">
+            {product.pros.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1E4D2B]"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-2xl border border-[#E6E6DF] bg-white p-6 space-y-3">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-[#C85A17]">
+            <ThumbsDown className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Contras</span>
+          </h2>
+          <ul className="space-y-2.5 text-[15px] leading-relaxed text-[#323630]">
+            {product.cons.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#C85A17]"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-2xl border border-[#1E4D2B]/30 bg-[#FAFAF7] p-6 space-y-2">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-[#1E4D2B]">
+            <UserCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Para quem é indicado</span>
+          </h2>
+          <p className="text-[15px] leading-relaxed text-[#1C1B18]">{product.bestFor}</p>
+        </div>
+
+        <div className="rounded-2xl border border-[#C85A17]/30 bg-[#FEF6EE] p-6 space-y-2">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-[#C85A17]">
+            <UserX className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Quem não deve comprar</span>
+          </h2>
+          <p className="text-[15px] leading-relaxed text-[#1C1B18]">{product.avoidIf}</p>
+        </div>
+      </section>
+
+      {/* Manual vs Anúncio */}
+      <section
+        aria-labelledby="manual-vs-anuncio-heading"
+        className="rounded-2xl border border-[#E6E6DF] bg-white p-6 sm:p-8 space-y-4"
+      >
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E4D2B]">
+          <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Conferência documental</span>
+        </div>
+
+        <h2
+          id="manual-vs-anuncio-heading"
+          className="font-display text-2xl font-extrabold text-[#1C1B18]"
+        >
+          Manual vs Anúncio
+        </h2>
+
+        <p className="text-base leading-[1.7] text-[#323630]">
+          {renderInlineMarkdown(product.manualNote)}
+        </p>
+
+        {product.manualUrl ? (
+          <div className="pt-2">
+            <a
+              href={product.manualUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-2.5 text-sm font-bold text-[#1E4D2B] transition-colors hover:bg-[#1E4D2B] hover:text-white no-underline"
+            >
+              <span>Acessar Manual Oficial / Ficha do Fabricante ↗</span>
+            </a>
+          </div>
+        ) : (
+          <p className="flex items-start gap-2 rounded-xl bg-[#FAFAF7] px-4 py-3 text-sm text-[#4A4E47] border border-[#E6E6DF]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4A4E47]" aria-hidden="true" />
+            <span>
+              Manual oficial em PDF não localizado publicamente nesta coleta. Confira sempre o
+              documento impresso enviado na caixa e os dados da etiqueta do fabricante.
+            </span>
+          </p>
+        )}
+      </section>
+
+      {/* Termômetro do anúncio no Mercado Livre + Nova CTA imediatamente abaixo */}
+      <section
+        aria-labelledby="termometro-heading"
+        className="rounded-2xl border border-[#E6E6DF] bg-[#FEF6EE] p-6 sm:p-8 space-y-5"
+      >
+        <div className="space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#C85A17]">
+            Leitura qualitativa de compradores
+          </p>
+          <h2 id="termometro-heading" className="font-display text-2xl font-extrabold text-[#1C1B18]">
+            Termômetro do anúncio no Mercado Livre
+          </h2>
+        </div>
+
+        <p className="text-base leading-[1.7] text-[#1C1B18]">
+          {renderInlineMarkdown(product.thermometer)}
+        </p>
+
+        <div className="flex flex-col gap-3 border-t border-[#E6E6DF] pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="tabular-nums text-sm text-[#4A4E47]">
+            Referência: <strong className="text-[#1C1B18]">{product.price}</strong> em{' '}
+            {product.priceDate} (sujeito a alteração).
+          </p>
+          <a
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
+          >
+            <span>Valor Atual no Mercado Livre</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      {/* Product FAQs */}
+      <section aria-labelledby="produto-faq-heading" className="space-y-4">
+        <h2
+          id="produto-faq-heading"
+          className="font-display text-2xl font-extrabold text-[#1C1B18]"
+        >
+          Perguntas frequentes sobre este modelo
+        </h2>
+
+        <div className="divide-y divide-[#E6E6DF] rounded-2xl border border-[#E6E6DF] bg-white">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <div key={faq.question} className="p-5 sm:p-6">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <span className="font-display text-base font-bold text-[#1C1B18]">
+                    {faq.question}
+                  </span>
+                  {isOpen ? (
+                    <ChevronUp className="h-5 w-5 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[#4A4E47]" aria-hidden="true" />
+                  )}
+                </button>
+                {isOpen && (
+                  <p className="mt-3 text-sm leading-[1.65] text-[#4A4E47] sm:text-base">
+                    {faq.answer}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Back to Category */}
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E6DF] pt-6 text-sm text-[#4A4E47]">
+        <a
+          href={categoryPath}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(categoryPath);
+          }}
+          className="inline-flex items-center gap-2 font-bold text-[#1E4D2B] hover:underline underline-offset-4 no-underline"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Voltar para {category ? category.name : 'a página inicial'}</span>
+        </a>
+        <span>Revisão editorial: Cláudio Ribeiro · Coleta: {product.priceDate}</span>
+      </footer>
+    </article>
+  );
+}

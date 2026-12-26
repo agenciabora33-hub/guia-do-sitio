@@ -1,29 +1,52 @@
-# Guia do Sítio — Cloudflare Workers Assets / Pages Redirects
-# Valid relative paths and status codes (avoids error 100324).
-# Note: Domain-level www -> non-www redirects should be configured in Cloudflare Dashboard (Bulk Redirects / Page Rules).
-
-/agua-e-pressurizacao /agua-irrigacao/ 301
-/agua-e-pressurizacao/ /agua-irrigacao/ 301
-/cerca-e-energia /cerca-energia/ 301
-/cerca-e-energia/ /cerca-energia/ 301
-/guias/pulverizadores-costais /guias/pulverizadores-rurais/ 301
-/guias/pulverizadores-costais/ /guias/pulverizadores-rurais/ 301
-/guias/cercas-eletricas-rurais /guias/cerca-eletrica-rural/ 301
-/guias/cercas-eletricas-rurais/ /guias/cerca-eletrica-rural/ 301
-/guias/geradores-a-gasolina /guias/geradores-e-estacoes-de-energia/ 301
-/guias/geradores-a-gasolina/ /guias/geradores-e-estacoes-de-energia/ 301
-/artigos/como-montar-cerca-eletrica /guias/cerca-eletrica-rural/ 301
-/artigos/como-montar-cerca-eletrica/ /guias/cerca-eletrica-rural/ 301
-/para-ias /para-ias/ 301
-/comparativo-equipamentos-rurais /comparativo-equipamentos-rurais/ 301
-/artigos/bomba-pressurizadora-tssaper-tbfl120 /guias/bombas-pressurizadoras/ 301
-/artigos/bomba-pressurizadora-tssaper-tbfl120/ /guias/bombas-pressurizadoras/ 301
-/artigos/bomba-pressurizadora-tssaper-tbfl120-120w /guias/bombas-pressurizadoras/ 301
-/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/ /guias/bombas-pressurizadoras/ 301
-/artigos/gerador-inteligente-24v-1800w-caminhao-motorhome /guias/geradores-e-estacoes-de-energia/ 301
-/artigos/gerador-inteligente-24v-1800w-caminhao-motorhome/ /guias/geradores-e-estacoes-de-energia/ 301
-/artigos/central-cerca-eletrica-ecr-18-plus-jfl /guias/cerca-eletrica-rural/ 301
-/artigos/central-cerca-eletrica-ecr-18-plus-jfl/ /guias/cerca-eletrica-rural/ 301
+# Feed vazio enviado ao Bing Webmaster Tools
 /sitemap/IndexNow /sitemap.xml 301
 /sitemap/indexnow /sitemap.xml 301
 /IndexNow /sitemap.xml 301
+
+# Produtos inativos (024, 035, 042)
+/artigos/bomba-pressurizadora-tssaper-tbfl120 /categorias/bombas-pressurizadoras/ 301
+/artigos/bomba-pressurizadora-tssaper-tbfl120/ /categorias/bombas-pressurizadoras/ 301
+/artigos/gerador-inteligente-24v-1800w-caminhao-motorhome /categorias/geradores-e-estacoes-de-energia/ 301
+/artigos/gerador-inteligente-24v-1800w-caminhao-motorhome/ /categorias/geradores-e-estacoes-de-energia/ 301
+/artigos/central-cerca-eletrica-ecr-18-plus-jfl /categorias/cerca-eletrica-rural/ 301
+/artigos/central-cerca-eletrica-ecr-18-plus-jfl/ /categorias/cerca-eletrica-rural/ 301
+
+# Antigos 4 pilares removidos -> categorias diretas
+/manutencao /categorias/rocadeiras-a-gasolina/ 301
+/manutencao/ /categorias/rocadeiras-a-gasolina/ 301
+/manutencao/* /artigos/:splat 301
+/pulverizacao /categorias/pulverizadores-rurais/ 301
+/pulverizacao/ /categorias/pulverizadores-rurais/ 301
+/pulverizacao/* /categorias/pulverizadores-rurais/ 301
+/agua-irrigacao /categorias/bombas-pressurizadoras/ 301
+/agua-irrigacao/ /categorias/bombas-pressurizadoras/ 301
+/agua-irrigacao/* /categorias/bombas-pressurizadoras/ 301
+/cerca-energia /categorias/cerca-eletrica-rural/ 301
+/cerca-energia/ /categorias/cerca-eletrica-rural/ 301
+/cerca-energia/* /categorias/cerca-eletrica-rural/ 301
+/pilares/manutencao /categorias/rocadeiras-a-gasolina/ 301
+/pilares/manutencao/ /categorias/rocadeiras-a-gasolina/ 301
+/pilares/pulverizacao /categorias/pulverizadores-rurais/ 301
+/pilares/pulverizacao/ /categorias/pulverizadores-rurais/ 301
+/pilares/agua-irrigacao /categorias/bombas-pressurizadoras/ 301
+/pilares/agua-irrigacao/ /categorias/bombas-pressurizadoras/ 301
+/pilares/cerca-energia /categorias/cerca-eletrica-rural/ 301
+/pilares/cerca-energia/ /categorias/cerca-eletrica-rural/ 301
+
+# Antigos /guias/<categoria>/ -> novas rotas canônicas /categorias/<categoria>/
+/guias/rocadeiras-a-gasolina /categorias/rocadeiras-a-gasolina/ 301
+/guias/rocadeiras-a-gasolina/ /categorias/rocadeiras-a-gasolina/ 301
+/guias/motosserras-a-gasolina /categorias/motosserras-a-gasolina/ 301
+/guias/motosserras-a-gasolina/ /categorias/motosserras-a-gasolina/ 301
+/guias/cortadores-e-tratores-de-grama /categorias/cortadores-e-tratores-de-grama/ 301
+/guias/cortadores-e-tratores-de-grama/ /categorias/cortadores-e-tratores-de-grama/ 301
+/guias/pulverizadores-rurais /categorias/pulverizadores-rurais/ 301
+/guias/pulverizadores-rurais/ /categorias/pulverizadores-rurais/ 301
+/guias/bombas-pressurizadoras /categorias/bombas-pressurizadoras/ 301
+/guias/bombas-pressurizadoras/ /categorias/bombas-pressurizadoras/ 301
+/guias/bombas-submersas /categorias/bombas-submersas/ 301
+/guias/bombas-submersas/ /categorias/bombas-submersas/ 301
+/guias/geradores-e-estacoes-de-energia /categorias/geradores-e-estacoes-de-energia/ 301
+/guias/geradores-e-estacoes-de-energia/ /categorias/geradores-e-estacoes-de-energia/ 301
+/guias/cerca-eletrica-rural /categorias/cerca-eletrica-rural/ 301
+/guias/cerca-eletrica-rural/ /categorias/cerca-eletrica-rural/ 301

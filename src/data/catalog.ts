@@ -1,1014 +1,990 @@
-import {
-  CATEGORY_LABELS,
-  DUPLICATE_OFFER_TO_PRIMARY,
-  getAllAffiliateItems,
-  getCategoryGeneralLink,
-  type AffiliateItem,
-  type CategoryId,
-  type PillarId,
-} from '../utils/links.ts';
-
-export type BrandStatus = 'confirmada' | 'generico';
-export type ScopeStatus = 'rural' | 'fora-de-escopo';
-export type IndexStatus = 'complete' | 'pending';
-export type CatalogStatus = 'publicado' | 'revisado';
-
-export interface ProductImageMeta {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  sourceNote: string;
+export interface Category {
+  slug: string;
+  name: string;
+  shortDesc: string;
+  seoTitle: string;
+  metaDescription: string;
+  fallbackCode: string;
+  fallbackUrl: string;
+  techGuideSlug: string;
 }
 
-export interface ProductPriceInfo {
-  minBrl: number;
-  maxBrl: number;
-  formattedRange: string;
-  dayDiscountPercent: number;
-  discountSummary: string;
-  couponAvailable: boolean;
-  couponTitle: string;
-  couponSteps: string[];
-  collectedAtBr: string;
-  collectedAtIso: string;
-}
-
-export interface ProductSalesAndReviews {
-  productSalesLabel: string;
-  rating: string;
-  totalRatings: number;
-  totalComments: number;
-  productSalesFloor?: number;
-  oneStarCount?: number;
-  sampleReadSummary: string;
-  catalogNotice: string;
-  collectedAtBr: string;
-}
-
-export interface ProductSellerInfo {
-  storeName: string;
-  isOfficialStore: boolean;
-  badge: string;
-  storeSalesLabel: string;
-  invoiceAndSeals: string;
-  trustSignals: string[];
-  problemSignals: string[];
-}
-
-export interface ProductWarrantyReturn {
-  specificWarranty: string;
-  platformReturn: string;
-  sellerGuaranteeNote: string;
-}
-
-export interface ManufacturerManualMeta {
-  sourceLabel: string;
-  officialUrl?: string;
-  capacities?: string[];
-  initialUseAndMaintenance?: string[];
-  safetyAndPpe?: string[];
-}
-
-export interface UniqueProductRecord {
-  id: string;
-  primaryOfferId: string;
-  secondaryOfferIds: string[];
-  fallbackCategoryLinkId: string;
-  pillar: PillarId;
-  category: CategoryId;
-  spreadsheetName: string;
-  confirmedDisplayName: string;
+export interface Product {
+  code: string;
+  slug: string;
+  categorySlug: string;
   brand: string;
-  brandStatus: BrandStatus;
-  brandScanAudit?: string;
-  scopeStatus: ScopeStatus;
-  scopeNote?: string;
-  articleSlug?: string;
-  image?: ProductImageMeta;
-  ruralUsefulness: string;
-  priceInfo?: ProductPriceInfo;
-  salesAndReviews?: ProductSalesAndReviews;
-  sellerInfo?: ProductSellerInfo;
-  warrantyReturn?: ProductWarrantyReturn;
-  manufacturerManual?: ManufacturerManualMeta;
-  /** Single canonical verification date (DD/MM/YYYY) shared by every block on the product page. */
-  dataVerificacao?: string;
-  sku?: string;
-  mpn?: string;
-  indexStatus: IndexStatus;
-  /** Editorial catalog status after the 22/12/2026 CSV review (never 'Em revisão'). */
-  catalogStatus: CatalogStatus;
-  missingChecklistFields: string[];
+  name: string;
+  seoTitle: string;
+  metaDescription: string;
+  price: string;
+  priceNum: number;
+  priceDate: string;
+  affiliateUrl: string;
+  imageUrl: string;
+  summaryAnswer: string;
+  manualUrl: string | null;
+  manualNote: string;
+  thermometer: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  avoidIf: string;
 }
 
-/**
- * Expected exact Section 4 offer names & URLs (44 rows) used by validation gate.
- */
-export const SECTION_4_EXPECTED_OFFERS: Record<
-  string,
-  { spreadsheetName: string; categoryKey: string; url: string }
-> = {
-  'rocadeira-2t-gasolina-aparador-motopoda': {
-    spreadsheetName: 'Roçadeira 2 Tempos A Gasolina Aparador + Motopoda',
-    categoryKey: 'rocadeiras',
-    url: 'https://meli.la/16M6krM',
+export const CATEGORIES: Category[] = [
+  {
+    slug: 'rocadeiras-a-gasolina',
+    name: 'Roçadeiras a Gasolina',
+    shortDesc: 'Modelos laterais 2T de 43cc a 78cc para capim alto, cerca e limpeza periódica de chácaras e sítios.',
+    seoTitle: 'Roçadeiras a Gasolina: Guia de Compra | Guia do Sítio',
+    metaDescription: 'Guia completo de roçadeiras a gasolina 43cc, 52cc, 75cc e 78cc para sítios e chácaras. Fotos reais, manuais verificados e preços em 20/12/2026.',
+    fallbackCode: '001',
+    fallbackUrl: 'https://meli.la/1xggEvP',
+    techGuideSlug: 'rocadeira-43cc-ou-52cc',
   },
-  'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda': {
-    spreadsheetName: 'Roçadeira Gasolina 75cc 3.6hp Knakasaki + Motopoda',
-    categoryKey: 'rocadeiras',
-    url: 'https://meli.la/258fLDV',
+  {
+    slug: 'motosserras-a-gasolina',
+    name: 'Motosserras a Gasolina',
+    shortDesc: 'Motosserras para poda, lenha e manejo de toras, com checagem de sabre, potência e manual oficial.',
+    seoTitle: 'Motosserras a Gasolina: Guia de Compra | Guia do Sítio',
+    metaDescription: 'Análises independentes de motosserras a gasolina de 30cc a 61,5cc com manuais oficiais, relatos reais de compradores e preços em 20/12/2026.',
+    fallbackCode: '008',
+    fallbackUrl: 'https://meli.la/2K8uhgg',
+    techGuideSlug: 'motosserra-uso-leve-ou-profissional',
   },
-  'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina': {
-    spreadsheetName: 'Roçadeira Nakasaki 2t 78cc 3,8hp Profissional Gasolina',
-    categoryKey: 'rocadeiras',
-    url: 'https://meli.la/2CoFDy9',
+  {
+    slug: 'cortadores-e-tratores-de-grama',
+    name: 'Cortadores e Tratores de Grama',
+    shortDesc: 'Carrinhos 4T com e sem tração e trator dirigível de 17 HP para gramados de pequeno a grande porte.',
+    seoTitle: 'Cortadores e Tratores de Grama | Guia do Sítio',
+    metaDescription: 'Cortadores de grama a gasolina e trator dirigível para sítios e chácaras. Manuais verificados, fichas técnicas e preços datados de 20/12/2026.',
+    fallbackCode: '044',
+    fallbackUrl: 'https://meli.la/1HFXXV4',
+    techGuideSlug: 'cortador-de-grama-ou-trator-dirigivel',
   },
-  'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402': {
-    spreadsheetName: 'Roçadeira A Gasolina 52cc Lateral 4 Em 1 1200ml 1450w Mestri M-402',
-    categoryKey: 'rocadeiras',
-    url: 'https://meli.la/2HNuimR',
+  {
+    slug: 'pulverizadores-rurais',
+    name: 'Pulverizadores Rurais',
+    shortDesc: 'Opções manuais de 2L, 12L e 20L e modelos elétricos a bateria 12V para hortas, jardins e pomares.',
+    seoTitle: 'Pulverizadores Rurais: Guia de Compra | Guia do Sítio',
+    metaDescription: 'Pulverizadores costais manuais e elétricos a bateria 12V para hortas, pomares e lavouras. Fotos reais, manuais e preços em 20/12/2026.',
+    fallbackCode: '015',
+    fallbackUrl: 'https://meli.la/2ff1XSK',
+    techGuideSlug: 'pulverizador-manual-ou-eletrico',
   },
-  'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina': {
-    spreadsheetName: 'Roçadeira Fortg FG9130 43cc Semi-Profissional 2T',
-    categoryKey: 'rocadeiras',
-    url: 'https://meli.la/14Sg84S',
+  {
+    slug: 'bombas-pressurizadoras',
+    name: 'Bombas Pressurizadoras',
+    shortDesc: 'Pressurizadores pós-caixa e para aquecedores solares/gás, com checagem de vazão, mca e temperatura.',
+    seoTitle: 'Bombas Pressurizadoras: Como Escolher | Guia do Sítio',
+    metaDescription: 'Bombas pressurizadoras para chuveiros, torneiras e água quente em sítios. Confronto manual vs anúncio e preços verificados em 20/12/2026.',
+    fallbackCode: '021',
+    fallbackUrl: 'https://meli.la/14JZg1G',
+    techGuideSlug: 'como-escolher-bomba-pressurizadora',
   },
-  'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools': {
-    spreadsheetName: 'Roçadeira Lateral A Gasolina 4 Em 1 52cc 1200ml 9500 Rpm The Black Tools',
-    categoryKey: 'rocadeiras',
-    url: 'https://meli.la/1EfJTwo',
+  {
+    slug: 'bombas-submersas',
+    name: 'Bombas Submersas',
+    shortDesc: 'Bombas caneta para poços estreitos, vibratórias para poço caipira e submersíveis para drenagem.',
+    seoTitle: 'Bombas Submersas para Poço: Guia | Guia do Sítio',
+    metaDescription: 'Bombas submersas caneta, vibratória e para água suja em sítios e chácaras. Manuais oficiais, limites reais e preços datados de 20/12/2026.',
+    fallbackCode: '028',
+    fallbackUrl: 'https://meli.la/27MP2fZ',
+    techGuideSlug: 'bomba-submersa-caneta-ou-periferica',
   },
-  'motosserra-gasolina-stihl-ms-162': {
-    spreadsheetName: 'Motosserra A Gasolina Stihl Ms 162',
-    categoryKey: 'motosserras',
-    url: 'https://meli.la/2BdoHXe',
+  {
+    slug: 'geradores-e-estacoes-de-energia',
+    name: 'Geradores e Estações de Energia',
+    shortDesc: 'Geradores a gasolina 2T/4T e estação solar portátil LiFePO4 para backup elétrico em quedas de luz.',
+    seoTitle: 'Geradores e Estações de Energia | Guia do Sítio',
+    metaDescription: 'Geradores a gasolina e estação de energia portátil para quedas de luz no sítio. Manuais, potência real (kVA vs kW) e preços em 20/12/2026.',
+    fallbackCode: '032',
+    fallbackUrl: 'https://meli.la/19LrN7M',
+    techGuideSlug: 'gerador-a-gasolina-ou-estacao-solar',
   },
-  'motosserra-toyama-tcs58h-18snb-gasolina-branco': {
-    spreadsheetName: 'Motosserra Toyama Tcs58h-18snb A Gasolina',
-    categoryKey: 'motosserras',
-    url: 'https://meli.la/17p1ScW',
+  {
+    slug: 'cerca-eletrica-rural',
+    name: 'Cerca Elétrica Rural',
+    shortDesc: 'Eletrificadores bivolt e solar com alerta claro entre km comercial, alcance linear real e joules.',
+    seoTitle: 'Cerca Elétrica Rural: Guia de Compra | Guia do Sítio',
+    metaDescription: 'Eletrificadores de cerca elétrica rural bivolt e solar. Alcance linear real, joules, alertas de aterramento e preços de 20/12/2026.',
+    fallbackCode: '037',
+    fallbackUrl: 'https://meli.la/2xXpM2Q',
+    techGuideSlug: 'eletrificador-solar-ou-rede-eletrica',
   },
-  'motosserra-gasolina-profissional-52cc-20pol-3-0hp-mestri': {
-    spreadsheetName: 'Motosserra A Gasolina Profissional 52cc 20 Polegadas Mestri',
-    categoryKey: 'motosserras',
-    url: 'https://meli.la/1SXEWks',
-  },
-  'motosserra-husqvarna-120-35cc-gasolina-sabre-14pol': {
-    spreadsheetName: 'Motosserra Husqvarna 120 35cc Sabre 14 Pol 1,93cv',
-    categoryKey: 'motosserras',
-    url: 'https://meli.la/1gnddoo',
-  },
-  'motosserra-husqvarna-61-61-5cc-3-9hp-gasolina-sabre-18pol': {
-    spreadsheetName: 'Motosserra Husqvarna 61 61,5cc 3,9hp Sabre 18 Pol',
-    categoryKey: 'motosserras',
-    url: 'https://meli.la/2vLJw4g',
-  },
-  'pulverizador-costal-vila-12l-compressao-previa-manual-laranja': {
-    spreadsheetName: 'Pulverizador Costal Vila 12L Compressão Prévia Manual',
-    categoryKey: 'pulverizadores',
-    url: 'https://meli.la/1DLSau3',
-  },
-  'pulverizador-eletrico-costal-brudden-ss20b-20l-12v': {
-    spreadsheetName: 'Pulverizador Elétrico Costal Brudden SS20B 20L Bateria 12V',
-    categoryKey: 'pulverizadores',
-    url: 'https://meli.la/21neRTD',
-  },
-  'pulverizador-costal-bomba-maquina-20l-bpm200e-the-black-tools': {
-    spreadsheetName: 'Pulverizador Costal Manual 20 Litros Bpm200e The Black Tools',
-    categoryKey: 'pulverizadores',
-    url: 'https://meli.la/2B6F4ZG',
-  },
-  'pulverizador-manual-2l-compressao-previa-vonder-amarelo': {
-    spreadsheetName: 'Pulverizador Manual 2 Litros Compressão Prévia Vonder',
-    categoryKey: 'pulverizadores',
-    url: 'https://meli.la/2Lwiqdw',
-  },
-  'pulverizador-eletrico-10l-jardim-agricultura-plus-lotus': {
-    spreadsheetName: 'Pulverizador Elétrico 10l Jardim E Agricultura Plus Lotus',
-    categoryKey: 'pulverizadores',
-    url: 'https://meli.la/2vLMBSQ',
-  },
-  'bomba-pressurizadora-1-2cv-pressostato-vonder': {
-    spreadsheetName: 'Bomba Pressurizadora De 1/2cv Com Pressostato Vonder',
-    categoryKey: 'bombas-pressurizadoras',
-    url: 'https://meli.la/14yQTNW',
-  },
-  'bomba-pressurizadora-jst-p300-220v-320w': {
-    spreadsheetName: 'Bomba Pressurizadora JST P300 220V Compacta Silenciosa 320W',
-    categoryKey: 'bombas-pressurizadoras',
-    url: 'https://meli.la/2eVscKF',
-  },
-  'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v1': {
-    spreadsheetName: 'Bomba Pressurizadora 120w 1600l/h Tssaper TBFL120',
-    categoryKey: 'bombas-pressurizadoras',
-    url: 'https://meli.la/18CwJbp',
-  },
-  'mini-bomba-hidraulica-120w-komeco-220v-tp-40-g4': {
-    spreadsheetName: 'Mini Bomba Hidraulica 120w Komeco 220v Tp 40 G4',
-    categoryKey: 'bombas-pressurizadoras',
-    url: 'https://meli.la/24vAFZh',
-  },
-  'bomba-pressurizadora-agua-foxlux-360w-220v-3600lh-12mca': {
-    spreadsheetName: 'Bomba Pressurizadora Foxlux 360W 220V 3600L/h 12mca',
-    categoryKey: 'bombas-pressurizadoras',
-    url: 'https://meli.la/1ymcZNU',
-  },
-  'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v2': {
-    spreadsheetName: 'Bomba Pressurizadora 120W 1600L/h Tssaper TBFL120',
-    categoryKey: 'bombas-pressurizadoras',
-    url: 'https://meli.la/1qNrmJf',
-  },
-  'bomba-submersa-caneta-jst2-2-5-1-4hp-50l-32m-monofasica-jst': {
-    spreadsheetName: 'Bomba Submersa Caneta JST2 2,5 1/4HP 50L 32m Monofásica JST',
-    categoryKey: 'bombas-submersas',
-    url: 'https://meli.la/18M3Qi7',
-  },
-  'bomba-submersivel-tohwpef-agua-limpa-suja-1200w-boia': {
-    spreadsheetName: 'Bomba Submersível TOHWPEF Água Limpa e Suja 1200W Boia Automática',
-    categoryKey: 'bombas-submersas',
-    url: 'https://meli.la/11skA5y',
-  },
-  'bomba-submersa-meg-2100-poco-320w-aco-inox-3-4': {
-    spreadsheetName: 'Bomba Submersa Meg 2100 Poço 320w Paraf. Aço Inox 3/4',
-    categoryKey: 'bombas-submersas',
-    url: 'https://meli.la/2bD9AGo',
-  },
-  'bomba-agua-submersa-megbombas-2100-parafusos-aco-inox': {
-    spreadsheetName: 'Bomba Submersa Megbombas 2100 Parafusos Aço Inox',
-    categoryKey: 'bombas-submersas',
-    url: 'https://meli.la/33Z2Dhy',
-  },
-  'estacao-energia-premium-30-v2-bluetti-solar-320wh-600w-127v': {
-    spreadsheetName: 'Estação Energia Premium 30 V2 Bluetti 320wh 600w 127v',
-    categoryKey: 'geradores',
-    url: 'https://meli.la/2B45xci',
-  },
-  'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico': {
-    spreadsheetName: 'Gerador Portátil Toyama Tg3100cxr Bivolt 3.1 Kw',
-    categoryKey: 'geradores',
-    url: 'https://meli.la/1C8xRfR',
-  },
-  'gerador-inteligente-24v-1800w-caminhao-motorhome': {
-    spreadsheetName: 'Gerador Inteligente 24v 1800w Caminhão Motorhome',
-    categoryKey: 'geradores',
-    url: 'https://meli.la/2yaA3Es',
-  },
-  'gerador-energia-3-75kva-3000w-partida-eletrica': {
-    spreadsheetName: 'Gerador De Energia 3,75kva 3000w Partida Eletrica',
-    categoryKey: 'geradores',
-    url: 'https://meli.la/1WKFw1w',
-  },
-  'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-avr-115v-230v': {
-    spreadsheetName: 'Gerador Portátil Toyama TG3100CXR Bivolt 3,1kW AVR 115V/230V',
-    categoryKey: 'geradores',
-    url: 'https://meli.la/1BJTnJ2',
-  },
-  'gerador-gasolina-toyama-tg950th-110-850w-monofasico': {
-    spreadsheetName: 'Gerador Gasolina Toyama TG950TH-110 850W',
-    categoryKey: 'geradores',
-    url: 'https://meli.la/1KWRwEe',
-  },
-  'eletrificador-cerca-eletrica-rural-38km-sentinela': {
-    spreadsheetName: 'Eletrificador Cerca Elétrica Rural 38km Sentinela',
-    categoryKey: 'cerca-eletrica',
-    url: 'https://meli.la/28xQkh2',
-  },
-  'eletrificador-cerca-eletrica-gado-30km-ppcr': {
-    spreadsheetName: 'Eletrificador Cerca Eletrica Gado 30km Ppcr',
-    categoryKey: 'cerca-eletrica',
-    url: 'https://meli.la/1UxppQF',
-  },
-  'eletrificador-solar-cerca-eletrica-rural-50km-bateria': {
-    spreadsheetName: 'Eletrificador Solar Cerca Elétrica Rural 50km Com Bateria',
-    categoryKey: 'cerca-eletrica',
-    url: 'https://meli.la/2UH88e8',
-  },
-  'eletrificador-cerca-eletrica-rural-fortek-ef400-2-2km': {
-    spreadsheetName: 'Eletrificador De Cerca Elétrica Rural Fortek Ef400 2.2km',
-    categoryKey: 'cerca-eletrica',
-    url: 'https://meli.la/1Cv5yEw',
-  },
-  'central-cerca-eletrica-ecr-18-plus-jfl-bateria-12v-branco': {
-    spreadsheetName: 'Central Para Cerca Elétrica Ecr-18 Plus Jfl Com Bateria 12v',
-    categoryKey: 'cerca-eletrica',
-    url: 'https://meli.la/1B4T5bY',
-  },
-  'aparelho-choque-eletrificador-cerca-eletrica-fortek-40km': {
-    spreadsheetName: 'Aparelho de Choque Eletrificador Cerca Elétrica Fortek 40km 127/220V',
-    categoryKey: 'cerca-eletrica',
-    url: 'https://meli.la/2WUTag7',
-  },
-  'cortador-grama-gasolina-trapp-lf-600rm-6-5hp-4t-48cm': {
-    spreadsheetName: 'Cortador de Grama Trapp LF 600RM 6,5HP Corte 48cm',
-    categoryKey: 'cortadores-de-grama',
-    url: 'https://meli.la/1bcwb1u',
-  },
-  'cortador-grama-toyama-7-5hp-tracao-eletrica-tlm560trmse-75xp': {
-    spreadsheetName: 'Cortador de Grama Toyama 7.5HP Tração Elétrica TLM560TRMSE-75XP',
-    categoryKey: 'cortadores-de-grama',
-    url: 'https://meli.la/2aBzyPQ',
-  },
-  'cortador-grama-gasolina-4hp-4t-recolhedor-tekna-t430g40r': {
-    spreadsheetName: 'Cortador De Grama 4 Hp 4t Com Recolhedor Tekna T430G40R',
-    categoryKey: 'cortadores-de-grama',
-    url: 'https://meli.la/2Ft4yrf',
-  },
-  'cortador-grama-gasolina-6-5cv-196cc-4t-lf600g-trapp-verde': {
-    spreadsheetName: 'Cortador Grama 6,5cv 196cc 4 Tempos Lf600g Trapp',
-    categoryKey: 'cortadores-de-grama',
-    url: 'https://meli.la/214CzCC',
-  },
-  'carrinho-cortar-grama-gasolina-22pol-6-5hp-tracionado-vonder': {
-    spreadsheetName: 'Carrinho Cortar Grama Gasolina 22 6,5hp Tracionado Vonder',
-    categoryKey: 'cortadores-de-grama',
-    url: 'https://meli.la/1v5g25H',
-  },
-  'trator-cortador-grama-107cm-gasolina-dirigivel-17hp-tekna': {
-    spreadsheetName: 'Trator Cortador de Grama 107cm Gasolina Dirigível 17hp Tekna',
-    categoryKey: 'cortadores-de-grama',
-    url: 'https://meli.la/31LtVCF',
-  },
-};
+];
 
-const ARTICLE_SLUG_BY_LINK_ID: Record<string, string> = {
-  'rocadeira-2t-gasolina-aparador-motopoda': 'rocadeira-2t-aparador-motopoda',
-  'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda': 'rocadeira-knakasaki-75cc-motopoda',
-  'bomba-pressurizadora-jst-p300-220v-320w': 'bomba-pressurizadora-jst-p300-320w',
-  'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v2':
-    'bomba-pressurizadora-tssaper-tbfl120-120w',
-  'bomba-submersa-caneta-jst2-2-5-1-4hp-50l-32m-monofasica-jst':
-    'bomba-submersa-caneta-jst2-1-4hp',
-  'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico':
-    'gerador-toyama-tg3100cxr-3-1kw',
-  'eletrificador-cerca-eletrica-rural-fortek-ef400-2-2km':
-    'eletrificador-cerca-fortek-ef400-2-2km',
-  'aparelho-choque-eletrificador-cerca-eletrica-fortek-40km':
-    'eletrificador-cerca-fortek-40km',
-};
-
-const UNBRANDED_GENERIC_IDS = new Set([
-  'gerador-energia-3-75kva-3000w-partida-eletrica',
-  'gerador-inteligente-24v-1800w-caminhao-motorhome',
-  'eletrificador-cerca-eletrica-rural-38km-sentinela',
-  'eletrificador-cerca-eletrica-gado-30km-ppcr',
-  'eletrificador-solar-cerca-eletrica-rural-50km-bateria',
-]);
-
-const OUT_OF_SCOPE_INFO: Record<string, string> = {
-  'gerador-inteligente-24v-1800w-caminhao-motorhome':
-    'Fora do escopo rural convencional (AC 127/220V): voltado a bancos 24V DC de caminhão ou motorhome; não atende tomadas residenciais comuns do sítio.',
-  'central-cerca-eletrica-ecr-18-plus-jfl-bateria-12v-branco':
-    'Fora do escopo de pastagem: é uma central de alarme predial/residencial para muros e portões da sede; não contém gado nem tolera vegetação encostando no fio.',
-};
-
-const RURAL_USEFULNESS_BY_LINK_ID: Record<string, string> = {
-  'rocadeira-2t-gasolina-aparador-motopoda':
-    'Reúne roçada de capim em volta de cercas e podas eventuais no pomar com um único motor a gasolina, evitando manter duas máquinas paradas em chácaras de uso mensal ou quinzenal.',
-  'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda':
-    'Atua na limpeza de braquiária alta, rebrota ao redor de cercas e podas baixas de pomar quando o comprador precisa de mais cilindrada declarada e haste acoplável no mesmo kit.',
-  'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina':
-    'Direcionada para corte contínuo de pasto sujo e vegetação densa com lâmina metálica em propriedades que não exigem acessório de motopoda acoplado.',
-  'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402':
-    'Atende chácaras que intercalam acabamento em grama, cerca viva e galhos ocasionais usando um bloco intermediário de 52cc e tanque de 1.200 ml.',
-  'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina':
-    'Indicada para limpeza periódica de gramados rústicos, pomar doméstico e bordas de cerca onde o menor peso de um motor 43cc reduz o cansaço lombar.',
-  'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools':
-    'Alternativa multifuncional de 52cc com tanque de 1.200 ml para proprietários que querem roçar aceiros e fazer podas ocasionais sem comprar máquinas separadas.',
-  'motosserra-gasolina-stihl-ms-162':
-    'Facilita podas de limpeza, corte de galhos caídos após temporais e preparo eventual de lenha na chácara com máquina leve de entrada.',
-  'motosserra-toyama-tcs58h-18snb-gasolina-branco':
-    'Ajuda no corte de toras médias, mourões e árvores caídas no sítio onde sabres curtos de 14 polegadas já não atravessam o tronco.',
-  'motosserra-gasolina-profissional-52cc-20pol-3-0hp-mestri':
-    'Indicada para desdobro de troncos largos no campo aproveitando o alcance maior de um sabre de 20 polegadas.',
-  'motosserra-husqvarna-120-35cc-gasolina-sabre-14pol':
-    'Equilibra leveza e controle para podar frutíferas e cortar lenha fina em pequenas propriedades sem cansar os braços rapidamente.',
-  'motosserra-husqvarna-61-61-5cc-3-9hp-gasolina-sabre-18pol':
-    'Voltada a manejo pesado de madeira dura, mourões e toras espessas em propriedades rurais com demanda frequente de corte.',
-  'pulverizador-costal-vila-12l-compressao-previa-manual-laranja':
-    'Permite aplicar caldas e defensivos em hortas e pomares pequenos carregando menor volume cheio nas costas (12 L) e sem depender de tomada ou bateria.',
-  'pulverizador-eletrico-costal-brudden-ss20b-20l-12v':
-    'Elimina o bombeamento contínuo no braço e mantém pressão estável ao aplicar em pomares, lavouras pequenas e aceiros com bateria recarregável 12V.',
-  'pulverizador-costal-bomba-maquina-20l-bpm200e-the-black-tools':
-    'Entrega autonomia de 20 litros por abastecimento com acionamento manual simples para propriedades sem infraestrutura fácil de recarga no campo.',
-  'pulverizador-manual-2l-compressao-previa-vonder-amarelo':
-    'Resolve aplicações localizadas em mudas, horta doméstica, estufas e vasos perto da sede sem peso nas costas.',
-  'pulverizador-eletrico-10l-jardim-agricultura-plus-lotus':
-    'Combina acionamento elétrico sem esforço manual com tanque menor de 10 litros para reduzir carga lombar em hortas e pomares médios.',
-  'bomba-pressurizadora-1-2cv-pressostato-vonder':
-    'Mantém a tubulação da sede rural pressurizada e reforça múltiplos pontos externos e internos quando a caixa d’água fica baixa.',
-  'bomba-pressurizadora-jst-p300-220v-320w':
-    'Aumenta a pressão de chuveiros, aquecedores e torneiras em casas de sítio onde dois pontos funcionam ao mesmo tempo e modelos de 120 W não dão conta.',
-  'bomba-pressurizadora-120w-1600lh-tssaper-tbfl120-v2':
-    'Dá pressão silenciosa em 1 ou 2 pontos internos (como chuveiro ou aquecedor a gás) trabalhando após a caixa d’água sem ruído alto perto dos quartos.',
-  'mini-bomba-hidraulica-120w-komeco-220v-tp-40-g4':
-    'Atende linhas de água quente até 90 °C em aquecedores solares ou a gás da sede rural com baixo ruído em rede 220V.',
-  'bomba-pressurizadora-agua-foxlux-360w-220v-3600lh-12mca':
-    'Fornece vazão mais alta declarada (3.600 L/h) para casas de chácara com perdas de carga maiores em rede 220V.',
-  'bomba-submersa-caneta-jst2-2-5-1-4hp-50l-32m-monofasica-jst':
-    'Capta água limpa em poços tubulares estreitos onde bombas vibratórias comuns não passam pelo diâmetro do revestimento.',
-  'bomba-submersivel-tohwpef-agua-limpa-suja-1200w-boia':
-    'Esgota rapidamente cisternas, enxurradas, tanques e pontos alagados com sólidos leves usando boia automática de desligamento.',
-  'bomba-submersa-meg-2100-poco-320w-aco-inox-3-4':
-    'Eleva água limpa de poço caipira ou cisterna rasa para a caixa d’água elevada com parafusos resistentes à corrosão.',
-  'estacao-energia-premium-30-v2-bluetti-solar-320wh-600w-127v':
-    'Mantém internet via satélite, notebook e luz LED funcionando em silêncio dentro da casa durante apagões rurais, sem gasolina nem fumaça.',
-  'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico':
-    'Garante contingência na sede do sítio durante quedas longas de energia para sustentar geladeira, freezer e iluminação básica.',
-  'gerador-inteligente-24v-1800w-caminhao-motorhome':
-    'Equipamento voltado à recarga de bancos de baterias 24V em caminhões e motorhomes; listado apenas por rastreabilidade do catálogo e fora do uso rural AC padrão.',
-  'gerador-energia-3-75kva-3000w-partida-eletrica':
-    'Permite acionar energia de reserva na chave durante tempestades noturnas para manter freezers e ferramentas em propriedades afastadas.',
-  'gerador-gasolina-toyama-tg950th-110-850w-monofasico':
-    'Opção portátil leve para acender lâmpadas 110V, carregar baterias e tocar cargas pequenas onde não há rede elétrica.',
-  'eletrificador-cerca-eletrica-rural-38km-sentinela':
-    'Energiza cercas divisórias em propriedades médias e grandes com folga nominal para compensar perdas leves de isolamento.',
-  'eletrificador-cerca-eletrica-gado-30km-ppcr':
-    'Ajuda a conter bovinos em piquetes de pastagem rotacionada mantendo pulso forte desde que o aterramento esteja bem dimensionado.',
-  'eletrificador-solar-cerca-eletrica-rural-50km-bateria':
-    'Leva choque de cerca elétrica para piquetes distantes onde não chega rede da concessionária usando painel solar e bateria.',
-  'eletrificador-cerca-eletrica-rural-fortek-ef400-2-2km':
-    'Protege hortas, pomares, galinheiros ou pequenos piquetes próximos à tomada da sede sem investimento alto.',
-  'central-cerca-eletrica-ecr-18-plus-jfl-bateria-12v-branco':
-    'Monitora muros e portões residenciais da casa sede com bateria de backup 12V e sirene; não indicada para pasto ou gado.',
-  'aparelho-choque-eletrificador-cerca-eletrica-fortek-40km':
-    'Mantém o pulso firme em cercas rurais médias e extensas conectadas à rede 127V ou 220V para contenção de rebanho.',
-  'cortador-grama-gasolina-trapp-lf-600rm-6-5hp-4t-48cm':
-    'Facilita manter o gramado da sede uniforme com ajuste de 9 alturas e rodas traseiras de 12 polegadas para piso rústico.',
-  'cortador-grama-toyama-7-5hp-tracao-eletrica-tlm560trmse-75xp':
-    'Reduz o esforço físico em gramados extensos ou inclinados somando motor de 7,5 HP com tração própria nas rodas.',
-  'cortador-grama-gasolina-4hp-4t-recolhedor-tekna-t430g40r':
-    'Mantém jardins planos em volta da casa e piscina limpos recolhendo as aparas direto no cesto traseiro.',
-  'cortador-grama-gasolina-6-5cv-196cc-4t-lf600g-trapp-verde':
-    'Entrega boa largura de corte e motor 4 tempos de 196cc para gramados amplos ao redor das construções do sítio.',
-  'carrinho-cortar-grama-gasolina-22pol-6-5hp-tracionado-vonder':
-    'Corta faixas largas de 22 polegadas em chácaras com leve aclive aproveitando a tração nas rodas para cansar menos o operador.',
-  'trator-cortador-grama-107cm-gasolina-dirigivel-17hp-tekna':
-    'Reduz para fração do tempo o corte de áreas abertas, haras e campos gramados acima de 5.000 m² com plataforma de 107 cm.',
-};
-
-const RESEARCHED_PARTIALS: Record<
-  string,
-  Partial<
-    Pick<
-      UniqueProductRecord,
-      | 'confirmedDisplayName'
-      | 'brand'
-      | 'brandStatus'
-      | 'brandScanAudit'
-      | 'image'
-      | 'priceInfo'
-      | 'salesAndReviews'
-      | 'sellerInfo'
-      | 'warrantyReturn'
-      | 'sku'
-      | 'mpn'
-      | 'indexStatus'
-      | 'missingChecklistFields'
-    >
-  >
-> = {
-  'rocadeira-2t-gasolina-aparador-motopoda': {
-    confirmedDisplayName:
-      'Roçadeira 2 Tempos a Gasolina Aparador + Motopoda Yosaka 63cc',
-    brand: 'Yosaka',
-    brandStatus: 'confirmada',
-    brandScanAudit:
-      'Varredura de 20/12/2026 no anúncio principal (meli.la/16M6krM) confirmou marca Yosaka e ficha de 63cc contra variações comerciais de 75 cc.',
-    image: {
-      src: '/images/produtos/rocadeira-2t-aparador-motopoda-yosaka-63cc.webp',
-      alt: 'Roçadeira 2 tempos a gasolina Yosaka 63cc com haste bipartida, ponteira de motopoda acoplável, lâminas e carretel para sítio e chácara',
-      width: 575,
-      height: 600,
-      sourceNote: 'Imagem oficial do anúncio principal (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 757.15,
-      maxBrl: 757.15,
-      formattedRange: 'R$ 757,15',
-      dayDiscountPercent: 5,
-      discountSummary: '5% de desconto exibido no anúncio',
-      couponAvailable: true,
-      couponTitle: 'Cupom por seguir a loja oficial Policarpo Máquinas',
-      couponSteps: [
-        'Abra o anúncio no Mercado Livre pelo botão "Ver oferta no Mercado Livre".',
-        'Toque no nome da loja Policarpo Máquinas (ou no selo de cupom exibido abaixo do preço).',
-        'Clique em "Seguir loja" e depois em "Aplicar" / "Resgatar cupom" antes de concluir o carrinho.',
-        'Confira na tela final de pagamento se o desconto do cupom foi somado aos 5% do anúncio.',
-      ],
-      collectedAtBr: '20/12/2026',
-      collectedAtIso: '2026-12-20',
-    },
-    salesAndReviews: {
-      productSalesLabel: 'Mais de 500 vendidos',
-      rating: '4,3 de 5',
-      totalRatings: 249,
-      totalComments: 111,
-      productSalesFloor: 500,
-      oneStarCount: 15,
-      sampleReadSummary: 'Amostra completa de comentários públicos lidos.',
-      catalogNotice:
-        'Nota referente ao catálogo agregado do anúncio no Mercado Livre (inclui variações de kits próximos), não avaliação própria do Guia do Sítio.',
-      collectedAtBr: '20/12/2026',
-    },
-    sellerInfo: {
-      storeName: 'Policarpo Máquinas',
-      isOfficialStore: true,
-      badge: 'MercadoLíder Platinum',
-      storeSalesLabel: 'Mais de 50 mil vendas',
-      invoiceAndSeals: 'Loja Oficial com emissão de nota fiscal e Compra Garantida Mercado Livre.',
-      trustSignals: [
-        'Logística integrada com código de rastreamento pelo próprio Mercado Livre.',
-        'Proteção de devolução grátis em até 30 dias pela plataforma a contar do recebimento.',
-      ],
-      problemSignals: [
-        'Divergência entre ficha técnica (63cc / 3 hp / 1,1 L) e título ou adesivo em foto (75 cc / 3.5HP / 1,2 L).',
-        'Cobertura de assistência técnica presencial da marca varia por cidade; fotografe itens e plaqueta antes de abastecer.',
-      ],
-    },
-    warrantyReturn: {
-      specificWarranty: '3 meses de garantia informada (cobertura legal de 90 dias para bens duráveis).',
-      platformReturn: '30 dias para devolução pela plataforma Mercado Livre a contar do recebimento.',
-      sellerGuaranteeNote:
-        'Guarde a nota fiscal emitida pela Policarpo Máquinas e fotografe peças e plaqueta ao abrir a caixa.',
-    },
-    indexStatus: 'complete',
-    missingChecklistFields: [],
+export const PRODUCTS: Product[] = [
+  {
+    code: '002',
+    slug: 'rocadeira-2t-aparador-motopoda',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'Genérica / Kit Multifuncional',
+    name: 'Roçadeira 2T a Gasolina Aparador + Motopoda',
+    seoTitle: 'Roçadeira 2T Aparador Motopoda é Boa? Análise',
+    metaDescription: 'Análise da roçadeira 2 tempos com aparador e motopoda: divergências de cilindrada, cuidados de montagem e preço de R$ 757,15 em 20/12/2026.',
+    price: 'R$ 757,15',
+    priceNum: 757.15,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/16M6krM',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_692066-MLB122978103649_122026-F-rocadeira-2-tempos-a-gasolina-aparador--motopoda-promocao-.webp',
+    summaryAnswer: 'Indicada para chácaras e sítios pequenos que precisam alternar entre roçagem de capim e poda ocasional de galhos com um único motor. Exige conferência cuidadosa de marca, cilindrada e peças recebidas na entrega.',
+    manualUrl: null,
+    manualNote: 'Não foi localizado manual PDF oficial público na internet ([nao verificado]). Há divergências internas no próprio anúncio: cilindrada (63cc na ficha vs 75cc no título/variação), potência (3 HP na ficha vs 3,5 HP na etiqueta) e tanque (1,1 L vs 1,2 L). Mistura declarada de 25:1 e peso de 8,7 kg.',
+    thermometer: 'Em kits multifuncionais dessa faixa, compradores elogiam a praticidade da haste bipartida e dos múltiplos implementos. O ponto crítico está na ausência de manual oficial confiável e na variação de marca/especificação entre envios; conferir todos os encaixes e parafusos antes da primeira partida.',
+    pros: ['Kit 2 em 1 (aparador + motopoda) em um único motor', 'Haste bipartida facilita transporte e guarda'],
+    cons: ['Sem manual oficial público verificável', 'Divergência de cilindrada/potência entre título e ficha'],
+    bestFor: 'Uso ocasional em sítios pequenos com capim médio e podas pontuais.',
+    avoidIf: 'Você trabalha diariamente com prestação de serviço ou exige assistência autorizada local.',
   },
-  'rocadeira-gasolina-75cc-3-6hp-knakasaki-motopoda': {
-    confirmedDisplayName: 'Roçadeira Gasolina 75cc 3.6hp Knakasaki + Motopoda',
-    brand: 'KNakasaki',
-    brandStatus: 'confirmada',
-    sku: 'MLB4673674017',
-    mpn: 'MLB63160825',
-    image: {
-      src: '/images/produtos/rocadeira-knakasaki-75cc-motopoda.webp',
-      alt: 'Roçadeira a gasolina 75cc 3.6hp Knakasaki com motopoda, lâmina 3 pontas e carretel de nylon',
-      width: 600,
-      height: 597,
-      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 603.98,
-      maxBrl: 603.98,
-      formattedRange: 'R$ 603,98',
-      dayDiscountPercent: 32,
-      discountSummary:
-        '32% OFF com cupom exibido no anúncio (tabela R$ 899,00) · 12x de R$ 58,40 · Frete grátis para todo o país',
-      couponAvailable: true,
-      couponTitle: 'Selo "32% OFF com Cupom" (sem código público visível sem login)',
-      couponSteps: [
-        'Abra o anúncio no Mercado Livre pelo botão "Ver oferta no Mercado Livre".',
-        'Faça login na sua conta Mercado Livre para verificar se há cupom automático ou botão de resgate abaixo do preço.',
-        'Confira na tela final do carrinho/pagamento se o valor fecha próximo à referência de R$ 603,98 (ou compare com as outras 11 opções novas a partir de R$ 610,98).',
-        'Caso não apareça cupom ativo na sua conta, considere o preço final exibido no checkout antes de confirmar.',
-      ],
-      collectedAtBr: '22/12/2026',
-      collectedAtIso: '2026-12-22',
-    },
-    salesAndReviews: {
-      productSalesLabel: 'Mais de 5.000 vendidos',
-      productSalesFloor: 5000,
-      rating: '4,6 de 5',
-      totalRatings: 680,
-      totalComments: 281,
-      sampleReadSummary:
-        'Resumo de opiniões destaca resistência, potência e praticidade da motopoda; falta de manual de montagem é citada. Filtro de 1 e 2 estrelas não abriu sem login na coleta de 22/12/2026.',
-      catalogNotice:
-        'Nota referente ao catálogo agregado do anúncio no Mercado Livre (inclui avaliações de outros países), não avaliação própria do Guia do Sítio.',
-      collectedAtBr: '22/12/2026',
-    },
-    sellerInfo: {
-      storeName: 'Led Home',
-      isOfficialStore: true,
-      badge: 'Mercado Livre · 20° Mais Vendido em A Combustão',
-      storeSalesLabel: '+100 mil vendas',
-      invoiceAndSeals: 'Outras 11 opções novas no catálogo a partir de R$ 610,98 · Compra Garantida',
-      trustSignals: [
-        'Loja oficial Led Home com selo azul de Loja Oficial e mais de 100 mil vendas na plataforma.',
-        'Volume consolidado de mais de 5 mil unidades vendidas (20° Mais Vendido em A Combustão) e 680 avaliações (nota 4,6/5).',
-        'Frete grátis nacional, Compra Garantida e devolução grátis em até 30 dias.',
-      ],
-      problemSignals: [
-        'Anúncio não informa prazo de garantia de fábrica nem lista os itens inclusos por escrito na descrição.',
-        'Em perguntas públicas (17/11/2026), há relato de entrega sem a motopoda e divergência sobre o cinto/arnês.',
-        'Resumo de avaliações aponta falta de manual de montagem; filtro de críticas de 1 e 2 estrelas não estava acessível na coleta pública de 22/12/2026.',
-      ],
-    },
-    warrantyReturn: {
-      specificWarranty:
-        'Prazo de garantia contratual não informado na página do anúncio (cobertura legal de 90 dias para bens duráveis pelo CDC).',
-      platformReturn: '30 dias para devolução grátis pela plataforma Mercado Livre a contar do recebimento.',
-      sellerGuaranteeNote:
-        'Frete grátis nacional e Compra Garantida Mercado Livre. Guarde a nota fiscal e fotografe caixa, plaqueta do motor e todos os acessórios ao abrir o volume.',
-    },
-    indexStatus: 'complete',
-    missingChecklistFields: [],
+  {
+    code: '003',
+    slug: 'rocadeira-knakasaki-75cc-motopoda',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'Knakasaki',
+    name: 'Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda',
+    seoTitle: 'Roçadeira Knakasaki 75cc Motopoda é Boa? Análise',
+    metaDescription: 'Análise da roçadeira Knakasaki 75cc com motopoda: relatos reais de compradores, pontos de atenção no pós-venda e preço de R$ 620,30 em 20/12/2026.',
+    price: 'R$ 620,30',
+    priceNum: 620.3,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/258fLDV',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_682896-MLA101345814633_122025-F.webp',
+    summaryAnswer: 'Serve para limpeza periódica de quintais grandes e chácaras com capim alto pelo baixo custo inicial. Não é recomendada para uso diário intenso nem para quem depende de suporte ativo da marca no Brasil.',
+    manualUrl: null,
+    manualNote: 'Sem manual PDF oficial público localizado ([nao verificado]). Compradores relatam que o manual impresso da caixa pode divergir da versão enviada. Ficha do marketplace declara 75cc, 3,6 HP, tanque de 1,2 L (variando para 1 L em kits), disco 25 cm e nylon 35 cm.',
+    thermometer: 'Compradores destacam força para capim alto e bom rendimento em uso doméstico/ocasional. Porém, há queixas recorrentes sobre peças plásticas frágeis (carretel/proteção), alto consumo e risco de pós-venda: no Reclame Aqui a marca Nakasaki consta como Não Recomendada (0% de respostas entre 01/06/2026 e 30/11/2026). Conferir se motopoda e cinto vieram na caixa ao receber.',
+    pros: ['Boa força declarada para capim alto pelo preço', 'Acompanha kit com disco 3 pontas, nylon e motopoda'],
+    cons: ['Reputação crítica no Reclame Aqui (0% respondidas)', 'Manual impresso e acessórios plásticos recebem críticas'],
+    bestFor: 'Uso ocasional aceitando eventual troca de carretel e apoio direto do vendedor dentro do prazo de devolução.',
+    avoidIf: 'Você precisa de máquina robusta para uso profissional diário ou garantia de rede autorizada.',
   },
-  'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina': {
-    confirmedDisplayName: 'Roçadeira a Gasolina Profissional Nakasaki 2 tempos 78cc 3,8hp',
-    brand: 'KNakasaki',
-    brandStatus: 'confirmada',
-    image: {
-      src: '/images/produtos/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina.webp',
-      alt: 'Roçadeira a gasolina profissional Nakasaki 2 tempos 78cc 3,8hp em operação de roçada de capim alto com guidão aberto',
-      width: 600,
-      height: 600,
-      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 567.3,
-      maxBrl: 567.3,
-      formattedRange: 'R$ 567,30',
-      dayDiscountPercent: 0,
-      discountSummary: 'Parcelamento exibido: 10x R$ 56,73 sem juros · preço cheio riscado R$ 769',
-      couponAvailable: false,
-      couponTitle: 'Consulte condições vigentes diretamente no anúncio',
-      couponSteps: [],
-      collectedAtBr: '22/12/2026',
-      collectedAtIso: '2026-12-22',
-    },
-    salesAndReviews: {
-      productSalesLabel: 'Mais de 1.000 vendidos',
-      productSalesFloor: 1000,
-      rating: '4,7 de 5',
-      totalRatings: 1097,
-      totalComments: 481,
-      sampleReadSummary: '481 comentários públicos registrados no anúncio.',
-      catalogNotice:
-        'Nota pública exibida no anúncio oficial do Mercado Livre, não avaliação própria do Guia do Sítio.',
-      collectedAtBr: '22/12/2026',
-    },
-    sellerInfo: {
-      storeName: 'Led Tools',
-      isOfficialStore: true,
-      badge: 'Loja oficial',
-      storeSalesLabel: '+100 mil vendas',
-      invoiceAndSeals: 'NF-e verificada',
-      trustSignals: [
-        'Envio FULL com logística integrada e rastreamento pelo Mercado Livre.',
-        'Devolução grátis em 30 dias e Compra Garantida Mercado Livre.',
-      ],
-      problemSignals: [
-        'Descrição do vendedor recomenda não utilizar óleo Stihl/Castrol neste motor — utilizar óleo 2 tempos API-TC / Lubrax (1 L de gasolina para 40 ml).',
-        'Conferir gravação da cilindrada, etiqueta no motor e itens do kit antes de abastecer.',
-      ],
-    },
-    warrantyReturn: {
-      specificWarranty: '3 meses de garantia do vendedor (conforme descrição do anúncio).',
-      platformReturn: 'Devolução grátis em 30 dias e Compra Garantida Mercado Livre.',
-      sellerGuaranteeNote:
-        'Guarde a nota fiscal (NF-e) emitida pela loja oficial Led Tools e confira todas as peças antes do primeiro abastecimento.',
-    },
-    indexStatus: 'complete',
-    missingChecklistFields: [],
+  {
+    code: '004',
+    slug: 'rocadeira-nakasaki-78cc-3-8hp',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'Nakasaki',
+    name: 'Roçadeira Nakasaki 2T 78cc 3,8 HP Gasolina',
+    seoTitle: 'Roçadeira Nakasaki 78cc 3,8 HP é Boa? Análise',
+    metaDescription: 'Análise da roçadeira Nakasaki 2T 78cc 3,8 HP: ficha do anúncio, alertas sobre carretel e pós-venda da marca e preço de R$ 567,30 em 20/12/2026.',
+    price: 'R$ 567,30',
+    priceNum: 567.3,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2CoFDy9',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_623056-MLB118480274822_102026-F-rocadeira-nakasaki-2t-78cc-38hp-profissional-gasolina.webp',
+    summaryAnswer: 'Voltada a roçagens esporádicas em chácaras e terrenos com mato alto buscando preço de entrada baixo. O comprador deve estar atento à fragilidade do carretel de nylon original e ao suporte limitado da marca.',
+    manualUrl: null,
+    manualNote: 'Manual PDF oficial público não encontrado ([nao verificado]). A ficha do marketplace declara motor 2T 78cc, 3,8 HP, 12.000 rpm, tanque de 1 L, peso de 8 kg e lâmina 3 pontas de 25,5 cm. Garantia de fábrica e mistura exata não confirmadas em documento oficial do fabricante.',
+    thermometer: 'Avaliações elogiam entrega rápida e desempenho em mato baixo/médio. Em contrapartida, há relato direto de carretel de nylon quebrando já no primeiro uso e queixas no Reclame Aqui sobre perda de força e falta de suporte da marca Nakasaki (Não Recomendada). Avalie substituir o carretel por um modelo reforçado.',
+    pros: ['Preço de entrada competitivo para 78cc declarados', 'Acompanha lâmina 3 pontas, carretel e cinto'],
+    cons: ['Relatos de carretel original frágil logo nos primeiros usos', 'Sem manual oficial público e suporte nulo da marca'],
+    bestFor: 'Limpeza periódica de terrenos com cuidado na montagem e revisão de consumíveis.',
+    avoidIf: 'Você busca confiabilidade de uso diário ou assistência técnica formal no Brasil.',
   },
-  'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402': {
-    confirmedDisplayName: 'Roçadeira A Gasolina 52cc Lateral 4 Em 1 1200ml 1450w Mestri M-402',
+  {
+    code: '005',
+    slug: 'rocadeira-mestri-m402-52cc-4em1',
+    categorySlug: 'rocadeiras-a-gasolina',
     brand: 'Mestri',
-    brandStatus: 'confirmada',
-    image: {
-      src: '/images/produtos/rocadeira-gasolina-52cc-4-em-1-mestri-m-402.webp',
-      alt: 'Roçadeira a gasolina 52cc lateral 4 em 1 Mestri M-402 com lâmina 3 pontas, carretel de nylon, dosador, chaves, cinta e caixa original',
-      width: 600,
-      height: 600,
-      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 515.04,
-      maxBrl: 515.04,
-      formattedRange: 'R$ 515,04',
-      dayDiscountPercent: 0,
-      discountSummary: 'Preço de referência do anúncio principal (sujeito a alteração)',
-      couponAvailable: false,
-      couponTitle: 'Consulte cupom ativo diretamente no anúncio',
-      couponSteps: [],
-      collectedAtBr: '20/12/2026',
-      collectedAtIso: '2026-12-20',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Lista exata de todas as ponteiras e acessórios incluídos no kit 4 em 1',
-      'Peso total montado e proporção exata de mistura no manual',
-      'Reputação da loja, garantia específica e amostra de avaliações verificadas',
-      'Disponibilidade de assistência técnica e peças na sua região',
-    ],
+    name: 'Roçadeira Mestri M-402 52cc Lateral 4 em 1',
+    seoTitle: 'Roçadeira Mestri M-402 52cc é Boa? Análise',
+    metaDescription: 'Análise da roçadeira Mestri M-402 52cc 4 em 1: divergência entre 1450W e 3,81 HP, avaliações de compradores e preço de R$ 515,04 em 20/12/2026.',
+    price: 'R$ 515,04',
+    priceNum: 515.04,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2HNuimR',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_725032-MLA117500663655_092026-F.webp',
+    summaryAnswer: 'Boa opção de entrada para manutenção doméstica de quintais grandes e chácaras, com tanque de 1,2 L e kit de acessórios completo. Considere a potência real mais próxima de 1.450 W (~1,94 HP), e não 3,81 HP.',
+    manualUrl: null,
+    manualNote: 'A importadora oficial (MESTRi Ferramentas / BJ GO Imports) lista o modelo M402, mas não há PDF público de manual localizado ([nao verificado]). **Divergência encontrada:** o título informa **1.450 W** (~1,94 HP), enquanto a ficha do marketplace exibe **3,81 HP** — inconsistência técnica importante.',
+    thermometer: 'Na página do produto há forte aprovação (nota 4,7 em 415 avaliações), com elogios à economia, embalagem e acabamento para a faixa de preço. A principal crítica recorrente é a falta de instruções claras de montagem dentro da caixa; vale lubrificar a ponteira antes do uso e conferir apertos.',
+    pros: ['Bom custo-benefício com kit 4 em 1 e acessórios inclusos', 'Tanque de 1,2 L oferece boa autonomia em uso leve'],
+    cons: ['Divergência entre 1.450 W (título) e 3,81 HP (ficha)', 'Falta de instruções detalhadas de montagem'],
+    bestFor: 'Manutenção periódica de gramados maiores, beiras de cerca e canteiros.',
+    avoidIf: 'Você precisa de mais de 3 HP reais certificados ou rede de assistência local.',
   },
-  'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina': {
-    confirmedDisplayName: 'Roçadeira Fortg FG9130 43cc Semi-Profissional 2T',
-    brand: 'Fortg',
-    brandStatus: 'confirmada',
-    image: {
-      src: '/images/produtos/rocadeira-fortg-fg9130-43cc-semi-profissional-2t.webp',
-      alt: 'Roçadeira Fortg FG9130 43cc semi-profissional 2 tempos com motor laranja, motopoda, lâmina 3 pontas, aparador de cerca viva e carretel de nylon',
-      width: 591,
-      height: 600,
-      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 1100.09,
-      maxBrl: 1100.09,
-      formattedRange: 'R$ 1.100,09',
-      dayDiscountPercent: 0,
-      discountSummary: 'Preço de referência do anúncio principal (sujeito a alteração)',
-      couponAvailable: false,
-      couponTitle: 'Consulte cupom ativo diretamente no anúncio',
-      couponSteps: [],
-      collectedAtBr: '20/12/2026',
-      collectedAtIso: '2026-12-20',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Potência nominal declarada em HP/kW e peso montado',
-      'Itens exatos de série inclusos na versão anunciada (lâmina, carretel, cinto, dosador e ponteiras)',
-      'Histórico público de avaliações do vendedor específico e condições de garantia',
-      'Condições vigentes de frete e parcelamento no anúncio',
-    ],
+  {
+    code: '006',
+    slug: 'rocadeira-fortg-fg9130-43cc-2t',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'FortG',
+    name: 'Roçadeira FortG FG9130 43cc 2T Multifuncional',
+    seoTitle: 'Roçadeira FortG FG9130 43cc é Boa? Análise e Manual',
+    metaDescription: 'Análise da roçadeira FortG FG9130 43cc com manual oficial em PDF: uso recomendado hobby vs anúncio, avaliações e preço de R$ 1.100,09 em 20/12/2026.',
+    price: 'R$ 1.100,09',
+    priceNum: 1100.09,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/14Sg84S',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_605618-MLA99498151410_112025-F.webp',
+    summaryAnswer: 'Ideal para quem quer um kit multifuncional documentado com manual oficial em português (roçadeira, podador de galhos e cerca viva) para uso hobby em chácaras. Não é equipamento para jornada profissional diária.',
+    manualUrl: 'https://fortg.com.br/produto/download-manual/fg9130-5ddbd8f87bdc8.pdf',
+    manualNote: '**Manual oficial encontrado.** Confirma 43cc, 1,50 kW (2 HP a 6.500 rpm), mistura 25:1, tanque 1 L e tubo 26 mm (eixo 9 estrias). **Divergência importante:** o anúncio chama de "Semi-Profissional", mas a página oficial da FortG classifica explicitamente como **uso recomendado: Hobby**.',
+    thermometer: 'Bem avaliada em varejo especializado (4,5 em 156 avaliações na Loja do Mecânico), destacando versatilidade do kit e partida macia. No Reclame Aqui há registros pontuais de dificuldade de contato com a assistência FortG e pedidos de troca — respeite o regime hobby para evitar sobrecarga.',
+    pros: ['Manual oficial em PDF e especificações consistentes', 'Kit multifuncional completo (roçadeira, cerca viva e podador)'],
+    cons: ['Anunciada como semi-profissional, mas classificada como Hobby pela marca', 'Queixas pontuais de lentidão no contato com assistência'],
+    bestFor: 'Proprietários de chácaras que fazem roçada leve/média e podas ocasionais.',
+    avoidIf: 'Você pretende operar o dia inteiro em regime profissional contínuo.',
   },
-  'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools': {
-    confirmedDisplayName: 'Roçadeira Lateral Gasolina 4 em 1 52cc The Black Tools',
+  {
+    code: '007',
+    slug: 'rocadeira-the-black-tools-bro520-52cc',
+    categorySlug: 'rocadeiras-a-gasolina',
     brand: 'The Black Tools',
-    brandStatus: 'confirmada',
-    image: {
-      src: '/images/produtos/rocadeira-lateral-4-em-1-52cc-the-black-tools.webp',
-      alt: 'Roçadeira lateral a gasolina 52cc 4 em 1 The Black Tools amarela e preta com lâminas, serra circular, carretel de nylon, dosador, ferramentas, cinta e caixa original',
-      width: 600,
-      height: 425,
-      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 581.9,
-      maxBrl: 581.9,
-      formattedRange: 'R$ 581,90',
-      dayDiscountPercent: 0,
-      discountSummary: 'Preço de referência do anúncio principal (sujeito a alteração)',
-      couponAvailable: false,
-      couponTitle: 'Consulte cupom ativo diretamente no anúncio',
-      couponSteps: [],
-      collectedAtBr: '20/12/2026',
-      collectedAtIso: '2026-12-20',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Relação nominal de cada acessório e lâmina incluídos no kit',
-      'Potência em HP/kW confirmada na ficha textual (caixa exibida na foto cita 1,55 kW)',
-      'Peso montado e histórico público de reclamações do lote',
-      'Condições vigentes de frete e parcelamento no anúncio',
-    ],
+    name: 'Roçadeira The Black Tools 52cc 4 em 1 (BRO520)',
+    seoTitle: 'Roçadeira The Black Tools 52cc é Boa? Análise',
+    metaDescription: 'Análise da roçadeira The Black Tools BRO520 52cc 4 em 1: potência verificada, alertas sobre ferramentas do kit e preço de R$ 581,90 em 20/12/2026.',
+    price: 'R$ 581,90',
+    priceNum: 581.9,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1EfJTwo',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_926335-MLA99491802638_112025-F.webp',
+    summaryAnswer: 'Atende bem a limpeza de capim alto e moitas em sítios pequenos e médios com tanque de 1,2 L e 2,11 HP declarados. Tenha ferramentas próprias na montagem e faça revisão periódica dos parafusos.',
+    manualUrl: null,
+    manualNote: 'Não há PDF oficial público localizado para a BRO520 ([nao verificado]). Distribuidora confirma 52cc, 1,55 kW (~2,11 HP), 9.500 rpm, tanque 1.200 ml e garantia declarada de 180 dias no ML. O dado de "120 horas contínuas" citado por uma loja é incompatível com motores 2T.',
+    thermometer: 'Compradores elogiam a força para vegetação mista e boa autonomia do tanque. Entre as críticas reais: manual impresso desatualizado, chaves frágeis no kit de montagem e queixas pontuais de assistência técnica no Reclame Aqui (Ismafer / The Black Tools). Use chaves próprias de boa qualidade.',
+    pros: ['Boa relação entre 52cc (2,11 HP) e kit 4 em 1 com cinto', 'Tanque de 1,2 L e garantia declarada de 180 dias'],
+    cons: ['Manual impresso costuma vir desatualizado', 'Ferramentas do kit e lâmina original descritas como frágeis'],
+    bestFor: 'Uso rural moderado em sítios pequenos e médios.',
+    avoidIf: 'Você busca assistência técnica presencial ágil e operação intensiva diária.',
   },
-  'motosserra-gasolina-stihl-ms-162': {
-    confirmedDisplayName: 'Motosserra a Gasolina Stihl MS 162',
-    brand: 'Stihl',
-    brandStatus: 'confirmada',
-    image: {
-      src: '/images/produtos/motosserra-a-gasolina-stihl-ms-162.webp',
-      alt: 'Motosserra a gasolina Stihl MS 162 laranja e branca com sabre Stihl Light e corrente montada (imagem oficial exibe inscrição MS 162 C)',
-      width: 600,
-      height: 294,
-      sourceNote: 'Imagem oficial do anúncio principal no Mercado Livre (arquivo local versionado).',
-    },
-    priceInfo: {
-      minBrl: 1299.9,
-      maxBrl: 1299.9,
-      formattedRange: 'R$ 1.299,90',
-      dayDiscountPercent: 0,
-      discountSummary: 'Preço de referência do anúncio principal (sujeito a alteração)',
-      couponAvailable: false,
-      couponTitle: 'Consulte cupom ativo diretamente no anúncio',
-      couponSteps: [],
-      collectedAtBr: '20/12/2026',
-      collectedAtIso: '2026-12-20',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Tamanho exato do sabre e passo da corrente incluídos no kit',
-      'Potência nominal em kW/cv e peso seco',
-      'Versão exata enviada (foto oficial mostra inscrição MS 162 C)',
-      'Histórico público de reclamações específicas do vendedor e condições de frete/parcelamento',
-    ],
+  {
+    code: '009',
+    slug: 'motosserra-a-gasolina-stihl-ms-162',
+    categorySlug: 'motosserras-a-gasolina',
+    brand: 'STIHL',
+    name: 'Motosserra a Gasolina Stihl MS 162',
+    seoTitle: 'Motosserra Stihl MS 162 é Boa? Análise e Manual',
+    metaDescription: 'Análise da motosserra Stihl MS 162 (30,1cc, 1,3 kW) com manual oficial em PDF, dados de registro no IBAMA e preço de R$ 1.299,90 em 20/12/2026.',
+    price: 'R$ 1.299,90',
+    priceNum: 1299.9,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2BdoHXe',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_919115-MLA99968211193_112025-F.webp',
+    summaryAnswer: 'Referência em leveza (4,5 kg sem corte), ergonomia e rede de assistência para poda, lenha e manutenção de sítios pequenos. Exige registro obrigatório no IBAMA por ser motosserra a gasolina.',
+    manualUrl: 'https://stihlferramentas.vteximg.com.br/arquivos/motosserra-ms-162-172-manual-de-instru%C3%A7%C3%A3o.pdf',
+    manualNote: '**Manual oficial encontrado.** O título do anúncio omite quase toda a ficha técnica, mas o manual/loja oficial confirma: 30,1 cm³, 1,3 kW, sabre Light 30 cm (12"), corrente 61 PMM3 (3/8" P), 4,5 kg sem corte, tanques translúcidos (396 ml comb. / 280 ml óleo) e 100 dB(A). Atenção ao preço: compare sempre com o valor atual do anúncio.',
+    thermometer: 'Amplamente elogiada pela facilidade de partida, baixo peso, sistema antivibração e facilidade de achar peças/assistência no Brasil. O principal limite é o sabre curto (12") e 1,3 kW: não é indicada para toras grossas ou derrubada pesada. Lembre-se da licença obrigatória do IBAMA (Lei 7.803/89).',
+    pros: ['Manual oficial completo e ampla rede de assistência STIHL', 'Leve (4,5 kg), ergonômica e com tanques translúcidos'],
+    cons: ['Sabre de 12" limita o corte de troncos grossos', 'Exige registro obrigatório no IBAMA'],
+    bestFor: 'Poda de árvores, corte de lenha fina/média e manutenção de sítios pequenos.',
+    avoidIf: 'Você precisa cortar toras largas em madeira muito dura ou derrubada florestal pesada.',
   },
-  'bomba-pressurizadora-jst-p300-220v-320w': {
-    confirmedDisplayName: 'Bomba Pressurizadora JST P300 220V Compacta Silenciosa 320W',
-    brand: 'JST',
-    brandStatus: 'confirmada',
-    salesAndReviews: {
-      productSalesLabel: 'Mais de 10 mil vendidos',
-      rating: '4,7 de 5',
-      totalRatings: 0,
-      totalComments: 0,
-      productSalesFloor: 10000,
-      sampleReadSummary:
-        'Nota 4,7 registrada no cartão de catálogo com mais de 10 mil unidades vendidas; contagem exata de avaliações e amostra de comentários positivos/negativos pendentes de leitura.',
-      catalogNotice:
-        'Nota de catálogo exibida no cartão do Mercado Livre; amostra detalhada pendente.',
-      collectedAtBr: '18/12/2026',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Foto local verificada do anúncio',
-      'Contagem total de avaliações e leitura datada de comentários positivos e críticos',
-      'Faixa de preço arredondada datada, desconto do dia e cupom',
-      'Loja, reputação e número de vendas da loja',
-      'Garantia específica e prazo de devolução',
-    ],
+  {
+    code: '010',
+    slug: 'motosserra-vulcan-vsl550-55cc-18pol',
+    categorySlug: 'motosserras-a-gasolina',
+    brand: 'Vulcan',
+    name: 'Motosserra Vulcan VSL550 55cc 3 HP Sabre 18"',
+    seoTitle: 'Motosserra Vulcan VSL550 55cc é Boa? Análise',
+    metaDescription: 'Análise da motosserra Vulcan VSL550 55cc 3 HP com sabre de 18": ficha técnica, uso rural indicado e preço de R$ 855,99 em 20/12/2026.',
+    price: 'R$ 855,99',
+    priceNum: 855.99,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1RxzLMn',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_920917-MLA100035742735_122025-F.webp',
+    summaryAnswer: 'Indicada para corte de toras médias e preparação de lenha em propriedades rurais com motor de 55cc e sabre de 18". Exige licença obrigatória no IBAMA e conferência de afiação e lubrificação da corrente.',
+    manualUrl: null,
+    manualNote: 'Manual PDF público específico da VSL550 não localizado nas buscas abertas ([nao verificado]). Ficha do anúncio confirma motor 2T 55cc, 3 HP e sabre de 18". Recomenda-se conferir na entrega a proporção de óleo 2T e a política de garantia da Vulcan.',
+    thermometer: 'A linha Vulcan costuma ter boa aceitação em uso rural intermediário por oferecer cilindrada alta (55cc) com preço acessível frente a marcas premium. Pontos de atenção incluem conferir aperto da corrente, usar óleo específico de corrente e verificar assistência técnica autorizada na sua cidade. Registro no IBAMA obrigatório.',
+    pros: ['Boa potência declarada (55cc / 3 HP) com sabre de 18"', 'Posicionamento de preço acessível para corte de toras médias'],
+    cons: ['Manual PDF público não confirmado online', 'Exige registro no IBAMA e cuidado na regulagem de óleo 2T'],
+    bestFor: 'Corte de lenha, mourões e toras médias em sítios e chácaras.',
+    avoidIf: 'Você precisa apenas de podas leves ou exige operação industrial contínua.',
   },
-  'eletrificador-cerca-eletrica-rural-fortek-ef400-2-2km': {
-    confirmedDisplayName: 'Eletrificador De Cerca Elétrica Rural Fortek Ef400 2.2km',
-    brand: 'Fortek',
-    brandStatus: 'confirmada',
-    warrantyReturn: {
-      specificWarranty: 'Garantia declarada no anúncio (prazo exato a confirmar na varredura final).',
-      platformReturn: 'Prazo de devolução na plataforma pendente de registro com data.',
-      sellerGuaranteeNote: 'Ficha indica ausência de haste de aterramento e incompatibilidade com placa solar.',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Foto local verificada do anúncio',
-      'Nota geral, total de avaliações e amostra lida de comentários',
-      'Faixa de preço arredondada datada, desconto do dia e cupom',
-      'Loja, reputação, selo e volume de vendas',
-      'Prazo exato de garantia e devolução com data de coleta',
-    ],
-  },
-  'gerador-portatil-toyama-tg3100cxr-bivolt-3-1kw-monofasico': {
-    confirmedDisplayName: 'Gerador Portátil Toyama TG3100CXR Bivolt 3,1 kW',
+  {
+    code: '011',
+    slug: 'motosserra-toyama-tcs58h-18snb',
+    categorySlug: 'motosserras-a-gasolina',
     brand: 'Toyama',
-    brandStatus: 'confirmada',
-    salesAndReviews: {
-      productSalesLabel: 'Vendas totais pendentes de confirmação',
-      rating: '4,8 de 5',
-      totalRatings: 72,
-      totalComments: 34,
-      sampleReadSummary:
-        'Amostra visível preliminar apenas de notas 5 estrelas em 72 avaliações e 34 comentários; leitura de críticas e notas baixas pendente.',
-      catalogNotice:
-        'Nota de catálogo agregado do Mercado Livre; leitura de comentários críticos pendente.',
-      collectedAtBr: '18/12/2026',
-    },
-    warrantyReturn: {
-      specificWarranty: '6 meses de garantia declarada pelo fabricante/vendedor.',
-      platformReturn: 'Prazo de devolução na plataforma pendente de confirmação na oferta principal.',
-      sellerGuaranteeNote: 'Motor 4T entregue sem óleo no cárter; conferir antes da primeira partida.',
-    },
-    indexStatus: 'pending',
-    missingChecklistFields: [
-      'Foto local verificada do anúncio',
-      'Leitura de comentários críticos e reclamações',
-      'Faixa de preço arredondada datada, desconto do dia e cupom',
-      'Loja, reputação e volume de vendas',
-      'Prazo de devolução detalhado',
-    ],
+    name: 'Motosserra Toyama TCS58H-18SNB Sabre 18"',
+    seoTitle: 'Motosserra Toyama TCS58H-18SNB é Boa? Análise',
+    metaDescription: 'Análise da motosserra Toyama TCS58H-18SNB (54,4cc, 3,2 HP, sabre 18"): uso ocasional da linha H, ficha oficial e preço de R$ 642,00 em 20/12/2026.',
+    price: 'R$ 642,00',
+    priceNum: 642.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/17p1ScW',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_852288-MLA112550205370_062026-F.webp',
+    summaryAnswer: 'Ótimo equilíbrio entre força (54,4cc / 3,2 HP) e preço para serviços leves a médios de poda, lenha e mourões em chácaras. A própria Toyama classifica a Linha H para uso ocasional.',
+    manualUrl: 'https://toyama.com.br/produto/motosserra-a-gasolina-tcs58h-18snb/',
+    manualNote: '**Página oficial encontrada.** Confirma código 400-006, motor 2T de **54,4 cc**, **3,2 HP** (12.000 rpm), sabre de **18" ponta rolante**, corrente 3/8" x .058", tanque 0,55 L e óleo da corrente 0,26 L. Esclarece também: **Linha H — Indicada para uso ocasional**.',
+    thermometer: 'A Toyama possui boa presença de peças e revendas no Brasil. Compradores gostam da força para madeira média e do sabre de 18", desde que respeitem o ciclo de uso ocasional, usem gasolina nova com óleo 2T correto e façam o registro obrigatório no IBAMA.',
+    pros: ['Ficha oficial clara e marca com boa disponibilidade de peças', 'Motor de 54,4cc / 3,2 HP com sabre 18" ponta rolante'],
+    cons: ['Linha H voltada a uso ocasional (não é florestal intensiva)', 'Registro no IBAMA obrigatório antes do uso'],
+    bestFor: 'Preparo de lenha, palanques e podas ocasionais em sítios e chácaras.',
+    avoidIf: 'Você vai operar em derrubada florestal pesada todos os dias.',
   },
-};
+  {
+    code: '012',
+    slug: 'motosserra-mestri-52cc-20pol-3hp',
+    categorySlug: 'motosserras-a-gasolina',
+    brand: 'Mestri',
+    name: 'Motosserra Mestri 52cc 20" 3,0 HP / 2,2 kW',
+    seoTitle: 'Motosserra Mestri 52cc 20" é Boa? Análise',
+    metaDescription: 'Análise da motosserra Mestri 52cc sabre 20" (3,0 HP / 2,2 kW): cuidados com sabre longo, verificação de manual e preço de R$ 422,72 em 20/12/2026.',
+    price: 'R$ 422,72',
+    priceNum: 422.72,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1SXEWks',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_899067-MLA117500948409_092026-F.webp',
+    summaryAnswer: 'Motosserra de baixo custo com sabre de 20" e 52cc declarados para cortes eventuais de lenha e troncos em pequenas áreas. Não deve ser tratada como equipamento profissional pesado apesar do título do anúncio.',
+    manualUrl: null,
+    manualNote: 'A marca MESTRi lista o modelo MT404 no site oficial, mas não há PDF público de manual localizado ([nao verificado]). O anúncio declara 52cc, sabre de 20" e 3,0 HP / 2,2 kW; confirme proporção de mistura 2T e itens inclusos no recebimento.',
+    thermometer: 'O preço muito baixo atrai quem corta madeira esporadicamente. Atenção prática: um sabre de 20" exige corrente bem afiada e boa lubrificação para não forçar um motor de 52cc de entrada. Confira rede de suporte na sua região e faça o registro no IBAMA.',
+    pros: ['Menor preço de entrada da lista com sabre de 20"', 'Potência declarada de 2,2 kW (3,0 HP)'],
+    cons: ['Rótulo "Profissional" no título exige cautela — uso real é ocasional', 'Sem PDF oficial público nem ampla rede autorizada'],
+    bestFor: 'Cortes ocasionais de troncos e lenha com orçamento restrito.',
+    avoidIf: 'Você trabalha profissionalmente com manejo florestal ou precisa de assistência imediata.',
+  },
+  {
+    code: '013',
+    slug: 'motosserra-husqvarna-120-35cc-14pol',
+    categorySlug: 'motosserras-a-gasolina',
+    brand: 'Husqvarna',
+    name: 'Motosserra Husqvarna 120 35cc Sabre 14"',
+    seoTitle: 'Motosserra Husqvarna 120 35cc é Boa? Análise',
+    metaDescription: 'Análise da motosserra Husqvarna 120 Mark II (35cc, sabre 14") com página oficial de manuais, perfil de uso e preço de R$ 925,00 em 20/12/2026.',
+    price: 'R$ 925,00',
+    priceNum: 925.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1gnddoo',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_735962-MLA114059794709_072026-F.webp',
+    summaryAnswer: 'Excelente opção para poda, corte de lenha e manutenção regular em chácaras e pequenas propriedades, combinando marca tradicional, sabre de 14" e documentação oficial completa.',
+    manualUrl: 'https://www.husqvarna.com/br/suporte/motosserra/motosserra-husqvarna-120-mark-ii/',
+    manualNote: '**Suporte e manuais oficiais encontrados no site da Husqvarna Brasil.** A linha 120 Mark II traz sabre de 14" (3/8" H37) e manual atualizado. Atenção ao anúncio: confirme se trata da versão 35cc/1,93 cv ou Mark II 38cc e lembre-se do registro obrigatório no IBAMA.',
+    thermometer: 'A Husqvarna é reconhecida pela ergonomia, peças de reposição acessíveis e durabilidade do conjunto. Usuários elogiam facilidade de manuseio em podas e lenha residencial; o sabre de 14" e o motor de entrada não são feitos para derrubada comercial de grandes árvores.',
+    pros: ['Marca consolidada com manual oficial e suporte Husqvarna Brasil', 'Sabre de 14" equilibrado para poda e lenha em pequenas áreas'],
+    cons: ['Não indicada para derrubada florestal pesada', 'Registro no IBAMA obrigatório'],
+    bestFor: 'Chácaras, sítios pequenos e serviços regulares de poda e lenha.',
+    avoidIf: 'Você precisa de motor acima de 55cc para madeira muito densa e grossa.',
+  },
+  {
+    code: '014',
+    slug: 'motosserra-husqvarna-61-61-5cc-18pol',
+    categorySlug: 'motosserras-a-gasolina',
+    brand: 'Husqvarna',
+    name: 'Motosserra Husqvarna 61 61,5cc 3,9 HP Sabre 18"',
+    seoTitle: 'Motosserra Husqvarna 61 61,5cc é Boa? Análise',
+    metaDescription: 'Análise da motosserra profissional Husqvarna 61 (61,5cc, 3,9 HP, sabre 18") com manual oficial PDF, vibração e preço de R$ 3.069,00 em 20/12/2026.',
+    price: 'R$ 3.069,00',
+    priceNum: 3069.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2vLJw4g',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_860645-MLA119868379533_102026-F.webp',
+    summaryAnswer: 'Clássico profissional de 61,5cc e 3,9 HP para corte intenso em madeira densa, toras e trabalho pesado no campo. Investimento alto justificado por cárter em magnésio, virabrequim em 3 peças e ampla reposição.',
+    manualUrl: 'https://www.taqi.com.br/file/general/motosserra-husqvarna-61-sabre-18-62-cc-1469-manual.pdf',
+    manualNote: '**Manual oficial encontrado (PDF em português)** + suporte em `husqvarna.com/br/suporte/motosserra/motosserra-husqvarna-61/`. Confirma 61,5 cm³, 3,9 HP (2,9 kW), torque máx. 2,7 Nm, tanque comb. 0,75 L, óleo 0,45 L, mistura 50:1, corrente H42 3/8" 1,5 mm e nível sonoro 102 dB(A) no ouvido.',
+    thermometer: 'Amplamente consolidada entre produtores rurais e profissionais pela robustez mecânica (cárter de magnésio, sistema LowVib e freio por inércia) e facilidade de achar peças em todo o Brasil. Peso e nível de vibração (6,2 / 6,9 m/s²) exigem EPI completo e porte físico para uso prolongado. Registro no IBAMA obrigatório.',
+    pros: ['Construção profissional (cárter em magnésio e virabrequim 3 peças)', 'Manual completo e enorme disponibilidade de peças no Brasil'],
+    cons: ['Preço elevado para quem só faz poda ocasional', 'Equipamento pesado, ruidoso (102 dB(A)) e exige registro no IBAMA'],
+    bestFor: 'Corte intenso de toras, madeira densa e uso profissional contínuo no sítio ou fazenda.',
+    avoidIf: 'Você só precisa cortar galhos pequenos e lenha eventual no jardim.',
+  },
+  {
+    code: '016',
+    slug: 'pulverizador-costal-vila-12l-manual',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'Vila',
+    name: 'Pulverizador Costal Manual Vila 12L',
+    seoTitle: 'Pulverizador Costal Vila 12L é Bom? Análise',
+    metaDescription: 'Análise do pulverizador costal manual Vila 12L: ficha técnica, alerta sobre compressão prévia e preço de R$ 149,99 em 20/12/2026.',
+    price: 'R$ 149,99',
+    priceNum: 149.99,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1DLSau3',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_663144-MLA122210475825_112026-F.webp',
+    summaryAnswer: 'Adequado para hortas, jardins e pequenos pomares onde se busca menor peso nas costas (12 L cheio) e operação manual simples sem depender de bateria ou tomada.',
+    manualUrl: null,
+    manualNote: 'Não foi localizado PDF de manual público ([nao verificado]). Pressão máxima, peso vazio e comprimento da lança não são informados no título; garantia comercial de 90 dias em anúncios. Atenção ao termo "compressão prévia": confira na etiqueta se é bomba contínua de alavanca.',
+    thermometer: 'Não há volume expressivo de reclamações nominais indexadas para este modelo. A marca trabalha com peças de reposição (lança e acessórios) compatíveis entre as versões 12 L e 20 L. Enxaguar tanque, mangueira e bicos após cada uso prolonga vedações.',
+    pros: ['Mais leve cheio nas costas do que tanques de 20 L', 'Independe de tomada ou recarga de bateria'],
+    cons: ['Sem manual PDF público com pressão/vazão declaradas', 'Exige bombeamento manual constante'],
+    bestFor: 'Pequenos pomares, hortas e jardins residenciais.',
+    avoidIf: 'Você precisa pulverizar grandes áreas contínuas ou exige ficha técnica de pressão certificada.',
+  },
+  {
+    code: '017',
+    slug: 'pulverizador-eletrico-brudden-ss20b-20l',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'Brudden',
+    name: 'Pulverizador Elétrico Costal Brudden SS20B 20L',
+    seoTitle: 'Pulverizador Brudden SS20B 20L é Bom? Análise',
+    metaDescription: 'Análise do pulverizador elétrico costal Brudden SS20B 20L (2 em 1) com manual oficial em PDF, bateria 12V e preço de R$ 369,00 em 20/12/2026.',
+    price: 'R$ 369,00',
+    priceNum: 369.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/21neRTD',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_892173-MLA119177005026_112026-F.webp',
+    summaryAnswer: 'Equipamento 2 em 1 (elétrico 12V + manual por alavanca) muito prático para pomares, lavouras pequenas e aceiros, evitando bombeamento no braço sem ficar refém se a bateria acabar.',
+    manualUrl: 'https://brudden.net.br/downloads-brudden/manual%20novo/SS20B%20PTG%20-%20ESP%208504998.pdf',
+    manualNote: '**Manual oficial encontrado (PDF).** Confirma tanque de 20 L, bateria 12 V 8 Ah (aceita 7 ou 9 Ah), carregador bivolt (recarga ~8 h), pressão de 2 a 4,5 bar, vazão máx. 3,1 L/min, fusível 10 A, peso máx. 5,8 kg e temp. máx. 40 °C. **Restrição:** proíbe solventes, corrosivos, inflamáveis e pós insolúveis.',
+    thermometer: 'A Brudden tem reputação "Boa" no Reclame Aqui (nota 7,8/10) e rede de assistência. Compradores elogiam o conforto da pulverização contínua. As reclamações pontuais envolvem bateria perdendo carga se guardada descarregada e bomba elétrica parando após mau uso químico — mantenha a bateria carregada e use fusível exato de 10 A.',
+    pros: ['Manual oficial completo e sistema 2 em 1 (elétrico + manual)', 'Carregador bivolt e pressão regulada de 2 a 4,5 bar'],
+    cons: ['Proibido para solventes, pós insolúveis ou líquidos acima de 40 °C', 'Relatos pontuais de falha de bateria ou assistência distante'],
+    bestFor: 'Pomares, hortas comerciais pequenas e propriedades rurais que querem ganho de produtividade.',
+    avoidIf: 'Você aplica produtos em pó insolúveis, solventes ou deixa o equipamento guardado sem recarga.',
+  },
+  {
+    code: '018',
+    slug: 'pulverizador-costal-the-black-tools-bpm200e-20l',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'The Black Tools',
+    name: 'Pulverizador Costal Manual 20L BPM200E The Black Tools',
+    seoTitle: 'Pulverizador The Black Tools BPM200E é Bom?',
+    metaDescription: 'Análise do pulverizador costal manual 20L BPM200E The Black Tools: link do manual oficial PDF, garantia e preço de R$ 174,50 em 20/12/2026.',
+    price: 'R$ 174,50',
+    priceNum: 174.5,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2B6F4ZG',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_611192-MLA105472601803_012026-F.webp',
+    summaryAnswer: 'Indicado para sítios e chácaras que precisam de tanque de 20 L com acionamento manual simples, sem custo de bateria nem manutenção elétrica.',
+    manualUrl: 'https://ajuda.theblacktools.com.br/produtos/25175/manual.pdf',
+    manualNote: '**Link de manual oficial encontrado (PDF / SKU 25175).** O anúncio confirma capacidade de 20 L, uso agrícola/residencial e garantia de 90 dias, mas omite pressão máxima, peso líquido e comprimento de mangueira/lança — consulte o PDF para conferência completa.',
+    thermometer: 'Sem pico expressivo de reclamações específicas do BPM200E indexadas na web. Pontos práticos: 20 L cheios superam 20 kg nas costas; enxágue bem tanque, mangueira e bicos após defensivos e verifique vedações antes da safra.',
+    pros: ['Boa capacidade (20 L) com manutenção mecânica simples', 'Manual oficial disponível em PDF para download'],
+    cons: ['Título omite pressão máxima, peso vazio e detalhes dos bicos', 'Tanque cheio fica pesado para longas caminhadas'],
+    bestFor: 'Aplicação ocasional em quintais, hortas e áreas médias sem energia elétrica.',
+    avoidIf: 'Você não pode carregar >20 kg nas costas ou prefere bombeamento elétrico contínuo.',
+  },
+  {
+    code: '019',
+    slug: 'pulverizador-manual-vonder-2l',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'Vonder',
+    name: 'Pulverizador Manual 2 Litros Compressão Prévia Vonder',
+    seoTitle: 'Pulverizador Vonder 2L Compressão Prévia é Bom?',
+    metaDescription: 'Análise do pulverizador manual Vonder 2L (62.40.200.200): dados oficiais, compatibilidade química (álcool 70%) e preço de R$ 52,00 em 20/12/2026.',
+    price: 'R$ 52,00',
+    priceNum: 52.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2Lwiqdw',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_858421-MLA121616098361_112026-F.webp',
+    summaryAnswer: 'Perfeito para jardinagem doméstica, vasos, pequenas hortas e aplicação pontual de soluções aquosas ou álcool 70% líquido, com apenas 0,44 kg vazio.',
+    manualUrl: 'https://www.vonder.com.br/produto/pulverizador_2_litros_compresso_prvia_vonder/12730',
+    manualNote: '**Página oficial encontrada (cód. 62.40.200.200).** Confirma 2 L, válvula de alívio, trava de gatilho contínuo, bico regulável e peso real de **0,440 kg** (alguns varejistas listam errado como 1 kg). **Restrição química:** permite álcool 70% líquido; proíbe solventes, ácidos, inflamáveis e tintas.',
+    thermometer: 'Bem aceito pelo baixo custo, leveza e trava de jato contínuo sem ficar apertando o gatilho. Lembre de aliviar a pressão interna na válvula após o uso e nunca aplicar solventes ou tintas para não danificar o-rings.',
+    pros: ['Muito leve (0,44 kg), barato e com válvula de alívio', 'Trava no gatilho para pulverização contínua'],
+    cons: ['Capacidade limitada a 2 L (não serve para áreas maiores)', 'Não aceita solventes, ácidos, tintas ou álcool em gel'],
+    bestFor: 'Vasos, pequenas hortas, jardins e limpeza localizada.',
+    avoidIf: 'Você precisa cobrir pomares, gramados grandes ou aplicar produtos corrosivos.',
+  },
+  {
+    code: '020',
+    slug: 'pulverizador-eletrico-lotus-plus-10l',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'Lotus',
+    name: 'Pulverizador Elétrico 10L Plus Lotus',
+    seoTitle: 'Pulverizador Elétrico Lotus Plus 10L é Bom?',
+    metaDescription: 'Análise do pulverizador elétrico Lotus Plus 10L (bateria lítio 12V): autonomia, alerta de garantia e preço de R$ 329,00 em 20/12/2026.',
+    price: 'R$ 329,00',
+    priceNum: 329.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2vLMBSQ',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_650121-MLA111565868958_062026-F.webp',
+    summaryAnswer: 'Boa alternativa elétrica mais leve (10 L) com bateria de lítio 12V e carregador bivolt para jardins, hortas e pequenas chácaras. Atenção ao prazo de garantia exibido em anúncios.',
+    manualUrl: null,
+    manualNote: 'Não foi localizado manual PDF oficial público ([nao verificado]). Ficha comercial (ref. 42824) informa bateria lítio 12 V 1,8 Ah, motor 35 W, vazão de 1,5–1,61 L/min (bico único) até 3,0 L/min (duplo) e autonomia até 3 h. **Alerta:** alguns anúncios listam apenas 30 dias de garantia de fábrica (abaixo do prazo legal de 90 dias do CDC).',
+    thermometer: 'Amostras de avaliações no catálogo do Mercado Livre mostram boa satisfação inicial pela leveza. Porém, há registro no Reclame Aqui citando dificuldade de suporte para acionar garantia. Guarde a nota fiscal e carregue totalmente antes de armazenar.',
+    pros: ['Mais leve que costais de 20 L, com bateria de lítio 12 V', 'Carregador bivolt e modos manual/automático'],
+    cons: ['Sem manual PDF público online', 'Relato pontual de suporte lento na garantia'],
+    bestFor: 'Jardins, hortas e propriedades pequenas que buscam pulverizador elétrico compacto.',
+    avoidIf: 'Você precisa de tanque de 20 L ou assistência técnica presencial ampla.',
+  },
+  {
+    code: '022',
+    slug: 'bomba-pressurizadora-vonder-1-2cv-pressostato',
+    categorySlug: 'bombas-pressurizadoras',
+    brand: 'Vonder',
+    name: 'Bomba Pressurizadora 1/2 CV com Pressostato Vonder',
+    seoTitle: 'Bomba Pressurizadora Vonder 1/2 CV é Boa? Análise',
+    metaDescription: 'Análise da bomba pressurizadora Vonder 1/2 CV (BPV 375 + pressostato) com manual PDF, pressão de 25 mca e preço de R$ 484,03 em 20/12/2026.',
+    price: 'R$ 484,03',
+    priceNum: 484.03,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/14yQTNW',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_741887-MLA92708494915_092025-F.webp',
+    summaryAnswer: 'Indicada para residências e sítios que precisam de pressurização robusta (até 25 mca e 33 L/min) para múltiplos chuveiros e torneiras com água fria até 40 °C.',
+    manualUrl: 'https://www.vonder.com.br/estatico/vonder/documentos/6686100012/Manual%20de%20Instru%C3%A7%C3%B5es.pdf',
+    manualNote: '**Manual oficial encontrado (BPV 375, cód. 66.86.100.012).** Confirma 1/2 CV (máx. 540 W em 127 V / 480 W em 220 V), chave seletora de tensão (**sai de fábrica em 220 V!**), 25 mca, sucção máx. 8 m, conexões 1", **água máx. 40 °C na bomba** e garantia de 12 meses.',
+    thermometer: 'Compradores elogiam o ganho real de pressão em 2+ chuveiros e o acionamento eficiente mesmo em baixa vazão. Entre as ressalvas: não tem regulagem fina de pressão, gera ruído perceptível se instalada em forro de madeira e há queixas pontuais de SAC lento no Reclame Aqui. Confira a chave 127/220 V antes de ligar.',
+    pros: ['Pressão forte (25 mca) para vários pontos simultâneos', 'Manual oficial completo, proteção contra trabalho a seco e 12 meses de garantia'],
+    cons: ['Limitada a água fria (máx. 40 °C na bomba)', 'Ruído maior que modelos compactos e sai de fábrica em 220 V'],
+    bestFor: 'Casas e sítios com múltiplos banheiros/torneiras de água fria.',
+    avoidIf: 'Você precisa pressurizar água quente acima de 40 °C ou quer instalação silenciosa perto do quarto.',
+  },
+  {
+    code: '023',
+    slug: 'bomba-pressurizadora-jst-p300-320w',
+    categorySlug: 'bombas-pressurizadoras',
+    brand: 'JST',
+    name: 'Bomba Pressurizadora JST P300 220V 320W',
+    seoTitle: 'Bomba Pressurizadora JST P300 320W é Boa? Análise',
+    metaDescription: 'Análise da bomba pressurizadora JST P300 320W 220V: exigência de filtro prévio, ruído baixo, relatos reais e preço de R$ 324,79 em 20/12/2026.',
+    price: 'R$ 324,79',
+    priceNum: 324.79,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2eVscKF',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_792823-MLA99964704183_112025-F.webp',
+    summaryAnswer: 'Pressurizador silencioso pós-caixa (gravidade) indicado para até 4 pontos simultâneos e aquecedores até 60 °C em rede 220 V. Exige filtro retentor de partículas antes da entrada.',
+    manualUrl: 'https://jstmaquinas.com.br/index.php/produtos/pressurizador-de-agua-para-chuveiro-e-torneira-p300-jst/',
+    manualNote: 'Sem PDF separado; **página oficial do fabricante encontrada.** Confirma 320 W, 3.400 L/h, 15 mca, água máx. 60 °C, IP44 e 4,5 kg. **Omissões no título:** **não suga água de poço ou rua** (apenas pós-caixa cheia), exige **filtro tipo Y/polipropileno na entrada** e purga do ar antes da partida.',
+    thermometer: 'Alto volume de vendas e elogios pelo baixo ruído e bom reforço em chuveiros/torneiras. No Reclame Aqui existem queixas isoladas de parada antes de 6 meses e falha no fluxostato automático. Nunca ligue a seco nem instale exposta ao sol/chuva.',
+    pros: ['Compacta, silenciosa e suporta até 60 °C', 'Boa vazão declarada (3.400 L/h) e pressão de 15 mca'],
+    cons: ['Exige filtro prévio obrigatório na entrada', 'Não suga de cisterna/rua e versão do lote é 220 V fixa (não bivolt)'],
+    bestFor: 'Casas e sítios com caixa d\'água elevada precisando reforçar até 4 pontos.',
+    avoidIf: 'Você precisa sugar água de baixo nível ou não quer instalar filtro retentor.',
+  },
+  {
+    code: '025',
+    slug: 'bomba-pressurizadora-komeco-tp40-g4-120w',
+    categorySlug: 'bombas-pressurizadoras',
+    brand: 'Komeco',
+    name: 'Bomba Pressurizadora Komeco TP 40 G4 120W 220V',
+    seoTitle: 'Komeco TP 40 G4 120W é Boa? Análise e Manual',
+    metaDescription: 'Análise da mini bomba pressurizadora Komeco TP 40 G4 120W (água quente até 90°C) com manual oficial PDF, bronze vs ferro e preço em 20/12/2026.',
+    price: 'R$ 289,13',
+    priceNum: 289.13,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/24vAFZh',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_899896-MLA121277477519_112026-F.webp',
+    summaryAnswer: 'Uma das opções mais silenciosas e consagradas para aquecedores a gás, energia solar e chuveiros com água quente até 90 °C. Exige vazão mínima de 2 L/min para acionar no automático.',
+    manualUrl: 'https://www.komeco.com.br/arquivos/manuais/bombas-pressurizadores/bomba-de-circulacao/manual-bomba-tp-40.pdf',
+    manualNote: '**Manual oficial em PDF encontrado.** Confirma 120 W, 11 mca, 30 L/min (1.800 L/h), vazão mínima de acionamento de **2 L/min**, água máx. **90 °C**, conexões 3/4" com redução 1/2" e 2,8 kg. **Alerta:** existe versão em **ferro fundido** (sujeita a água amarelada) e versão em **bronze** — confira antes de comprar.',
+    thermometer: 'Mais de 14 mil avaliações no catálogo do ML elogiam silêncio extremo e facilidade de instalação. Reclamações concentram-se em oxidação/ferrugem na versão ferro fundido e não acionamento em pontos de microvazão (<2 L/min, como filtros). Usuários recomendam instalar bypass para não faltar água em queda de luz.',
+    pros: ['Muito silenciosa e suporta água quente até 90 °C', 'Manual e datasheet oficiais disponíveis em PDF'],
+    cons: ['Versão ferro fundido pode soltar ferrugem com o tempo', 'Não aciona em automático com vazão abaixo de 2 L/min'],
+    bestFor: 'Sistemas solares, aquecedores a gás e duchas com baixa pressão.',
+    avoidIf: 'Você busca pressurizar torneiras/purificadores de microvazão ou pressão acima de 11 mca.',
+  },
+  {
+    code: '026',
+    slug: 'bomba-pressurizadora-foxlux-360w-220v',
+    categorySlug: 'bombas-pressurizadoras',
+    brand: 'Foxlux',
+    name: 'Bomba Pressurizadora Foxlux 360W 220V (Item 64.34)',
+    seoTitle: 'Bomba Pressurizadora Foxlux 360W é Boa? Análise',
+    metaDescription: 'Análise da bomba pressurizadora Foxlux 360W 220V (item 64.34): alerta de divergência entre anúncio e site oficial e preço de R$ 333,00 em 20/12/2026.',
+    price: 'R$ 333,00',
+    priceNum: 333.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1ymcZNU',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_642114-MLA113771807905_062026-F.webp',
+    summaryAnswer: 'Compacta e automática com fluxostato incorporado para reforço doméstico em rede 220 V. Atenção redobrada: há divergência clara de vazão e pressão entre o anúncio e o site oficial da Foxlux.',
+    manualUrl: 'https://www.foxlux.com.br/produto/bomba-pressurizadora/',
+    manualNote: '**Página oficial encontrada (Item 64.34 — 220 V 360 W).** **Divergência crítica:** o anúncio declara **3.600 L/h e 12 mca**, enquanto o site oficial da Foxlux informa **vazão máxima de 1.800 L/h e pressão máxima de 9 mca**, com **6 meses de garantia**.',
+    thermometer: 'Por conta da divergência nos dados de ficha entre marketplace e fabricante, avalie sua necessidade pelos números oficiais da Foxlux (9 mca / 1.800 L/h) antes de fechar compra. Confirme também a tensão 220 V fixa e a presença de fluxostato adequado ao seu encanamento.',
+    pros: ['Compacta, silenciosa e já vem com fluxostato incorporado', 'Página oficial da marca clara sobre garantia de 6 meses'],
+    cons: ['Divergência grande: anúncio diz 3.600 L/h e 12 mca, site diz 1.800 L/h e 9 mca', 'Somente 220 V nesta versão (Item 64.34)'],
+    bestFor: 'Pontos residenciais leves de água em rede 220 V onde 9 mca atendem.',
+    avoidIf: 'Seu projeto depende estritamente dos 12 mca ou 3.600 L/h escritos no título do anúncio.',
+  },
+  {
+    code: '027',
+    slug: 'bomba-pressurizadora-tssaper-tbfl120-120w',
+    categorySlug: 'bombas-pressurizadoras',
+    brand: 'Tssaper',
+    name: 'Bomba Pressurizadora Tssaper TBFL120 120W',
+    seoTitle: 'Pressurizadora Tssaper TBFL120 120W é Boa?',
+    metaDescription: 'Análise da bomba pressurizadora Tssaper TBFL120 120W (1600 L/h, quente e fria): uso indicado, cuidados de instalação e preço de R$ 171,99 em 20/12/2026.',
+    price: 'R$ 171,99',
+    priceNum: 171.99,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1qNrmJf',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_828597-MLA99481276186_112025-F.webp',
+    summaryAnswer: 'Opção econômica (120 W, 1.600 L/h) para dar reforço silencioso em um chuveiro ou torneira com baixa pressão em sistemas de água quente e fria pós-caixa.',
+    manualUrl: null,
+    manualNote: 'Manual PDF oficial público não encontrado ([nao verificado]). O anúncio oficial da Tssaper declara 120 W, 1.600 L/h e compatibilidade com água quente e fria; confirme temperatura máxima, voltagem correta (127 V ou 220 V) e prazo de garantia na etiqueta antes de instalar.',
+    thermometer: 'A família TBFL120 acumula alto volume de vendas (+10 mil em listagens similares) pelo preço muito acessível e operação silenciosa para chuveiro único. Em casas com vários pontos simultâneos, a potência de 120 W tende a ficar no limite.',
+    pros: ['Preço de entrada muito baixo com mais de 10 mil vendidos na linha', 'Compacta e silenciosa para água quente e fria'],
+    cons: ['Sem PDF oficial público com temperatura máxima exata', 'Potência modesta (120 W) — indicada para 1 ponto ou uso leve'],
+    bestFor: 'Reforçar um chuveiro ou torneira específica pós-caixa d\'água.',
+    avoidIf: 'Você quer pressurizar a casa inteira com vários chuveiros abertos ao mesmo tempo.',
+  },
+  {
+    code: '029',
+    slug: 'bomba-submersa-caneta-jst2-1-4hp',
+    categorySlug: 'bombas-submersas',
+    brand: 'JST',
+    name: 'Bomba Submersa Caneta JST2 2,5" 1/4 HP',
+    seoTitle: 'Bomba Submersa Caneta JST2 1/4 HP é Boa? Análise',
+    metaDescription: 'Análise da bomba submersa caneta JST2 2,5" 1/4 HP (50 L/min, 32 mca) com manual oficial PDF, uso em poço de 75 mm e preço de R$ 443,13 em 20/12/2026.',
+    price: 'R$ 443,13',
+    priceNum: 443.13,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/18M3Qi7',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_811780-MLA79576619273_092024-F.webp',
+    summaryAnswer: 'Indicada para poços tubulares estreitos (diâmetro a partir de 75 mm) com água limpa, elevando até 32 mca e vazão máxima de 3.000 L/h sem precisar de caixa de comando externa.',
+    manualUrl: 'https://jstmaquinas.com.br/wp-content/uploads/2024/08/MANUAL-JST2.pdf',
+    manualNote: '**Manual oficial em PDF encontrado.** Confirma 2,5" (63,5 mm), 1/4 HP, 8 estágios, 32 mca máx., 50 L/min (3.000 L/h), recalque 1", carcaça inox, 71 cm, 5,2 kg, capacitor interno e cabo de 1,5 m (não bivolt). **Alerta do manual:** obrigatória camisa indutora de fluxo em poços maiores que 5".',
+    thermometer: 'Bem avaliada para poços estreitos e cisternas com água limpa. O manual alerta para não suspender a bomba pelo cabo elétrico e proíbe totalmente uso com areia ou sólidos em suspensão (que desgastam rapidamente os estágios).',
+    pros: ['Manual oficial PDF detalhado e carcaça em aço inox', 'Cabe em tubos de 75 mm e dispensa caixa de comando'],
+    cons: ['Somente água limpa (proibido areia/sólidos)', 'Cabo de apenas 1,5 m e não é bivolt'],
+    bestFor: 'Abastecimento de água limpa em poços tubulares estreitos de até 32 mca.',
+    avoidIf: 'Sua água tem areia/barro ou você precisa de grande vazão acima de 3.000 L/h.',
+  },
+  {
+    code: '030',
+    slug: 'bomba-submersivel-tohwpef-1200w-boia',
+    categorySlug: 'bombas-submersas',
+    brand: 'TOHWPEF',
+    name: 'Bomba Submersível TOHWPEF 1200W com Boia',
+    seoTitle: 'Bomba Submersível TOHWPEF 1200W é Boa? Análise',
+    metaDescription: 'Análise da bomba submersível TOHWPEF 1200W (água limpa e suja) com boia automática: relatos reais sobre altura e pós-venda em 20/12/2026.',
+    price: 'R$ 383,53',
+    priceNum: 383.53,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/11skA5y',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_945529-MLA119976833485_102026-F.webp',
+    summaryAnswer: 'Serve para drenar grandes volumes e transferir água limpa ou suja no sítio (poços abertos, enchentes, tanques) graças ao corpo metálico e boia automática. Não confie cegamente na altura máxima anunciada.',
+    manualUrl: null,
+    manualNote: 'Não foi localizado manual PDF oficial nem site de fabricante com rede de assistência no Brasil ([nao verificado]). A marca não informa loja oficial de peças no país; garantia e suporte ficam vinculados ao vendedor do marketplace.',
+    thermometer: 'Análises e relatos de compradores elogiam força, vazão e construção metálica para drenagem. Porém, há críticas recorrentes dizendo que ela **não atinge a altura manométrica anunciada** na prática, além da ausência de rede autorizada no Brasil.',
+    pros: ['Boa força para drenagem de água limpa e suja com boia', 'Corpo metálico robusto para transferência de volume'],
+    cons: ['Relatos de não atingir a altura máxima declarada', 'Sem rede de assistência ou peças oficiais no Brasil'],
+    bestFor: 'Drenagem eventual de poços, reservatórios, valas e transferência de água suja.',
+    avoidIf: 'Você precisa de altura de recalque próxima ao limite anunciado ou assistência autorizada local.',
+  },
+  {
+    code: '031',
+    slug: 'bomba-submersa-megbombas-2100-inox',
+    categorySlug: 'bombas-submersas',
+    brand: 'Megbombas',
+    name: 'Bomba Submersa Megbombas 2100 320W Inox',
+    seoTitle: 'Bomba Submersa Megbombas 2100 é Boa? Análise',
+    metaDescription: 'Análise da bomba submersa vibratória Megbombas 2100 (320W, parafusos inox): limite de ciclo contínuo, ruído e preço de R$ 247,38 em 20/12/2026.',
+    price: 'R$ 247,38',
+    priceNum: 247.38,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/33Z2Dhy',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_965538-MLA107519386739_022026-F.webp',
+    summaryAnswer: 'Bomba vibratória (tipo sapo) compacta de 320 W indicada para água limpa em poços caipiras e cisternas a partir de 150 mm. Não é silenciosa e precisa respeitar pausas de operação.',
+    manualUrl: null,
+    manualNote: 'Não foi localizado PDF público direto, mas o anúncio oficial informa: **320 W**, saída 3/4", poços de 150 mm, cabo 2 m, imersão máx. 50 m e **somente água limpa**. **Regra de ciclo:** máximo de **30 a 40 min ligada** com pausa obrigatória de 30 min. Obs.: o campo "1.950 L/min" na ficha do ML é erro evidente (refere-se a L/h).',
+    thermometer: 'Entre as mais vendidas da categoria de vibratórias pelo preço e parafusos em inox anticorrosão. Exige mangueira preta rígida e proibição total de areia, barro ou resíduos. Não espere funcionamento silencioso.',
+    pros: ['Preço baixo, parafusos em inox e alta procura na categoria', 'Compacta (300 mm) para poços a partir de 150 mm'],
+    cons: ['Ruído/vibração altos e limite de 30–40 min contínuos', 'Somente água limpa; ficha do ML troca L/h por L/min'],
+    bestFor: 'Bombeamento intermitente de água limpa em poços caipiras e cisternas.',
+    avoidIf: 'Você precisa deixar a bomba ligada o dia todo ou bombear água com barro/areia.',
+  },
+  {
+    code: '033',
+    slug: 'estacao-energia-bluetti-premium-30-v2',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'BLUETTI',
+    name: 'Estação de Energia BLUETTI Premium 30 V2 320Wh 600W',
+    seoTitle: 'BLUETTI Premium 30 V2 320Wh é Boa? Análise',
+    metaDescription: 'Análise da estação solar BLUETTI Premium 30 V2 (320Wh, 600W, LiFePO4) com manual oficial PDF, função UPS e preço de R$ 2.286,00 em 20/12/2026.',
+    price: 'R$ 2.286,00',
+    priceNum: 2286.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2B45xci',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_912891-MLA116833360833_082026-F.webp',
+    summaryAnswer: 'Backup silencioso (<30 dB) e interno para internet, notebook, iluminação, TV e CPAP em quedas curtas de energia, com recarga rápida e bateria LiFePO4 de longa vida.',
+    manualUrl: 'https://energia.soldigital.com.br/manuais/premium-30-v2-manual-br.pdf',
+    manualNote: '**Manual PT-BR oficial encontrado (PDF).** Confirma 320 Wh LiFePO4, saída CA 600 W contínuos (1.500 W só no modo Power Lifting para cargas resistivas), UPS ≤10 ms, USB-C 140 W, ~4,3 kg e 5 anos de garantia com NF. **Omissões no título:** bateria **não expansível**, IP20 (sem resistência à água) e **painel/cabo solar vendidos à parte**.',
+    thermometer: 'Compradores elogiam silêncio, função nobreak instantânea e recarga em ~50 min até 80%. Principais limitações reais: não sustenta geladeira a noite inteira (~2–4 h), não toca aparelhos >600 W e há reclamação recente no Reclame Aqui sobre ausência de cabo solar na caixa. Exija nota fiscal para garantia nacional.',
+    pros: ['Manual oficial PT-BR, bateria LiFePO4 (3.000 ciclos) e UPS ≤10 ms', 'Silenciosa, leve (~4,3 kg) e recarga rápida na tomada'],
+    cons: ['Painel e cabo solar não inclusos no pacote padrão', 'Autonomia limitada para geladeira e não expansível'],
+    bestFor: 'Manter roteador, notebooks, luzes, ventilador e CPAP em apagões curtos.',
+    avoidIf: 'Você precisa segurar geladeira/freezer por toda a noite ou equipamentos acima de 600 W.',
+  },
+  {
+    code: '034',
+    slug: 'gerador-toyama-tg3100cxr-3-1kw',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'Toyama',
+    name: 'Gerador Portátil Toyama TG3100CXR 3,1 kVA Bivolt',
+    seoTitle: 'Gerador Toyama TG3100CXR é Bom? Análise e Manual',
+    metaDescription: 'Análise do gerador Toyama TG3100CXR bivolt com manual oficial PDF: alerta 3,1 kVA vs kW, AVR, ruído e preço de R$ 1.860,00 em 20/12/2026.',
+    price: 'R$ 1.860,00',
+    priceNum: 1860.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1C8xRfR',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_823063-MLA99985735183_112025-F.webp',
+    summaryAnswer: 'Backup sólido a gasolina para manter geladeira, freezer, iluminação, TV e ferramentas compatíveis em quedas de luz no sítio, com regulador eletrônico AVR e assistência técnica ampla no interior.',
+    manualUrl: 'https://toyama.com.br/manuais/TY_TG_LT_M_MA_R021.pdf',
+    manualNote: '**Manual oficial em PDF encontrado.** **Divergência clássica:** o anúncio escreve **"3.1 Kw"**, mas a Toyama oficial informa **3,1 kVA máx. / 2,8 kVA nominal**. Também omite chave seletora manual 115/230 V, partida retrátil (sem bateria), 212 cc e divergência de tanque entre fontes (11,2 L no site oficial vs 15 L no varejo).',
+    thermometer: 'Avaliações elogiam partida fácil, estabilidade AVR para eletrodomésticos básicos e saída 12 V DC para recarregar bateria de trator/carro. Limitações: peso elevado (44–50 kg), ruído (~68 dB(A) a 7 m) e não toca chuveiro elétrico ou ar-condicionado grande. Opere apenas em local ventilado.',
+    pros: ['Manual oficial, regulador AVR e ampla rede de peças Toyama', 'Saída auxiliar 12 V DC útil no sítio'],
+    cons: ['Anúncio usa kW em vez de kVA (nominal real 2,8 kVA)', 'Pesado, ruidoso e partida somente manual retrátil'],
+    bestFor: 'Backup rural de geladeira, freezer, luzes, TV e pequenas ferramentas.',
+    avoidIf: 'Você busca silêncio interno, partida elétrica automática ou ligar chuveiro elétrico.',
+  },
+  {
+    code: '036',
+    slug: 'gerador-toyama-tg950th-110-850w',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'Toyama',
+    name: 'Gerador a Gasolina Toyama TG950TH-110 850W',
+    seoTitle: 'Gerador Toyama TG950TH 850W é Bom? Análise',
+    metaDescription: 'Análise do gerador Toyama TG950TH-110 850W 2T com manual PDF: não tem AVR, mistura 2T, 127V fixo e preço de R$ 705,98 em 20/12/2026.',
+    price: 'R$ 705,98',
+    priceNum: 705.98,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1KWRwEe',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_821796-MLA99506067530_112025-F.webp',
+    summaryAnswer: 'Gerador compacto de 16 kg ideal apenas para cargas leves e ocasionais (lâmpadas, ventilador, camping, recarga 12 V) em rede 127 V. Não é indicado para geladeira ou eletrônicos sensíveis.',
+    manualUrl: 'https://toyama.com.br/manuais/TY_TG_SW2_MA_M_R00.pdf',
+    manualNote: '**Manual oficial em PDF encontrado.** Confirma **850 W máx. / 700 W nominais**, tanque 4,2 L e 16 kg. **Omissões críticas do anúncio:** é motor **2 tempos** (exige mistura gasolina + óleo 2T **25:1 mineral** ou **50:1 semissintético**), tensão **fixa 127 V** (não bivolt) e alternador **sem AVR eletrônico** (usa capacitor).',
+    thermometer: 'Compradores elogiam portabilidade (16 kg com alça) para iluminação básica e emergências leves. As limitações são claras: ruído de 62 dB(A) a 7 m, falta de AVR (exige cuidado com eletrônicos sensíveis) e autonomia curta (~3–4 h). Drene o carburador em longas pausas.',
+    pros: ['Leve (16 kg), compacto e com manual oficial PDF', 'Baixo custo para iluminação básica e carga 12 V'],
+    cons: ['Motor 2T exige mistura de óleo e tensão fixa 127 V', 'Sem AVR eletrônico — não indicado para equipamentos sensíveis'],
+    bestFor: 'Camping, pescaria, lâmpadas, ventiladores e emergências leves (<700 W).',
+    avoidIf: 'Você quer ligar geladeira, freezer, bomba d\'água ou TV/computador sem proteção.',
+  },
+  {
+    code: '038',
+    slug: 'eletrificador-cerca-sentinela-38km-bva',
+    categorySlug: 'cerca-eletrica-rural',
+    brand: 'Sentinela',
+    name: 'Eletrificador Cerca Rural Sentinela 38 km BVA',
+    seoTitle: 'Eletrificador Sentinela 38km é Bom? Análise',
+    metaDescription: 'Análise do eletrificador rural Sentinela 38km BVA com manual oficial PDF: alcance linear real de 4,5 km, 0,20 J e preço em 20/12/2026.',
+    price: 'R$ 128,90',
+    priceNum: 128.9,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/28xQkh2',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_630462-MLA112305739398_062026-F.webp',
+    summaryAnswer: 'Eletrificador bivolt automático de baixo consumo indicado para pequenos piquetes e sítios próximos da tomada 127/220 V com cerca limpa. Atenção ao alcance linear real de 4,5 km.',
+    manualUrl: 'https://www.sentinelaeletronicos.com.br/public/uploads/manualtecnico/arquivo_manual_tecnico_2.pdf?v=1791431262',
+    manualNote: '**Manual oficial em PDF encontrado.** **Divergência/omissão crítica:** apesar do nome comercial "38km", o fabricante declara **alcance linear real de 4.500 m (4,5 km)**, **3,5 J acumulados** e **0,20 J de saída**, com garantia de 1 ano e tensão oficial de 6.000 V (127 V) / 8.000 V (220 V) vs 9.800 V citados no anúncio.',
+    thermometer: 'Bem avaliado no ML pelo baixíssimo consumo (0,45–1,0 W) e praticidade do bivolt automático. Como libera apenas 0,20 J, qualquer falha de aterramento (use no mínimo 3 hastes de 2 m) ou mato encostando no fio derruba o choque. Nunca ligue em arame farpado.',
+    pros: ['Manual oficial PDF, bivolt automático e 1 ano de garantia', 'Consumo mínimo de energia'],
+    cons: ['Alcance linear real de 4,5 km (muito abaixo dos "38km" do nome)', 'Energia liberada baixa (0,20 J) exige cerca bem limpa'],
+    bestFor: 'Pequenas propriedades e piquetes próximos à rede elétrica com cerca bem isolada.',
+    avoidIf: 'Sua cerca tem mais de 4,5 km lineares ou vegetação alta encostando no fio.',
+  },
+  {
+    code: '039',
+    slug: 'eletrificador-cerca-zebu-ppcr-30km',
+    categorySlug: 'cerca-eletrica-rural',
+    brand: 'Zebu',
+    name: 'Eletrificador Cerca Rural Zebu PPCR 30 km',
+    seoTitle: 'Eletrificador Zebu PPCR 30km é Bom? Análise',
+    metaDescription: 'Análise do eletrificador Zebu PPCR 30km com manual oficial PDF: raio real de 2,1 km, 0,31 J liberados e preço de R$ 128,50 em 20/12/2026.',
+    price: 'R$ 128,50',
+    priceNum: 128.5,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1UxppQF',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_723898-MLB119288823105_102026-F-eletrificador-cerca-eletrica-gado-aparelho-choque-30km-ppcr.webp',
+    summaryAnswer: 'Aparelho certificado pela NBR NM IEC 60335 com regulagem de cadência e desviador interno de raios leves, ideal para pequenos piquetes de até 4,5 km de fio com acesso à tomada.',
+    manualUrl: 'https://zebu.com.br/wp-content/uploads/2026/03/2025_11-DC39-Manual-PPCR-Auto.pdf',
+    manualNote: '**Manual oficial em PDF encontrado.** Apesar do título "30km", o manual Zebu informa **raio de ação de 2.100 m** (300 a 4.500 m de fio), **0,44 J acumulados / 0,31 J liberados**, 9 kV sem carga, pulso regulável (1,1–2,1 s) e garantia de 1 ano.',
+    thermometer: 'A regulagem de cadência e a certificação NBR agrada compradores de pequenos sítios. No Reclame Aqui há 24 registros da marca (sem reputação calculada) com queixas de parada precoce e exigência de envio para assistência. Use para-raios externo em áreas de tempestade.',
+    pros: ['Manual oficial PDF, norma NBR NM IEC 60335 e regulagem de pulso', 'Desviador interno de raios de baixa intensidade'],
+    cons: ['Raio real de 2,1 km (abaixo dos "30km" comerciais)', 'Reputação no Reclame Aqui sem nota calculada'],
+    bestFor: 'Pequenos piquetes e propriedades com rede 127/220 V e até 4,5 km de fio.',
+    avoidIf: 'Você precisa eletrificar grandes fazendas sem tomada ou cercas muito extensas.',
+  },
+  {
+    code: '040',
+    slug: 'eletrificador-solar-cerca-rural-50km-rs50',
+    categorySlug: 'cerca-eletrica-rural',
+    brand: 'Rei da Cerca / Simtech',
+    name: 'Eletrificador Solar Cerca Rural 50 km com Bateria',
+    seoTitle: 'Eletrificador Solar 50km com Bateria é Bom?',
+    metaDescription: 'Análise do eletrificador solar rural 50km (RS50) com painel 10W e bateria 7Ah: alcance linear real de 2,3 km e preço de R$ 647,18 em 20/12/2026.',
+    price: 'R$ 647,18',
+    priceNum: 647.18,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2UH88e8',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_746309-MLB118472910696_102026-F-eletrificador-solar-cerca-eletrica-rural-50km-com-bateria.webp',
+    summaryAnswer: 'Kit solar pronto (painel 10 W + suporte + bateria 12 V 7 Ah) indicado para pastos e piquetes afastados sem rede elétrica, com boa insolação e até 2,3 km lineares.',
+    manualUrl: null,
+    manualNote: 'Não há PDF de manual público ([nao verificado]). Ficha comercial (Rei da Cerca RS50 / Simtech) informa **alcance linear real de 2.300 m** (contra "50km" no título), 2,4 J armazenados, 9.000 V, bateria 12 V 7 Ah e **6 meses de garantia** (frete de envio por conta do comprador).',
+    thermometer: 'Bem avaliado no ML pela praticidade de vir completo sem precisar puxar energia elétrica. Como a bateria é de 7 Ah (porte modesto), longas semanas nubladas ou sombreadas podem derrubar a autonomia. Exige no mínimo 3 hastes de cobre no aterramento.',
+    pros: ['Kit completo com painel 10 W, suporte em alumínio e bateria 12 V 7 Ah', 'Funciona de forma independente longe da tomada'],
+    cons: ['Alcance linear real de 2,3 km e sem manual PDF público', 'Garantia curta (6 meses) com frete de envio pelo comprador'],
+    bestFor: 'Piquetes e pastagens isoladas com boa incidência solar diária.',
+    avoidIf: 'A região fica sombreada/nublada por muitos dias seguidos ou a cerca passa de 2,3 km.',
+  },
+  {
+    code: '041',
+    slug: 'eletrificador-cerca-fortek-ef400-2-2km',
+    categorySlug: 'cerca-eletrica-rural',
+    brand: 'Fortek',
+    name: 'Eletrificador Rural Fortek EF400 2,2 km',
+    seoTitle: 'Eletrificador Fortek EF400 2,2km é Bom? Análise',
+    metaDescription: 'Análise do eletrificador de cerca rural Fortek EF400 2,2 km bivolt: energia real (0,41 J), garantia de 90 dias e preço de R$ 124,16 em 20/12/2026.',
+    price: 'R$ 124,16',
+    priceNum: 124.16,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1Cv5yEw',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_641625-MLA100056418863_122025-F.webp',
+    summaryAnswer: 'Indicado para pequenas áreas próximas da tomada, com cercas limpas e animais dóceis (bovinos leiteiros, cavalos), com raio de ação real de 2,2 km.',
+    manualUrl: null,
+    manualNote: 'Manual PDF oficial público não encontrado ([nao verificado]). Catálogos de distribuidores confirmam modelo EF400, bivolt automático, **0,52 J acumulados / 0,41 J liberados**, consumo 0,6 W, raio de ação de 2.200 m e garantia de **90 dias**.',
+    thermometer: 'Poucas avaliações independentes fora do marketplace. É um aparelho básico de entrada: instale abrigado do sol/chuva, mantenha o aterramento exclusivo (nunca ligue ao neutro da rede) e mantenha a vegetação roçada sob o fio.',
+    pros: ['Baixo custo e bivolt automático', 'Consumo muito baixo (0,6 W)'],
+    cons: ['Garantia curta (90 dias) e sem manual PDF público', 'Baixa energia liberada (0,41 J) — exige cerca limpa'],
+    bestFor: 'Cercas pequenas, bem isoladas e para animais dóceis.',
+    avoidIf: 'Você busca garantia longa (>90 dias) ou manejo de animais difíceis em áreas extensas.',
+  },
+  {
+    code: '043',
+    slug: 'eletrificador-cerca-fortek-40km',
+    categorySlug: 'cerca-eletrica-rural',
+    brand: 'Fortek',
+    name: 'Eletrificador Cerca Elétrica Fortek 40 km 127/220V',
+    seoTitle: 'Eletrificador Fortek 40km é Bom? Análise e Preço',
+    metaDescription: 'Análise do eletrificador Fortek 40km 127/220V: mesmo chassi eF400 com raio real de 2,2 km, 0,41 J e preço de R$ 105,00 em 20/12/2026.',
+    price: 'R$ 105,00',
+    priceNum: 105.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2WUTag7',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_891799-MLA110886560687_042026-F.webp',
+    summaryAnswer: 'Eletrificador de entrada bivolt indicado para cercas temporárias ou pequenas áreas limpas com animais dóceis. Apesar do "40km" comercial, o raio de ação real é 2,2 km.',
+    manualUrl: null,
+    manualNote: 'Sem manual PDF oficial público ([nao verificado]). **Achado técnico:** o anúncio identifica este equipamento como **eF400 FORTEK / Ambientude (cód. GMIL 1640/1)** — **0,52 J acumulados / 0,41 J liberados**, bivolt automático e raio de ação real de **2.200 m (2,2 km)**. Distribuidora alerta para uso em cercas temporárias em pequenas áreas.',
+    thermometer: 'Preço bastante acessível para pequenos cercados residenciais ou piquetes temporários com energia próxima. Não se deixe enganar pelo "40 km" do título em condições reais de campo com solo seco ou mato.',
+    pros: ['Menor preço da categoria com bivolt automático', 'Prático para cercas temporárias em pequenas áreas'],
+    cons: ['Título "40km" esconde raio real de 2,2 km e apenas 0,41 J', 'Sem manual PDF público'],
+    bestFor: 'Pequenos piquetes temporários e animais dóceis perto da tomada.',
+    avoidIf: 'Você precisa eletrificar longas distâncias ou cercas permanentes com vegetação.',
+  },
+  {
+    code: '045',
+    slug: 'cortador-grama-trapp-lf-600rm-6-5hp',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Trapp',
+    name: 'Cortador de Grama Trapp LF 600RM 6,5 HP',
+    seoTitle: 'Cortador Trapp LF 600RM 6,5 HP é Bom? Análise',
+    metaDescription: 'Análise do cortador a gasolina Trapp LF 600RM (6,5 HP, 4T, corte 48 cm, rodas 12"): perfil rural indicado e preço de R$ 1.999,00 em 20/12/2026.',
+    price: 'R$ 1.999,00',
+    priceNum: 1999.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1bcwb1u',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_796648-MLA99507077216_112025-F.webp',
+    summaryAnswer: 'Cortador robusto 4 tempos (6,5 HP, faixa de 48 cm, rodas traseiras grandes de 12") indicado para gramados médios a grandes em sítios e chácaras, mesmo com leve irregularidade no terreno.',
+    manualUrl: null,
+    manualNote: 'PDF específico não retornado nas buscas abertas ([nao verificado] — verifique no portal trapp.com.br). Título do anúncio confirma motor 4T 6,5 HP, corte 48 cm, saída lateral, 9 alturas de corte, cabo dobrável e rodas traseiras de 12". Confirme óleo 4T antes da primeira partida (normalmente enviado sem óleo).',
+    thermometer: 'A linha LF 600 da Trapp é amplamente consolidada no Brasil pela facilidade de peças (lâminas, rodas, cabos) e assistência técnica nacional. Rodas traseiras de 12" facilitam empurrar em terrenos com pequenos desníveis.',
+    pros: ['Marca tradicional com peças e assistência em todo o Brasil', 'Rodas traseiras de 12" e 9 alturas de corte'],
+    cons: ['Sem tração motorizada — exige empurrar em aclives', 'Sem recolhedor (saída lateral)'],
+    bestFor: 'Gramados médios e grandes em sítios e chácaras relativamente planos.',
+    avoidIf: 'Você tem terreno íngreme grande e quer tração nas rodas ou recolhedor acoplado.',
+  },
+  {
+    code: '046',
+    slug: 'cortador-grama-toyama-tlm560trmse-75xp',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Toyama',
+    name: 'Cortador Toyama TLM560TRMSE-75XP 7,5 HP',
+    seoTitle: 'Cortador Toyama TLM560TRMSE-75XP é Bom? Análise',
+    metaDescription: 'Análise do cortador Toyama 7,5 HP TLM560TRMSE-75XP com tração e partida elétrica: suporte de manual e preço de R$ 3.315,00 em 20/12/2026.',
+    price: 'R$ 3.315,00',
+    priceNum: 3315.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2aBzyPQ',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_643902-MLA96866613037_102025-F.webp',
+    summaryAnswer: 'Equipamento 4T de alta potência (7,5 HP) com tração própria e partida elétrica, feito para quem tem grandes gramados em chácaras e quer reduzir drasticamente o esforço físico.',
+    manualUrl: 'https://www.manualslib.com/products/Toyama-Tlm560trms-75xp-13622342.html',
+    manualNote: '**Manual da família TLM560TRMS-75XP localizado (ManualsLib).** Anúncio confirma motor 7,5 HP, tração e partida elétrica (versão E). Confirme no recebimento se o carregador da bateria acompanha e abasteça o óleo 4T antes de ligar.',
+    thermometer: 'A combinação de tração + partida elétrica elimina o cansaço de empurrar e puxar corda em áreas maiores. Como possui bateria de partida e sistema de tração, exige manutenção preventiva anual um pouco maior do que modelos de empurrar.',
+    pros: ['7,5 HP com tração nas rodas e partida elétrica', 'Ótimo ganho de produtividade em gramados grandes'],
+    cons: ['Preço bem acima de cortadores de empurrar simples', 'Exige cuidado básico com bateria de partida e cabo de tração'],
+    bestFor: 'Chácaras e sítios com gramado extenso e interesse em conforto operacional.',
+    avoidIf: 'Seu jardim é pequeno e não justifica o custo nem o espaço de guarda.',
+  },
+  {
+    code: '047',
+    slug: 'cortador-grama-tekna-t430g40r-4hp',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Tekna',
+    name: 'Cortador de Grama Tekna T430G40R 4 HP com Recolhedor',
+    seoTitle: 'Cortador Tekna T430G40R 4 HP é Bom? Análise',
+    metaDescription: 'Análise do cortador a gasolina Tekna T430G40R (4 HP, 4T, com recolhedor): perfil indicado, cuidados e preço de R$ 1.328,40 em 20/12/2026.',
+    price: 'R$ 1.328,40',
+    priceNum: 1328.4,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2Ft4yrf',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_693449-MLA106144095298_022026-F.webp',
+    summaryAnswer: 'Opção compacta a gasolina (4 HP 4T) já com recolhedor traseiro, ideal para jardins residenciais e pequenas chácaras que preferem acabamento limpo sem precisar rastelar aparas.',
+    manualUrl: 'https://teknapower.com.br/categoria-produto/jardim/cortador-de-grama/',
+    manualNote: '**Categoria oficial Tekna localizada.** O modelo T430G40R traz motor 4 HP 4T e cesto recolhedor. Confirme no manual físico o nível de óleo 4T e a capacidade exata do recolhedor antes do primeiro corte.',
+    thermometer: 'O grande atrativo é o preço de entrada para um cortador a gasolina 4T com recolhedor, dispensando extensão elétrica. Para áreas muito amplas ou grama muito alta/úmida, o recolhedor enche rápido e exige esvaziamento frequente.',
+    pros: ['Menor preço entre os cortadores a gasolina da lista', 'Acompanha recolhedor para acabamento limpo'],
+    cons: ['Motor 4 HP e faixa menor não são feitos para áreas enormes', 'Sem tração motorizada'],
+    bestFor: 'Jardins residenciais e pequenas chácaras que querem liberdade sem cabo elétrico.',
+    avoidIf: 'Você tem gramados acima de 1.500 m² ou grama muito alta.',
+  },
+  {
+    code: '048',
+    slug: 'cortador-grama-trapp-lf600g-6-5cv-196cc',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Trapp',
+    name: 'Cortador de Grama Trapp LF600G 6,5 CV 196cc',
+    seoTitle: 'Cortador Trapp LF600G 6,5 CV é Bom? Análise',
+    metaDescription: 'Análise do cortador a gasolina Trapp LF600G (6,5 CV, 196cc, 4T): robustez, manutenção e preço de R$ 1.841,00 em 20/12/2026.',
+    price: 'R$ 1.841,00',
+    priceNum: 1841.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/214CzCC',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_916845-MLA99939892711_112025-F.webp',
+    summaryAnswer: 'Equipamento clássico 4T de 196cc (6,5 CV) muito durável e fácil de manter em chácaras e sítios de porte médio, com forte oferta de peças de reposição no Brasil.',
+    manualUrl: null,
+    manualNote: 'Manual PDF específico não retornado nas buscas ([nao verificado] — consulte trapp.com.br). Título do anúncio confirma motor 4 tempos 196cc de 6,5 CV. Checar óleo 4T e aperto da lâmina antes do uso.',
+    thermometer: 'A linha LF600G da Trapp tem excelente histórico de revenda e facilidade de manutenção em qualquer oficina de jardinagem. Não tem tração nem recolhedor — foco total em simplicidade mecânica e força.',
+    pros: ['Motor 196cc forte e mecânica simples de manter', 'Fácil reposição de peças Trapp em todo o país'],
+    cons: ['Sem tração motorizada', 'Sem cesto recolhedor'],
+    bestFor: 'Chácaras e gramados médios onde se valoriza durabilidade e manutenção simples.',
+    avoidIf: 'Você precisa de recolhedor ou partida elétrica.',
+  },
+  {
+    code: '049',
+    slug: 'cortador-grama-vonder-mgv226t-22pol-6-5hp',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Vonder',
+    name: 'Cortador de Grama Vonder 22" 6,5 HP Tracionado (MGV 226T)',
+    seoTitle: 'Cortador Vonder 22" 6,5 HP é Bom? Análise e Manual',
+    metaDescription: 'Análise do cortador tracionado Vonder MGV 226T (22", 6,5 HP, 196cc) com manual oficial PDF, inclinação máx. 20° e preço de R$ 2.146,05 em 20/12/2026.',
+    price: 'R$ 2.146,05',
+    priceNum: 2146.05,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/1v5g25H',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_988328-MLA120076140880_112026-F.webp',
+    summaryAnswer: 'Cortador largo (22") com tração nas duas rodas traseiras, ideal para gramados grandes em sítios e chácaras onde empurrar cansaria rápido.',
+    manualUrl: 'https://www.vonder.com.br/estatico/vonder/documentos/6818020065/Manual%20de%20Instru%C3%A7%C3%B5es.pdf',
+    manualNote: '**Manual oficial em PDF encontrado.** Confirma **MGV 226T**, 196 cm³, 22", **tração nas 2 rodas traseiras**, rodas rolamentadas (8" / 12"), 6 alturas (25 a 75 mm), **inclinação máx. 20°**, 98 dB(A) e alerta: **não acompanha óleo nem combustível**.',
+    thermometer: 'A tração traseira aliada às rodas rolamentadas e à largura de 22" acelera bastante o corte em terrenos amplos. Respeite o limite máximo de 20° de inclinação no manual para evitar falha de lubrificação do motor 4T.',
+    pros: ['Manual oficial PDF, tração traseira e rodas rolamentadas', '6 posições de corte (25–75 mm) e faixa ampla de 22"'],
+    cons: ['Não acompanha óleo nem combustível na caixa', 'Limite máximo de inclinação de 20°'],
+    bestFor: 'Grandes gramados planos ou suavemente inclinados em sítios e chácaras.',
+    avoidIf: 'O terreno tem barrancos acima de 20° ou é muito pequeno e cheio de obstáculos estreitos.',
+  },
+  {
+    code: '050',
+    slug: 'trator-cortador-grama-tekna-107cm-17hp',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Tekna',
+    name: 'Trator Cortador de Grama Tekna 107 cm 17 HP',
+    seoTitle: 'Trator Cortador Tekna 107cm 17 HP é Bom? Análise',
+    metaDescription: 'Análise do trator cortador dirigível Tekna TCG42-17M (deck 42"/107cm, 17 HP): área indicada até 8.000 m² e preço de R$ 8.999,99 em 20/12/2026.',
+    price: 'R$ 8.999,99',
+    priceNum: 8999.99,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/31LtVCF',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_729918-MLA99853066101_112025-F.webp',
+    summaryAnswer: 'Feito para áreas amplas de até 8.000 m² (chácaras grandes, campos e fazendas), unindo deck de 42" (107 cm), motor de 17 HP e operação dirigível sentada com conforto.',
+    manualUrl: 'https://teknapower.com.br/product/cortador-de-grama-dirigivel-tcg42-17m/',
+    manualNote: '**Página oficial Tekna encontrada (TCG42-17M, cód. 2711001).** Confirma recomendação para terrenos de **até 8.000 m²**, deck de **42" (107 cm)** com 2 rodas antiescalpo, autonomia de até 1,5 h contínua, banco com trilho e escapamento inferior longe das mãos.',
+    thermometer: 'Resolve em poucas horas o que levaria um dia inteiro com cortador de empurrar. Antes de comprar, meça largura de portões (>110 cm), garagem coberta e confirme assistência Tekna próxima para revisão periódica de correias e lâminas.',
+    pros: ['Cobertura rápida para até 8.000 m² com deck de 107 cm', '2 rodas antiescalpo e escapamento protegido'],
+    cons: ['Exige espaço coberto, portões largos e manutenção de correias/lâminas', 'Investimento elevado para áreas pequenas'],
+    bestFor: 'Grandes chácaras, fazendas, sítios amplos e campos esportivos.',
+    avoidIf: 'Seu gramado é menor que ~2.000 m² ou tem muitos obstáculos apertados.',
+  },
+];
 
-function inferBrand(name: string, id: string): string {
-  if (UNBRANDED_GENERIC_IDS.has(id)) {
-    return 'Genérico (marca não confirmada na planilha)';
-  }
-  const knownBrands = [
-    'Yosaka',
-    'Knakasaki',
-    'Nakasaki',
-    'Mestri',
-    'Fortg',
-    'The Black Tools',
-    'Stihl',
-    'Toyama',
-    'Husqvarna',
-    'Vila',
-    'Brudden',
-    'Vonder',
-    'Lotus',
-    'JST',
-    'Tssaper',
-    'Komeco',
-    'Foxlux',
-    'TOHWPEF',
-    'Megbombas',
-    'Bluetti',
-    'Fortek',
-    'JFL',
-    'Trapp',
-    'Tekna',
-  ];
-  const lower = name.toLowerCase();
-  for (const b of knownBrands) {
-    if (lower.includes(b.toLowerCase())) return b;
-  }
-  if (lower.includes('meg 2100') || lower.includes('megbombas')) return 'Megbombas';
-  return 'Pendente de confirmação de fabricante';
+export const CATEGORY_BY_SLUG = new Map<string, Category>(CATEGORIES.map((c) => [c.slug, c]));
+export const PRODUCT_BY_SLUG = new Map<string, Product>(PRODUCTS.map((p) => [p.slug, p]));
+export const PRODUCT_BY_CODE = new Map<string, Product>(PRODUCTS.map((p) => [p.code, p]));
+
+export function getProductsByCategory(categorySlug: string): Product[] {
+  return PRODUCTS.filter((p) => p.categorySlug === categorySlug);
 }
 
-function buildUniqueCatalog(): UniqueProductRecord[] {
-  const allItems = getAllAffiliateItems();
-  const secondaryByPrimary: Record<string, string[]> = {};
-
-  for (const [secId, primId] of Object.entries(DUPLICATE_OFFER_TO_PRIMARY)) {
-    if (!secondaryByPrimary[primId]) secondaryByPrimary[primId] = [];
-    secondaryByPrimary[primId].push(secId);
-  }
-
-  return allItems
-    .filter((item): item is AffiliateItem => item.type === 'product' && !DUPLICATE_OFFER_TO_PRIMARY[item.id])
-    .map((item) => {
-      const partial = RESEARCHED_PARTIALS[item.id] ?? {};
-      const isGeneric = UNBRANDED_GENERIC_IDS.has(item.id);
-      const isOutOfScope = Boolean(OUT_OF_SCOPE_INFO[item.id]);
-      const generalLink = getCategoryGeneralLink(item.category);
-      const expectedRow = SECTION_4_EXPECTED_OFFERS[item.id];
-
-      return {
-        id: item.id,
-        primaryOfferId: item.id,
-        secondaryOfferIds: secondaryByPrimary[item.id] ?? [],
-        fallbackCategoryLinkId: generalLink?.id ?? '',
-        pillar: item.pillar,
-        category: item.category,
-        spreadsheetName: expectedRow?.spreadsheetName ?? item.name,
-        confirmedDisplayName: partial.confirmedDisplayName ?? item.name,
-        brand: partial.brand ?? inferBrand(item.name, item.id),
-        brandStatus: partial.brandStatus ?? (isGeneric ? 'generico' : 'confirmada'),
-        brandScanAudit: partial.brandScanAudit,
-        scopeStatus: isOutOfScope ? 'fora-de-escopo' : 'rural',
-        scopeNote: OUT_OF_SCOPE_INFO[item.id],
-        articleSlug: ARTICLE_SLUG_BY_LINK_ID[item.id],
-        image: partial.image,
-        ruralUsefulness:
-          RURAL_USEFULNESS_BY_LINK_ID[item.id] ??
-          `Equipamento da categoria ${CATEGORY_LABELS[item.category]} voltado à rotina de sítios e chácaras.`,
-        priceInfo: partial.priceInfo,
-        salesAndReviews: partial.salesAndReviews,
-        sellerInfo: partial.sellerInfo,
-        warrantyReturn: partial.warrantyReturn,
-        dataVerificacao: partial.priceInfo?.collectedAtBr ?? partial.salesAndReviews?.collectedAtBr,
-        sku: partial.sku,
-        mpn: partial.mpn,
-        indexStatus: partial.indexStatus ?? 'pending',
-        catalogStatus:
-          (partial.indexStatus ?? 'pending') === 'complete' ||
-          Boolean(ARTICLE_SLUG_BY_LINK_ID[item.id]) ||
-          new Set([
-            'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina',
-            'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402',
-            'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina',
-            'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools',
-            'motosserra-gasolina-stihl-ms-162',
-          ]).has(item.id)
-            ? 'publicado'
-            : 'revisado',
-        missingChecklistFields: partial.missingChecklistFields ?? [
-          'Foto local verificada do produto',
-          'Faixa de preço arredondada datada e desconto do dia',
-          'Cupom e passo a passo',
-          'Loja, reputação e número de vendas',
-          'Nota geral com total e amostra lida de avaliações',
-          'Garantia específica e prazo de devolução detalhados',
-        ],
-      };
-    });
-}
-
-export const UNIQUE_PRODUCTS: UniqueProductRecord[] = buildUniqueCatalog();
-
-export const UNIQUE_PRODUCTS_BY_OFFER_ID: Record<string, UniqueProductRecord> = (() => {
-  const map: Record<string, UniqueProductRecord> = {};
-  for (const prod of UNIQUE_PRODUCTS) {
-    map[prod.primaryOfferId] = prod;
-    for (const secId of prod.secondaryOfferIds) {
-      map[secId] = prod;
-    }
-  }
-  return map;
-})();
-
-export function getUniqueProductByOfferId(offerId: string): UniqueProductRecord | undefined {
-  return UNIQUE_PRODUCTS_BY_OFFER_ID[offerId];
-}
-
-export function getUniqueProductsByCategory(category: CategoryId): UniqueProductRecord[] {
-  return UNIQUE_PRODUCTS.filter((p) => p.category === category);
-}
-
-export function getUniqueProductsByPillar(pillar: PillarId): UniqueProductRecord[] {
-  return UNIQUE_PRODUCTS.filter((p) => p.pillar === pillar);
-}
-
-export function getCompletedProducts(): UniqueProductRecord[] {
-  return UNIQUE_PRODUCTS.filter((p) => p.indexStatus === 'complete');
-}
-
-export function getPendingProducts(): UniqueProductRecord[] {
-  return UNIQUE_PRODUCTS.filter((p) => p.indexStatus === 'pending');
-}
-
-export function getProductVerificationDate(
-  product: UniqueProductRecord,
-  fallback: string
-): string {
-  return (
-    product.dataVerificacao ??
-    product.priceInfo?.collectedAtBr ??
-    product.salesAndReviews?.collectedAtBr ??
-    fallback
-  );
+export function getCategoryFirstImage(categorySlug: string): string {
+  const first = PRODUCTS.find((p) => p.categorySlug === categorySlug);
+  return first ? first.imageUrl : "/images/brand/logo-416w.jpg";
 }

@@ -1,5 +1,6 @@
-import { PILLARS } from '../utils/links';
-import { SearchCatalog } from '../components/SearchCatalog';
+import { ArrowRight } from 'lucide-react';
+import { CATEGORIES } from '../data/catalog';
+import { getCategoryPath } from '../utils/routing';
 
 interface NotFoundPageProps {
   onNavigate: (path: string) => void;
@@ -7,44 +8,49 @@ interface NotFoundPageProps {
 
 export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 text-center space-y-6">
-      <p className="font-mono text-sm font-bold text-[#C85A17]">Erro 404</p>
-      <h1 className="font-display text-[2rem] font-extrabold text-[#1C1B18] leading-[1.12]">
-        Página não encontrada no Guia do Sítio
-      </h1>
-      <p className="text-base leading-[1.6] text-[#3D3A34]">
-        O endereço acessado não corresponde a uma análise, guia ou pilar ativo. Pesquise no
-        catálogo abaixo ou volte para uma das frentes rurais.
-      </p>
-
-      <div className="text-left">
-        <SearchCatalog onNavigate={onNavigate} />
+    <div className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6 text-center">
+      <div className="space-y-3">
+        <p className="font-mono text-sm font-bold text-[#C85A17]">Erro 404</p>
+        <h1 className="font-display text-3xl font-extrabold text-[#1C1B18] sm:text-4xl">
+          Página não encontrada
+        </h1>
+        <p className="mx-auto max-w-xl text-base text-[#4A4E47]">
+          O endereço acessado não existe ou foi redirecionado. Escolha uma das 8 categorias ativas
+          abaixo ou volte à página inicial.
+        </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 pt-2">
+      <div className="flex flex-wrap justify-center gap-2.5">
+        {CATEGORIES.map((cat) => {
+          const href = getCategoryPath(cat.slug);
+          return (
+            <a
+              key={cat.slug}
+              href={href}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(href);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E6DF] bg-white px-4 py-2.5 text-sm font-semibold text-[#1C1B18] hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+            >
+              <span>{cat.name}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          );
+        })}
+      </div>
+
+      <div>
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
           }}
-          className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-[#1E4D2B] px-5 py-3 text-base sm:text-sm font-bold text-white shadow-sm hover:bg-[#15381F] min-h-[48px]"
+          className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#1E4D2B] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#15381F] no-underline"
         >
-          Voltar ao Início
+          Voltar ao início
         </a>
-        {PILLARS.map((pillar) => (
-          <a
-            key={pillar.id}
-            href={pillar.path}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(pillar.path);
-            }}
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#D6CFC2] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1C1B18] shadow-xs hover:border-[#1E4D2B] hover:text-[#1E4D2B] min-h-[48px]"
-          >
-            {pillar.shortTitle}
-          </a>
-        ))}
       </div>
     </div>
   );

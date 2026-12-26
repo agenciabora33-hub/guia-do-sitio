@@ -1,17 +1,15 @@
 export const TOP_TRANSPARENCY_TEXT =
-  'Transparência: o Guia do Sítio participa do Programa de Afiliados do Mercado Livre e pode receber comissão por compras qualificadas, sem custo extra para você.';
+  'Links deste site podem gerar comissão ao Guia do Sítio, sem custo extra para você.';
 
 export function TopTransparencyBar() {
   return (
     <div
       role="region"
-      aria-label="Aviso de transparência e afiliados"
-      className="w-full border-b border-[#D6CFC2] bg-[#FEF6EE] text-[#1C1B18]"
+      aria-label="Aviso de transparência"
+      className="w-full border-b border-[#E6E6DF] bg-[#F2F2EC] text-[#4A4E47]"
     >
-      <div className="mx-auto max-w-6xl px-3.5 py-2 sm:px-6 text-center text-xs sm:text-[13px] leading-[1.45] font-medium">
-        <strong className="font-bold text-[#1E4D2B]">Transparência:</strong>{' '}
-        o Guia do Sítio participa do Programa de Afiliados do Mercado Livre e pode receber comissão
-        por compras qualificadas, sem custo extra para você.
+      <div className="mx-auto flex min-h-[30px] max-w-7xl items-center justify-center px-4 py-1.5 sm:px-6 text-center text-xs leading-[1.35]">
+        {TOP_TRANSPARENCY_TEXT}
       </div>
     </div>
   );

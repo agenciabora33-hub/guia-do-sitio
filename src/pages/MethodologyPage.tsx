@@ -1,144 +1,111 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
-import { AuthorByline, AuthorSignatureCard } from '../components/AuthorSignature';
+import { ChevronDown, ChevronUp, FileText, MessageSquare, ShieldCheck, Ban } from 'lucide-react';
 import { METHODOLOGY_FAQS } from '../utils/seo';
 
 interface MethodologyPageProps {
   onNavigate: (path: string) => void;
 }
 
+const CRITERIA = [
+  {
+    icon: FileText,
+    title: 'Manual vs Anúncio',
+    text: 'Sempre que encontramos PDF oficial ou ficha no site do fabricante, confrontamos potência, cilindrada, alcance linear real, voltagem, temperatura máxima e restrições de uso com o título do anúncio.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Relatos reais de compradores',
+    text: 'Resumimos pontos elogiados, queixas recorrentes, cuidados de montagem e histórico público de atendimento ou garantia para antecipar limitações práticas antes da compra.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Preço real com data',
+    text: 'Cada produto exibe o preço observado na coleta de 20/12/2026 junto ao botão Valor Atual no Mercado Livre para confirmação imediata de valor, estoque e frete.',
+  },
+  {
+    icon: Ban,
+    title: 'Zero notas ou testes inventados',
+    text: 'Não usamos pontuação aberta, estrelas próprias ou pesos artificiais, nem afirmamos ter realizado testes físicos em laboratório ou campo.',
+  },
+];
+
 export function MethodologyPage({ onNavigate }: MethodologyPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <article className="mx-auto max-w-[760px] px-4 py-8 sm:px-6 lg:py-14 space-y-10">
-      <div className="space-y-2">
-        <nav aria-label="Caminho de navegação" className="text-sm text-[#3D3A34] flex items-center gap-1.5">
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/');
-            }}
-            className="font-medium hover:text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4"
-          >
-            Início
-          </a>
-          <span aria-hidden="true">/</span>
-          <span className="text-[#1C1B18] font-bold">Como Avaliamos</span>
-        </nav>
+    <article className="mx-auto max-w-3xl space-y-10 px-4 py-8 sm:px-6 lg:py-12">
+      <nav aria-label="Caminho de navegação" className="flex items-center gap-1.5 text-sm text-[#4A4E47]">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="hover:text-[#1E4D2B] hover:underline underline-offset-4 no-underline"
+        >
+          Início
+        </a>
+        <span aria-hidden="true">/</span>
+        <span className="font-bold text-[#1C1B18]">Como Avaliamos</span>
+      </nav>
 
-        <AuthorByline updatedAtBr="18/12/2026" onNavigate={onNavigate} />
-      </div>
-
-      <header className="space-y-4 border-b border-[#D6CFC2] pb-8">
-        <p className="text-sm font-bold uppercase tracking-wide text-[#C85A17]">Metodologia editorial · Veracidade</p>
-        <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl leading-[1.12]">
-          Como Avaliamos os Equipamentos no Guia do Sítio
+      <header className="space-y-3 border-b border-[#E6E6DF] pb-6">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#C85A17]">
+          Metodologia editorial · Atualizada em 26/12/2026
+        </p>
+        <h1 className="font-display text-3xl font-extrabold leading-[1.15] text-[#1C1B18] sm:text-4xl">
+          Como Avaliamos os Equipamentos
         </h1>
-        <p className="text-base leading-[1.6] text-[#1C1B18]">
-          Critérios objetivos que aplicamos antes de liberar qualquer análise para indexação nos
-          mecanismos de busca.
+        <p className="text-base leading-[1.65] text-[#4A4E47]">
+          Critérios objetivos usados em todas as análises do Guia do Sítio, com transparência total
+          sobre o que é verificado em documento oficial e o que não é testado fisicamente.
         </p>
       </header>
 
+      <section className="grid gap-5 sm:grid-cols-2">
+        {CRITERIA.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-[#E6E6DF] bg-white p-6 space-y-3"
+            >
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF6EE] text-[#1E4D2B]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="font-display text-lg font-bold text-[#1C1B18]">{item.title}</h2>
+              <p className="text-sm leading-[1.65] text-[#4A4E47]">{item.text}</p>
+            </div>
+          );
+        })}
+      </section>
+
       <section className="space-y-4">
-        <h2 className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18]">
-          Os 4 pilares da nossa verificação
+        <h2 className="font-display text-2xl font-extrabold text-[#1C1B18]">
+          Perguntas frequentes sobre o critério
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border-2 border-[#1E4D2B] bg-white p-5 sm:p-6 shadow-sm space-y-2">
-            <p className="font-mono text-sm font-bold text-[#1E4D2B]">01. Ficha técnica e divergências</p>
-            <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-              Leitura cruzada do anúncio
-            </h3>
-            <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
-              Conferimos título, tabela estruturada, descrição e fotos de etiquetas para apontar
-              divergências (como 63cc na ficha e 75 cc no título ou peso não confirmado).
-            </p>
-          </div>
-
-          <div className="rounded-xl border-2 border-[#C85A17] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-2">
-            <p className="font-mono text-sm font-bold text-[#C85A17]">02. Faixa de preço datada</p>
-            <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-              Orçamento realista sem promessa fixa
-            </h3>
-            <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
-              Registramos faixa arredondada de preço com data da coleta, desconto observado no dia e
-              passo a passo para ativação de cupom da loja quando disponível.
-            </p>
-          </div>
-
-          <div className="rounded-xl border-2 border-[#1E4D2B] bg-white p-5 sm:p-6 shadow-sm space-y-2">
-            <p className="font-mono text-sm font-bold text-[#1E4D2B]">03. Vendedor e garantia</p>
-            <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-              Compra tranquila e devolução
-            </h3>
-            <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
-              Identificamos loja oficial ou reputação MercadoLíder, histórico de vendas, garantia
-              específica do anúncio e janela de devolução da plataforma.
-            </p>
-          </div>
-
-          <div className="rounded-xl border-2 border-[#C85A17] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-2">
-            <p className="font-mono text-sm font-bold text-[#C85A17]">04. Amostra de avaliações</p>
-            <h3 className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-              Elogios, cuidados e críticas
-            </h3>
-            <p className="text-[15px] font-normal leading-[1.6] text-[#3D3A34]">
-              Lemos amostras concretas de comentários (anotando quando a nota reflete catálogo
-              agregado) para separar elogios, ajustes práticos e relatos pontuais de 1 estrela (percentual calculado sempre sobre o total de vendas informado no anúncio).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="rounded-xl border-2 border-[#C85A17] bg-[#FEF6EE] p-5 sm:p-6 shadow-sm space-y-3">
-        <h2 className="font-display text-xl font-bold text-[#1C1B18]">
-          Regra de zero simulação e trava de indexação
-        </h2>
-        <ul className="space-y-2 text-base leading-[1.6] text-[#1C1B18] list-disc pl-5">
-          <li>
-            Nunca simulamos testes presenciais, medições de decibelímetro ou bancada não realizados.
-          </li>
-          <li>
-            Nunca inventamos preços, notas, nomes de lojas ou fotos de produtos. Quando uma foto
-            oficial ainda não foi verificada, exibimos estado pendente explícito.
-          </li>
-          <li>
-            Páginas cujas ofertas ainda aguardam auditoria completa permanecem fora do mapa do site
-            até cumprirem todos os critérios acima.
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="methodology-faq-heading" className="space-y-4">
-        <h2 id="methodology-faq-heading" className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-[#1C1B18]">
-          Dúvidas frequentes sobre nossa metodologia
-        </h2>
-        <div className="divide-y divide-[#D6CFC2] rounded-xl border border-[#D6CFC2] bg-white shadow-sm">
-          {METHODOLOGY_FAQS.map((item, index) => {
-            const isOpen = openFaq === index;
+        <div className="divide-y divide-[#E6E6DF] rounded-2xl border border-[#E6E6DF] bg-white">
+          {METHODOLOGY_FAQS.map((faq, idx) => {
+            const isOpen = openFaq === idx;
             return (
-              <div key={item.question}>
+              <div key={faq.question} className="p-5">
                 <button
                   type="button"
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-[#1C1B18] hover:bg-[#FEF6EE]/60 min-h-[52px]"
+                  className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <span>{item.question}</span>
+                  <span className="font-display text-base font-bold text-[#1C1B18]">
+                    {faq.question}
+                  </span>
                   {isOpen ? (
                     <ChevronUp className="h-5 w-5 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-[#3D3A34]" aria-hidden="true" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[#4A4E47]" aria-hidden="true" />
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-base leading-[1.6] text-[#1C1B18]">
-                    {item.answer}
-                  </div>
+                  <p className="mt-3 text-sm leading-[1.65] text-[#4A4E47]">{faq.answer}</p>
                 )}
               </div>
             );
@@ -146,8 +113,19 @@ export function MethodologyPage({ onNavigate }: MethodologyPageProps) {
         </div>
       </section>
 
-      <AuthorSignatureCard updatedAtBr="18/12/2026" onNavigate={onNavigate} />
-      <AffiliateDisclosure onNavigate={onNavigate} />
+      <footer className="border-t border-[#E6E6DF] pt-6 text-sm text-[#4A4E47]">
+        Responsável editorial: <strong className="text-[#1C1B18]">Cláudio Ribeiro</strong> ·{' '}
+        <a
+          href="/sobre/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/sobre/');
+          }}
+          className="font-semibold text-[#1E4D2B] hover:underline"
+        >
+          Sobre o Guia do Sítio
+        </a>
+      </footer>
     </article>
   );
 }

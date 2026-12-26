@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
-import { LogoMark } from './LogoMark';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { CATEGORIES } from '../data/catalog';
+import { getCategoryPath } from '../utils/routing';
 import { SearchCatalog } from './SearchCatalog';
 
 interface HeaderProps {
@@ -8,78 +9,162 @@ interface HeaderProps {
   onNavigate: (path: string) => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Manutenção', path: '/manutencao/' },
-  { label: 'Pulverização', path: '/pulverizacao/' },
-  { label: 'Água e Irrigação', path: '/agua-irrigacao/' },
-  { label: 'Cerca e Energia', path: '/cerca-energia/' },
-  { label: 'Metodologia', path: '/como-avaliamos/' },
-];
-
 export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setCategoriesOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCategoriesOpen(false);
+        setSearchOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   const handleLinkClick = (path: string) => {
     setMobileOpen(false);
     setSearchOpen(false);
+    setCategoriesOpen(false);
     onNavigate(path);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D6CFC2] bg-[#FAFAF7]/90 shadow-xs backdrop-blur-md">
-      <div className="mx-auto flex min-h-[60px] max-w-6xl items-center justify-between gap-3 px-3.5 sm:gap-4 sm:px-6">
-        {/* Zone 1: Brand wordmark */}
+    <header className="sticky top-0 z-40 border-b border-[#E6E6DF] bg-[#FAFAF7]/95 backdrop-blur-md">
+      <div className="mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
+        {/* Left: Crisp brand mark without horizontal clipping or focus frame */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('/');
           }}
-          className="ml-0 py-1.5 inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] rounded-md shrink-0"
+          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[#1E4D2B] no-underline outline-none focus-visible:underline"
         >
-          <LogoMark />
+          <img
+            src="/images/brand/icon-64.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0 rounded-lg object-contain"
+          />
+          <span className="font-display text-lg font-extrabold tracking-tight text-[#1E4D2B] sm:text-xl">
+            Guia do Sítio
+          </span>
         </a>
 
-        {/* Zone 2: Concise single-line nav links with standardized pillar names */}
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-5">
-          {NAV_LINKS.map((item) => {
-            const isActive = currentPath === item.path;
-            return (
-              <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(item.path);
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                className={`text-sm whitespace-nowrap shrink-0 transition-colors duration-150 underline-offset-8 no-underline ${
-                  isActive
-                    ? 'font-bold text-[#1E4D2B] hover:underline focus-visible:underline decoration-[#C85A17] decoration-2'
-                    : 'font-semibold text-[#3D3A34] hover:text-[#1E4D2B] hover:underline focus-visible:underline decoration-[#1E4D2B]/40'
+        {/* Center (desktop): Direct flat nav with 8-category dropdown */}
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-6">
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setCategoriesOpen((prev) => !prev)}
+              aria-expanded={categoriesOpen}
+              aria-haspopup="true"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-[#1C1B18] transition-colors hover:text-[#1E4D2B] cursor-pointer"
+            >
+              <span>Categorias</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-150 ${
+                  categoriesOpen ? 'rotate-180' : ''
                 }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {categoriesOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-full z-50 mt-3 w-[320px] rounded-xl border border-[#E6E6DF] bg-white p-2 shadow-lg"
               >
-                {item.label}
-              </a>
-            );
-          })}
+                {CATEGORIES.map((cat) => {
+                  const catPath = getCategoryPath(cat.slug);
+                  const isActive = currentPath === catPath;
+                  return (
+                    <a
+                      key={cat.slug}
+                      role="menuitem"
+                      href={catPath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleLinkClick(catPath);
+                      }}
+                      className={`block rounded-lg px-3.5 py-2.5 text-sm transition-colors no-underline ${
+                        isActive
+                          ? 'bg-[#FEF6EE] font-bold text-[#1E4D2B]'
+                          : 'font-medium text-[#1C1B18] hover:bg-[#FAFAF7] hover:text-[#1E4D2B]'
+                      }`}
+                    >
+                      {cat.name}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <a
+            href="/#destaques"
+            onClick={(e) => {
+              if (currentPath === '/') {
+                e.preventDefault();
+                document.getElementById('destaques')?.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                e.preventDefault();
+                handleLinkClick('/links/');
+              }
+            }}
+            className="whitespace-nowrap text-sm font-semibold text-[#1C1B18] transition-colors hover:text-[#1E4D2B] no-underline"
+          >
+            Guias
+          </a>
+
+          <a
+            href="/como-avaliamos/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLinkClick('/como-avaliamos/');
+            }}
+            aria-current={currentPath === '/como-avaliamos/' ? 'page' : undefined}
+            className={`whitespace-nowrap text-sm font-semibold transition-colors no-underline ${
+              currentPath === '/como-avaliamos/'
+                ? 'font-bold text-[#1E4D2B]'
+                : 'text-[#1C1B18] hover:text-[#1E4D2B]'
+            }`}
+          >
+            Como Avaliamos
+          </a>
         </nav>
 
-        {/* Zone 3: Search toggle + secondary catalog link + mobile drawer button */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Search + Catálogo CTA + Mobile Hamburger */}
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => {
               setSearchOpen((prev) => !prev);
               setMobileOpen(false);
+              setCategoriesOpen(false);
             }}
             aria-expanded={searchOpen}
             aria-controls="header-search-panel"
             aria-label={searchOpen ? 'Fechar busca no site' : 'Buscar no site'}
-            className="inline-flex items-center justify-center rounded-xl border border-[#D6CFC2] bg-white px-2.5 text-sm font-semibold text-[#1C1B18] shadow-xs hover:border-[#1E4D2B] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6E6DF] bg-white text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:bg-[#FEF6EE] cursor-pointer"
           >
-            {searchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+            {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
           </button>
 
           <a
@@ -88,7 +173,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLinkClick('/links/');
             }}
-            className="hidden sm:inline-flex items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-4 text-sm font-bold text-[#1E4D2B] transition-colors duration-150 hover:bg-[#1E4D2B] hover:text-white whitespace-nowrap shrink-0 min-h-[44px]"
+            className="hidden sm:inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border-2 border-[#1E4D2B] bg-white px-4 text-sm font-bold text-[#1E4D2B] transition-colors hover:bg-[#1E4D2B] hover:text-white no-underline"
           >
             Catálogo
           </a>
@@ -98,11 +183,12 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             onClick={() => {
               setMobileOpen((prev) => !prev);
               setSearchOpen(false);
+              setCategoriesOpen(false);
             }}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="inline-flex lg:hidden items-center justify-center rounded-xl border border-[#D6CFC2] bg-white p-2 text-[#1C1B18] shadow-xs hover:border-[#1E4D2B] hover:bg-[#FEF6EE] min-h-[44px] min-w-[44px]"
+            className="inline-flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6E6DF] bg-white text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:bg-[#FEF6EE] cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -112,7 +198,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       {searchOpen && (
         <div
           id="header-search-panel"
-          className="border-t border-[#D6CFC2] bg-[#FAFAF7] px-4 py-3.5 sm:px-6"
+          className="border-t border-[#E6E6DF] bg-[#FAFAF7] px-4 py-3.5 sm:px-6"
         >
           <div className="mx-auto max-w-4xl">
             <SearchCatalog
@@ -128,50 +214,70 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         <nav
           id="mobile-nav-panel"
           aria-label="Menu móvel"
-          className="lg:hidden border-t border-[#D6CFC2] bg-[#FAFAF7] px-4 py-4 sm:px-6 shadow-md"
+          className="lg:hidden border-t border-[#E6E6DF] bg-[#FAFAF7] px-4 py-4 sm:px-6 shadow-md max-h-[80vh] overflow-y-auto"
         >
-          <div className="flex flex-col gap-1.5">
-            {NAV_LINKS.map((item) => {
-              const isActive = currentPath === item.path;
-              return (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleLinkClick(item.path);
-                  }}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-xl px-4 py-3 text-base font-semibold min-h-[48px] flex items-center border transition-colors ${
-                    isActive
-                      ? 'border-[#1E4D2B] bg-[#FEF6EE] text-[#1E4D2B]'
-                      : 'border-transparent text-[#1C1B18] hover:border-[#D6CFC2] hover:bg-white'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-            <a
-              href="/sobre/"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('/sobre/');
-              }}
-              className="rounded-xl px-4 py-3 text-base font-semibold text-[#1C1B18] hover:bg-white min-h-[48px] flex items-center"
-            >
-              Sobre o Projeto
-            </a>
-            <a
-              href="/links/"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('/links/');
-              }}
-              className="mt-2 inline-flex items-center justify-center rounded-xl bg-[#1E4D2B] px-5 py-3 text-base font-bold text-white shadow-sm hover:bg-[#15381F] min-h-[48px]"
-            >
-              Catálogo Completo de Links
-            </a>
+          <div className="space-y-4">
+            <div>
+              <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wide text-[#4A4E47]">
+                Categorias (8)
+              </p>
+              <div className="flex flex-col gap-1">
+                {CATEGORIES.map((cat) => {
+                  const catPath = getCategoryPath(cat.slug);
+                  const isActive = currentPath === catPath;
+                  return (
+                    <a
+                      key={cat.slug}
+                      href={catPath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleLinkClick(catPath);
+                      }}
+                      className={`rounded-lg px-3 py-2.5 text-[15px] font-semibold transition-colors no-underline ${
+                        isActive
+                          ? 'bg-[#FEF6EE] text-[#1E4D2B] border border-[#1E4D2B]/30'
+                          : 'text-[#1C1B18] hover:bg-white'
+                      }`}
+                    >
+                      {cat.name}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="border-t border-[#E6E6DF] pt-3 flex flex-col gap-1">
+              <a
+                href="/como-avaliamos/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick('/como-avaliamos/');
+                }}
+                className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#1C1B18] hover:bg-white no-underline"
+              >
+                Como Avaliamos
+              </a>
+              <a
+                href="/sobre/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick('/sobre/');
+                }}
+                className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#1C1B18] hover:bg-white no-underline"
+              >
+                Sobre
+              </a>
+              <a
+                href="/links/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick('/links/');
+                }}
+                className="mt-2 inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#1E4D2B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#15381F] no-underline"
+              >
+                Ver Catálogo Completo (39)
+              </a>
+            </div>
           </div>
         </nav>
       )}

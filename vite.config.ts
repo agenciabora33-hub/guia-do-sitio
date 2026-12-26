@@ -8,32 +8,7 @@ import {defineConfig} from 'vite';
 
 function getLcpPreloadTag(routePath: string): string {
   if (routePath === '/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/hero_sitio_rural-640w.avif 640w, /images/opt/hero_sitio_rural-1040w.avif 1040w" imagesizes="(max-width: 1023px) calc(100vw - 32px), 518px" fetchpriority="high" />';
-  }
-  const pillarMatch = routePath.match(
-    /^\/(manutencao|pulverizacao|agua-irrigacao|cerca-energia)\/$/
-  );
-  if (pillarMatch) {
-    const key = pillarMatch[1];
-    return `    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/pillar-${key}-540w.avif 540w, /images/opt/pillar-${key}-800w.avif 800w" imagesizes="(max-width: 767px) calc(100vw - 32px), 526px" fetchpriority="high" />`;
-  }
-  if (routePath === '/artigos/rocadeira-2t-aparador-motopoda/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/yosaka-63cc-320w.avif 320w, /images/opt/yosaka-63cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
-  }
-  if (routePath === '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/nakasaki-78cc-320w.avif 320w, /images/opt/nakasaki-78cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
-  }
-  if (routePath === '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/mestri-m402-320w.avif 320w, /images/opt/mestri-m402-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
-  }
-  if (routePath === '/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/fortg-fg9130-320w.avif 320w, /images/opt/fortg-fg9130-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
-  }
-  if (routePath === '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/the-black-tools-52cc-320w.avif 320w, /images/opt/the-black-tools-52cc-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
-  }
-  if (routePath === '/manutencao/motosserra-a-gasolina-stihl-ms-162/') {
-    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/stihl-ms-162-320w.avif 320w, /images/opt/stihl-ms-162-600w.avif 600w" imagesizes="(max-width: 1023px) 280px, 420px" fetchpriority="high" />';
+    return '    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/opt/hero_sitio_rural-640w.avif 640w, /images/opt/hero_sitio_rural-1040w.avif 1040w" imagesizes="(max-width: 1023px) calc(100vw - 48px), 480px" fetchpriority="high" />';
   }
   return '';
 }
@@ -255,7 +230,7 @@ export default defineConfig(() => {
           codeSplitting: {
             groups: [
               {name: 'vendor', test: /node_modules/},
-              {name: 'catalog-data', test: /\/src\/data\/(articles|catalog|guides|guidesPart1|guidesPart2|yosaka63ccArticle)/},
+              {name: 'catalog-data', test: /\/src\/data\/catalog\.ts/},
             ],
           },
         },

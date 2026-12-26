@@ -1,227 +1,119 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
-import { AffiliateLink } from '../components/AffiliateLink';
-import { getArticleByLinkId } from '../data/articles';
-import { getUniqueProductByOfferId } from '../data/catalog';
-import {
-  CATEGORY_LABELS,
-  PILLARS,
-  filterAffiliateItems,
-  getCatalogStats,
-  getCleanDisplayName,
-  type AffiliateItemType,
-  type PillarId,
-} from '../utils/links';
-import { FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, STIHL_MS_162_PATH, THE_BLACK_TOOLS_52CC_PATH } from '../utils/routing';
-
-const CUSTOM_PRODUCT_PATHS: Record<string, string> = {
-  'rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina': NAKASAKI_78CC_PATH,
-  'rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402': MESTRI_M402_PATH,
-  'rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina': FORTG_FG9130_PATH,
-  'rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools': THE_BLACK_TOOLS_52CC_PATH,
-  'motosserra-gasolina-stihl-ms-162': STIHL_MS_162_PATH,
-};
+import { ProductCard } from '../components/ProductCard';
+import { CATEGORIES, PRODUCTS } from '../data/catalog';
 
 interface LinksHubPageProps {
   onNavigate: (path: string) => void;
 }
 
-export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
-  const [selectedPillar, setSelectedPillar] = useState<PillarId | 'all'>('all');
-  const [selectedType, setSelectedType] = useState<AffiliateItemType | 'all'>('all');
-  const [query, setQuery] = useState('');
-  const stats = getCatalogStats();
+function normalize(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
 
-  const filteredItems = useMemo(
-    () =>
-      filterAffiliateItems({
-        pillar: selectedPillar,
-        type: selectedType,
-        query,
-      }),
-    [selectedPillar, selectedType, query]
-  );
+export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [query, setQuery] = useState('');
+
+  const filteredProducts = useMemo(() => {
+    const q = normalize(query);
+    return PRODUCTS.filter((p) => {
+      if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return normalize(`${p.name} ${p.brand} ${p.summaryAnswer}`).includes(q);
+    });
+  }, [selectedCategory, query]);
 
   return (
-    <div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 lg:py-12 space-y-8">
-      <header className="space-y-3 border-b border-[#D6CFC2] pb-6">
-        <p className="text-sm font-bold text-[#C85A17]">
-          Catálogo completo · {stats.totalLinks} links verificados ({stats.totalUniqueModels}{' '}
-          modelos únicos · {stats.totalOffers} ofertas · {stats.totalCategories} categorias gerais)
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:py-12">
+      <header className="space-y-3 border-b border-[#E6E6DF] pb-6">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#C85A17]">
+          Catálogo @guiadositio · {CATEGORIES.length} categorias · {PRODUCTS.length} equipamentos ativos
         </p>
-        <h1 className="font-display text-[2rem] font-extrabold tracking-tight text-[#1C1B18] sm:text-4xl leading-[1.12]">
-          Central de Consulta Rápida de Equipamentos
+        <h1 className="font-display text-[2rem] font-extrabold leading-[1.12] tracking-tight text-[#1C1B18] sm:text-4xl">
+          Catálogo Completo de Equipamentos
         </h1>
-        <p className="max-w-3xl text-base leading-[1.6] text-[#3D3A34]">
-          Filtre por pilar, tipo de link ou termo de busca para localizar modelos específicos,
-          catálogos gerais de categoria e links para nossas análises e guias.
+        <p className="max-w-3xl text-base leading-[1.65] text-[#4A4E47]">
+          Filtre por categoria ou busque por marca e modelo para acessar cada análise com foto real,
+          manual verificado e preço datado de 20/12/2026.
         </p>
       </header>
 
-      <AffiliateDisclosure onNavigate={onNavigate} compact />
-
-      {/* Interactive Filter Toolbar (zero horizontal overflow with flex-wrap) */}
       <section
         aria-label="Filtros do catálogo"
-        className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm space-y-4"
+        className="space-y-4 rounded-2xl border border-[#E6E6DF] bg-white p-5"
       >
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <span className="block text-sm font-bold text-[#1C1B18]">Filtrar por pilar</span>
-            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#FAFAF7] p-2 border border-[#D6CFC2]">
-              <button
-                type="button"
-                aria-pressed={selectedPillar === 'all'}
-                onClick={() => setSelectedPillar('all')}
-                className={`rounded-lg px-3.5 py-2.5 text-sm font-bold transition-colors min-h-[44px] ${
-                  selectedPillar === 'all'
-                    ? 'bg-[#1E4D2B] text-white shadow-xs'
-                    : 'text-[#1C1B18] hover:bg-white'
-                }`}
-              >
-                Todos os pilares
-              </button>
-              {PILLARS.map((pillar) => (
-                <button
-                  key={pillar.id}
-                  type="button"
-                  aria-pressed={selectedPillar === pillar.id}
-                  onClick={() => setSelectedPillar(pillar.id)}
-                  className={`rounded-lg px-3.5 py-2.5 text-sm font-bold transition-colors min-h-[44px] ${
-                    selectedPillar === pillar.id
-                      ? 'bg-[#1E4D2B] text-white shadow-xs'
-                      : 'text-[#1C1B18] hover:bg-white'
-                  }`}
-                >
-                  {pillar.shortTitle}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-5 space-y-2">
-              <span className="block text-sm font-bold text-[#1C1B18]">Tipo de link</span>
-              <div className="flex flex-wrap gap-2 rounded-xl bg-[#FAFAF7] p-2 border border-[#D6CFC2]">
-                {(
-                  [
-                    ['all', 'Todos'],
-                    ['product', 'Modelos e ofertas'],
-                    ['category', 'Catálogos gerais'],
-                  ] as const
-                ).map(([typeVal, label]) => (
-                  <button
-                    key={typeVal}
-                    type="button"
-                    aria-pressed={selectedType === typeVal}
-                    onClick={() => setSelectedType(typeVal)}
-                    className={`rounded-lg px-3.5 py-2.5 text-sm font-bold transition-colors min-h-[44px] ${
-                      selectedType === typeVal
-                        ? 'bg-[#C85A17] text-white shadow-xs'
-                        : 'text-[#1C1B18] hover:bg-white'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="md:col-span-7 space-y-2">
-              <label htmlFor="catalog-filter-input" className="block text-sm font-bold text-[#1C1B18]">
-                Buscar equipamento ou marca
-              </label>
-              <div className="relative flex items-center">
-                <Search className="pointer-events-none absolute left-3.5 h-5 w-5 text-[#3D3A34]" aria-hidden="true" />
-                <input
-                  id="catalog-filter-input"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Ex.: Yosaka, Stihl, Fortek, Brudden, Toyama, bomba..."
-                  className="w-full rounded-xl border-2 border-[#D6CFC2] bg-[#FAFAF7] pl-11 pr-3.5 py-3 text-base text-[#1C1B18] placeholder:text-[#57544D] focus:border-[#1E4D2B] focus:bg-white focus:outline-none min-h-[48px]"
-                />
-              </div>
-            </div>
-          </div>
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4A4E47]"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filtrar por marca, modelo ou aplicação..."
+            aria-label="Filtrar catálogo"
+            className="min-h-[46px] w-full rounded-xl border border-[#E6E6DF] bg-[#FAFAF7] pl-10 pr-4 text-sm text-[#1C1B18] focus:border-[#1E4D2B] focus:bg-white focus:outline-none"
+          />
         </div>
 
-        <p className="text-sm text-[#3D3A34] tabular-nums">
-          Exibindo <strong className="text-[#1C1B18]">{filteredItems.length}</strong> de{' '}
-          {stats.totalLinks} links do catálogo.
-        </p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={selectedCategory === 'all'}
+            onClick={() => setSelectedCategory('all')}
+            className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+              selectedCategory === 'all'
+                ? 'bg-[#1E4D2B] text-white'
+                : 'border border-[#E6E6DF] bg-[#FAFAF7] text-[#1C1B18] hover:border-[#1E4D2B]'
+            }`}
+          >
+            Todas ({PRODUCTS.length})
+          </button>
+          {CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.slug;
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedCategory(cat.slug)}
+                className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#1E4D2B] text-white'
+                    : 'border border-[#E6E6DF] bg-[#FAFAF7] text-[#1C1B18] hover:border-[#1E4D2B]'
+                }`}
+              >
+                {cat.name}
+              </button>
+            );
+          })}
+        </div>
       </section>
 
-      {/* Responsive Neutral Card Grid (zero product tables) */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {filteredItems.map((item) => {
-          const product = item.type === 'product' ? getUniqueProductByOfferId(item.id) : undefined;
-          const article = product ? getArticleByLinkId(product.primaryOfferId) : undefined;
-          const guidePath = getGuidePath(item.category);
-          return (
-            <div
-              key={item.id}
-              className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm space-y-3.5"
-            >
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="font-bold text-[#1E4D2B]">
-                    {CATEGORY_LABELS[item.category]}
-                  </span>
-                  <span className="rounded bg-[#FEF6EE] border border-[#D6CFC2] px-2.5 py-0.5 text-xs font-semibold text-[#3D3A34]">
-                    {item.type === 'category' ? 'Catálogo geral' : 'Oferta de modelo'}
-                  </span>
-                </div>
-                <p className="font-display text-lg font-bold text-[#1C1B18] leading-snug">
-                  {getCleanDisplayName(item)}
-                </p>
-                {product?.brandStatus === 'generico' && (
-                  <p className="text-sm font-semibold text-[#C85A17]">
-                    Marca não informada na ficha
-                  </p>
-                )}
-              </div>
+      <p className="text-sm text-[#4A4E47]">
+        Exibindo <strong className="text-[#1C1B18]">{filteredProducts.length}</strong> de{' '}
+        {PRODUCTS.length} equipamentos ativos.
+      </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-sm border-t border-[#D6CFC2] pt-2">
-                <a
-                  href={guidePath}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(guidePath);
-                  }}
-                  className="inline-flex items-center min-h-[44px] font-bold text-[#1E4D2B] no-underline hover:underline focus-visible:underline underline-offset-4"
-                >
-                  Guia da categoria
-                </a>
-                {(article || CUSTOM_PRODUCT_PATHS[item.id]) && (
-                  <a
-                    href={article ? getArticlePath(article.slug) : CUSTOM_PRODUCT_PATHS[item.id]}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(
-                        article ? getArticlePath(article.slug) : CUSTOM_PRODUCT_PATHS[item.id]
-                      );
-                    }}
-                    className="inline-flex items-center min-h-[44px] font-bold text-[#C85A17] no-underline hover:underline focus-visible:underline underline-offset-4"
-                  >
-                    Abrir análise
-                  </a>
-                )}
-              </div>
-
-              <AffiliateLink
-                item={item}
-                label={item.type === 'category' ? 'Ver categoria no Mercado Livre' : 'Ver oferta no Mercado Livre'}
-                variant={item.type === 'category' ? 'secondary' : 'primary'}
-                className="w-full"
-                pagePath="/links/"
-                trackingPosition="links-hub-mobile"
-              />
-            </div>
-          );
-        })}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <div className="rounded-2xl border border-[#E6E6DF] bg-white p-8 text-center text-[#4A4E47]">
+          Nenhum equipamento encontrado para os filtros atuais.
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.slug} product={product} onNavigate={onNavigate} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
