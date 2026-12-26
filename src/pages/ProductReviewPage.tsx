@@ -105,7 +105,7 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
           </div>
 
           <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-[#1C1B18] sm:text-3xl lg:text-4xl">
-            {product.name}
+            {product.h1Title ?? product.name}
           </h1>
 
           <p className="text-base leading-[1.65] text-[#323630]">{product.summaryAnswer}</p>
@@ -190,6 +190,44 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
         </div>
       </section>
 
+      {/* Ficha Técnica Objetiva (2 colunas) */}
+      {product.specs && product.specs.length > 0 && (
+        <section
+          aria-labelledby="ficha-tecnica-heading"
+          className="rounded-2xl border border-[#E6E6DF] bg-white p-6 sm:p-8 space-y-4"
+        >
+          <h2
+            id="ficha-tecnica-heading"
+            className="font-display text-2xl font-extrabold text-[#1C1B18]"
+          >
+            Ficha Técnica Objetiva
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-[#E6E6DF]">
+            <table className="w-full text-left text-sm sm:text-[15px]">
+              <thead className="border-b border-[#E6E6DF] bg-[#FAFAF7] text-xs uppercase tracking-wide text-[#4A4E47]">
+                <tr>
+                  <th className="px-4 py-3 font-bold">Especificação</th>
+                  <th className="px-4 py-3 font-bold">Valor confirmado</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F2F2EC]">
+                {product.specs.map((row) => (
+                  <tr key={row.label}>
+                    <th
+                      scope="row"
+                      className="w-[38%] px-4 py-3 font-semibold text-[#1C1B18] align-top"
+                    >
+                      {row.label}
+                    </th>
+                    <td className="px-4 py-3 text-[#323630] align-top">{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {/* Manual vs Anúncio */}
       <section
         aria-labelledby="manual-vs-anuncio-heading"
@@ -212,7 +250,7 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
         </p>
 
         {product.manualUrl ? (
-          <div className="pt-2">
+          <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={product.manualUrl}
               target="_blank"
@@ -221,6 +259,16 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             >
               <span>Acessar Manual Oficial / Ficha do Fabricante ↗</span>
             </a>
+            {product.extraManualUrl && (
+              <a
+                href={product.extraManualUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#E6E6DF] bg-[#FAFAF7] px-5 py-2.5 text-sm font-semibold text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+              >
+                <span>{product.extraManualLabel ?? 'Downloads oficiais do fabricante ↗'}</span>
+              </a>
+            )}
           </div>
         ) : (
           <p className="flex items-start gap-2 rounded-xl bg-[#FAFAF7] px-4 py-3 text-sm text-[#4A4E47] border border-[#E6E6DF]">
@@ -307,6 +355,34 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
           })}
         </div>
       </section>
+
+      {/* Onde comprar (bloco final enxuto) */}
+      {product.showWhereToBuyBlock && (
+        <section
+          aria-labelledby="onde-comprar-heading"
+          className="flex flex-col gap-4 rounded-2xl border border-[#E6E6DF] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        >
+          <div className="space-y-1">
+            <h2 id="onde-comprar-heading" className="font-display text-xl font-extrabold text-[#1C1B18]">
+              Onde comprar
+            </h2>
+            <p className="tabular-nums text-sm text-[#4A4E47] sm:text-base">
+              Preço verificado:{' '}
+              <strong className="font-bold text-[#1E4D2B]">{product.price}</strong> em{' '}
+              {product.priceDate} — confirme valor, estoque e garantia na nota fiscal no anúncio.
+            </p>
+          </div>
+          <a
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
+          >
+            <span>Valor Atual no Mercado Livre</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </section>
+      )}
 
       {/* Back to Category */}
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E6DF] pt-6 text-sm text-[#4A4E47]">

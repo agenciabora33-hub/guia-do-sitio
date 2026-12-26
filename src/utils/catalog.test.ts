@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 8 categories and 39 active products', () => {
+test('PRD Master V5 catalog has exactly 8 categories and 40 active products', () => {
   assert.equal(CATEGORIES.length, 8);
-  assert.equal(PRODUCTS.length, 39);
+  assert.equal(PRODUCTS.length, 40);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 8 + 39); // 56 total active indexable routes
+  assert.equal(routes.length, 9 + 8 + 40); // 57 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -96,4 +96,22 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   assert.ok(llms.includes('26 de Dezembro de 2026'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
+  assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
+  assert.ok(llms.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
+});
+
+test('Código 051 Kawashima PEM-P20 20L has complete specs, custom FAQs, official URL and zero commission text', () => {
+  const kawashima = PRODUCTS.find((p) => p.code === '051');
+  assert.ok(kawashima);
+  assert.equal(kawashima.slug, 'pulverizador-kawashima-pem-p20-20l');
+  assert.equal(kawashima.price, 'R$ 283,00');
+  assert.equal(kawashima.priceNum, 283);
+  assert.equal(kawashima.affiliateUrl, 'https://meli.la/2R3hjMz');
+  assert.equal(kawashima.specs?.length, 13);
+  assert.equal(kawashima.customFaqs?.length, 4);
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/pulverizador-kawashima-pem-p20-20l/'));
+  assert.equal(seo.title, 'Pulverizador Kawashima PEM-P20 20L é Bom? Análise');
+  assert.equal(seo.title.length, 49);
+  assert.equal(JSON.stringify(kawashima).includes('33,96'), false);
+  assert.equal(JSON.stringify(kawashima).includes('12%'), false);
 });

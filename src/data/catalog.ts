@@ -30,6 +30,12 @@ export interface Product {
   cons: string[];
   bestFor: string;
   avoidIf: string;
+  h1Title?: string;
+  specs?: Array<{ label: string; value: string }>;
+  extraManualUrl?: string;
+  extraManualLabel?: string;
+  customFaqs?: Array<{ question: string; answer: string }>;
+  showWhereToBuyBlock?: boolean;
 }
 
 export const CATEGORIES: Category[] = [
@@ -973,6 +979,74 @@ export const PRODUCTS: Product[] = [
     cons: ['Exige espaço coberto, portões largos e manutenção de correias/lâminas', 'Investimento elevado para áreas pequenas'],
     bestFor: 'Grandes chácaras, fazendas, sítios amplos e campos esportivos.',
     avoidIf: 'Seu gramado é menor que ~2.000 m² ou tem muitos obstáculos apertados.',
+  },
+  {
+    code: '051',
+    slug: 'pulverizador-kawashima-pem-p20-20l',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'Kawashima',
+    name: 'Pulverizador Costal Kawashima PEM-P20 20L Elétrico e Manual',
+    h1Title: 'Pulverizador Costal Kawashima PEM-P20 20L é Bom? Análise Completa',
+    seoTitle: 'Pulverizador Kawashima PEM-P20 20L é Bom? Análise',
+    metaDescription: 'Análise do pulverizador costal 2 em 1 Kawashima PEM-P20 20L com 5 bicos: ficha técnica, confronto de dados e preço de R$ 283,00 em 20/12/2026.',
+    price: 'R$ 283,00',
+    priceNum: 283.0,
+    priceDate: '20/12/2026',
+    affiliateUrl: 'https://meli.la/2R3hjMz',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_773052-MLA99500030184_112025-F.webp',
+    summaryAnswer: 'Indicado para hortas, estufas, pomares e sítios pequenos a médios que buscam pulverização elétrica contínua de 20 L com acionamento manual de reserva caso a bateria acabe. Acompanha 5 bicos, monitor de tensão em tempo real e regulador de rotação da bomba.',
+    manualUrl: 'https://ccmdobrasil.com.br/produto/8210040',
+    extraManualUrl: 'https://kawashima.com.br/downloads/manuais',
+    extraManualLabel: 'Portal de downloads de folhetos/manuais Kawashima ↗',
+    manualNote: 'Página oficial do fabricante/importador localizada (CCM do Brasil, Cód. 8210040) e folheto disponível em `kawashima.com.br/downloads/manuais` (PDF completo de instruções: não verificado em link direto). Confronto de dados encontrados entre anúncios e revendas oficiais: pressão de trabalho de **1,5 a 4 bar** na maioria das fichas (um anúncio paralelo lista 5 bar); haste telescópica varia entre **30–90 cm e 50–100 cm** conforme lote/descrição; autonomia da bateria 12V citada entre 4–8 h até 10 h dependendo do bico e rotação; garantia informada como **3 meses** em anúncios do Mercado Livre e **6 meses** em revendas oficiais Kawashima.',
+    thermometer: 'Nas avaliações públicas do catálogo do Mercado Livre, compradores elogiam a praticidade do sistema 2 em 1 (elétrico + manual), o monitor de tensão da bateria, o regulador de rotação e um detalhe construtivo bastante citado: as canaletas ao redor do tanque ajudam a evitar que líquido derramado escorra pelas costas do operador. Como pontos de atenção práticos: tanque de 20 L cheio ultrapassa 26 kg nas costas (peso líquido de 6,33 kg), a bateria deve ser recarregada periodicamente mesmo sem uso para não perder vida útil e é essencial confirmar o prazo exato de garantia na nota fiscal. Não há reclamações nominais expressivas indexadas especificamente para o código PEM-P20 fora das páginas de venda.',
+    pros: [
+      'Sistema 2 em 1 (elétrico a bateria 12V + acionamento manual de reserva)',
+      'Monitor de tensão da bateria e regulador de rotação da bomba',
+      'Acompanha 5 bicos (cônico de latão, espelho, cônico duplo, leque e chuveirinho)',
+      'Lança telescópica em inox, triplo sistema de filtragem e canaleta protetora',
+    ],
+    cons: [
+      'Divergência entre fontes sobre garantia (3 meses no ML vs 6 meses em revendas)',
+      'Variação nas fichas quanto ao alcance da haste (30–90 cm vs 50–100 cm) e pressão (4 vs 5 bar)',
+      'Tanque de 20 L cheio fica pesado para longas jornadas a pé',
+    ],
+    bestFor: 'Proprietários de sítios, chácaras, hortas, estufas e pomares que querem reduzir o esforço no braço sem ficar parados se a bateria descarregar.',
+    avoidIf: 'Você não pode carregar mais de 26 kg nas costas ou precisa de PDF completo de manual técnico certificado antes da compra.',
+    specs: [
+      { label: 'Marca / Modelo / Cód.', value: 'Kawashima / PEM-P20 (CCM do Brasil: 8210040)' },
+      { label: 'Sistema de operação', value: '2 em 1 — Elétrico (bateria 12V recarregável) e Manual' },
+      { label: 'Capacidade do tanque', value: '20 litros' },
+      { label: 'Tipo de bomba', value: 'Diafragma, com regulador de rotação' },
+      { label: 'Pressão de trabalho', value: '1,5 a 4 bar (anúncio paralelo cita até 5 bar — confirmar na etiqueta)' },
+      { label: 'Vazão máxima', value: '2,9 L/min' },
+      { label: 'Carregador / Fonte', value: 'Bivolt (127/220V)' },
+      { label: 'Bicos inclusos (5)', value: 'Cônico de latão, espelho, cônico duplo, leque e chuveirinho' },
+      { label: 'Lança / Haste', value: 'Telescópica em aço inox (30–90 cm ou 50–100 cm conforme fonte)' },
+      { label: 'Dimensões', value: '400 × 200 × 530 mm' },
+      { label: 'Peso líquido / bruto', value: '6,33 kg (6,83 kg embalado; alguns anúncios arredondam para 7 kg)' },
+      { label: 'Itens inclusos', value: 'Fonte bivolt, copo medidor, 5 bicos e 2 manípulos (gatilho e válvula)' },
+      { label: 'Garantia declarada', value: '3 meses (anúncio ML) / 6 meses (revendas Kawashima) — confirmar na NF' },
+    ],
+    customFaqs: [
+      {
+        question: 'O Kawashima PEM-P20 funciona se a bateria acabar?',
+        answer: 'Sim. Por ser um equipamento 2 em 1, permite alternar para o acionamento manual por alavanca caso a carga da bateria 12V termine durante o trabalho.',
+      },
+      {
+        question: 'Quais são os 5 bicos inclusos no PEM-P20?',
+        answer: 'Cônico de latão (penetração em folhagem densa), leque (herbicidas com jato dirigido), cônico duplo (área maior), espelho (gotas maiores) e chuveirinho (cobertura total/adubo foliar).',
+      },
+      {
+        question: 'O carregador do Kawashima PEM-P20 é bivolt?',
+        answer: 'Sim, o kit acompanha fonte transformadora bivolt (127/220V).',
+      },
+      {
+        question: 'Quanto pesa o Kawashima PEM-P20?',
+        answer: 'Vazio, o peso líquido declarado é de 6,33 kg (com o tanque de 20 L cheio de água/calda, ultrapassa 26 kg nas costas).',
+      },
+    ],
+    showWhereToBuyBlock: true,
   },
 ];
 

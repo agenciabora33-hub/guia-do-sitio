@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
-import { CATEGORIES } from '../data/catalog';
+import { CATEGORIES, PRODUCTS } from '../data/catalog';
 import { getCategoryPath } from '../utils/routing';
 import { SearchCatalog } from './SearchCatalog';
 
@@ -275,7 +275,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 }}
                 className="mt-2 inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#1E4D2B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#15381F] no-underline"
               >
-                Ver Catálogo Completo (39)
+                Ver Catálogo Completo ({PRODUCTS.length})
               </a>
             </div>
           </div>

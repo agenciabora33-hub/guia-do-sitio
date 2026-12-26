@@ -83,6 +83,9 @@ export const METHODOLOGY_FAQS: FaqItem[] = [
 ];
 
 export function getProductFaqs(product: Product): FaqItem[] {
+  if (product.customFaqs && product.customFaqs.length > 0) {
+    return product.customFaqs;
+  }
   const manualAnswer = product.manualUrl
     ? `Sim. Localizamos documentação oficial do fabricante para este modelo, disponível no link externo da seção "Manual vs Anúncio" nesta página.`
     : `Não localizamos manual oficial em PDF público na internet na coleta de ${product.priceDate}. Recomendamos conferir o manual impresso que acompanha a caixa e confirmar os dados na etiqueta do equipamento.`;
@@ -268,7 +271,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 39 equipamentos rurais ativos organizados em 8 categorias com fotos reais, manuais oficiais e preços de 20/12/2026.',
+        'Consulte os 40 equipamentos rurais ativos organizados em 8 categorias com fotos reais, manuais oficiais e preços de 20/12/2026.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
@@ -307,7 +310,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Dados para IAs e Crawlers | Guia do Sítio',
       description:
-        'Resumo estruturado do catálogo ativo do Guia do Sítio (8 categorias, 39 equipamentos e manuais verificados) em formato legível.',
+        'Resumo estruturado do catálogo ativo do Guia do Sítio (8 categorias, 40 equipamentos e manuais verificados) em formato legível.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
