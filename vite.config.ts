@@ -149,7 +149,12 @@ export default defineConfig(() => {
               .join('\n');
             const headInject = [lcpPreload, jsonLdBlock].filter(Boolean).join('\n');
 
+            const botDirective = seo.robots.startsWith('noindex')
+              ? 'noindex, nofollow'
+              : 'index, follow';
             const robotsTag = `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`;
+            const googlebotTag = `<meta name="googlebot" content="${botDirective}" />`;
+            const bingbotTag = `<meta name="bingbot" content="${botDirective}" />`;
             const withRobots = /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/.test(templateHtml)
               ? templateHtml.replace(
                   /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
@@ -159,8 +164,20 @@ export default defineConfig(() => {
                   /(<meta\s+name="description"\s+content="[^"]*"\s*\/?>)/,
                   `$1\n    ${robotsTag}`
                 );
+            const withGooglebot = /<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/.test(withRobots)
+              ? withRobots.replace(
+                  /<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/,
+                  googlebotTag
+                )
+              : withRobots.replace(robotsTag, `${robotsTag}\n    ${googlebotTag}`);
+            const withAllBots = /<meta\s+name="bingbot"\s+content="[^"]*"\s*\/?>/.test(withGooglebot)
+              ? withGooglebot.replace(
+                  /<meta\s+name="bingbot"\s+content="[^"]*"\s*\/?>/,
+                  bingbotTag
+                )
+              : withGooglebot.replace(googlebotTag, `${googlebotTag}\n    ${bingbotTag}`);
 
-            return withRobots
+            return withAllBots
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtmlAttr(seo.title)}</title>`)
               .replace(
                 /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,

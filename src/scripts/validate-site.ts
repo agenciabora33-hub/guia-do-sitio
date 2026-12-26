@@ -10,6 +10,8 @@ import { ALL_GUIDES } from '../data/guides.ts';
 import {
   AFFILIATE_CATALOG,
   DUPLICATE_OFFER_TO_PRIMARY,
+  INACTIVE_ARTICLE_SLUGS,
+  INDEX_ROBOTS_DIRECTIVE,
   PILLARS,
   getAllAffiliateItems,
   getCatalogStats,
@@ -192,6 +194,7 @@ for (const article of ALL_ARTICLES) {
   }
   assertCondition(article.faqs.length >= 2, `Artigo com menos de 2 FAQs: ${article.slug}`);
 
+  if (INACTIVE_ARTICLE_SLUGS.has(article.slug)) continue;
   const route = resolveRoute(getArticlePath(article.slug));
   const seo = getRouteSeoMeta(route);
   const faqLd = seo.jsonLd.find((s) => s['@type'] === 'FAQPage') as
@@ -319,19 +322,21 @@ const indexable = getIndexableRoutes();
 
 for (const r of registeredRoutes) {
   const locTag = `<loc>https://guiadositio.com.br${r.path}</loc>`;
-  if (r.indexable) {
-    assertCondition(sitemapXml.includes(locTag), `Rota indexável ausente do sitemap.xml: ${r.path}`);
-  } else {
-    assertCondition(
-      !sitemapXml.includes(locTag),
-      `Rota noindex incluída indevidamente no sitemap.xml: ${r.path}`
-    );
-    assertCondition(
-      !llmsTxt.includes(`https://guiadositio.com.br${r.path}`),
-      `Rota noindex incluída indevidamente no llms.txt: ${r.path}`
-    );
-  }
+  assertCondition(r.indexable, `Rota pública não deve ser noindex: ${r.path}`);
+  assertCondition(
+    r.robots === INDEX_ROBOTS_DIRECTIVE,
+    `Diretiva robots fora do padrão em ${r.path}: "${r.robots}"`
+  );
+  assertCondition(sitemapXml.includes(locTag), `Rota indexável ausente do sitemap.xml: ${r.path}`);
 }
+assertCondition(
+  !sitemapXml.includes('/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/'),
+  'Artigo inativo SKU 024 não deve constar no sitemap.xml'
+);
+assertCondition(
+  !llmsTxt.includes('/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/'),
+  'Artigo inativo SKU 024 não deve constar no llms.txt'
+);
 assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-2t-aparador-motopoda/'), 'Artigo Yosaka deve ser indexável');
 assertCondition(indexable.some((r) => r.path === '/artigos/rocadeira-knakasaki-75cc-motopoda/'), 'Artigo Knakasaki deve ser indexável');
 assertCondition(
@@ -535,9 +540,26 @@ assertCondition(
 );
 if (fs.existsSync(publicRedirectsPath)) {
   const redirText = fs.readFileSync(publicRedirectsPath, 'utf-8');
+  for (const requiredRule of [
+    '/sitemap/IndexNow /sitemap.xml 301',
+    '/sitemap/indexnow /sitemap.xml 301',
+    '/IndexNow /sitemap.xml 301',
+    '/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/ /guias/bombas-pressurizadoras/ 301',
+    '/artigos/gerador-inteligente-24v-1800w-caminhao-motorhome/ /guias/geradores-e-estacoes-de-energia/ 301',
+    '/artigos/central-cerca-eletrica-ecr-18-plus-jfl/ /guias/cerca-eletrica-rural/ 301',
+  ]) {
+    assertCondition(
+      redirText.includes(requiredRule),
+      `_redirects deve conter regra obrigatória: "${requiredRule}"`
+    );
+  }
+}
+const publicHeadersPath = path.join(ROOT_DIR, 'public/_headers');
+if (fs.existsSync(publicHeadersPath)) {
+  const headersText = fs.readFileSync(publicHeadersPath, 'utf-8').toLowerCase();
   assertCondition(
-    redirText.includes('/sitemap/IndexNow /sitemap.xml 301'),
-    '_redirects deve redirecionar /sitemap/IndexNow para /sitemap.xml com 301'
+    !headersText.includes('x-robots-tag') || !headersText.includes('noindex'),
+    'public/_headers não pode conter X-Robots-Tag: noindex'
   );
 }
 
@@ -647,10 +669,35 @@ if (process.argv.includes('--dist')) {
           html.includes(`<meta property="og:url" content="${escapeHtmlAttr(expectedSeo.canonical)}" />`),
           `og:url divergente do canonical em ${r.path}`
         );
+        const expectedBotTag = r.path === '/404/' ? 'noindex, nofollow' : 'index, follow';
         assertCondition(
           html.includes(`<meta name="robots" content="${r.robots}"`),
           `Meta robots incorreta em ${r.path}: esperado "${r.robots}"`
         );
+        assertCondition(
+          html.includes(`<meta name="googlebot" content="${expectedBotTag}"`),
+          `Meta googlebot incorreta em ${r.path}: esperado "${expectedBotTag}"`
+        );
+        assertCondition(
+          html.includes(`<meta name="bingbot" content="${expectedBotTag}"`),
+          `Meta bingbot incorreta em ${r.path}: esperado "${expectedBotTag}"`
+        );
+        const titleTagMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+        const decodedTitle = (titleTagMatch?.[1] ?? '')
+          .replace(/&amp;/g, '&')
+          .replace(/&quot;/g, '"')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>');
+        assertCondition(
+          decodedTitle.length > 0 && decodedTitle.length <= 65,
+          `<title> inválido ou > 65 chars em dist (${r.path}): ${decodedTitle.length} chars`
+        );
+        if (r.path !== '/404/') {
+          assertCondition(
+            !/noindex/i.test(html),
+            `Tag ou ocorrência "noindex" detectada em página pública dist/: ${r.path}`
+          );
+        }
         assertCondition(
           html.includes('<meta name="theme-color" content="#1E4D2B" />'),
           `Meta theme-color ausente em ${r.path}`
@@ -786,10 +833,10 @@ if (process.argv.includes('--dist')) {
                 `Data duplicada "Registro conferido em" ainda presente no card de vendas em ${r.path}`
               );
 
-              const ctaCount = (mainBlock[1].match(/Ver oferta no Mercado Livre/g) || []).length;
+              const ctaCount = (mainBlock[1].match(/Valor Atual no Mercado Livre/g) || []).length;
               assertCondition(
                 ctaCount >= 3,
-                `Página de produto ${r.path} possui apenas ${ctaCount} CTA(s) "Ver oferta no Mercado Livre" (mínimo obrigatório: 3)`
+                `Página de produto ${r.path} possui apenas ${ctaCount} CTA(s) "Valor Atual no Mercado Livre" (mínimo obrigatório: 3)`
               );
             }
 
@@ -886,6 +933,19 @@ if (process.argv.includes('--dist')) {
           assertCondition(
             html.includes('<meta name="google-site-verification" content="HRbyu9swJ9bq_WuuUI9RYMzWxgKs2HdtOTdFuiaTlQY" />'),
             'Meta tag google-site-verification ausente na home (dist/index.html)'
+          );
+          const homeMain = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+          const homeWordCount = homeMain
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .split(' ')
+            .filter(Boolean).length;
+          assertCondition(
+            homeWordCount >= 450,
+            `Home estática (dist/index.html) tem apenas ${homeWordCount} palavras em <main> (mínimo: 450)`
           );
           const imgPreloads = html.match(/<link[^>]+rel="preload"[^>]+as="image"[^>]*>/g) || [];
           assertCondition(

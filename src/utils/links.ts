@@ -119,16 +119,42 @@ export const ARTICLE_SLUGS = new Set<string>([
   'eletrificador-cerca-fortek-40km',
 ]);
 
-/** Guides explicitly released for Google indexing after editorial review (GSC delta 21/12/2026) */
+/** Exact robots directive required on every public indexable page (PRD 26/12/2026) */
+export const INDEX_ROBOTS_DIRECTIVE =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' as const;
+
+export type RobotsDirective =
+  | typeof INDEX_ROBOTS_DIRECTIVE
+  | 'index, follow'
+  | 'noindex, follow'
+  | 'noindex, nofollow';
+
+/** Inactive product articles removed from sitemap/build and redirected via 301 (SKU 024) */
+export const INACTIVE_ARTICLE_SLUGS = new Set<string>([
+  'bomba-pressurizadora-tssaper-tbfl120-120w',
+]);
+
+/** All active category guides are indexable (zero noindex policy, PRD 26/12/2026) */
 export const RELEASED_INDEXABLE_GUIDE_SLUGS = new Set<string>([
+  'rocadeiras-a-gasolina',
+  'motosserras-a-gasolina',
+  'cortadores-e-tratores-de-grama',
+  'pulverizadores-rurais',
+  'bombas-pressurizadoras',
   'bombas-submersas',
+  'cerca-eletrica-rural',
   'geradores-e-estacoes-de-energia',
 ]);
 
-/** Articles explicitly released for Google indexing after editorial review (GSC delta 21/12/2026) */
+/** All active product articles are indexable (zero noindex policy, PRD 26/12/2026) */
 export const RELEASED_INDEXABLE_ARTICLE_SLUGS = new Set<string>([
-  'eletrificador-cerca-fortek-ef400-2-2km',
+  'rocadeira-2t-aparador-motopoda',
+  'rocadeira-knakasaki-75cc-motopoda',
   'bomba-pressurizadora-jst-p300-320w',
+  'bomba-submersa-caneta-jst2-1-4hp',
+  'gerador-toyama-tg3100cxr-3-1kw',
+  'eletrificador-cerca-fortek-ef400-2-2km',
+  'eletrificador-cerca-fortek-40km',
 ]);
 
 export const AFFILIATE_CATALOG: AffiliateCatalog = rawCatalog as AffiliateCatalog;

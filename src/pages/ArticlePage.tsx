@@ -9,7 +9,6 @@ import {
   Store,
   XCircle,
 } from 'lucide-react';
-import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { AffiliateLink } from '../components/AffiliateLink';
 import { AuthorByline } from '../components/AuthorSignature';
 import { ExitIntentPopup } from '../components/ExitIntentPopup';
@@ -28,6 +27,7 @@ import { formatOneStarSalesRatePtBr } from '../utils/catalogMetrics';
 import {
   AFFILIATE_LINK_ATTRS,
   CATEGORY_LABELS,
+  INACTIVE_ARTICLE_SLUGS,
   PILLARS,
   getAffiliateItemById,
   getCleanDisplayName,
@@ -109,13 +109,19 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
         name: peer.shortName,
         purpose: peerProduct?.ruralUsefulness ?? peer.idealProfile,
         image: peerProduct?.image,
-        articlePath: peerArticle ? getArticlePath(peerArticle.slug) : undefined,
+        articlePath:
+          peerArticle && !INACTIVE_ARTICLE_SLUGS.has(peerArticle.slug)
+            ? getArticlePath(peerArticle.slug)
+            : undefined,
         offerItem: peerOffer,
       };
     });
 
   const relatedArticles = ALL_ARTICLES.filter(
-    (a) => a.slug !== article.slug && (a.pillar === article.pillar || a.category === article.category)
+    (a) =>
+      a.slug !== article.slug &&
+      !INACTIVE_ARTICLE_SLUGS.has(a.slug) &&
+      (a.pillar === article.pillar || a.category === article.category)
   ).slice(0, 3);
 
   const trackHeroClick = (position: string) => {
@@ -185,7 +191,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                   {primaryOfferItem && (
                     <AffiliateLink
                       item={primaryOfferItem}
-                      label="Ver oferta no Mercado Livre"
+                      label="Valor Atual no Mercado Livre"
                       variant="primary"
                       className="w-full sm:w-auto min-h-[54px]"
                       pagePath={articlePath}
@@ -389,6 +395,29 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 </div>
               </div>
             )}
+
+          {primaryOfferItem && (
+            <div className="rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="space-y-0.5">
+                <p className="font-display text-base font-bold text-[#1C1B18] leading-snug">
+                  Conferir reputação, frete e estoque atualizado deste anúncio
+                </p>
+                <p className="text-sm text-[#3D3A34] tabular-nums">
+                  {product.priceInfo
+                    ? `Referência verificada em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração).`
+                    : `Verificado em ${dataVerificacao} (valor sob consulta no anúncio).`}
+                </p>
+              </div>
+              <AffiliateLink
+                item={primaryOfferItem}
+                label="Valor Atual no Mercado Livre"
+                variant="primary"
+                className="w-full sm:w-auto min-h-[50px] shrink-0"
+                pagePath={articlePath}
+                trackingPosition="article-post-thermometer-cta"
+              />
+            </div>
+          )}
         </section>
 
         {/* BLOCO 3 — Ficha Técnica Individual & Perfil de Uso */}
@@ -573,7 +602,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
             </div>
             <AffiliateLink
               item={primaryOfferItem}
-              label="Ver oferta no Mercado Livre"
+              label="Valor Atual no Mercado Livre"
               variant="primary"
               className="w-full sm:w-auto min-h-[50px] shrink-0"
               pagePath={articlePath}
@@ -632,7 +661,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 <div className="pt-2">
                   <AffiliateLink
                     item={primaryOfferItem}
-                    label="Ver oferta no Mercado Livre"
+                    label="Valor Atual no Mercado Livre"
                     variant="primary"
                     className="w-full"
                     pagePath={articlePath}
@@ -755,12 +784,6 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
         </div>
 
         <HelpfulFeedback pagePath={articlePath} />
-
-        <AffiliateDisclosure
-          onNavigate={onNavigate}
-          compact
-          confirmedDateBr={dataVerificacao}
-        />
       </article>
 
       {primaryOfferItem && (

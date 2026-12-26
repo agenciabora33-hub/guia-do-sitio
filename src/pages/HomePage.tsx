@@ -1,5 +1,4 @@
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
 import { EditorialImage } from '../components/EditorialImage';
 import { ProductPhotoFrame } from '../components/ProductPhotoFrame';
 import { SearchCatalog } from '../components/SearchCatalog';
@@ -11,6 +10,7 @@ import {
 } from '../data/homeSummary';
 import { CATEGORY_LABELS, PILLARS } from '../utils/links';
 import { getArticlePath, getGuidePath } from '../utils/routing';
+import { HOME_FAQS } from '../utils/seo';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -295,33 +295,76 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Enxuto Pre-Footer Methodology Callout */}
+      {/* 5. Como o Guia do Sítio avalia equipamentos rurais */}
       <section
         aria-labelledby="trust-heading"
-        className="rounded-xl border border-[#D6CFC2] bg-white p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        className="rounded-xl border border-[#D6CFC2] bg-white p-5 sm:p-7 shadow-sm space-y-5"
       >
-        <div className="space-y-1 max-w-2xl">
+        <div className="space-y-3 max-w-3xl">
           <div className="flex items-center gap-2 text-sm font-bold text-[#1E4D2B]">
             <ShieldCheck className="h-5 w-5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
-            <span>Compromisso editorial</span>
+            <span>Metodologia editorial independente</span>
           </div>
           <h2 id="trust-heading" className="font-display text-xl sm:text-2xl font-extrabold text-[#1C1B18] leading-snug">
-            Sem testes inventados, sem notas infladas
+            Como o Guia do Sítio avalia equipamentos rurais
           </h2>
+          <p className="text-base leading-[1.65] text-[#3D3A34]">
+            Nosso trabalho editorial parte da leitura minuciosa das fichas técnicas publicadas no
+            Mercado Livre, confrontando dimensões, cilindrada, potência, vazão ou alcance nominal
+            com os manuais oficiais dos fabricantes sempre que disponíveis. Apontamos divergências
+            entre título, foto e descrição antes que o produtor feche o pedido.
+          </p>
+          <p className="text-base leading-[1.65] text-[#3D3A34]">
+            Em vez de simular testes físicos em laboratório ou inventar pontuações numéricas com
+            pesos subjetivos, sintetizamos avaliações públicas de compradores verificados, reputação
+            e histórico da loja, logística de envio e condições de garantia e devolução na data da
+            coleta.
+          </p>
+          <p className="text-base leading-[1.65] text-[#3D3A34]">
+            Cada preço exibido carrega data explícita de verificação e a ressalva de que valores e
+            estoque variam conforme região e campanha do vendedor. O objetivo é ajudar proprietários
+            de sítios e chácaras a conferir o que realmente importa ao receber a caixa.
+          </p>
         </div>
-        <a
-          href="/como-avaliamos/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/como-avaliamos/');
-          }}
-          className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm hover:bg-[#1E4D2B] hover:text-white text-center min-h-[48px] shrink-0"
-        >
-          Ler metodologia completa
-        </a>
+        <div>
+          <a
+            href="/como-avaliamos/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/como-avaliamos/');
+            }}
+            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[#1E4D2B] bg-white px-5 py-3 text-base sm:text-sm font-bold text-[#1E4D2B] shadow-sm hover:bg-[#1E4D2B] hover:text-white text-center min-h-[48px]"
+          >
+            Ler metodologia completa
+          </a>
+        </div>
       </section>
 
-      <AffiliateDisclosure onNavigate={onNavigate} confirmedDateBr="20/12/2026" />
+      {/* 6. FAQ da Home (sincronizado com FAQPage JSON-LD) */}
+      <section aria-labelledby="home-faq-heading" className="space-y-4">
+        <div className="space-y-1">
+          <h2 id="home-faq-heading" className="font-display text-2xl font-extrabold text-[#1C1B18] leading-snug">
+            Perguntas frequentes sobre o Guia do Sítio
+          </h2>
+          <p className="text-base leading-[1.6] text-[#3D3A34]">
+            Respostas diretas sobre como organizamos fichas, preços e análises para sítios e
+            chácaras.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {HOME_FAQS.map((faq) => (
+            <div
+              key={faq.question}
+              className="rounded-xl border border-[#D6CFC2] bg-white p-5 shadow-sm space-y-2"
+            >
+              <h3 className="font-display text-base font-bold text-[#1C1B18] leading-snug">
+                {faq.question}
+              </h3>
+              <p className="text-sm leading-[1.65] text-[#3D3A34]">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -9,7 +9,6 @@ import {
   Store,
   XCircle,
 } from 'lucide-react';
-import { AffiliateDisclosure } from './AffiliateDisclosure';
 import { AffiliateLink } from './AffiliateLink';
 import { AuthorByline } from './AuthorSignature';
 import { ExitIntentPopup } from './ExitIntentPopup';
@@ -174,7 +173,7 @@ export function LandingProductTemplate({
               <div className="space-y-2.5 pt-1">
                 <AffiliateLink
                   item={offerItem}
-                  label="Ver oferta no Mercado Livre"
+                  label="Valor Atual no Mercado Livre"
                   variant="primary"
                   className="w-full sm:w-auto min-h-[54px]"
                   pagePath={pagePath}
@@ -368,6 +367,27 @@ export function LandingProductTemplate({
                 </div>
               </div>
             )}
+
+          <div className="rounded-xl border border-[#D6CFC2] bg-[#FEF6EE] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-0.5">
+              <p className="font-display text-base font-bold text-[#1C1B18] leading-snug">
+                Conferir reputação, frete e estoque atualizado deste anúncio
+              </p>
+              <p className="text-sm text-[#3D3A34] tabular-nums">
+                {product.priceInfo
+                  ? `Referência verificada em ${dataVerificacao}: ${product.priceInfo.formattedRange} (sujeito a alteração).`
+                  : `Verificado em ${dataVerificacao} (valor sob consulta no anúncio).`}
+              </p>
+            </div>
+            <AffiliateLink
+              item={offerItem}
+              label="Valor Atual no Mercado Livre"
+              variant="primary"
+              className="w-full sm:w-auto min-h-[50px] shrink-0"
+              pagePath={pagePath}
+              trackingPosition="landing-post-thermometer-cta"
+            />
+          </div>
         </section>
 
         {/* BLOCO 3 — Ficha Técnica Individual & Perfil de Uso */}
@@ -484,7 +504,7 @@ export function LandingProductTemplate({
           </div>
           <AffiliateLink
             item={offerItem}
-            label="Ver oferta no Mercado Livre"
+            label="Valor Atual no Mercado Livre"
             variant="primary"
             className="w-full sm:w-auto min-h-[50px] shrink-0"
             pagePath={pagePath}
@@ -541,7 +561,7 @@ export function LandingProductTemplate({
               <div className="pt-2">
                 <AffiliateLink
                   item={offerItem}
-                  label="Ver oferta no Mercado Livre"
+                  label="Valor Atual no Mercado Livre"
                   variant="primary"
                   className="w-full"
                   pagePath={pagePath}
@@ -636,12 +656,6 @@ export function LandingProductTemplate({
         </div>
 
         <HelpfulFeedback pagePath={pagePath} />
-
-        <AffiliateDisclosure
-          onNavigate={onNavigate}
-          compact
-          confirmedDateBr={dataVerificacao}
-        />
       </article>
 
       <StickyMobileCta

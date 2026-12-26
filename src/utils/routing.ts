@@ -1,4 +1,10 @@
-import { ARTICLE_SLUGS, GUIDE_SLUGS, type CategoryId, type PillarId } from './links.ts';
+import {
+  ARTICLE_SLUGS,
+  GUIDE_SLUGS,
+  INACTIVE_ARTICLE_SLUGS,
+  type CategoryId,
+  type PillarId,
+} from './links.ts';
 import {
   BRAND_GUIDE_BY_SLUG,
   INSTITUTIONAL_BY_SLUG,
@@ -114,7 +120,7 @@ export function resolveRoute(pathname: string): AppRoute {
 
   if (path.startsWith('/artigos/')) {
     const slug = path.slice('/artigos/'.length, -1);
-    if (ARTICLE_SLUGS.has(slug)) {
+    if (ARTICLE_SLUGS.has(slug) && !INACTIVE_ARTICLE_SLUGS.has(slug)) {
       return { kind: 'article', slug, path };
     }
   }

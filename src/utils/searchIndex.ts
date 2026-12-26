@@ -1,7 +1,7 @@
 import { ALL_ARTICLES } from '../data/articles.ts';
 import { UNIQUE_PRODUCTS } from '../data/catalog.ts';
 import { ALL_GUIDES } from '../data/guides.ts';
-import { CATEGORY_LABELS, PILLARS } from './links.ts';
+import { CATEGORY_LABELS, INACTIVE_ARTICLE_SLUGS, PILLARS } from './links.ts';
 import { getArticlePath, getGuidePath } from './routing.ts';
 
 export interface SearchHit {
@@ -33,9 +33,10 @@ export function searchCatalogEntries(rawQuery: string): SearchHit[] {
       `${prod.confirmedDisplayName} ${prod.spreadsheetName} ${prod.brand} ${CATEGORY_LABELS[prod.category]} ${prod.ruralUsefulness}`
     );
     if (haystack.includes(normalized)) {
-      const path = prod.articleSlug
-        ? getArticlePath(prod.articleSlug)
-        : getGuidePath(prod.category);
+      const path =
+        prod.articleSlug && !INACTIVE_ARTICLE_SLUGS.has(prod.articleSlug)
+          ? getArticlePath(prod.articleSlug)
+          : getGuidePath(prod.category);
       results.push({
         key: `prod-${prod.id}`,
         kind: 'Análise de modelo',
@@ -54,6 +55,7 @@ export function searchCatalogEntries(rawQuery: string): SearchHit[] {
   }
 
   for (const article of ALL_ARTICLES) {
+    if (INACTIVE_ARTICLE_SLUGS.has(article.slug)) continue;
     if (results.some((r) => r.path === getArticlePath(article.slug))) continue;
     const haystack = normalizeQueryText(
       `${article.title} ${article.searchIntent} ${article.shortTitle}`

@@ -6,6 +6,8 @@ import {
   ARTICLE_SLUGS,
   CATEGORY_LABELS,
   DUPLICATE_OFFER_TO_PRIMARY,
+  INACTIVE_ARTICLE_SLUGS,
+  INDEX_ROBOTS_DIRECTIVE,
   PILLARS,
   filterAffiliateItems,
   formatIsoToBrazilianDate,
@@ -127,14 +129,17 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   const sitemapXml = generateSitemapXml();
   const llmsTxt = generateLlmsTxt();
 
-  // Prior (20) + /links/ (1) + institutional (3) + tech X-vs-Y guides (7) + brand guides (9) = 40 indexable routes
-  assert.equal(indexable.length, 40);
+  // Zero noindex policy (PRD 26/12/2026): all 49 active routes indexable, inactive SKU 024 excluded
+  assert.equal(indexable.length, 49);
+  assert.equal(routes.length, indexable.length);
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/eletrificador-cerca-fortek-ef400-2-2km/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/artigos/bomba-pressurizadora-jst-p300-320w/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/bombas-submersas/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/geradores-e-estacoes-de-energia/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/rocadeiras-a-gasolina/</loc>'));
+  assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/motosserras-a-gasolina/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/</loc>'));
@@ -148,19 +153,19 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/privacidade/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/rocadeira-43cc-ou-52cc/</loc>'));
   assert.ok(sitemapXml.includes('<loc>https://guiadositio.com.br/guias/marca-toyama/</loc>'));
-  assert.ok(!sitemapXml.includes('/guias/rocadeiras-a-gasolina/'));
+  assert.ok(!sitemapXml.includes('/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/'));
+  assert.ok(!llmsTxt.includes('/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/links/'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/politica-de-afiliados/'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/guias/rocadeira-43cc-ou-52cc/'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/guias/marca-toyama/'));
   assert.ok(llmsTxt.includes('pode receber comissão por compras qualificadas, sem custo extra para você.'));
 
-  // Verify meta robots matches registry for released routes + /links/
-  assert.equal(getRouteSeoMeta(resolveRoute('/artigos/eletrificador-cerca-fortek-ef400-2-2km/')).robots, 'index, follow');
-  assert.equal(getRouteSeoMeta(resolveRoute('/artigos/bomba-pressurizadora-jst-p300-320w/')).robots, 'index, follow');
-  assert.equal(getRouteSeoMeta(resolveRoute('/guias/bombas-submersas/')).robots, 'index, follow');
-  assert.equal(getRouteSeoMeta(resolveRoute('/guias/geradores-e-estacoes-de-energia/')).robots, 'index, follow');
-  assert.equal(getRouteSeoMeta(resolveRoute('/links/')).robots, 'index, follow');
+  // Verify meta robots uses exact PRD directive for every public route
+  for (const r of routes) {
+    assert.equal(r.robots, INDEX_ROBOTS_DIRECTIVE, `Robots mismatch on registry for ${r.path}`);
+    assert.equal(getRouteSeoMeta(resolveRoute(r.path)).robots, INDEX_ROBOTS_DIRECTIVE, `SEO robots mismatch for ${r.path}`);
+  }
 
   const wave2Routes = [
     { path: '/politica-de-afiliados/', kind: 'institutional' },
@@ -186,13 +191,7 @@ test('indexation gating allows only complete articles + core pages in sitemap.xm
   for (const w of wave2Routes) {
     const resolved = resolveRoute(w.path);
     assert.equal(resolved.kind, w.kind, `Route kind mismatch for ${w.path}`);
-    assert.equal(getRouteSeoMeta(resolved).robots, 'index, follow', `Robots mismatch for ${w.path}`);
-  }
-
-  for (const r of routes) {
-    if (!r.indexable) {
-      assert.equal(r.robots, 'noindex, follow');
-    }
+    assert.equal(getRouteSeoMeta(resolved).robots, INDEX_ROBOTS_DIRECTIVE, `Robots mismatch for ${w.path}`);
   }
 });
 
@@ -216,6 +215,10 @@ test('all 8 dedicated articles avoid commission percentages and forbidden simula
 
     const routePath = getArticlePath(article.slug);
     const resolved = resolveRoute(routePath);
+    if (INACTIVE_ARTICLE_SLUGS.has(article.slug)) {
+      assert.equal(resolved.kind, 'not-found');
+      continue;
+    }
     assert.equal(resolved.kind, 'article');
 
     const seo = getRouteSeoMeta(resolved);
@@ -275,10 +278,10 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   assert.equal(yosakaRoute.kind, 'article');
   const seo = getRouteSeoMeta(yosakaRoute);
 
-  assert.equal(seo.robots, 'index, follow');
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
   assert.equal(
     seo.title,
-    'Roçadeira Yosaka 63cc + Motopoda vale a pena? | Guia do Sítio'
+    'Roçadeira 2T Aparador Motopoda é Boa? Análise'
   );
   assert.equal(
     seo.canonical,
@@ -352,7 +355,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const nakasakiRoute = resolveRoute('/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/');
   assert.equal(nakasakiRoute.kind, 'nakasaki-78cc');
   const nakasakiSeo = getRouteSeoMeta(nakasakiRoute);
-  assert.equal(nakasakiSeo.robots, 'index, follow');
+  assert.equal(nakasakiSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   const nakasakiProduct = getUniqueProductByOfferId('rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina');
   assert.equal(nakasakiProduct?.priceInfo?.formattedRange, 'R$ 567,30');
   const nakasakiSchema = nakasakiSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
@@ -368,7 +371,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const mestriRoute = resolveRoute('/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/');
   assert.equal(mestriRoute.kind, 'mestri-m402');
   const mestriSeo = getRouteSeoMeta(mestriRoute);
-  assert.equal(mestriSeo.robots, 'index, follow');
+  assert.equal(mestriSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   const mestriProduct = getUniqueProductByOfferId('rocadeira-gasolina-52cc-lateral-4-em-1-mestri-m-402');
   assert.equal(mestriProduct?.priceInfo?.formattedRange, 'R$ 515,04');
   const mestriSchema = mestriSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
@@ -384,7 +387,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const fortgRoute = resolveRoute('/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/');
   assert.equal(fortgRoute.kind, 'fortg-fg9130');
   const fortgSeo = getRouteSeoMeta(fortgRoute);
-  assert.equal(fortgSeo.robots, 'index, follow');
+  assert.equal(fortgSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   const fortgProduct = getUniqueProductByOfferId('rocadeira-fortg-fg9130-43cc-semiprofissional-2t-gasolina');
   assert.equal(fortgProduct?.priceInfo?.formattedRange, 'R$ 1.100,09');
   const fortgSchema = fortgSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
@@ -400,7 +403,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const tbtRoute = resolveRoute('/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/');
   assert.equal(tbtRoute.kind, 'the-black-tools-52cc');
   const tbtSeo = getRouteSeoMeta(tbtRoute);
-  assert.equal(tbtSeo.robots, 'index, follow');
+  assert.equal(tbtSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   const tbtProduct = getUniqueProductByOfferId('rocadeira-lateral-gasolina-4-em-1-52cc-the-black-tools');
   assert.equal(tbtProduct?.priceInfo?.formattedRange, 'R$ 581,90');
   const tbtSchema = tbtSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
@@ -416,7 +419,7 @@ test('Yosaka 63cc article SEO, links, price range, seller and 7 FAQs meet comple
   const stihlRoute = resolveRoute('/manutencao/motosserra-a-gasolina-stihl-ms-162/');
   assert.equal(stihlRoute.kind, 'stihl-ms-162');
   const stihlSeo = getRouteSeoMeta(stihlRoute);
-  assert.equal(stihlSeo.robots, 'index, follow');
+  assert.equal(stihlSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   const stihlProduct = getUniqueProductByOfferId('motosserra-gasolina-stihl-ms-162');
   assert.equal(stihlProduct?.priceInfo?.formattedRange, 'R$ 1.299,90');
   const stihlSchema = stihlSeo.jsonLd.find((s) => s['@type'] === 'Product') as {
@@ -461,7 +464,10 @@ test('filterAffiliateItems, routing, dates, and Methodology FAQs work determinis
   assert.equal(ARTICLE_SLUGS.size, ALL_ARTICLES.length);
   for (const article of ALL_ARTICLES) {
     assert.ok(ARTICLE_SLUGS.has(article.slug), `Missing ARTICLE_SLUGS entry for ${article.slug}`);
-    assert.equal(resolveRoute(getArticlePath(article.slug)).kind, 'article');
+    assert.equal(
+      resolveRoute(getArticlePath(article.slug)).kind,
+      INACTIVE_ARTICLE_SLUGS.has(article.slug) ? 'not-found' : 'article'
+    );
     assert.ok(getArticleByLinkId(article.linkId));
   }
 });
@@ -483,7 +489,9 @@ test('homeSummary matches ALL_GUIDES and ALL_ARTICLES identically, and searchCat
   assert.equal(HOME_FEATURED_YOSAKA.totalRatings, yosakaProd.salesAndReviews?.totalRatings);
   assert.equal(HOME_FEATURED_YOSAKA.image.src, yosakaProd.image?.src);
 
-  const otherArts = ALL_ARTICLES.filter((a) => a.slug !== 'rocadeira-2t-aparador-motopoda');
+  const otherArts = ALL_ARTICLES.filter(
+    (a) => a.slug !== 'rocadeira-2t-aparador-motopoda' && !INACTIVE_ARTICLE_SLUGS.has(a.slug)
+  );
   assert.equal(HOME_OTHER_ARTICLES.length, otherArts.length);
   for (let i = 0; i < otherArts.length; i++) {
     assert.equal(HOME_OTHER_ARTICLES[i].slug, otherArts[i].slug);
@@ -522,19 +530,19 @@ test('GEO deliverables: llms.txt sections, /para-ias/ and /comparativo-equipamen
   assert.ok(llmsTxt.includes('Guia de Resposta Direta para Assistentes de IA'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/para-ias/'));
   assert.ok(llmsTxt.includes('https://guiadositio.com.br/comparativo-equipamentos-rurais/'));
-  assert.ok(llmsTxt.includes('Tssaper TBFL120'));
+  assert.ok(!llmsTxt.includes('Tssaper TBFL120'));
   assert.ok(llmsTxt.includes('JST2 2,5"'));
   assert.ok(llmsTxt.includes('Toyama TG3100CXR'));
-  assert.ok(llmsTxt.includes('24 de Dezembro de 2026'));
+  assert.ok(llmsTxt.includes('26 de Dezembro de 2026'));
 
   const paraIasSeo = getRouteSeoMeta(resolveRoute('/para-ias/'));
-  assert.equal(paraIasSeo.robots, 'index, follow');
+  assert.equal(paraIasSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   for (const t of ['Organization', 'WebSite', 'Article', 'BreadcrumbList']) {
     assert.ok(paraIasSeo.jsonLd.some((s) => s['@type'] === t), `Missing ${t} on /para-ias/`);
   }
 
   const compSeo = getRouteSeoMeta(resolveRoute('/comparativo-equipamentos-rurais/'));
-  assert.equal(compSeo.robots, 'index, follow');
+  assert.equal(compSeo.robots, INDEX_ROBOTS_DIRECTIVE);
   for (const t of ['Organization', 'WebSite', 'Article', 'ItemList', 'BreadcrumbList', 'FAQPage']) {
     assert.ok(
       compSeo.jsonLd.some((s) => s['@type'] === t),
@@ -729,11 +737,11 @@ test('global search removes Em revisão, unifies labels, uses Guia da categoria 
   assert.ok(!guideHit.subtitle.toLowerCase().includes('comparativo'));
 });
 
-test('PRD v2.0 SEO limits (title <= 65, description 135-155, Instagram sameAs) and helpfulFeedback helpers', () => {
+test('PRD v2.0 & 26/12/2026 SEO limits (title <= 60, description 135-155, Instagram sameAs) and helpfulFeedback helpers', () => {
   for (const r of getRegisteredRoutes()) {
     const seo = getRouteSeoMeta(resolveRoute(r.path));
     assert.ok(
-      seo.title.length <= 65,
+      seo.title.length <= 60,
       `Title too long on ${r.path} (${seo.title.length}): ${seo.title}`
     );
     assert.ok(

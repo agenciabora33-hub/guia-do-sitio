@@ -166,13 +166,6 @@ export const HOME_OTHER_ARTICLES: HomeOtherArticleCard[] = [
       'Modelo com 15 mca e 3.400 L/h máximos declarados e filtro indispensável na entrada; nota 4,7 no cartão (+10 mil vendidos) e auditoria de comentários/preço pendente.',
   },
   {
-    slug: 'bomba-pressurizadora-tssaper-tbfl120-120w',
-    category: 'bombas-pressurizadoras',
-    shortTitle: 'Pressurizadora Tssaper TBFL120 120W',
-    subtitle:
-      'Modelo unificado (duas ofertas cadastradas no catálogo) de 120W e 1.600 L/h declarados; varredura de foto, avaliações, preço e vendedor ainda pendente.',
-  },
-  {
     slug: 'bomba-submersa-caneta-jst2-1-4hp',
     category: 'bombas-submersas',
     shortTitle: 'Bomba Caneta JST2 2,5" 1/4HP',

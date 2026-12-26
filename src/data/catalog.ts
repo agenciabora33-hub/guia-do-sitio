@@ -64,6 +64,7 @@ export interface ProductWarrantyReturn {
 
 export interface ManufacturerManualMeta {
   sourceLabel: string;
+  officialUrl?: string;
   capacities?: string[];
   initialUseAndMaintenance?: string[];
   safetyAndPpe?: string[];

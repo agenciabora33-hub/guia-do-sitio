@@ -47,9 +47,18 @@ export function HeadManager({ route }: HeadManagerProps) {
         name: 'description',
         content: seo.description,
       });
+      const botDirective = seo.robots.startsWith('noindex') ? 'noindex, nofollow' : 'index, follow';
       upsertMeta('meta[name="robots"]', {
         name: 'robots',
         content: seo.robots,
+      });
+      upsertMeta('meta[name="googlebot"]', {
+        name: 'googlebot',
+        content: botDirective,
+      });
+      upsertMeta('meta[name="bingbot"]', {
+        name: 'bingbot',
+        content: botDirective,
       });
       upsertMeta('meta[property="og:title"]', {
         property: 'og:title',

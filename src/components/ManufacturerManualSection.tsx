@@ -1,4 +1,4 @@
-import { BookOpen, ShieldAlert } from 'lucide-react';
+import { BookOpen, ExternalLink, ShieldAlert } from 'lucide-react';
 import type { ManufacturerManualMeta } from '../data/catalog';
 
 interface ManufacturerManualSectionProps {
@@ -19,7 +19,7 @@ export function ManufacturerManualSection({ manual, productName }: ManufacturerM
             id="manufacturer-manual-heading"
             className="font-display text-xl sm:text-2xl font-bold text-[#1C1B18] leading-snug"
           >
-            Leitura do manual do fabricante
+            Manual vs Anúncio: leitura do documento do fabricante
           </h2>
           <p className="text-sm text-[#3D3A34]">
             Informações técnicas extraídas do documento oficial do produto ({productName}), separadas
@@ -30,7 +30,20 @@ export function ManufacturerManualSection({ manual, productName }: ManufacturerM
 
       {manual ? (
         <div className="space-y-4">
-          <p className="text-xs font-semibold text-[#1E4D2B]">Fonte: {manual.sourceLabel}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-[#1E4D2B]">Fonte: {manual.sourceLabel}</p>
+            {manual.officialUrl && (
+              <a
+                href={manual.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E4D2B] bg-[#FEF6EE] px-3 py-1.5 text-xs font-bold text-[#1E4D2B] hover:bg-[#1E4D2B] hover:text-white transition-colors no-underline"
+              >
+                <span>Abrir manual oficial</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            )}
+          </div>
           <div className="grid gap-4 md:grid-cols-3">
             {manual.capacities && manual.capacities.length > 0 && (
               <div className="rounded-xl border border-[#D6CFC2] bg-[#FAFAF7] p-4 space-y-2">

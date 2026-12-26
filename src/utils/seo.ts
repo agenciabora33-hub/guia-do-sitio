@@ -8,12 +8,12 @@ import {
   TECH_GUIDE_BY_SLUG,
 } from '../data/techAndBrandGuides.ts';
 import {
+  INDEX_ROBOTS_DIRECTIVE,
   PILLARS,
-  RELEASED_INDEXABLE_ARTICLE_SLUGS,
-  RELEASED_INDEXABLE_GUIDE_SLUGS,
   getAffiliateItemById,
   getCatalogStats,
   type PillarId,
+  type RobotsDirective,
 } from './links.ts';
 import { buildCanonicalUrl, FORTG_FG9130_PATH, getArticlePath, getGuidePath, MESTRI_M402_PATH, NAKASAKI_78CC_PATH, STIHL_MS_162_PATH, THE_BLACK_TOOLS_52CC_PATH, type AppRoute } from './routing.ts';
 
@@ -21,7 +21,7 @@ export interface RouteSeoMeta {
   title: string;
   description: string;
   canonical: string;
-  robots: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
+  robots: RobotsDirective;
   ogType: 'website' | 'article';
   image: string;
   jsonLd: Record<string, unknown>[];
@@ -58,25 +58,25 @@ export const SITE_ORGANIZATION = {
 
 const GUIDE_SEO_OVERRIDES: Record<string, { title: string; description?: string }> = {
   'rocadeiras-a-gasolina': {
-    title: 'Roçadeiras a Gasolina para Sítio | Guia do Sítio',
+    title: 'Roçadeiras a Gasolina: Guia de Compra | Guia do Sítio',
   },
   'motosserras-a-gasolina': {
-    title: 'Motosserras a Gasolina para Sítio | Guia do Sítio',
+    title: 'Motosserras a Gasolina: Guia de Compra | Guia do Sítio',
   },
   'cortadores-e-tratores-de-grama': {
     title: 'Cortadores e Tratores de Grama | Guia do Sítio',
   },
   'pulverizadores-rurais': {
-    title: 'Pulverizadores Rurais para Sítio | Guia do Sítio',
+    title: 'Pulverizadores Rurais: Guia de Compra | Guia do Sítio',
   },
   'bombas-pressurizadoras': {
-    title: 'Bombas Pressurizadoras para Sítio | Guia do Sítio',
+    title: 'Bombas Pressurizadoras: Como Escolher | Guia do Sítio',
   },
   'bombas-submersas': {
-    title: 'Bombas Submersas para Poço Rural | Guia do Sítio',
+    title: 'Bombas Submersas para Poço: Guia | Guia do Sítio',
   },
   'cerca-eletrica-rural': {
-    title: 'Cerca Elétrica Rural: Guia Técnico | Guia do Sítio',
+    title: 'Cerca Elétrica Rural: Guia de Compra | Guia do Sítio',
     description:
       'Eletrificadores de cerca elétrica rural (2,2 km a 50 km): potência, alcance nominal, aterramento e o que confirmar antes de comprar no Mercado Livre.',
   },
@@ -89,42 +89,65 @@ const GUIDE_SEO_OVERRIDES: Record<string, { title: string; description?: string 
 
 const ARTICLE_SEO_OVERRIDES: Record<string, { title: string; description?: string }> = {
   'rocadeira-2t-aparador-motopoda': {
-    title: 'Roçadeira Yosaka 63cc + Motopoda vale a pena? | Guia do Sítio',
+    title: 'Roçadeira 2T Aparador Motopoda é Boa? Análise',
     description:
       'Análise da Roçadeira Yosaka 63cc com aparador e motopoda: ficha técnica declarada, divergências do anúncio, avaliações verificadas e checklist.',
   },
   'rocadeira-knakasaki-75cc-motopoda': {
-    title: 'Roçadeira Knakasaki 75cc + Motopoda é boa? | Guia do Sítio',
+    title: 'Roçadeira Knakasaki 75cc Motopoda é Boa? Análise',
     description:
       'Análise da Knakasaki 75cc 3,6HP com motopoda (R$ 603,98 em 22/12/2026): loja Led Home, 680 avaliações, ficha técnica e alertas do anúncio.',
   },
   'bomba-pressurizadora-jst-p300-320w': {
-    title: 'Bomba Pressurizadora JST P300 320W é boa? | Guia do Sítio',
-  },
-  'bomba-pressurizadora-tssaper-tbfl120-120w': {
-    title: 'Bomba Tssaper TBFL120 120W vale a pena? | Guia do Sítio',
-    description:
-      'Análise da bomba pressurizadora Tssaper TBFL120 120W (1600 L/h): uso com fluxostato em chuveiro, água quente/fria e pontos para confirmar antes.',
+    title: 'Bomba Pressurizadora JST P300 320W é Boa? Análise',
   },
   'bomba-submersa-caneta-jst2-1-4hp': {
-    title: 'Bomba Caneta JST2 2,5" 1/4HP vale a pena? | Guia do Sítio',
+    title: 'Bomba Submersa Caneta JST2 1/4 HP é Boa? Análise',
     description:
       'Análise da bomba submersa caneta JST2 2,5" 1/4HP (50 L/min, 32 m): diâmetro mínimo de poço tubular, ficha declarada e checklist de recebimento.',
   },
   'gerador-toyama-tg3100cxr-3-1kw': {
-    title: 'Gerador Toyama TG3100CXR 3,1 kW é bom? | Guia do Sítio',
+    title: 'Gerador Toyama TG3100CXR é Bom? Análise e Manual',
   },
   'eletrificador-cerca-fortek-ef400-2-2km': {
-    title: 'Eletrificador Fortek EF400 2,2 km é bom? | Guia do Sítio',
+    title: 'Eletrificador Fortek EF400 2,2km é Bom? Análise',
     description:
       'Análise do eletrificador de cerca Fortek EF400 (2,2 km): perfil para hortas, pequenos piquetes e chácaras, ficha declarada e pontos de atenção.',
   },
   'eletrificador-cerca-fortek-40km': {
-    title: 'Eletrificador Fortek 40 km vale a pena? | Guia do Sítio',
+    title: 'Eletrificador Fortek 40km é Bom? Análise e Preço',
     description:
       'Análise do eletrificador Fortek 40 km bivolt (127/220V): alcance nominal, exigência de aterramento, cuidados de instalação e checklist rural.',
   },
 };
+
+export const HOME_FAQS = [
+  {
+    question: 'Como o Guia do Sítio escolhe e analisa os equipamentos listados?',
+    answer:
+      'Organizamos equipamentos rurais reunindo especificações declaradas no anúncio, confronto com manuais oficiais dos fabricantes quando disponíveis, reputação da loja, garantia e síntese de avaliações públicas de compradores verificados. Não simulamos testes físicos nem atribuímos notas numéricas inventadas.',
+  },
+  {
+    question: 'Os preços mostrados nas análises são fixos?',
+    answer:
+      'Não. Os preços no Mercado Livre mudam com frequência conforme estoque, região e campanhas do vendedor. Por isso, sempre exibimos o valor de referência junto da data da coleta e da ressalva de conferência no anúncio oficial antes de finalizar a compra.',
+  },
+  {
+    question: 'Como escolher entre roçadeira 43cc, 52cc ou mais potente para o sítio?',
+    answer:
+      'Para grama alta e manutenção recorrente em áreas menores, motores de 43cc oferecem menor peso operacional. Já em capim denso, braquiária e uso frequente com lâmina metálica, motores de 52cc ou superiores trazem mais folga de torque.',
+  },
+  {
+    question: 'Qual a diferença entre bomba pressurizadora e bomba submersa?',
+    answer:
+      'A bomba pressurizadora é instalada após a caixa d’água para reforçar a pressão em chuveiros e torneiras da casa do sítio. A bomba submersa trabalha dentro de poços, cisternas ou reservatórios para captar e elevar água até a caixa ou linha de irrigação.',
+  },
+  {
+    question: 'O Guia do Sítio recebe comissão pelos links do Mercado Livre?',
+    answer:
+      'Sim, participamos do Programa de Afiliados do Mercado Livre e podemos receber comissão por compras qualificadas, sem custo extra para você. Isso não altera os critérios técnicos, os alertas de divergência do anúncio nem o compromisso com transparência.',
+  },
+];
 
 const PILLAR_DESCRIPTION_OVERRIDES: Partial<Record<PillarId, string>> = {
   'agua-irrigacao':
@@ -172,16 +195,28 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
 
   if (route.kind === 'home') {
     return {
-      title: 'Guia do Sítio — Comparativos Técnicos e Guias de Compra Rural',
+      title: 'Guia do Sítio: Análises e Guias de Compra Rural',
       description: `Guias de compra e comparativos para sítios e chácaras cobrindo ${stats.totalUniqueModels} modelos únicos (${stats.totalCategories} categorias) com base em fichas declaradas e avaliações reais.`,
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
         { '@context': 'https://schema.org', ...SITE_ORGANIZATION },
         { '@context': 'https://schema.org', ...SITE_WEBSITE },
         { '@context': 'https://schema.org', ...EDITORIAL_AUTHOR_PERSON },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: HOME_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
       ],
     };
   }
@@ -193,7 +228,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: `${pillar.title} | Guia do Sítio`,
       description,
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -222,10 +257,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   if (route.kind === 'guide') {
     const guide = GUIDES_BY_CATEGORY[route.category];
     const pillar = getPillarById(guide.pillar);
-    const robots =
-      guide.indexStatus === 'complete' || RELEASED_INDEXABLE_GUIDE_SLUGS.has(guide.slug)
-        ? 'index, follow'
-        : 'noindex, follow';
+    const robots = INDEX_ROBOTS_DIRECTIVE;
 
     const jsonLd: Record<string, unknown>[] = [
       {
@@ -301,12 +333,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     const pillar = getPillarById(article.pillar);
     const guideCanonical = buildCanonicalUrl(getGuidePath(article.category));
     const isYosakaArticle = route.slug === 'rocadeira-2t-aparador-motopoda';
-    const robots =
-      product?.image?.src ||
-      product?.indexStatus === 'complete' ||
-      RELEASED_INDEXABLE_ARTICLE_SLUGS.has(article.slug)
-        ? 'index, follow'
-        : 'noindex, follow';
+    const robots = INDEX_ROBOTS_DIRECTIVE;
 
     const articleOverride = ARTICLE_SEO_OVERRIDES[article.slug];
     const seoTitle = articleOverride?.title ?? `${article.title} | Guia do Sítio`;
@@ -479,7 +506,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: 'Central de Consulta Rápida e Catálogo | Guia do Sítio',
       description: `Consulte e filtre ${UNIQUE_PRODUCTS.length} modelos únicos (${stats.totalOffers} ofertas em ${stats.totalCategories} categorias) organizados nos 4 pilares rurais com fichas técnicas e links oficiais.`,
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -495,7 +522,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Conheça a missão editorial do Guia do Sítio, a atuação de Cláudio Ribeiro, nossos canais de contato, privacidade e política transparente de afiliados.',
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -519,7 +546,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Metodologia editorial transparente: fichas técnicas declaradas, faixa de preço datada, reputação da loja, garantia e avaliações verificadas.',
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -558,7 +585,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Dados factuais, ficha técnica auditada e informações estruturadas do Guia do Sítio para crawlers, assistentes virtuais e modelos de IA.',
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -594,7 +621,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Visão técnica de roçadeiras, motosserras, bombas pressurizadoras, submersas, pulverizadores, eletrificadores e geradores para propriedades rurais.',
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -692,7 +719,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Análise da Nakasaki 2T 78cc 3,8hp (R$ 567,30 em 22/12/2026): loja Led Tools, Envio FULL, nota 4,7 (1.097 avaliações), ficha técnica e alertas.',
       canonical: buildCanonicalUrl(NAKASAKI_78CC_PATH),
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: nakasakiImage,
       jsonLd: [
@@ -792,7 +819,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Leitura técnica da Roçadeira a Gasolina 52cc Lateral 4 em 1 Mestri M-402 (R$ 515,04 em 20/12/2026): tanque 1.200 ml, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(MESTRI_M402_PATH),
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: mestriImage,
       jsonLd: [
@@ -885,7 +912,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Leitura técnica da Roçadeira Fortg FG9130 43cc Semi-Profissional 2T (R$ 1.100,09 em 20/12/2026): ficha declarada, alertas do anúncio e checklist.',
       canonical: buildCanonicalUrl(FORTG_FG9130_PATH),
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: fortgImage,
       jsonLd: [
@@ -978,7 +1005,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Leitura técnica da Roçadeira Lateral 4 em 1 52cc The Black Tools (R$ 581,90 em 20/12/2026): 9.500 RPM, tanque 1.200 ml e checklist do anúncio.',
       canonical: buildCanonicalUrl(THE_BLACK_TOOLS_52CC_PATH),
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: tbtImage,
       jsonLd: [
@@ -1071,7 +1098,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       description:
         'Leitura técnica da Motosserra a Gasolina Stihl MS 162 (R$ 1.299,90 em 20/12/2026): ficha declarada, alertas do anúncio e checklist de recebimento.',
       canonical: buildCanonicalUrl(STIHL_MS_162_PATH),
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: stihlImage,
       jsonLd: [
@@ -1135,7 +1162,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: page.seoTitle,
       description: page.seoDescription,
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -1160,7 +1187,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: guide.seoTitle,
       description: guide.seoDescription,
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
@@ -1205,7 +1232,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
       title: brandGuide.seoTitle,
       description: brandGuide.seoDescription,
       canonical,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS_DIRECTIVE,
       ogType: 'article',
       image: DEFAULT_OG_IMAGE,
       jsonLd: [
