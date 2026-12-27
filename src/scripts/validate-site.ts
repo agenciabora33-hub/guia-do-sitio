@@ -12,8 +12,8 @@ const errors: string[] = [];
 if (CATEGORIES.length !== 11) {
   errors.push(`Esperadas 11 categorias ativas, encontradas ${CATEGORIES.length}.`);
 }
-if (PRODUCTS.length !== 49) {
-  errors.push(`Esperados 49 produtos ativos, encontrados ${PRODUCTS.length}.`);
+if (PRODUCTS.length !== 51) {
+  errors.push(`Esperados 51 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
 const inactiveCodes = new Set(['024', '035', '042']);
@@ -173,8 +173,11 @@ if (isDist) {
       if (!html.includes('Termômetro do anúncio no Mercado Livre')) {
         errors.push(`dist/${rel}: bloco "Termômetro do anúncio no Mercado Livre" ausente.`);
       }
-      if (!html.includes('https://schema.org/InStock')) {
-        errors.push(`dist/${rel}: offers.availability (InStock) ausente no JSON-LD.`);
+      if (
+        !html.includes('https://schema.org/InStock') &&
+        !html.includes('https://schema.org/LimitedAvailability')
+      ) {
+        errors.push(`dist/${rel}: offers.availability ausente no JSON-LD.`);
       }
       if (!html.includes('hasMerchantReturnPolicy')) {
         errors.push(`dist/${rel}: offers.hasMerchantReturnPolicy ausente no JSON-LD.`);

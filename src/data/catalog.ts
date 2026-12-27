@@ -40,6 +40,7 @@ export interface Product {
   showWhereToBuyBlock?: boolean;
   sku?: string;
   gtin13?: string;
+  availability?: 'https://schema.org/InStock' | 'https://schema.org/LimitedAvailability';
 }
 
 export const CATEGORIES: Category[] = [
@@ -1740,6 +1741,175 @@ export const PRODUCTS: Product[] = [
       {
         question: 'A LUCKSYS serve para cortar mato grosso e galhos?',
         answer: 'Não é recomendada para isso. Com diâmetro de corte de 15,24 cm e relato de comprador alertando que a máquina é fraca para tarefas mais exigentes, ela rende melhor em grama baixa e manutenção leve de quintal.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '065',
+    slug: 'aparador-de-grama-tramontina-apb1500t',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Tramontina',
+    sku: '79634652',
+    availability: 'https://schema.org/LimitedAvailability',
+    name: 'Aparador de Grama Elétrico Bipartido Tramontina APB1500T 1500W',
+    h1Title: 'Aparador de Grama Elétrico Tramontina APB1500T 1500W é Bom?',
+    seoTitle: 'Aparador Tramontina APB1500T 1500W é Bom? Vale a Pena?',
+    metaDescription: 'Análise do aparador elétrico Tramontina APB1500T 1500W: manual oficial, limite de 100 m², alertas sobre fio de nylon e relatos de 11.394 avaliações.',
+    price: 'R$ 280,67',
+    priceNum: 280.67,
+    priceDate: '27/12/2026',
+    affiliateUrl: 'https://meli.la/1faTcE1',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_951221-MLA95698096292_102025-F.webp',
+    summaryAnswer: 'O aparador de grama elétrico bipartido Tramontina APB1500T (1.500 W) é indicado para uso doméstico ocasional em áreas de até 100 m², ideal para fazer bordas, contornos e acabamentos onde o cortador de rodas não alcança. O braço bipartido facilita guardar em pouco espaço e os 11.000 rpm garantem corte rápido em grama, mas por ser monovolt com fio elétrico e não ter desligamento térmico automático, exige atenção à voltagem, à extensão elétrica e a pausas durante o uso.',
+    manualUrl: 'https://assets.tramontina.com.br/upload/tramon/imagens/MUL/79634102MIM001.pdf',
+    extraManualUrl: 'https://www.tramontina.com.br/aparador-de-grama-eletrico-bipartido-tramontina-apb1500t-com-diametro-de-corte-de-280-mm-1500-w-127-v/79634652.html',
+    extraManualLabel: 'Página Oficial Tramontina — APB1500T (79634652) ↗',
+    manualNote: 'Manual oficial em PDF localizado (`79634102MIM001.pdf`, cobrindo AP1000T, AP1500T, APB1000T e APB1500T) e página oficial da fabricante (ref. `79634652` — 127 V). Confronto entre documentos Tramontina e o anúncio do Mercado Livre em 27/12/2026: (1) **Área recomendada** — o manual determina uso doméstico ocasional em **até 100 m²**, dado omitido no anúncio; (2) **Voltagem** — **monovolt (127 V ou 220 V, não é bivolt)**, com seletor no anúncio exigindo conferência antes da compra; (3) **Diâmetro de corte** — **28 cm (280 mm)** oficial (omitido na ficha do ML); (4) **Fio de nylon** — uso de **2,0 mm ou fio de pesca é proibido** pelo manual; exige exclusivamente **1,8 mm × 8 m** sob pena de perda da garantia; (5) **Saia de proteção** — obrigatória para refrigeração do motor e limite do fio (a ficha do ML marca erroneamente `Com guarda de segurança: Não`); (6) **Montagem do braço bipartido** — cuidado para o cabo elétrico interno não ficar sob os parafusos da luva de união (risco de curto); (7) **Conteúdo da embalagem** — lista formal de itens inclusos não exibida no anúncio (não verificado).',
+    thermometer: 'Análise qualitativa baseada em **11.394 avaliações** (5.585 comentários, nota 4,8/5 no Mercado Livre em 27/12/2026) e registros externos no Reclame Aqui. Pontos positivos recorrentes: força e rapidez no corte, leveza (2,69 kg), montagem simples e praticidade para guardar por causa do braço bipartido. Alertas práticos: (1) **quebra e travamento do fio 1,8 mm** — em mato mais alto ou perto de pedras o nylon quebra com mais frequência e pode fundir no carretel, mas trocar para 2,0 mm anula a garantia oficial; (2) **superaquecimento / queima do motor** — sem termostato automático, usar sem pausas, acima de 100 m² ou com extensão fina aumenta o risco de queima (há relatos pontuais no Reclame Aqui de queima no primeiro uso em 16/01/2026 e negativa de garantia em 17/10/2025); (3) **braço bipartido** — atenção ao apertar os parafusos da luva para não ferir o cabo interno; (4) **estoque baixo** — apenas 1 unidade disponível na consulta de 27/12/2026. Prazo de entrega depende do CEP; lista formal de itens inclusos: não verificado.',
+    pros: [
+      'Marca tradicional com manual oficial completo e 12 meses de garantia de fábrica (Loja Oficial Tramontina no ML)',
+      'Forte validação social: 4,8/5 em 11.394 avaliações (5.585 comentários) no Mercado Livre em 27/12/2026',
+      'Leve (2,69 kg), motor de 1.500 W a 11.000 rpm, diâmetro de corte de 28 cm e braço bipartido que facilita guardar',
+      'Fixa-cabo contra desconexão acidental da extensão e abastecimento automático do fio ao tocar no solo',
+    ],
+    cons: [
+      'Recomendado apenas para até 100 m² (uso doméstico ocasional), segundo o manual oficial Tramontina',
+      'Monovolt (127 V ou 220 V) — não é bivolt; exige extensão elétrica adequada à seção do fio',
+      'Fio de nylon fino (1,8 mm) — usar fio mais grosso (2,0 mm ou fio de pesca) anula a garantia oficial',
+      'Sem termostato de proteção automática e exige cuidado ao parafusar a luva do braço bipartido',
+    ],
+    bestFor: 'Donos de jardins residenciais ou área em volta da casa do sítio com até 100 m² de grama e ponto de energia próximo que buscam acabamento leve e desmontável.',
+    avoidIf: 'Você precisa roçar pastos, áreas acima de 100 m², mato alto e denso, terrenos sem tomada próxima ou pretende usar lâmina metálica.',
+    safetyAlerts: [
+      {
+        title: 'Confira a voltagem — modelo MONOVOLT',
+        text: 'O APB1500T **não é bivolt** (127 V ou 220 V). Confirme a tensão da sua tomada no seletor do anúncio antes de finalizar o pedido.',
+      },
+      {
+        title: 'Fio 2,0 mm ou retirar a saia anulam a garantia',
+        text: 'O manual oficial Tramontina exige exclusivamente **fio de nylon 1,8 mm (8 m)** e o uso obrigatório da **saia de proteção** (que refrigera o motor). Alterar o fio ou remover a saia cancela os 12 meses de garantia.',
+      },
+      {
+        title: 'Atenção na montagem do braço bipartido',
+        text: 'Ao apertar os parafusos da luva de união do braço bipartido, certifique-se de que o **cabo elétrico interno** não ficou pressionado ou mordido (risco de curto-circuito).',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'Tramontina / APB1500T (braço bipartido, ref. 79634652)' },
+      { label: 'Potência / Rotação máxima', value: '1.500 W / 11.000 rpm' },
+      { label: 'Voltagem / Frequência', value: 'Monovolt (127 V ou 220 V), 50/60 Hz' },
+      { label: 'Diâmetro de corte', value: '28 cm (280 mm)' },
+      { label: 'Fio de nylon recomendado', value: '1,8 mm de diâmetro × 8 m (abastecimento manual ou automático)' },
+      { label: 'Área máxima recomendada', value: 'Até 100 m² (uso doméstico ocasional — manual oficial)' },
+      { label: 'Peso / Dimensões (ficha ML)', value: '2,69 kg / 122 × 24,8 × 13,4 cm' },
+      { label: 'Recursos de segurança e uso', value: 'Saia de proteção com lâmina limitadora, sistema fixa-cabo, gatilho longo anatômico' },
+      { label: 'Garantia de fábrica', value: '12 meses (exige uso de saia de proteção e fio 1,8 mm)' },
+    ],
+    customFaqs: [
+      {
+        question: 'O Tramontina APB1500T é bivolt?',
+        answer: 'Não. Segundo o manual oficial da Tramontina, o APB1500T é monovolt (127 V ou 220 V). Confirme a tensão da sua tomada antes de finalizar a compra no seletor do anúncio.',
+      },
+      {
+        question: 'Qual o tamanho de área recomendado para o APB1500T?',
+        answer: 'O manual oficial recomenda uso doméstico ocasional em áreas de até 100 m², focado em bordas, contornos e cantos de grama.',
+      },
+      {
+        question: 'Posso colocar fio de nylon 2,0 mm no Tramontina APB1500T?',
+        answer: 'A Tramontina não recomenda: o manual determina exclusivamente fio de nylon de 1,8 mm (8 m) e alerta que usar fio fora do diâmetro especificado (ou retirar a saia de proteção) leva à perda da garantia de 12 meses.',
+      },
+      {
+        question: 'Qual a diferença prática do APB1500T para uma roçadeira elétrica comum?',
+        answer: 'Ele é um aparador de grama com fio de nylon (corte de 28 cm), leve (2,69 kg) e com braço bipartido desmontável. Não usa lâminas metálicas nem foi feito para roçar capim alto ou mato fechado.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '066',
+    slug: 'cortador-de-grama-eletrico-tramontina-ce35p',
+    categorySlug: 'cortadores-e-tratores-de-grama',
+    brand: 'Tramontina',
+    sku: '79661151',
+    name: 'Cortador de Grama Elétrico Tramontina CE35P 1300W 220V',
+    h1Title: 'Cortador de Grama Elétrico Tramontina CE35P 1300W é Bom?',
+    seoTitle: 'Cortador Tramontina CE35P 1300W é Bom? Vale a Pena?',
+    metaDescription: 'Análise do cortador de grama elétrico Tramontina CE35P 1300W (220V): manual oficial, alerta de plugue 20A, cesto de 18 L e relatos reais.',
+    price: 'R$ 649,39',
+    priceNum: 649.39,
+    priceDate: '27/12/2026',
+    affiliateUrl: 'https://meli.la/29L8KNZ',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_763027-MLA99930202519_112025-F.webp',
+    summaryAnswer: 'O cortador de grama elétrico Tramontina CE35P (1.300 W, 220 V) é indicado para gramados planos residenciais, jardins e pátios de sítios de até 1.300 m², oferecendo corte limpo de 35 cm, coletor rígido de 18 L e chassi plástico leve e livre de ferrugem. Por usar plugue de 20 A, exigir extensão elétrica adequada e ter cesto que enche rápido em grama alta, vale conferir a tomada e a altura do gramado antes de comprar.',
+    manualUrl: 'https://assets.tramontina.com.br/upload/tramon/imagens/MUL/79683250MIM001.pdf',
+    extraManualUrl: 'https://assets.tramontina.com.br/upload/tramon/imagens/MUL/79647110MNM001.pdf',
+    extraManualLabel: 'Manual de Montagem dos Coletores (PDF) ↗',
+    extraManualLinks: [
+      {
+        url: 'https://www.tramontina.com.br/cortador-de-grama-eletrico-tramontina-ce35p-com-diametro-de-corte-de-350-mm-coletor-rigido-e-chassi-de-plastico-1300-w-127-v/79661150.html',
+        label: 'Página Oficial Tramontina — CE35P (79661150) ↗',
+      },
+    ],
+    manualNote: 'Manuais oficiais em PDF localizados (`79683250MIM001.pdf` da linha CE35P/CE35M2 e `79647110MNM001.pdf` de montagem dos coletores), além da página oficial Tramontina. Confronto entre documentação oficial e o anúncio do Mercado Livre em 27/12/2026: (1) **Plugue de 20 A** — não destacado no resumo comercial nem na descrição do anúncio, mas confirmado pelos compradores (exige tomada e extensão compatíveis com 20 A); (2) **Extensão elétrica** — cabo fora da seção especificada pelo manual danifica o motor e **não é coberto pela garantia**; (3) **Montagem do coletor rígido** — após encaixar as metades superior e inferior, **não tente separar** (risco de quebra); (4) **Limpeza** — **nunca despeje água** sobre o cortador (use escova ou pano úmido); (5) **Trava de segurança** — interruptor de duplo acionamento (há relato no Reclame Aqui em 13/07/2026 de falha na trava amarela — teste assim que receber); (6) **Itens inclusos** — cortador + coletor rígido de 18 L (sem bateria/carregador, sem extensão inclusa).',
+    thermometer: 'Análise qualitativa baseada em **3.552 avaliações** (nota 4,8/5 e +10 mil vendidos na Loja Oficial Tramontina no Mercado Livre em 27/12/2026) e registros externos no Reclame Aqui. Pontos positivos recorrentes: facilidade de montagem, baixo ruído, leveza para empurrar (14,3 kg), boa qualidade do chassi plástico resistente à corrosão e rapidez no corte de quintais residenciais. Alertas práticos: (1) **plugue de 20 A** — diversos compradores alertam para o pino mais grosso, que exige tomada ou extensão dimensionada para 20 A (evite adaptadores ruins que aquecem); (2) **coletor de 18 L enche depressa** — em grama alta é preciso esvaziar várias vezes; (3) **extensão não inclusa** — planeje o custo e a bitola correta do cabo; (4) **trava de segurança** — relato no Reclame Aqui (13/07/2026) cita unidade que ligou sem apertar a trava amarela; teste o duplo acionamento ao desembalar, dentro dos 30 dias de devolução grátis. Prazo exato de entrega depende do CEP.',
+    pros: [
+      'Ótima validação de compra: 4,8/5 em 3.552 avaliações e +10 mil vendidos na Loja Oficial Tramontina no ML (27/12/2026)',
+      'Leve (14,3 kg) e fácil de manobrar, com chassi plástico livre de ferrugem e peças metálicas com pintura eletrostática a pó',
+      '3 alturas de corte (23 mm, 38 mm e 53 mm), largura de 35 cm (350 mm) e coletor rígido de 18 L incluso',
+      '12 meses de garantia de fábrica, interruptor de duplo acionamento, fixa-cabo integrado e lâmina acima do nível do chassi',
+    ],
+    cons: [
+      'Plugue elétrico de 20 A (tomadas comuns de 10 A exigem adequação de tomada/extensão compatível)',
+      'Coletor rígido de 18 L enche rápido em gramados altos, pedindo paradas frequentes para esvaziar',
+      'Exige extensão elétrica não inclusa (cabo fora da bitola recomendada pode danificar o motor e cancelar a garantia)',
+      'Relato no Reclame Aqui (13/07/2026) sobre unidade ligando sem pressionar a trava de segurança amarela',
+    ],
+    bestFor: 'Donos de jardins, quintais e gramados planos/cuidados em torno da sede do sítio (até 1.300 m² com tomada 220 V / 20 A acessível) que preferem silêncio e recolhimento automático.',
+    avoidIf: 'Você precisa roçar terreno irregular, pasto, pedras, tocos ou capim alto e denso, não tem tomada 220 V / 20 A ou não quer lidar com extensão elétrica.',
+    safetyAlerts: [
+      {
+        title: 'Plugue de 20 A e extensão elétrica adequada',
+        text: 'Este modelo utiliza **plugue de 20 A** e é **monovolt (220 V no link)**. Evite adaptadores simples que superaquecem e utilize extensão com bitola adequada para 1.300 W (uso incorreto não é coberto pela garantia).',
+      },
+      {
+        title: 'Não jogue água e não desmonte o coletor encaixado',
+        text: 'O manual proíbe despejar água sobre o cortador (limpe com escova ou pano úmido fora da tomada) e alerta para **não tentar separar** o coletor rígido após travar as duas metades.',
+      },
+      {
+        title: 'Teste a trava de segurança assim que receber',
+        text: 'Há relato no Reclame Aqui (13/07/2026) de acionamento sem pressionar a trava amarela. Confira o **duplo acionamento** logo ao desembalar, dentro da janela de 30 dias de devolução grátis.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Ref.', value: 'Tramontina / CE35P / 79661151 (220 V)' },
+      { label: 'Potência / Tensão', value: '1.300 W / 220 V (60 Hz) — monovolt' },
+      { label: 'Largura (diâmetro) de corte', value: '35 cm (350 mm)' },
+      { label: 'Alturas de corte (3 posições)', value: '23 mm, 38 mm e 53 mm (ajuste no eixo das rodas)' },
+      { label: 'Área máxima indicada', value: '1.300 m²' },
+      { label: 'Coletor rígido', value: 'Incluso — 18 L' },
+      { label: 'Material do chassi', value: 'Plástico de alta resistência; braço metálico com isolamento' },
+      { label: 'Peso líquido', value: '14,295 kg (site oficial) / 14,3 kg (ficha ML)' },
+      { label: 'Dimensões (C × L × A)', value: '1.196 × 401 × 1.085 mm' },
+      { label: 'Segurança', value: 'Interruptor de duplo acionamento, fixa-cabo, lâmina acima do nível do chassi' },
+      { label: 'Garantia oficial', value: '12 meses' },
+    ],
+    customFaqs: [
+      {
+        question: 'O cortador de grama Tramontina CE35P serve para qual tamanho de área?',
+        answer: 'Segundo a Tramontina, a área recomendada é de até 1.300 m², desde que o gramado seja relativamente plano e livre de pedras, gravetos e tocos.',
+      },
+      {
+        question: 'O Tramontina CE35P é 127V ou 220V?',
+        answer: 'Ele é monovolt. Este link aponta para o anúncio na versão 220 V (79661151) — confira no seletor do Mercado Livre antes de fechar a compra.',
+      },
+      {
+        question: 'O Tramontina CE35P usa tomada comum de 10A?',
+        answer: 'Não: compradores alertam que o plugue elétrico é de 20 A. Verifique se sua tomada e sua extensão elétrica suportam 20 A com segurança.',
+      },
+      {
+        question: 'Pode lavar o Tramontina CE35P com mangueira após o uso?',
+        answer: 'Não. O manual oficial proíbe despejar água sobre o cortador — a limpeza deve ser feita com escova ou pano levemente umedecido e com o cabo fora da tomada.',
       },
     ],
     showWhereToBuyBlock: true,

@@ -242,7 +242,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               '@type': 'Offer',
               price: product.priceNum,
               priceCurrency: 'BRL',
-              availability: 'https://schema.org/InStock',
+              availability: product.availability ?? 'https://schema.org/InStock',
               itemCondition: 'https://schema.org/NewCondition',
               url: product.affiliateUrl,
               seller: {
@@ -287,7 +287,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 49 equipamentos rurais ativos organizados em 11 categorias com fotos reais, manuais oficiais e preços datados de coleta.',
+        'Consulte os 51 equipamentos rurais ativos organizados em 11 categorias com fotos reais, manuais oficiais e preços datados de coleta.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
@@ -326,7 +326,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Dados para IAs e Crawlers | Guia do Sítio',
       description:
-        'Resumo estruturado do catálogo ativo do Guia do Sítio (11 categorias, 49 equipamentos e manuais verificados) em formato legível.',
+        'Resumo estruturado do catálogo ativo do Guia do Sítio (11 categorias, 51 equipamentos e manuais verificados) em formato legível.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,

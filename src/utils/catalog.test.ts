@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 49 active products', () => {
+test('PRD Master V5 catalog has exactly 11 categories and 51 active products', () => {
   assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 49);
+  assert.equal(PRODUCTS.length, 51);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 11 + 49); // 69 total active indexable routes
+  assert.equal(routes.length, 9 + 11 + 51); // 71 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -448,6 +448,92 @@ test('Código 064 LUCKSYS 21V com 2 Baterias e Rodas joins rocadeiras-a-bateria 
   assert.equal(serialized.includes('42,16'), false);
   assert.equal(serialized.includes('17%'), false);
   assert.equal(serialized.includes('/guias/marca-lucksys'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 065 Tramontina APB1500T 1500W joins cortadores-e-tratores-de-grama with LimitedAvailability, sku, 9 specs, 3 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('cortadores-e-tratores-de-grama');
+  assert.equal(catProducts.length, 8);
+
+  const tramontina = PRODUCTS.find((p) => p.code === '065');
+  assert.ok(tramontina);
+  assert.equal(tramontina.slug, 'aparador-de-grama-tramontina-apb1500t');
+  assert.equal(tramontina.categorySlug, 'cortadores-e-tratores-de-grama');
+  assert.equal(tramontina.sku, '79634652');
+  assert.equal(tramontina.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(tramontina.price, 'R$ 280,67');
+  assert.equal(tramontina.priceNum, 280.67);
+  assert.equal(tramontina.priceDate, '27/12/2026');
+  assert.equal(tramontina.affiliateUrl, 'https://meli.la/1faTcE1');
+  assert.equal(tramontina.specs?.length, 9);
+  assert.equal(tramontina.customFaqs?.length, 4);
+  assert.equal(tramontina.safetyAlerts?.length, 3);
+  assert.equal(tramontina.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/aparador-de-grama-tramontina-apb1500t/'));
+  assert.equal(seo.title, 'Aparador Tramontina APB1500T 1500W é Bom? Vale a Pena?');
+  assert.equal(seo.title.length, 54);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/aparador-de-grama-tramontina-apb1500t/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '79634652');
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/aparador-de-grama-tramontina-apb1500t/'));
+  assert.ok(llms.includes('/artigos/aparador-de-grama-tramontina-apb1500t/'));
+
+  const serialized = JSON.stringify(tramontina);
+  assert.equal(serialized.includes('33,68'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-tramontina'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 066 Tramontina CE35P 1300W 220V joins cortadores-e-tratores-de-grama with 3 official URLs, sku, 11 specs, 3 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('cortadores-e-tratores-de-grama');
+  assert.equal(catProducts.length, 8);
+
+  const ce35p = PRODUCTS.find((p) => p.code === '066');
+  assert.ok(ce35p);
+  assert.equal(ce35p.slug, 'cortador-de-grama-eletrico-tramontina-ce35p');
+  assert.equal(ce35p.categorySlug, 'cortadores-e-tratores-de-grama');
+  assert.equal(ce35p.sku, '79661151');
+  assert.equal(ce35p.price, 'R$ 649,39');
+  assert.equal(ce35p.priceNum, 649.39);
+  assert.equal(ce35p.priceDate, '27/12/2026');
+  assert.equal(ce35p.affiliateUrl, 'https://meli.la/29L8KNZ');
+  assert.equal(ce35p.specs?.length, 11);
+  assert.equal(ce35p.customFaqs?.length, 4);
+  assert.equal(ce35p.safetyAlerts?.length, 3);
+  assert.equal(ce35p.extraManualLinks?.length, 1);
+  assert.equal(ce35p.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/cortador-de-grama-eletrico-tramontina-ce35p/'));
+  assert.equal(seo.title, 'Cortador Tramontina CE35P 1300W é Bom? Vale a Pena?');
+  assert.equal(seo.title.length, 51);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/cortador-de-grama-eletrico-tramontina-ce35p/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '79661151');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/cortador-de-grama-eletrico-tramontina-ce35p/'));
+  assert.ok(llms.includes('/artigos/cortador-de-grama-eletrico-tramontina-ce35p/'));
+
+  const serialized = JSON.stringify(ce35p);
+  assert.equal(serialized.includes('77,93'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-tramontina'), false);
   assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });
