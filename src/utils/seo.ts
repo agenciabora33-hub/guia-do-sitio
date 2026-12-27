@@ -234,6 +234,8 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               '@type': 'Brand',
               name: product.brand,
             },
+            ...(product.sku ? { sku: product.sku } : {}),
+            ...(product.gtin13 ? { gtin13: product.gtin13 } : {}),
             image: product.imageUrl,
             description: product.metaDescription,
             offers: {
@@ -285,7 +287,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 46 equipamentos rurais ativos organizados em 10 categorias com fotos reais, manuais oficiais e preços datados de coleta.',
+        'Consulte os 47 equipamentos rurais ativos organizados em 10 categorias com fotos reais, manuais oficiais e preços datados de coleta.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
@@ -324,7 +326,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Dados para IAs e Crawlers | Guia do Sítio',
       description:
-        'Resumo estruturado do catálogo ativo do Guia do Sítio (10 categorias, 46 equipamentos e manuais verificados) em formato legível.',
+        'Resumo estruturado do catálogo ativo do Guia do Sítio (10 categorias, 47 equipamentos e manuais verificados) em formato legível.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,

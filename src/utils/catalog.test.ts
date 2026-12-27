@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 10 categories and 46 active products', () => {
+test('PRD Master V5 catalog has exactly 10 categories and 47 active products', () => {
   assert.equal(CATEGORIES.length, 10);
-  assert.equal(PRODUCTS.length, 46);
+  assert.equal(PRODUCTS.length, 47);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 10 + 46); // 65 total active indexable routes
+  assert.equal(routes.length, 9 + 10 + 47); // 66 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -228,7 +228,7 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
 test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 9);
+  assert.equal(catProducts.length, 10);
 
   const vulcan = PRODUCTS.find((p) => p.code === '058');
   assert.ok(vulcan);
@@ -257,7 +257,7 @@ test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with com
 
 test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 official URLs, 12 specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 9);
+  assert.equal(catProducts.length, 10);
 
   const toyama = PRODUCTS.find((p) => p.code === '059');
   assert.ok(toyama);
@@ -288,7 +288,7 @@ test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 offici
 
 test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 official URLs, 13 specs, FAQs, 27/12/2026 date and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 9);
+  assert.equal(catProducts.length, 10);
 
   const toyama = PRODUCTS.find((p) => p.code === '060');
   assert.ok(toyama);
@@ -318,5 +318,49 @@ test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 offici
   assert.equal(serialized.includes('82,68'), false);
   assert.equal(serialized.includes('12%'), false);
   assert.equal(serialized.includes('/guias/marca-toyama'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official URLs, 18 specs, sku/gtin13 JSON-LD, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 10);
+
+  const branco = PRODUCTS.find((p) => p.code === '061');
+  assert.ok(branco);
+  assert.equal(branco.slug, 'rocadeira-branco-br-52g');
+  assert.equal(branco.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(branco.sku, '90315190');
+  assert.equal(branco.gtin13, '7899624830253');
+  assert.equal(branco.price, 'R$ 669,00');
+  assert.equal(branco.priceNum, 669);
+  assert.equal(branco.priceDate, '27/12/2026');
+  assert.equal(branco.affiliateUrl, 'https://meli.la/2k1g9Dj');
+  assert.equal(branco.specs?.length, 18);
+  assert.equal(branco.customFaqs?.length, 4);
+  assert.equal(branco.safetyAlerts?.length, 2);
+  assert.equal(branco.extraManualLinks?.length, 1);
+  assert.equal(branco.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-branco-br-52g/'));
+  assert.equal(seo.title, 'Roçadeira Branco BR-52G 52cc é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 48);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-branco-br-52g/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '90315190');
+  assert.equal(productSchema.gtin13, '7899624830253');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-branco-br-52g/'));
+  assert.ok(llms.includes('/artigos/rocadeira-branco-br-52g/'));
+
+  const serialized = JSON.stringify(branco);
+  assert.equal(serialized.includes('133,80'), false);
+  assert.equal(serialized.includes('20%'), false);
+  assert.equal(serialized.includes('/guias/marca-branco'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });

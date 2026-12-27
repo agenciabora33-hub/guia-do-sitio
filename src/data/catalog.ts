@@ -38,6 +38,8 @@ export interface Product {
   customFaqs?: Array<{ question: string; answer: string }>;
   safetyAlerts?: Array<{ title: string; text: string }>;
   showWhereToBuyBlock?: boolean;
+  sku?: string;
+  gtin13?: string;
 }
 
 export const CATEGORIES: Category[] = [
@@ -1486,6 +1488,98 @@ export const PRODUCTS: Product[] = [
       {
         question: 'A TBC52H serve para cortar gramado residencial fino?',
         answer: 'Ela corta, mas compradores alertam que é mais difícil manter o acabamento homogêneo do que com um cortador de carrinho, além de consumir mais combustível.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '061',
+    slug: 'rocadeira-branco-br-52g',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'Branco',
+    sku: '90315190',
+    gtin13: '7899624830253',
+    name: 'Roçadeira a Gasolina Branco BR-52G 52cc',
+    h1Title: 'Roçadeira Branco BR-52G 52cc é Boa? Análise para Sítio e Chácara',
+    seoTitle: 'Roçadeira Branco BR-52G 52cc é Boa? Vale a Pena?',
+    metaDescription: 'Análise da roçadeira Branco BR-52G 52cc (2,0 cv): ficha oficial, divergências no anúncio, relatos reais e para qual tamanho de sítio vale a pena.',
+    price: 'R$ 669,00',
+    priceNum: 669.0,
+    priceDate: '27/12/2026',
+    affiliateUrl: 'https://meli.la/2k1g9Dj',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_812595-MLA118690280122_102026-F.webp',
+    summaryAnswer: 'A roçadeira a gasolina Branco BR-52G (51,7 cc e 2,0 cv) é indicada para sítios e chácaras de médio porte que precisam encarar capim alto, pasto fechado e vegetação mais densa com frequência. Seu tubo inteiro de 28 mm e eixo cardã de 9 estrias entregam robustez acima de máquinas leves de jardim, mas o peso líquido real de 9,3 kg exige uso correto do cinto duplo de sustentação.',
+    manualUrl: 'https://www.branco.com.br/hubfs/Branco/Files/Product%20Catalogs/FichaTecnica_Rocadeira_BR52G_90315190_BrancoMotores%20(1)%20(1).pdf',
+    extraManualUrl: 'https://cdn2.madeiramadeira.com.br/atributo/branco/373224-manual-br26-33-43-52-12975750m-jul-17.pdf',
+    extraManualLabel: 'Manual de Instruções Branco Linha BR (PDF) ↗',
+    extraManualLinks: [
+      {
+        url: 'https://www.branco.com.br/pt-br/produtos/br-25g',
+        label: 'Página Oficial Branco (linha BR) ↗',
+      },
+    ],
+    manualNote: 'Ficha técnica oficial em PDF localizada (código Branco `90315190`, EAN13 `7899624830253`) e manual da linha BR (versão jul/2017 — confirme no manual impresso da caixa se houve revisão recente). Confronto entre a ficha oficial da Branco Motores e o anúncio do Mercado Livre em 27/12/2026: (1) **Garantia** — ficha oficial declara **6 meses**, enquanto o anúncio informa **1 ano** (prevalece o certificado oficial salvo extensão formal na NF); (2) **Tanque** — **1,1 L** oficial contra **950 mL** no anúncio (150 mL a menos); (3) **Peso líquido** — **9,3 kg** oficial (3,4 kg tubo + 5,9 kg motor) contra **8 kg** no anúncio (subestima em 1,3 kg); (4) **Comprimento** — **1,8 m (1.800 mm)** oficial contra **1,7 m** no anúncio; (5) **Rotação máxima** — **9.300 rpm** oficial (6.500 rpm em potência máx.) contra **8.500 rpm** no anúncio; (6) **Carburador Walbro** — não verificado na ficha pública (declara apenas "membrana com bulbo"); (7) **Proporção de óleo 2T** — confirmada em **25:1** (40 mL/L); (8) **Acessórios** — ficha oficial lista cinto, kit de chaves, nylon, lâmina 3 pontas e manual (o anúncio cita a lâmina apenas na descrição — confira cinto e lâmina no recebimento).',
+    thermometer: 'Análise qualitativa baseada nos comentários públicos do anúncio no Mercado Livre (4,7/5 em 224 avaliações e 113 comentários em 27/12/2026) e em registros externos no Reclame Aqui. Pontos positivos recorrentes: força do motor, percepção de originalidade e robustez das peças, e bom conjunto de acessórios pelo valor cobrado. Alertas práticos: (1) há relato no próprio anúncio de envio do modelo BR-52A em vez da BR-52G — ao receber, confira imediatamente na etiqueta da caixa e no motor o código **90315190 / BR-52G**; (2) embora a Branco Motores exiba reputação **Ótima (9,1/10)** e selo verificado no Reclame Aqui em 27/12/2026, existe reclamação de 22/10/2026 sobre defeito no segundo dia de uso e assistência autorizada a mais de 30 km (região sul de SP), com suporte/envio de peça via WhatsApp; (3) antes de abastecer, revise aperto do guidão, alinhamento do tubo de 28 mm, presença da lâmina 3 pontas e mistura correta **25:1**. Prazo exato de entrega depende do CEP; cobertura de assistência por município e marca Walbro do carburador: não verificados.',
+    pros: [
+      'Motor 2 tempos de 51,7 cc e 2,0 cv (1,47 kW) com tubo inteiro de 28 mm e eixo estriado de 8 mm (9 estrias)',
+      'Mistura de combustível padrão 25:1 (40 mL de óleo 2T por litro de gasolina) e regulagem do carburador por chave de fenda',
+      'Acompanha lâmina de corte de 3 pontas, carretel de nylon, cinto de segurança, kit de chaves e manuais (ficha oficial)',
+      'Branco Motores com reputação Ótima (9,1/10) no Reclame Aqui na consulta de 27/12/2026',
+    ],
+    cons: [
+      'Peso líquido oficial somado de 9,3 kg (motor 5,9 kg + tubo 3,4 kg), cansativo sem boa regulagem do cinto',
+      'Garantia oficial de 6 meses — metade do prazo de 1 ano exibido no anúncio do Mercado Livre',
+      'Rede de assistência autorizada pode ficar distante em alguns municípios (relato em SP a mais de 30 km)',
+      'Anúncio no Mercado Livre apresenta divergências técnicas (peso, tanque, comprimento e rpm) frente à ficha oficial',
+    ],
+    bestFor: 'Donos de chácaras, sítios e pequenos pastos com capim alto, braquiária ou mato denso que precisam alternar entre fio de nylon (440 mm) e lâmina de 3 pontas.',
+    avoidIf: 'Você busca uma máquina leve apenas para aparar bordas de grama residencial ou precisa de assistência técnica no próprio bairro sem confirmar cobertura da Branco na sua cidade.',
+    safetyAlerts: [
+      {
+        title: 'Confira o modelo exato na entrega (código 90315190)',
+        text: 'Há relato no próprio anúncio de envio da **BR-52A** no lugar da **BR-52G**. Antes de abastecer ou montar, confira na etiqueta da caixa e no motor a identificação **BR-52G / 90315190**.',
+      },
+      {
+        title: 'Pré-verificação antes do primeiro funcionamento',
+        text: 'Confirme aperto dos parafusos do guidão, alinhamento do tubo de 28 mm, presença da lâmina de 3 pontas e do cinto de segurança, e prepare a mistura correta **25:1** (40 mL de óleo 2T por litro de gasolina).',
+      },
+    ],
+    specs: [
+      { label: 'Motor', value: '2 tempos, monocilíndrico' },
+      { label: 'Cilindrada', value: '51,7 cc' },
+      { label: 'Potência', value: '2,0 cv (1,47 kW) a 6.500 rpm' },
+      { label: 'Rotação máxima / marcha lenta', value: '9.300 rpm / 3.200 rpm' },
+      { label: 'Combustível (Gasolina : Óleo 2T)', value: '25:1 (40 mL de óleo por litro de gasolina)' },
+      { label: 'Capacidade do tanque', value: '1,1 L' },
+      { label: 'Carburador', value: 'Membrana com bulbo, regulagem por chave de fenda' },
+      { label: 'Filtro de ar', value: 'Filtro simples — espuma' },
+      { label: 'Partida', value: 'Manual' },
+      { label: 'Largura de corte (nylon)', value: '440 mm' },
+      { label: 'Guidão / Tubo', value: 'Guidão bipartido / Tubo inteiro Ø 28,0 mm' },
+      { label: 'Eixo cardã', value: 'Ø 8,0 mm, ponta estriada (9 estrias)' },
+      { label: 'Dimensões montada (C × L × A)', value: '1.800 × 270 × 260 mm' },
+      { label: 'Peso líquido (tubo + motor)', value: '3,4 kg + 5,9 kg = 9,3 kg' },
+      { label: 'Peso bruto (embalagem)', value: '3,9 kg + 6,4 kg = 10,3 kg' },
+      { label: 'Acessórios oficiais', value: 'Cinto de segurança, kit de chaves, cortador de nylon, lâmina 3 pontas e manuais' },
+      { label: 'Garantia oficial', value: '6 meses' },
+      { label: 'Código / EAN13', value: '90315190 / 7899624830253' },
+    ],
+    customFaqs: [
+      {
+        question: 'Qual a mistura de óleo 2 tempos para a Branco BR-52G?',
+        answer: 'Segundo a ficha técnica oficial da Branco Motores (90315190), a proporção é 25:1, o que equivale a 40 mL de óleo 2 tempos por litro de gasolina.',
+      },
+      {
+        question: 'A Branco BR-52G aguenta capim alto e pasto fechado?',
+        answer: 'Sim. Com motor 2 tempos de 51,7 cc (2,0 cv), tubo inteiro de 28 mm e eixo estriado de 8 mm (9 estrias), ela é projetada para gramados densos, pastos e capoeiras usando fio de nylon ou lâmina de 3 pontas.',
+      },
+      {
+        question: 'Qual o peso real e o tamanho do tanque da Branco BR-52G?',
+        answer: 'Na ficha oficial da fabricante, o peso líquido somado é 9,3 kg (motor 5,9 kg + tubo 3,4 kg) e o tanque comporta 1,1 L. Alguns anúncios no varejo listam 8 kg e 950 mL, por isso vale considerar os números oficiais.',
+      },
+      {
+        question: 'Qual a garantia da Branco BR-52G?',
+        answer: 'A ficha técnica oficial da Branco indica 6 meses de garantia, embora o anúncio no Mercado Livre mencione 1 ano. Guarde a nota fiscal e confira o certificado impresso na caixa para saber o prazo exato coberto.',
       },
     ],
     showWhereToBuyBlock: true,
