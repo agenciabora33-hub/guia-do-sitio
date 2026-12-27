@@ -318,13 +318,40 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             ))}
           </div>
         ) : (
-          <p className="flex items-start gap-2 rounded-xl bg-[#FAFAF7] px-4 py-3 text-sm text-[#4A4E47] border border-[#E6E6DF]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4A4E47]" aria-hidden="true" />
-            <span>
-              Manual oficial em PDF não localizado publicamente nesta coleta. Confira sempre o
-              documento impresso enviado na caixa e os dados da etiqueta do fabricante.
-            </span>
-          </p>
+          <div className="space-y-3">
+            <p className="flex items-start gap-2 rounded-xl bg-[#FAFAF7] px-4 py-3 text-sm text-[#4A4E47] border border-[#E6E6DF]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4A4E47]" aria-hidden="true" />
+              <span>
+                Manual oficial em PDF não localizado publicamente nesta coleta. Confira sempre o
+                documento impresso enviado na caixa e os dados da etiqueta do fabricante.
+              </span>
+            </p>
+            {(product.extraManualUrl || (product.extraManualLinks && product.extraManualLinks.length > 0)) && (
+              <div className="flex flex-wrap gap-3">
+                {product.extraManualUrl && (
+                  <a
+                    href={product.extraManualUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#E6E6DF] bg-[#FAFAF7] px-5 py-2.5 text-sm font-semibold text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+                  >
+                    <span>{product.extraManualLabel ?? 'Downloads oficiais do fabricante ↗'}</span>
+                  </a>
+                )}
+                {product.extraManualLinks?.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#E6E6DF] bg-[#FAFAF7] px-5 py-2.5 text-sm font-semibold text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+                  >
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         )}
       </section>
 

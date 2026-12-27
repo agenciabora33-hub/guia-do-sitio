@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 10 categories and 47 active products', () => {
-  assert.equal(CATEGORIES.length, 10);
-  assert.equal(PRODUCTS.length, 47);
+test('PRD Master V5 catalog has exactly 11 categories and 49 active products', () => {
+  assert.equal(CATEGORIES.length, 11);
+  assert.equal(PRODUCTS.length, 49);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 10 + 47); // 66 total active indexable routes
+  assert.equal(routes.length, 9 + 11 + 49); // 69 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -361,6 +361,93 @@ test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official
   assert.equal(serialized.includes('133,80'), false);
   assert.equal(serialized.includes('20%'), false);
   assert.equal(serialized.includes('/guias/marca-branco'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 062 The Black Tools TCG21C-2B and rocadeiras-a-bateria category have complete data, honest missing-PDF state and zero commission leak', () => {
+  const cat = CATEGORIES.find((c) => c.slug === 'rocadeiras-a-bateria');
+  assert.ok(cat);
+  assert.equal(cat.fallbackCode, '062');
+  assert.equal(cat.fallbackUrl, 'https://meli.la/1wvMBt6');
+  assert.ok(cat.seoTitle.length <= 60);
+
+  const catProducts = getProductsByCategory('rocadeiras-a-bateria');
+  assert.equal(catProducts.length, 2);
+
+  const tcg = PRODUCTS.find((p) => p.code === '062');
+  assert.ok(tcg);
+  assert.equal(tcg.slug, 'rocadeira-a-bateria-the-black-tools-tcg21c-2b');
+  assert.equal(tcg.categorySlug, 'rocadeiras-a-bateria');
+  assert.equal(tcg.sku, 'KIT24252_22984');
+  assert.equal(tcg.manualUrl, null);
+  assert.ok(tcg.extraManualUrl?.includes('theblacktools.com'));
+  assert.equal(tcg.price, 'R$ 299,90');
+  assert.equal(tcg.priceNum, 299.9);
+  assert.equal(tcg.priceDate, '27/12/2026');
+  assert.equal(tcg.affiliateUrl, 'https://meli.la/1wvMBt6');
+  assert.equal(tcg.specs?.length, 12);
+  assert.equal(tcg.customFaqs?.length, 4);
+  assert.equal(tcg.safetyAlerts?.length, 1);
+  assert.equal(tcg.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-a-bateria-the-black-tools-tcg21c-2b/'));
+  assert.equal(seo.title, 'Roçadeira The Black Tools TCG21C-2B é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 55);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-a-bateria-the-black-tools-tcg21c-2b/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, 'KIT24252_22984');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/categorias/rocadeiras-a-bateria/'));
+  assert.ok(sitemap.includes('/artigos/rocadeira-a-bateria-the-black-tools-tcg21c-2b/'));
+  assert.ok(llms.includes('/categorias/rocadeiras-a-bateria/'));
+  assert.ok(llms.includes('/artigos/rocadeira-a-bateria-the-black-tools-tcg21c-2b/'));
+
+  const serialized = JSON.stringify(tcg);
+  assert.equal(serialized.includes('35,99'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-the-black-tools'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 064 LUCKSYS 21V com 2 Baterias e Rodas joins rocadeiras-a-bateria with manualUrl null, 11 specs, 2 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-bateria');
+  assert.equal(catProducts.length, 2);
+
+  const lucksys = PRODUCTS.find((p) => p.code === '064');
+  assert.ok(lucksys);
+  assert.equal(lucksys.slug, 'rocadeira-a-bateria-lucksys-21v-2-baterias-rodas');
+  assert.equal(lucksys.categorySlug, 'rocadeiras-a-bateria');
+  assert.equal(lucksys.manualUrl, null);
+  assert.equal(lucksys.price, 'R$ 248,00');
+  assert.equal(lucksys.priceNum, 248);
+  assert.equal(lucksys.priceDate, '27/12/2026');
+  assert.equal(lucksys.affiliateUrl, 'https://meli.la/2ic4t74');
+  assert.equal(lucksys.specs?.length, 11);
+  assert.equal(lucksys.customFaqs?.length, 4);
+  assert.equal(lucksys.safetyAlerts?.length, 2);
+  assert.equal(lucksys.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-a-bateria-lucksys-21v-2-baterias-rodas/'));
+  assert.equal(seo.title, 'Roçadeira a Bateria LUCKSYS 2800W é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 53);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-a-bateria-lucksys-21v-2-baterias-rodas/');
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-a-bateria-lucksys-21v-2-baterias-rodas/'));
+  assert.ok(llms.includes('/artigos/rocadeira-a-bateria-lucksys-21v-2-baterias-rodas/'));
+
+  const serialized = JSON.stringify(lucksys);
+  assert.equal(serialized.includes('42,16'), false);
+  assert.equal(serialized.includes('17%'), false);
+  assert.equal(serialized.includes('/guias/marca-lucksys'), false);
   assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });

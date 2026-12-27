@@ -9,11 +9,11 @@ const isDist = process.argv.includes('--dist');
 const errors: string[] = [];
 
 // 1. Validate catalog dataset
-if (CATEGORIES.length !== 10) {
-  errors.push(`Esperadas 10 categorias ativas, encontradas ${CATEGORIES.length}.`);
+if (CATEGORIES.length !== 11) {
+  errors.push(`Esperadas 11 categorias ativas, encontradas ${CATEGORIES.length}.`);
 }
-if (PRODUCTS.length !== 47) {
-  errors.push(`Esperados 47 produtos ativos, encontrados ${PRODUCTS.length}.`);
+if (PRODUCTS.length !== 49) {
+  errors.push(`Esperados 49 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
 const inactiveCodes = new Set(['024', '035', '042']);

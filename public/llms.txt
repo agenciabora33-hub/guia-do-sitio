@@ -6,7 +6,7 @@ Atualizado em: 27 de Dezembro de 2026
 Arquitetura plana: Home -> /categorias/<slug>/ -> /artigos/<slug>/
 Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem custo extra para você.
 
-## Categorias Ativas (10)
+## Categorias Ativas (11)
 
 - [Roçadeiras a Gasolina](https://guiadositio.com.br/categorias/rocadeiras-a-gasolina/): Modelos laterais 2T de 43cc a 78cc para capim alto, cerca e limpeza periódica de chácaras e sítios.
 - [Motosserras a Gasolina](https://guiadositio.com.br/categorias/motosserras-a-gasolina/): Motosserras para poda, lenha e manejo de toras, com checagem de sabre, potência e manual oficial.
@@ -18,8 +18,9 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - [Cerca Elétrica Rural](https://guiadositio.com.br/categorias/cerca-eletrica-rural/): Eletrificadores bivolt e solar com alerta claro entre km comercial, alcance linear real e joules.
 - [Cercamento Rural](https://guiadositio.com.br/categorias/cercamento-rural/): Arames farpados e cercas convencionais sem eletricidade para divisas, pastos e contenção de animais de grande porte.
 - [Trituradores e Compostagem](https://guiadositio.com.br/categorias/trituradores-e-compostagem/): Trituradores de galhos elétricos para transformar podas, folhas e restos de horta em composto orgânico.
+- [Roçadeiras a Bateria](https://guiadositio.com.br/categorias/rocadeiras-a-bateria/): Modelos leves a bateria de lítio para acabamento de grama baixa, bordas e manutenção rápida de quintais e jardins.
 
-## Análises de Produtos Ativos (47)
+## Análises de Produtos Ativos (49)
 
 - [Roçadeira 2T a Gasolina Aparador + Motopoda](https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/): R$ 757,15 em 20/12/2026 — Indicada para chácaras e sítios pequenos que precisam alternar entre roçagem de capim e poda ocasional de galhos com um único motor. Exige conferência cuidadosa de marca, cilindrada e peças recebidas na entrega.
 - [Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda](https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/): R$ 620,30 em 20/12/2026 — Serve para limpeza periódica de quintais grandes e chácaras com capim alto pelo baixo custo inicial. Não é recomendada para uso diário intenso nem para quem depende de suporte ativo da marca no Brasil.
@@ -68,6 +69,8 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - [Roçadeira Lateral a Gasolina Toyama TBC43H 42,7cc 1,7 HP](https://guiadositio.com.br/artigos/rocadeira-toyama-tbc43h-43cc/): R$ 640,30 em 20/12/2026 — Indicada para pequenos sítios, chácaras e terrenos de médio porte em uso ocasional a moderado que pedem motor 2 tempos de 42,7 cc (1,7 HP) mais leve e com bom custo-benefício. Não é voltada para uso profissional diário de 6–8 horas contínuas.
 - [Roçadeira Lateral a Gasolina Toyama TBC52H 51,6cc 2,0 HP](https://guiadositio.com.br/artigos/rocadeira-toyama-tbc52h-52cc/): R$ 689,00 em 27/12/2026 — Indicada para sítios, chácaras e terrenos com mato alto em uso ocasional a moderado que exigem motor 2 tempos de 51,6 cc (2,0 HP), tubo robusto de 28 mm e eixo extra longo. Não é recomendada para gramados residenciais pequenos (corte menos homogêneo que carrinho) nem para jornada profissional diária intensa.
 - [Roçadeira a Gasolina Branco BR-52G 52cc](https://guiadositio.com.br/artigos/rocadeira-branco-br-52g/): R$ 669,00 em 27/12/2026 — A roçadeira a gasolina Branco BR-52G (51,7 cc e 2,0 cv) é indicada para sítios e chácaras de médio porte que precisam encarar capim alto, pasto fechado e vegetação mais densa com frequência. Seu tubo inteiro de 28 mm e eixo cardã de 9 estrias entregam robustez acima de máquinas leves de jardim, mas o peso líquido real de 9,3 kg exige uso correto do cinto duplo de sustentação.
+- [Roçadeira a Bateria 21V The Black Tools TCG21C-2B com 2 Baterias](https://guiadositio.com.br/artigos/rocadeira-a-bateria-the-black-tools-tcg21c-2b/): R$ 299,90 em 27/12/2026 — A roçadeira a bateria The Black Tools TCG21C-2B (21V) é indicada para jardins residenciais, quintais pequenos e acabamento de grama baixa, onde praticidade, baixo ruído e ausência de fios ou gasolina importam mais que força bruta. O kit com 2 baterias (uma de 3.000 mAh e outra de 2.000 mAh) ajuda a evitar paradas no meio do serviço, mas o equipamento não substitui roçadeiras a combustão em pasto fechado ou mato alto e denso.
+- [Roçadeira a Bateria LUCKSYS 21V com 2 Baterias e Rodas](https://guiadositio.com.br/artigos/rocadeira-a-bateria-lucksys-21v-2-baterias-rodas/): R$ 248,00 em 27/12/2026 — Apesar de anunciada como "roçadeira elétrica de 2.800 W", a LUCKSYS 21V com 2 baterias e rodas é um aparador residencial sem fio leve (2,6 kg), indicado para quem quer manter grama baixa e quintais pequenos apoiando o equipamento no chão sem esforço nos braços. Os 2.800 W e 20.000 rpm informados no anúncio não têm comprovação em manual oficial público, portanto não espere desempenho de roçadeira pesada nem de máquina a gasolina.
 
 ## Páginas Institucionais
 

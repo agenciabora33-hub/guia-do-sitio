@@ -125,7 +125,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {CATEGORIES.map((cat) => {
             const catPath = getCategoryPath(cat.slug);
             const count = getProductsByCategory(cat.slug).length;
