@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 10 categories and 43 active products', () => {
+test('PRD Master V5 catalog has exactly 10 categories and 44 active products', () => {
   assert.equal(CATEGORIES.length, 10);
-  assert.equal(PRODUCTS.length, 43);
+  assert.equal(PRODUCTS.length, 44);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 10 + 43); // 62 total active indexable routes
+  assert.equal(routes.length, 9 + 10 + 44); // 63 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -100,12 +100,12 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   const sitemap = generateSitemapXml();
   const routes = getRegisteredRoutes();
   assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length);
-  assert.ok(sitemap.includes('<lastmod>2026-12-26</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-27</lastmod>'));
   assert.equal(sitemap.includes('gerador-inteligente-24v-1800w-caminhao-motorhome'), false);
   assert.equal(sitemap.includes('central-cerca-eletrica-ecr-18-plus-jfl'), false);
 
   const llms = generateLlmsTxt();
-  assert.ok(llms.includes('26 de Dezembro de 2026'));
+  assert.ok(llms.includes('27 de Dezembro de 2026'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
   assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
@@ -223,5 +223,34 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
   const serialized = JSON.stringify(trapp);
   assert.equal(serialized.includes('256,68'), false);
+  assert.equal(serialized.includes('12%'), false);
+});
+
+test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 7);
+
+  const vulcan = PRODUCTS.find((p) => p.code === '058');
+  assert.ok(vulcan);
+  assert.equal(vulcan.slug, 'rocadeira-vulcan-vr520hb-52cc');
+  assert.equal(vulcan.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(vulcan.price, 'R$ 788,00');
+  assert.equal(vulcan.priceNum, 788);
+  assert.equal(vulcan.affiliateUrl, 'https://meli.la/2QfHcCW');
+  assert.equal(vulcan.specs?.length, 14);
+  assert.equal(vulcan.customFaqs?.length, 4);
+  assert.equal(vulcan.manualUrl, 'https://www.vulcanequipamentos.com.br/');
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-vulcan-vr520hb-52cc/'));
+  assert.equal(seo.title, 'Roçadeira Vulcan VR520HB 52cc é Boa? Análise');
+  assert.equal(seo.title.length, 44);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-vulcan-vr520hb-52cc/'));
+  assert.ok(llms.includes('/artigos/rocadeira-vulcan-vr520hb-52cc/'));
+
+  const serialized = JSON.stringify(vulcan);
+  assert.equal(serialized.includes('94,56'), false);
   assert.equal(serialized.includes('12%'), false);
 });
