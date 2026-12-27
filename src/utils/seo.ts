@@ -240,7 +240,21 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               '@type': 'Offer',
               price: product.priceNum,
               priceCurrency: 'BRL',
+              availability: 'https://schema.org/InStock',
+              itemCondition: 'https://schema.org/NewCondition',
               url: product.affiliateUrl,
+              seller: {
+                '@type': 'Organization',
+                name: 'Mercado Livre',
+              },
+              hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'BR',
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 7,
+                returnMethod: 'https://schema.org/ReturnByMail',
+                returnFees: 'https://schema.org/FreeReturn',
+              },
             },
           },
           {

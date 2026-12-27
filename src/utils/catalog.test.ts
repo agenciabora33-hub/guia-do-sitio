@@ -82,6 +82,18 @@ test('Honest JSON-LD schemas on Home and Product pages (zero fabricated ratings)
   assert.equal('review' in productSchema, false);
   assert.equal('hasMerchantReturnPolicy' in productSchema, false);
   assert.equal('shippingDetails' in productSchema, false);
+
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal(offers.itemCondition, 'https://schema.org/NewCondition');
+  assert.deepEqual(offers.seller, { '@type': 'Organization', name: 'Mercado Livre' });
+  assert.equal('shippingDetails' in offers, false);
+  const returnPolicy = offers.hasMerchantReturnPolicy as Record<string, unknown>;
+  assert.equal(returnPolicy['@type'], 'MerchantReturnPolicy');
+  assert.equal(returnPolicy.applicableCountry, 'BR');
+  assert.equal(returnPolicy.merchantReturnDays, 7);
+  assert.equal(returnPolicy.returnMethod, 'https://schema.org/ReturnByMail');
+  assert.equal(returnPolicy.returnFees, 'https://schema.org/FreeReturn');
 });
 
 test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/042', () => {

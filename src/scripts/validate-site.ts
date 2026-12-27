@@ -173,6 +173,15 @@ if (isDist) {
       if (!html.includes('Termômetro do anúncio no Mercado Livre')) {
         errors.push(`dist/${rel}: bloco "Termômetro do anúncio no Mercado Livre" ausente.`);
       }
+      if (!html.includes('https://schema.org/InStock')) {
+        errors.push(`dist/${rel}: offers.availability (InStock) ausente no JSON-LD.`);
+      }
+      if (!html.includes('hasMerchantReturnPolicy')) {
+        errors.push(`dist/${rel}: offers.hasMerchantReturnPolicy ausente no JSON-LD.`);
+      }
+      if (html.includes('shippingDetails')) {
+        errors.push(`dist/${rel}: shippingDetails não deve ser fabricado para links de afiliado.`);
+      }
     }
   }
 
