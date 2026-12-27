@@ -305,6 +305,17 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
                 <span>{product.extraManualLabel ?? 'Downloads oficiais do fabricante ↗'}</span>
               </a>
             )}
+            {product.extraManualLinks?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#E6E6DF] bg-[#FAFAF7] px-5 py-2.5 text-sm font-semibold text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+              >
+                <span>{link.label}</span>
+              </a>
+            ))}
           </div>
         ) : (
           <p className="flex items-start gap-2 rounded-xl bg-[#FAFAF7] px-4 py-3 text-sm text-[#4A4E47] border border-[#E6E6DF]">

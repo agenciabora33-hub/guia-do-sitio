@@ -12,8 +12,8 @@ const errors: string[] = [];
 if (CATEGORIES.length !== 10) {
   errors.push(`Esperadas 10 categorias ativas, encontradas ${CATEGORIES.length}.`);
 }
-if (PRODUCTS.length !== 44) {
-  errors.push(`Esperados 44 produtos ativos, encontrados ${PRODUCTS.length}.`);
+if (PRODUCTS.length !== 46) {
+  errors.push(`Esperados 46 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
 const inactiveCodes = new Set(['024', '035', '042']);
@@ -61,7 +61,7 @@ for (const p of PRODUCTS) {
   if (!p.imageUrl.startsWith('https://http2.mlstatic.com/') || !p.imageUrl.includes('.webp')) {
     errors.push(`Produto ${p.code}: imageUrl inválido ou não-.webp (${p.imageUrl}).`);
   }
-  if (!p.price.startsWith('R$ ') || p.priceDate !== '20/12/2026') {
+  if (!p.price.startsWith('R$ ') || !['20/12/2026', '27/12/2026'].includes(p.priceDate)) {
     errors.push(`Produto ${p.code}: preço/data inválido (${p.price} / ${p.priceDate}).`);
   }
   if (!p.affiliateUrl.startsWith('https://meli.la/')) {

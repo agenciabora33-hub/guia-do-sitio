@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 10 categories and 44 active products', () => {
+test('PRD Master V5 catalog has exactly 10 categories and 46 active products', () => {
   assert.equal(CATEGORIES.length, 10);
-  assert.equal(PRODUCTS.length, 44);
+  assert.equal(PRODUCTS.length, 46);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -28,7 +28,7 @@ test('PRD Master V5 catalog has exactly 10 categories and 44 active products', (
     assert.ok(p.imageUrl.startsWith('https://http2.mlstatic.com/'));
     assert.ok(p.imageUrl.includes('.webp'));
     assert.ok(p.price.startsWith('R$ '));
-    assert.equal(p.priceDate, '20/12/2026');
+    assert.ok(['20/12/2026', '27/12/2026'].includes(p.priceDate), `Unexpected priceDate on ${p.code}: ${p.priceDate}`);
     assert.ok(p.affiliateUrl.startsWith('https://meli.la/'));
     assert.ok(p.pros.length >= 2);
     assert.ok(p.cons.length >= 2);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 10 + 44); // 63 total active indexable routes
+  assert.equal(routes.length, 9 + 10 + 46); // 65 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -228,7 +228,7 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
 test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 7);
+  assert.equal(catProducts.length, 9);
 
   const vulcan = PRODUCTS.find((p) => p.code === '058');
   assert.ok(vulcan);
@@ -253,4 +253,70 @@ test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with com
   const serialized = JSON.stringify(vulcan);
   assert.equal(serialized.includes('94,56'), false);
   assert.equal(serialized.includes('12%'), false);
+});
+
+test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 official URLs, 12 specs, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 9);
+
+  const toyama = PRODUCTS.find((p) => p.code === '059');
+  assert.ok(toyama);
+  assert.equal(toyama.slug, 'rocadeira-toyama-tbc43h-43cc');
+  assert.equal(toyama.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(toyama.price, 'R$ 640,30');
+  assert.equal(toyama.priceNum, 640.3);
+  assert.equal(toyama.affiliateUrl, 'https://meli.la/12PSQiG');
+  assert.equal(toyama.specs?.length, 12);
+  assert.equal(toyama.customFaqs?.length, 4);
+  assert.equal(toyama.manualUrl, 'https://toyama.com.br/fichas-tecnicas/ro%C3%A7adeiras/TY_300-016_TBC43H_DS_M_R01.pdf');
+  assert.equal(toyama.extraManualUrl, 'https://toyama.com.br/produto/rocadeira-tbc43h/');
+  assert.equal(toyama.extraManualLinks?.length, 1);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-toyama-tbc43h-43cc/'));
+  assert.equal(seo.title, 'Roçadeira Toyama TBC43H 42,7cc é Boa? Análise');
+  assert.equal(seo.title.length, 45);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-toyama-tbc43h-43cc/'));
+  assert.ok(llms.includes('/artigos/rocadeira-toyama-tbc43h-43cc/'));
+
+  const serialized = JSON.stringify(toyama);
+  assert.equal(serialized.includes('102,45'), false);
+  assert.equal(serialized.includes('16%'), false);
+});
+
+test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 official URLs, 13 specs, FAQs, 27/12/2026 date and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 9);
+
+  const toyama = PRODUCTS.find((p) => p.code === '060');
+  assert.ok(toyama);
+  assert.equal(toyama.slug, 'rocadeira-toyama-tbc52h-52cc');
+  assert.equal(toyama.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(toyama.price, 'R$ 689,00');
+  assert.equal(toyama.priceNum, 689);
+  assert.equal(toyama.priceDate, '27/12/2026');
+  assert.equal(toyama.affiliateUrl, 'https://meli.la/2U3vy9E');
+  assert.equal(toyama.specs?.length, 13);
+  assert.equal(toyama.customFaqs?.length, 4);
+  assert.equal(toyama.manualUrl, 'https://toyama.com.br/fichas-tecnicas/ro%C3%A7adeiras/TY_300-008_TBC52H_DS_M_R01.pdf');
+  assert.equal(toyama.extraManualUrl, 'https://toyama.com.br/produto/rocadeira-tbc52h/');
+  assert.equal(toyama.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-toyama-tbc52h-52cc/'));
+  assert.equal(seo.title, 'Roçadeira Toyama TBC52H 51,6cc é Boa? Análise');
+  assert.equal(seo.title.length, 45);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-toyama-tbc52h-52cc/');
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-toyama-tbc52h-52cc/'));
+  assert.ok(llms.includes('/artigos/rocadeira-toyama-tbc52h-52cc/'));
+
+  const serialized = JSON.stringify(toyama);
+  assert.equal(serialized.includes('82,68'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-toyama'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
 });
