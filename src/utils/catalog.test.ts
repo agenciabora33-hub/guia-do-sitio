@@ -798,3 +798,52 @@ test('Código 072 Stihl FS 85 joins rocadeiras-a-gasolina with InStock, sku, 3 o
   assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });
+
+test('GSC indexing PRD: Grupo A 7 URLs are active & indexable; Grupo B and legacy /manutencao/ redirects resolve cleanly in 1 hop', async () => {
+  const fs = await import('node:fs');
+  const sitemap = generateSitemapXml();
+
+  const groupA = [
+    '/links/',
+    '/artigos/bomba-submersa-caneta-jst2-1-4hp/',
+    '/artigos/bomba-pressurizadora-tssaper-tbfl120-120w/',
+    '/artigos/eletrificador-cerca-fortek-ef400-2-2km/',
+    '/artigos/bomba-pressurizadora-jst-p300-320w/',
+    '/artigos/rocadeira-knakasaki-75cc-motopoda/',
+    '/artigos/eletrificador-cerca-fortek-40km/',
+  ];
+  for (const routePath of groupA) {
+    const resolved = resolveRoute(routePath);
+    assert.notEqual(resolved.kind, 'not-found', `Grupo A route missing: ${routePath}`);
+    const seo = getRouteSeoMeta(resolved);
+    assert.equal(seo.robots.includes('noindex'), false, `Unexpected noindex on ${routePath}`);
+    assert.equal(seo.canonical, `https://guiadositio.com.br${routePath}`);
+    assert.ok(sitemap.includes(`<loc>https://guiadositio.com.br${routePath}</loc>`), `Missing from sitemap: ${routePath}`);
+  }
+
+  const redirects = fs.readFileSync('public/_redirects', 'utf-8');
+  const expected301: Array<[string, string]> = [
+    ['/guias/motosserras-a-gasolina/', '/categorias/motosserras-a-gasolina/'],
+    ['/guias/cerca-eletrica-rural/', '/categorias/cerca-eletrica-rural/'],
+    ['/guias/pulverizadores-rurais/', '/categorias/pulverizadores-rurais/'],
+    ['/guias/bombas-submersas/', '/categorias/bombas-submersas/'],
+    ['/guias/cortadores-e-tratores-de-grama/', '/categorias/cortadores-e-tratores-de-grama/'],
+    ['/cerca-energia/', '/categorias/cerca-eletrica-rural/'],
+    ['/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/', '/artigos/rocadeira-mestri-m402-52cc-4em1/'],
+    ['/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/', '/artigos/rocadeira-the-black-tools-bro520-52cc/'],
+    ['/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/', '/artigos/rocadeira-nakasaki-78cc-3-8hp/'],
+    ['/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/', '/artigos/rocadeira-fortg-fg9130-43cc-2t/'],
+    ['/manutencao/motosserra-a-gasolina-stihl-ms-162/', '/artigos/motosserra-a-gasolina-stihl-ms-162/'],
+  ];
+  for (const [from, to] of expected301) {
+    assert.ok(redirects.includes(`${from} ${to} 301`), `Missing 301: ${from} -> ${to}`);
+    assert.ok(redirects.includes(`${from.replace(/\/$/, '')} ${to} 301`), `Missing no-slash 301: ${from} -> ${to}`);
+    assert.notEqual(resolveRoute(to).kind, 'not-found', `Redirect target is 404: ${to}`);
+    assert.equal(sitemap.includes(`<loc>https://guiadositio.com.br${from}</loc>`), false, `Old URL leaked in sitemap: ${from}`);
+  }
+  assert.equal(redirects.includes('/manutencao/* /artigos/:splat 301'), false);
+  assert.ok(redirects.includes('/manutencao/* /categorias/rocadeiras-a-gasolina/ 301'));
+
+  const headers = fs.readFileSync('public/_headers', 'utf-8');
+  assert.equal(/X-Robots-Tag:\s*noindex/i.test(headers), false);
+});

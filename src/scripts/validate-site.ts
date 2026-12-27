@@ -104,6 +104,14 @@ const requiredRedirects = [
   '/agua-irrigacao/ /categorias/bombas-pressurizadoras/ 301',
   '/cerca-energia/ /categorias/cerca-eletrica-rural/ 301',
   '/guias/rocadeiras-a-gasolina/ /categorias/rocadeiras-a-gasolina/ 301',
+  '/guias/motosserras-a-gasolina/ /categorias/motosserras-a-gasolina/ 301',
+  '/guias/cerca-eletrica-rural/ /categorias/cerca-eletrica-rural/ 301',
+  '/guias/pulverizadores-rurais/ /categorias/pulverizadores-rurais/ 301',
+  '/guias/bombas-submersas/ /categorias/bombas-submersas/ 301',
+  '/guias/cortadores-e-tratores-de-grama/ /categorias/cortadores-e-tratores-de-grama/ 301',
+  '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/ /artigos/rocadeira-mestri-m402-52cc-4em1/ 301',
+  '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/ /artigos/rocadeira-the-black-tools-bro520-52cc/ 301',
+  '/manutencao/* /categorias/rocadeiras-a-gasolina/ 301',
 ];
 for (const rule of requiredRedirects) {
   if (!redirectsText.includes(rule)) {

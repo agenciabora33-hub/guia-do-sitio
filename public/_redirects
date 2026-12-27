@@ -11,10 +11,20 @@
 /artigos/central-cerca-eletrica-ecr-18-plus-jfl /categorias/cerca-eletrica-rural/ 301
 /artigos/central-cerca-eletrica-ecr-18-plus-jfl/ /categorias/cerca-eletrica-rural/ 301
 
-# Antigos 4 pilares removidos -> categorias diretas
+# Antigos 4 pilares removidos -> categorias diretas e artigos ativos (1 salto, sem 404)
 /manutencao /categorias/rocadeiras-a-gasolina/ 301
 /manutencao/ /categorias/rocadeiras-a-gasolina/ 301
-/manutencao/* /artigos/:splat 301
+/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402 /artigos/rocadeira-mestri-m402-52cc-4em1/ 301
+/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/ /artigos/rocadeira-mestri-m402-52cc-4em1/ 301
+/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools /artigos/rocadeira-the-black-tools-bro520-52cc/ 301
+/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/ /artigos/rocadeira-the-black-tools-bro520-52cc/ 301
+/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina /artigos/rocadeira-nakasaki-78cc-3-8hp/ 301
+/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/ /artigos/rocadeira-nakasaki-78cc-3-8hp/ 301
+/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t /artigos/rocadeira-fortg-fg9130-43cc-2t/ 301
+/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/ /artigos/rocadeira-fortg-fg9130-43cc-2t/ 301
+/manutencao/motosserra-a-gasolina-stihl-ms-162 /artigos/motosserra-a-gasolina-stihl-ms-162/ 301
+/manutencao/motosserra-a-gasolina-stihl-ms-162/ /artigos/motosserra-a-gasolina-stihl-ms-162/ 301
+/manutencao/* /categorias/rocadeiras-a-gasolina/ 301
 /pulverizacao /categorias/pulverizadores-rurais/ 301
 /pulverizacao/ /categorias/pulverizadores-rurais/ 301
 /pulverizacao/* /categorias/pulverizadores-rurais/ 301
