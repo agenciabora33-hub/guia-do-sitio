@@ -228,6 +228,42 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
         </section>
       )}
 
+      {/* Alertas de segurança e conferência crítica (quando aplicável) */}
+      {product.safetyAlerts && product.safetyAlerts.length > 0 && (
+        <section
+          aria-labelledby="alertas-seguranca-heading"
+          className="rounded-2xl border border-[#C85A17]/40 bg-[#FEF6EE] p-6 sm:p-8 space-y-4"
+        >
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C85A17]">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Alertas obrigatórios de segurança</span>
+          </div>
+          <h2
+            id="alertas-seguranca-heading"
+            className="font-display text-2xl font-extrabold text-[#1C1B18]"
+          >
+            Segurança, EPI e divergências do anúncio
+          </h2>
+          <ul className="space-y-3 text-[15px] leading-[1.65] text-[#1C1B18]">
+            {product.safetyAlerts.map((alert) => (
+              <li
+                key={alert.title}
+                className="flex items-start gap-3 rounded-xl border border-[#C85A17]/20 bg-white/80 p-4"
+              >
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#C85A17]"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1">
+                  <p className="font-display font-bold text-[#1C1B18]">{alert.title}</p>
+                  <p className="text-[#323630]">{renderInlineMarkdown(alert.text)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Manual vs Anúncio */}
       <section
         aria-labelledby="manual-vs-anuncio-heading"

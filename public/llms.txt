@@ -6,7 +6,7 @@ Atualizado em: 26 de Dezembro de 2026
 Arquitetura plana: Home -> /categorias/<slug>/ -> /artigos/<slug>/
 Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem custo extra para você.
 
-## Categorias Ativas (8)
+## Categorias Ativas (10)
 
 - [Roçadeiras a Gasolina](https://guiadositio.com.br/categorias/rocadeiras-a-gasolina/): Modelos laterais 2T de 43cc a 78cc para capim alto, cerca e limpeza periódica de chácaras e sítios.
 - [Motosserras a Gasolina](https://guiadositio.com.br/categorias/motosserras-a-gasolina/): Motosserras para poda, lenha e manejo de toras, com checagem de sabre, potência e manual oficial.
@@ -16,8 +16,10 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - [Bombas Submersas](https://guiadositio.com.br/categorias/bombas-submersas/): Bombas caneta para poços estreitos, vibratórias para poço caipira e submersíveis para drenagem.
 - [Geradores e Estações de Energia](https://guiadositio.com.br/categorias/geradores-e-estacoes-de-energia/): Geradores a gasolina 2T/4T e estação solar portátil LiFePO4 para backup elétrico em quedas de luz.
 - [Cerca Elétrica Rural](https://guiadositio.com.br/categorias/cerca-eletrica-rural/): Eletrificadores bivolt e solar com alerta claro entre km comercial, alcance linear real e joules.
+- [Cercamento Rural](https://guiadositio.com.br/categorias/cercamento-rural/): Arames farpados e cercas convencionais sem eletricidade para divisas, pastos e contenção de animais de grande porte.
+- [Trituradores e Compostagem](https://guiadositio.com.br/categorias/trituradores-e-compostagem/): Trituradores de galhos elétricos para transformar podas, folhas e restos de horta em composto orgânico.
 
-## Análises de Produtos Ativos (40)
+## Análises de Produtos Ativos (43)
 
 - [Roçadeira 2T a Gasolina Aparador + Motopoda](https://guiadositio.com.br/artigos/rocadeira-2t-aparador-motopoda/): R$ 757,15 em 20/12/2026 — Indicada para chácaras e sítios pequenos que precisam alternar entre roçagem de capim e poda ocasional de galhos com um único motor. Exige conferência cuidadosa de marca, cilindrada e peças recebidas na entrega.
 - [Roçadeira Gasolina 75cc 3,6 HP Knakasaki + Motopoda](https://guiadositio.com.br/artigos/rocadeira-knakasaki-75cc-motopoda/): R$ 620,30 em 20/12/2026 — Serve para limpeza periódica de quintais grandes e chácaras com capim alto pelo baixo custo inicial. Não é recomendada para uso diário intenso nem para quem depende de suporte ativo da marca no Brasil.
@@ -59,6 +61,9 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - [Cortador de Grama Vonder 22" 6,5 HP Tracionado (MGV 226T)](https://guiadositio.com.br/artigos/cortador-grama-vonder-mgv226t-22pol-6-5hp/): R$ 2.146,05 em 20/12/2026 — Cortador largo (22") com tração nas duas rodas traseiras, ideal para gramados grandes em sítios e chácaras onde empurrar cansaria rápido.
 - [Trator Cortador de Grama Tekna 107 cm 17 HP](https://guiadositio.com.br/artigos/trator-cortador-grama-tekna-107cm-17hp/): R$ 8.999,99 em 20/12/2026 — Feito para áreas amplas de até 8.000 m² (chácaras grandes, campos e fazendas), unindo deck de 42" (107 cm), motor de 17 HP e operação dirigível sentada com conforto.
 - [Pulverizador Costal Kawashima PEM-P20 20L Elétrico e Manual](https://guiadositio.com.br/artigos/pulverizador-kawashima-pem-p20-20l/): R$ 283,00 em 20/12/2026 — Indicado para hortas, estufas, pomares e sítios pequenos a médios que buscam pulverização elétrica contínua de 20 L com acionamento manual de reserva caso a bateria acabe. Acompanha 5 bicos, monitor de tensão em tempo real e regulador de rotação da bomba.
+- [Arame Farpado Morlan Nelore 500m Classe 250 kgf](https://guiadositio.com.br/artigos/arame-farpado-morlan-nelore-500m/): R$ 282,79 em 20/12/2026 — Indicado para cercas rurais convencionais e contenção de animais de grande porte em propriedades de interior, inclusive em terrenos acidentados e com curvas. O rolo de 500 m em torção alternada reduz emendas em divisas longas, mas nunca deve ser eletrificado.
+- [Tela Campeira Insul 50m × 1,20m para Ovinos e Caprinos](https://guiadositio.com.br/artigos/tela-campeira-insul-50m-1-20m/): R$ 649,99 em 20/12/2026 — Indicada para sitiantes e criadores de ovinos, caprinos, bovinos e suínos que precisam fechar pastos ou proteger lavouras com cerca pronta de 1,20 m de altura sem fios-guias extras. Fabricada pela Insul com arame Gerdau galvanizado a fogo e nó em X forjado, acompanha declives de até 50°.
+- [Triturador de Galhos Trapp TR-200 1,5CV Elétrico](https://guiadositio.com.br/artigos/triturador-galhos-trapp-tr-200-1-5cv/): R$ 2.139,00 em 20/12/2026 — Indicado para chácaras, hortas, condomínios e sítios com tomada 20 A que geram podas frequentes de galhos finos (até Ø 2,54 cm / 1"), folhas e restos vegetais para compostagem. Não serve para galhos grossos nem materiais fibrosos como folha de coqueiro ou bambu.
 
 ## Páginas Institucionais
 

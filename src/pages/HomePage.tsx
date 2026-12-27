@@ -15,7 +15,7 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-// Highlight one representative model per category (8 cards with real .webp photos and 20/12/2026 prices)
+// Highlight one representative model per category (cards with real .webp photos and 20/12/2026 prices)
 const FEATURED_PRODUCTS = CATEGORIES.map((cat) =>
   PRODUCTS.find((p) => p.categorySlug === cat.slug)
 ).filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -40,8 +40,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <p className="max-w-2xl text-base leading-[1.65] text-[#4A4E47] sm:text-lg">
             Confrontamos anúncios do Mercado Livre com manuais oficiais dos fabricantes, checamos
-            restrições de uso e reunimos relatos reais de compradores. Tudo organizado em 8
-            categorias diretas, com fotos reais e preços verificados em 20/12/2026.
+            restrições de uso e reunimos relatos reais de compradores. Tudo organizado em{' '}
+            {CATEGORIES.length} categorias diretas, com fotos reais e preços verificados em
+            20/12/2026.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -53,7 +54,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               }}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#A64810] no-underline"
             >
-              <span>Explorar as 8 categorias</span>
+              <span>Explorar as {CATEGORIES.length} categorias</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
 
@@ -109,14 +110,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <SearchCatalog onNavigate={onNavigate} />
       </section>
 
-      {/* 8 Direct Categories Grid */}
+      {/* Direct Categories Grid */}
       <section id="categorias" aria-labelledby="categorias-heading" className="space-y-6">
         <div className="space-y-2">
           <h2
             id="categorias-heading"
             className="font-display text-2xl font-extrabold tracking-tight text-[#1C1B18] sm:text-3xl"
           >
-            Navegue pelas 8 categorias diretas
+            Navegue pelas {CATEGORIES.length} categorias diretas
           </h2>
           <p className="max-w-2xl text-base text-[#4A4E47]">
             Acesso direto em 2 cliques: escolha o tipo de equipamento e compare as fichas
@@ -124,7 +125,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {CATEGORIES.map((cat) => {
             const catPath = getCategoryPath(cat.slug);
             const count = getProductsByCategory(cat.slug).length;
@@ -168,7 +169,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Catalog Highlights (8 real .webp photos + dated 20/12/2026 prices) */}
+      {/* Catalog Highlights (real .webp photos + dated 20/12/2026 prices) */}
       <section id="destaques" aria-labelledby="destaques-heading" className="space-y-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1.5">
@@ -196,7 +197,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </a>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {FEATURED_PRODUCTS.map((product) => (
             <ProductCard key={product.slug} product={product} onNavigate={onNavigate} />
           ))}

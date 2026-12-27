@@ -52,7 +52,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="md:col-span-5 space-y-3">
             <h2 className="font-display text-sm font-bold uppercase tracking-wide text-[#FEF6EE]">
-              Categorias (8)
+              Categorias ({CATEGORIES.length})
             </h2>
             <ul className="grid gap-y-2 gap-x-4 sm:grid-cols-2 text-sm text-[#E6ECE7]">
               {CATEGORIES.map((cat) => {

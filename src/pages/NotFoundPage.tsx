@@ -15,8 +15,8 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
           Página não encontrada
         </h1>
         <p className="mx-auto max-w-xl text-base text-[#4A4E47]">
-          O endereço acessado não existe ou foi redirecionado. Escolha uma das 8 categorias ativas
-          abaixo ou volte à página inicial.
+          O endereço acessado não existe ou foi redirecionado. Escolha uma das {CATEGORIES.length}{' '}
+          categorias ativas abaixo ou volte à página inicial.
         </p>
       </div>
 

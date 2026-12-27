@@ -18,7 +18,7 @@ export function renderInlineMarkdown(text: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded bg-[#F2F2EC] px-1.5 py-0.5 font-mono text-[0.88em] text-[#1E4D2B] break-all"
+          className="rounded bg-[#F2F2EC] px-1.5 py-0.5 font-mono text-[0.88em] text-[#1E4D2B] break-words"
         >
           {part.slice(1, -1)}
         </code>

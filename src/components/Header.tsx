@@ -67,7 +67,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-        {/* Center (desktop): Direct flat nav with 8-category dropdown */}
+        {/* Center (desktop): Direct flat nav with category dropdown */}
         <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-6">
           <div ref={dropdownRef} className="relative">
             <button
@@ -219,7 +219,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <div className="space-y-4">
             <div>
               <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wide text-[#4A4E47]">
-                Categorias (8)
+                Categorias ({CATEGORIES.length})
               </p>
               <div className="flex flex-col gap-1">
                 {CATEGORIES.map((cat) => {

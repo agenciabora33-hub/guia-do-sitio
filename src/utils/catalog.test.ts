@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 8 categories and 40 active products', () => {
-  assert.equal(CATEGORIES.length, 8);
-  assert.equal(PRODUCTS.length, 40);
+test('PRD Master V5 catalog has exactly 10 categories and 43 active products', () => {
+  assert.equal(CATEGORIES.length, 10);
+  assert.equal(PRODUCTS.length, 43);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 8 + 40); // 57 total active indexable routes
+  assert.equal(routes.length, 9 + 10 + 43); // 62 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -114,4 +114,102 @@ test('Código 051 Kawashima PEM-P20 20L has complete specs, custom FAQs, officia
   assert.equal(seo.title.length, 49);
   assert.equal(JSON.stringify(kawashima).includes('33,96'), false);
   assert.equal(JSON.stringify(kawashima).includes('12%'), false);
+});
+
+test('Código 053 Morlan Nelore 500m and cercamento-rural category have complete data, safety alerts and zero commission leak', () => {
+  const cat = CATEGORIES.find((c) => c.slug === 'cercamento-rural');
+  assert.ok(cat);
+  assert.equal(cat.fallbackCode, '053');
+  assert.equal(cat.fallbackUrl, 'https://meli.la/2MBmvZ9');
+
+  const morlan = PRODUCTS.find((p) => p.code === '053');
+  assert.ok(morlan);
+  assert.equal(morlan.slug, 'arame-farpado-morlan-nelore-500m');
+  assert.equal(morlan.categorySlug, 'cercamento-rural');
+  assert.equal(morlan.price, 'R$ 282,79');
+  assert.equal(morlan.priceNum, 282.79);
+  assert.equal(morlan.affiliateUrl, 'https://meli.la/2MBmvZ9');
+  assert.equal(morlan.specs?.length, 11);
+  assert.equal(morlan.safetyAlerts?.length, 3);
+  assert.equal(morlan.customFaqs?.length, 4);
+  assert.equal(morlan.manualUrl, 'https://morlan.com.br/wp-content/uploads/2025/09/Catalogo-linha-agropecuaria-morlan.pdf');
+  assert.equal(morlan.extraManualUrl, 'https://morlan.com.br/produtos/arame-farpado-nelore/');
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/arame-farpado-morlan-nelore-500m/'));
+  assert.equal(seo.title, 'Arame Farpado Morlan Nelore 500m é Bom? Análise');
+  assert.equal(seo.title.length, 47);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/categorias/cercamento-rural/'));
+  assert.ok(sitemap.includes('/artigos/arame-farpado-morlan-nelore-500m/'));
+  assert.ok(llms.includes('/categorias/cercamento-rural/'));
+  assert.ok(llms.includes('/artigos/arame-farpado-morlan-nelore-500m/'));
+
+  const serialized = JSON.stringify(morlan);
+  assert.equal(serialized.includes('33,93'), false);
+  assert.equal(serialized.includes('12%'), false);
+});
+
+test('Código 054 Tela Campeira Insul 50m × 1,20m joins cercamento-rural with complete specs, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('cercamento-rural');
+  assert.equal(catProducts.length, 2);
+
+  const insul = PRODUCTS.find((p) => p.code === '054');
+  assert.ok(insul);
+  assert.equal(insul.slug, 'tela-campeira-insul-50m-1-20m');
+  assert.equal(insul.categorySlug, 'cercamento-rural');
+  assert.equal(insul.price, 'R$ 649,99');
+  assert.equal(insul.priceNum, 649.99);
+  assert.equal(insul.affiliateUrl, 'https://meli.la/1txEJvz');
+  assert.equal(insul.specs?.length, 12);
+  assert.equal(insul.customFaqs?.length, 4);
+  assert.equal(insul.manualUrl, 'https://www.casadascercas.com.br/tela-campeira-insul');
+  assert.equal(insul.extraManualUrl, 'https://www.telasinsul.com.br/catalogo');
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/tela-campeira-insul-50m-1-20m/'));
+  assert.equal(seo.title, 'Tela Campeira Insul 50m x 1,20m é Boa? Análise');
+  assert.equal(seo.title.length, 46);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/tela-campeira-insul-50m-1-20m/'));
+  assert.ok(llms.includes('/artigos/tela-campeira-insul-50m-1-20m/'));
+
+  const serialized = JSON.stringify(insul);
+  assert.equal(serialized.includes('104,00'), false);
+  assert.equal(serialized.includes('16%'), false);
+});
+
+test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category have complete specs, FAQs and zero commission leak', () => {
+  const cat = CATEGORIES.find((c) => c.slug === 'trituradores-e-compostagem');
+  assert.ok(cat);
+  assert.equal(cat.fallbackCode, '056');
+  assert.equal(cat.fallbackUrl, 'https://meli.la/31FRkbh');
+
+  const trapp = PRODUCTS.find((p) => p.code === '056');
+  assert.ok(trapp);
+  assert.equal(trapp.slug, 'triturador-galhos-trapp-tr-200-1-5cv');
+  assert.equal(trapp.categorySlug, 'trituradores-e-compostagem');
+  assert.equal(trapp.price, 'R$ 2.139,00');
+  assert.equal(trapp.priceNum, 2139);
+  assert.equal(trapp.affiliateUrl, 'https://meli.la/31FRkbh');
+  assert.equal(trapp.specs?.length, 12);
+  assert.equal(trapp.customFaqs?.length, 4);
+  assert.equal(trapp.manualUrl, 'https://www.trapp.com.br/produto/tr-200/');
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/triturador-galhos-trapp-tr-200-1-5cv/'));
+  assert.equal(seo.title, 'Triturador Trapp TR-200 1,5CV é Bom? Análise');
+  assert.equal(seo.title.length, 44);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/categorias/trituradores-e-compostagem/'));
+  assert.ok(sitemap.includes('/artigos/triturador-galhos-trapp-tr-200-1-5cv/'));
+  assert.ok(llms.includes('/categorias/trituradores-e-compostagem/'));
+  assert.ok(llms.includes('/artigos/triturador-galhos-trapp-tr-200-1-5cv/'));
+
+  const serialized = JSON.stringify(trapp);
+  assert.equal(serialized.includes('256,68'), false);
+  assert.equal(serialized.includes('12%'), false);
 });

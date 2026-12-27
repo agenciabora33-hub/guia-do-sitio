@@ -60,7 +60,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'Como escolher a categoria certa para o meu sítio ou chácara?',
     answer:
-      'Comece pela tarefa real da propriedade — corte de mato, poda e lenha, gramado, pulverização, pressão de água, poço, energia de reserva ou cerca rural — e navegue diretamente pelas 8 categorias do portal.',
+      'Comece pela tarefa real da propriedade — corte de mato, poda e lenha, gramado, pulverização, pressão de água, poço, energia de reserva, cerca elétrica, cercamento rural ou trituradores e compostagem — e navegue diretamente pelas 10 categorias do portal.',
   },
 ];
 
@@ -271,7 +271,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 40 equipamentos rurais ativos organizados em 8 categorias com fotos reais, manuais oficiais e preços de 20/12/2026.',
+        'Consulte os 43 equipamentos rurais ativos organizados em 10 categorias com fotos reais, manuais oficiais e preços de 20/12/2026.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
@@ -310,7 +310,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Dados para IAs e Crawlers | Guia do Sítio',
       description:
-        'Resumo estruturado do catálogo ativo do Guia do Sítio (8 categorias, 40 equipamentos e manuais verificados) em formato legível.',
+        'Resumo estruturado do catálogo ativo do Guia do Sítio (10 categorias, 43 equipamentos e manuais verificados) em formato legível.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
