@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 51 active products', () => {
+test('PRD Master V5 catalog has exactly 11 categories and 57 active products', () => {
   assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 51);
+  assert.equal(PRODUCTS.length, 57);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 11 + 51); // 71 total active indexable routes
+  assert.equal(routes.length, 9 + 11 + 57); // 77 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -228,7 +228,7 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
 test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 10);
+  assert.equal(catProducts.length, 16);
 
   const vulcan = PRODUCTS.find((p) => p.code === '058');
   assert.ok(vulcan);
@@ -257,7 +257,7 @@ test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with com
 
 test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 official URLs, 12 specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 10);
+  assert.equal(catProducts.length, 16);
 
   const toyama = PRODUCTS.find((p) => p.code === '059');
   assert.ok(toyama);
@@ -288,7 +288,7 @@ test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 offici
 
 test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 official URLs, 13 specs, FAQs, 27/12/2026 date and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 10);
+  assert.equal(catProducts.length, 16);
 
   const toyama = PRODUCTS.find((p) => p.code === '060');
   assert.ok(toyama);
@@ -323,7 +323,7 @@ test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 offici
 
 test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official URLs, 18 specs, sku/gtin13 JSON-LD, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 10);
+  assert.equal(catProducts.length, 16);
 
   const branco = PRODUCTS.find((p) => p.code === '061');
   assert.ok(branco);
@@ -535,5 +535,266 @@ test('Código 066 Tramontina CE35P 1300W 220V joins cortadores-e-tratores-de-gra
   assert.equal(serialized.includes('12%'), false);
   assert.equal(serialized.includes('/guias/marca-tramontina'), false);
   assert.equal(serialized.includes('/guias/rocadeira-a-gasolina-eletrica-ou-bateria'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with LimitedAvailability, sku, 3 official URLs, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 16);
+
+  const honda = PRODUCTS.find((p) => p.code === '067');
+  assert.ok(honda);
+  assert.equal(honda.slug, 'rocadeira-honda-umk435-4-tempos');
+  assert.equal(honda.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(honda.sku, 'UMK435T-U2BT');
+  assert.equal(honda.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(honda.price, 'R$ 3.964,69');
+  assert.equal(honda.priceNum, 3964.69);
+  assert.equal(honda.priceDate, '27/12/2026');
+  assert.equal(honda.affiliateUrl, 'https://meli.la/1oQYm7c');
+  assert.equal(honda.specs?.length, 13);
+  assert.equal(honda.customFaqs?.length, 4);
+  assert.equal(honda.safetyAlerts?.length, 3);
+  assert.equal(honda.extraManualLinks?.length, 1);
+  assert.equal(honda.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-honda-umk435-4-tempos/'));
+  assert.equal(seo.title, 'Roçadeira Honda UMK435 4 Tempos é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 51);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-honda-umk435-4-tempos/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, 'UMK435T-U2BT');
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-honda-umk435-4-tempos/'));
+  assert.ok(llms.includes('/artigos/rocadeira-honda-umk435-4-tempos/'));
+
+  const serialized = JSON.stringify(honda);
+  assert.equal(serialized.includes('475,76'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-honda'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 official URLs, sku, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 16);
+
+  const toyama4t = PRODUCTS.find((p) => p.code === '068');
+  assert.ok(toyama4t);
+  assert.equal(toyama4t.slug, 'rocadeira-toyama-tbc40x-4s-4-tempos');
+  assert.equal(toyama4t.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(toyama4t.sku, '311-001');
+  assert.equal(toyama4t.availability, 'https://schema.org/InStock');
+  assert.equal(toyama4t.price, 'R$ 1.088,99');
+  assert.equal(toyama4t.priceNum, 1088.99);
+  assert.equal(toyama4t.priceDate, '27/12/2026');
+  assert.equal(toyama4t.affiliateUrl, 'https://meli.la/2mrycba');
+  assert.equal(toyama4t.specs?.length, 12);
+  assert.equal(toyama4t.customFaqs?.length, 4);
+  assert.equal(toyama4t.safetyAlerts?.length, 3);
+  assert.equal(toyama4t.extraManualLinks?.length, 1);
+  assert.equal(toyama4t.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-toyama-tbc40x-4s-4-tempos/'));
+  assert.equal(seo.title, 'Roçadeira Toyama TBC40X-4S 4T é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 49);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-toyama-tbc40x-4s-4-tempos/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '311-001');
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-toyama-tbc40x-4s-4-tempos/'));
+  assert.ok(llms.includes('/artigos/rocadeira-toyama-tbc40x-4s-4-tempos/'));
+
+  const serialized = JSON.stringify(toyama4t);
+  assert.equal(serialized.includes('217,80'), false);
+  assert.equal(serialized.includes('20%'), false);
+  assert.equal(serialized.includes('/guias/marca-toyama'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 2 official PDFs, sku, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 16);
+
+  const umk450 = PRODUCTS.find((p) => p.code === '069');
+  assert.ok(umk450);
+  assert.equal(umk450.slug, 'rocadeira-honda-umk450-4-tempos');
+  assert.equal(umk450.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(umk450.sku, 'UMK450TUEBT');
+  assert.equal(umk450.availability, 'https://schema.org/InStock');
+  assert.equal(umk450.price, 'R$ 2.750,00');
+  assert.equal(umk450.priceNum, 2750);
+  assert.equal(umk450.priceDate, '27/12/2026');
+  assert.equal(umk450.affiliateUrl, 'https://meli.la/2mJEbwo');
+  assert.equal(umk450.specs?.length, 13);
+  assert.equal(umk450.customFaqs?.length, 4);
+  assert.equal(umk450.safetyAlerts?.length, 3);
+  assert.ok(umk450.manualUrl?.includes('MP%20UMK450T'));
+  assert.ok(umk450.extraManualUrl?.includes('4MVR5B000'));
+  assert.equal(umk450.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-honda-umk450-4-tempos/'));
+  assert.equal(seo.title, 'Roçadeira Honda UMK450 4 Tempos é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 51);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-honda-umk450-4-tempos/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, 'UMK450TUEBT');
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-honda-umk450-4-tempos/'));
+  assert.ok(llms.includes('/artigos/rocadeira-honda-umk450-4-tempos/'));
+
+  const serialized = JSON.stringify(umk450);
+  assert.equal(serialized.includes('330,00'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-honda'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualUrl null, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 16);
+
+  const truerza = PRODUCTS.find((p) => p.code === '070');
+  assert.ok(truerza);
+  assert.equal(truerza.slug, 'rocadeira-truerza-52cc-4-tempos');
+  assert.equal(truerza.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(truerza.manualUrl, null);
+  assert.equal(truerza.availability, 'https://schema.org/InStock');
+  assert.equal(truerza.price, 'R$ 677,87');
+  assert.equal(truerza.priceNum, 677.87);
+  assert.equal(truerza.priceDate, '27/12/2026');
+  assert.equal(truerza.affiliateUrl, 'https://meli.la/21hNHkh');
+  assert.equal(truerza.specs?.length, 12);
+  assert.equal(truerza.customFaqs?.length, 4);
+  assert.equal(truerza.safetyAlerts?.length, 3);
+  assert.equal(truerza.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-truerza-52cc-4-tempos/'));
+  assert.equal(seo.title, 'Roçadeira Truerza 52cc 4 Tempos é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 51);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-truerza-52cc-4-tempos/');
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-truerza-52cc-4-tempos/'));
+  assert.ok(llms.includes('/artigos/rocadeira-truerza-52cc-4-tempos/'));
+
+  const serialized = JSON.stringify(truerza);
+  assert.equal(serialized.includes('115,24'), false);
+  assert.equal(serialized.includes('17%'), false);
+  assert.equal(serialized.includes('/guias/marca-truerza'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailability, 3 official URLs, 14 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 16);
+
+  const fs55 = PRODUCTS.find((p) => p.code === '071');
+  assert.ok(fs55);
+  assert.equal(fs55.slug, 'rocadeira-stihl-fs-55');
+  assert.equal(fs55.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(fs55.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(fs55.price, 'R$ 1.859,07');
+  assert.equal(fs55.priceNum, 1859.07);
+  assert.equal(fs55.priceDate, '27/12/2026');
+  assert.equal(fs55.affiliateUrl, 'https://meli.la/2UoSRs5');
+  assert.equal(fs55.specs?.length, 14);
+  assert.equal(fs55.customFaqs?.length, 5);
+  assert.equal(fs55.safetyAlerts?.length, 3);
+  assert.equal(fs55.extraManualLinks?.length, 1);
+  assert.equal(fs55.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-stihl-fs-55/'));
+  assert.equal(seo.title, 'Roçadeira Stihl FS 55 é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 41);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-stihl-fs-55/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-55/'));
+  assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-55/'));
+
+  const serialized = JSON.stringify(fs55);
+  assert.equal(serialized.includes('223,09'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-stihl'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 072 Stihl FS 85 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 16);
+
+  const fs85 = PRODUCTS.find((p) => p.code === '072');
+  assert.ok(fs85);
+  assert.equal(fs85.slug, 'rocadeira-stihl-fs-85');
+  assert.equal(fs85.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(fs85.sku, '41372000320');
+  assert.equal(fs85.availability, 'https://schema.org/InStock');
+  assert.equal(fs85.price, 'R$ 1.833,50');
+  assert.equal(fs85.priceNum, 1833.5);
+  assert.equal(fs85.priceDate, '27/12/2026');
+  assert.equal(fs85.affiliateUrl, 'https://meli.la/32PHck9');
+  assert.equal(fs85.specs?.length, 13);
+  assert.equal(fs85.customFaqs?.length, 5);
+  assert.equal(fs85.safetyAlerts?.length, 3);
+  assert.equal(fs85.extraManualLinks?.length, 1);
+  assert.equal(fs85.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-stihl-fs-85/'));
+  assert.equal(seo.title, 'Roçadeira Stihl FS 85 é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 41);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-stihl-fs-85/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '41372000320');
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-85/'));
+  assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-85/'));
+
+  const serialized = JSON.stringify(fs85);
+  assert.equal(serialized.includes('293,36'), false);
+  assert.equal(serialized.includes('16%'), false);
+  assert.equal(serialized.includes('/guias/marca-stihl'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });
