@@ -41,6 +41,11 @@ export interface Product {
   sku?: string;
   gtin13?: string;
   availability?: 'https://schema.org/InStock' | 'https://schema.org/LimitedAvailability';
+  trustIndicators?: {
+    rows: Array<{ label: string; value: string }>;
+    editorNote: string;
+    checkedDate: string;
+  };
 }
 
 export const CATEGORIES: Category[] = [
@@ -730,26 +735,125 @@ export const PRODUCTS: Product[] = [
     avoidIf: 'Você precisa segurar geladeira/freezer por toda a noite ou equipamentos acima de 600 W.',
   },
   {
-    code: '034',
-    slug: 'gerador-toyama-tg3100cxr-3-1kw',
+    code: '074',
+    slug: 'gerador-toyama-tg3100cxr-bivolt',
     categorySlug: 'geradores-e-estacoes-de-energia',
     brand: 'Toyama',
-    name: 'Gerador Portátil Toyama TG3100CXR 3,1 kVA Bivolt',
-    seoTitle: 'Gerador Toyama TG3100CXR é Bom? Análise e Manual',
-    metaDescription: 'Análise do gerador Toyama TG3100CXR bivolt com manual oficial PDF: alerta 3,1 kVA vs kW, AVR, ruído e preço de R$ 1.860,00 em 20/12/2026.',
-    price: 'R$ 1.860,00',
-    priceNum: 1860.0,
-    priceDate: '20/12/2026',
-    affiliateUrl: 'https://meli.la/1C8xRfR',
-    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_823063-MLA99985735183_112025-F.webp',
-    summaryAnswer: 'Backup sólido a gasolina para manter geladeira, freezer, iluminação, TV e ferramentas compatíveis em quedas de luz no sítio, com regulador eletrônico AVR e assistência técnica ampla no interior.',
+    name: 'Gerador Portátil Toyama TG3100CXR Bivolt 3,1kW',
+    h1Title: 'Gerador Toyama TG3100CXR 3,1kW é Bom? Análise Completa para Sítio e Emergências',
+    sku: '201-025',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Gerador Toyama TG3100CXR é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do gerador Toyama TG3100CXR 3,1kW bivolt com AVR: vendas, reputação da loja, 2.910 avaliações, manual oficial e erros na ficha do Mercado Livre.',
+    price: 'R$ 1.699,00',
+    priceNum: 1699.0,
+    priceDate: '28/12/2026',
+    affiliateUrl: 'https://meli.la/1BJTnJ2',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_858665-MLA113771763025_062026-F.webp',
+    summaryAnswer:
+      'O Toyama TG3100CXR Bivolt é um gerador portátil a gasolina de 2,8 kW nominais (3,1 kW máximos), motor 4 tempos, AVR e saída 115V/230V, indicado para manter geladeiras, freezers, iluminação, ventiladores e ferramentas básicas durante quedas de energia em sítios, chácaras e residências. É o 1º mais vendido da categoria no Mercado Livre (+10 mil vendidos, 4,8/5 em 2.910 avaliações), vendido por uma loja MercadoLíder Platinum com +500 mil vendas, mas exige atenção à falta de rodinhas nos seus 50–52 kg e às divergências de ficha técnica antes da compra.',
     manualUrl: 'https://toyama.com.br/manuais/TY_TG_LT_M_MA_R021.pdf',
-    manualNote: '**Manual oficial em PDF encontrado.** **Divergência clássica:** o anúncio escreve **"3.1 Kw"**, mas a Toyama oficial informa **3,1 kVA máx. / 2,8 kVA nominal**. Também omite chave seletora manual 115/230 V, partida retrátil (sem bateria), 212 cc e divergência de tanque entre fontes (11,2 L no site oficial vs 15 L no varejo).',
-    thermometer: 'Avaliações elogiam partida fácil, estabilidade AVR para eletrodomésticos básicos e saída 12 V DC para recarregar bateria de trator/carro. Limitações: peso elevado (44–50 kg), ruído (~68 dB(A) a 7 m) e não toca chuveiro elétrico ou ar-condicionado grande. Opere apenas em local ventilado.',
-    pros: ['Manual oficial, regulador AVR e ampla rede de peças Toyama', 'Saída auxiliar 12 V DC útil no sítio'],
-    cons: ['Anúncio usa kW em vez de kVA (nominal real 2,8 kVA)', 'Pesado, ruidoso e partida somente manual retrátil'],
-    bestFor: 'Backup rural de geladeira, freezer, luzes, TV e pequenas ferramentas.',
-    avoidIf: 'Você busca silêncio interno, partida elétrica automática ou ligar chuveiro elétrico.',
+    manualNote:
+      '**Manual oficial em PDF encontrado** (`TY_TG_LT_M_MA_R021.pdf`, hospedado pela Toyama Brasil). **Confronto direto com o anúncio do Mercado Livre em 28/12/2026:** (1) **Erros claros na ficha do ML** — anuncia comprimento de **6 cm** (erro de digitação; embalagem oficial de **605 × 435 × 450 mm**) e **voltagem da bateria: 220V**, mesmo com partida manual retrátil **sem bateria**; (2) **Divergência tripla no tanque** — ficha do ML lista **9 L**, descrição do ML e Loja Toyama informam **15 L**, e o site institucional da Toyama cita **11,2 L** (confira o tanque e o manual recebido na caixa antes do primeiro abastecimento); (3) **Divergência na cilindrada** — **196 cc** na descrição ML/Loja Toyama contra **212 cc** em outra página da marca; (4) **Regra crítica de amaciamento e ventilação** — opere em área ventilada com mínimo de 1 m livre em todos os lados, nunca em ambientes fechados ou molhados, e nas 2 primeiras horas rode sem carga em baixa rotação.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,8/5 em 2.910 avaliações** (**1.229 comentários de compradores** e **+10 mil vendidos** — selo MAIS VENDIDO, 1º em Geradores de Energia Elétricos na consulta de 28/12/2026). Pontos positivos recorrentes: compradores confirmam que toca **freezer horizontal, geladeira, iluminação LED e até compressor** sem dificuldade, além de elogiar economia e durabilidade (há relato de **1,5 ano rodando 8 h por dia uma vez por semana**). Alertas práticos e Reclame Aqui: o comentário mais votado (**324 votos úteis**) destaca que **50 kg sem rodinhas** dificulta bastante o deslocamento (comprador precisou adaptar carrinho de duas rodas). Não foi possível abrir o filtro de avaliações de 1 a 3 estrelas nesta sessão. No **Reclame Aqui** (2022 a 04/2026), há relatos pontuais de vazamento de combustível durante o amaciamento, encharcamento do carburador e demora na garantia. Oferta em 28/12/2026: **R$ 1.699,00** (10% OFF sobre R$ 1.901,81, **10x R$ 169,90 sem juros**, +10 disponíveis, frete grátis nacional conforme CEP, devolução grátis em 30 dias, Compra Garantida e 3 meses de garantia de fábrica exibidos). Vendedor: **Dutra Maquinas** (MercadoLíder Platinum, +500 mil vendas, +53,9 mil seguidores — Loja Oficial Dutra Maquinas no ML, **não é Loja Oficial Toyama**).',
+    trustIndicators: {
+      checkedDate: '28/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+10 mil vendidos (selo: MAIS VENDIDO — 1º em Geradores de Energia Elétricos)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Dutra Maquinas — MercadoLíder Platinum com +500 mil vendas (+53,9 mil seguidores; Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,8 / 5 em 2.910 avaliações (1.229 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Em equipamentos a combustão de ticket mais alto, volume real de vendas + reputação da loja + base grande de avaliações pesam muito na confiança da compra. Aqui os três indicadores são muito fortes: trata-se de um modelo já validado por mais de 10 mil vendas, com 4,8/5 em quase 3 mil avaliações, comercializado por uma loja MercadoLíder Platinum com mais de 500 mil entregas. Os principais pontos de cautela não estão na confiabilidade da loja, mas sim na garantia curta exibida (3 meses), na ausência de rodinhas para deslocar 50–52 kg e nos erros de digitação na ficha do Mercado Livre.',
+    },
+    pros: [
+      'Altíssima validação de mercado: +10 mil vendidos, 4,8/5 em 2.910 avaliações e loja Dutra Maquinas (+500 mil vendas, MercadoLíder Platinum)',
+      'Bivolt com chave seletora (115V/230V), regulador eletrônico AVR, voltímetro e carregador auxiliar 12VDC 8A',
+      'Motor 4 tempos sem mistura de óleo na gasolina, com filtro de ar duplo elemento e autonomia declarada de até 7,5 h',
+      'Relatos positivos de uso contínuo: compradores confirmam 1,5 ano rodando 8 h semanais com geladeira, freezer e iluminação LED',
+    ],
+    cons: [
+      'Sem rodinhas de fábrica (50–52 kg): alerta nº 1 dos compradores (324 votos úteis), exige duas pessoas ou carrinho adaptado',
+      'Garantia exibida de apenas 3 meses e modelo não silencioso (nível de ruído em dB não informado no anúncio)',
+      'Diversas divergências entre ficha, descrição e site oficial: tanque (9 L, 15 L ou 11,2 L), cilindrada (196 cc ou 212 cc), comprimento absurdo (6 cm) e voltagem de bateria 220V sem bateria',
+      'Alertas pontuais no Reclame Aqui (2022–04/2026) citando vazamento no amaciamento, carburador encharcado e demora no suporte técnico',
+    ],
+    bestFor:
+      'Proprietários de sítios, chácaras, residências e pequenos comércios que precisam de energia de backup para geladeira, freezer, iluminação, TVs, ventiladores e ferramentas leves em quedas de energia.',
+    avoidIf:
+      'Você busca gerador silencioso para camping ou condomínio, precisa de partida elétrica com bateria ou precisa movimentá-lo sozinho com frequência em terreno irregular sem adaptar carrinho.',
+    safetyAlerts: [
+      {
+        title: 'Ventilação obrigatória e risco de intoxicação por monóxido de carbono',
+        text: 'Nunca opere o gerador em ambientes fechados, garagens, varandas sem circulação ou locais molhados. Mantenha **mínimo de 1 m livre em todos os lados** para dissipação de calor e escapamento seguro.',
+      },
+      {
+        title: 'Amaciamento nas 2 primeiras horas e nível de óleo antes da partida',
+        text: 'Abasteça **0,6 L de óleo 10W30** (confira sempre na vareta e no manual físico) e, nas **2 primeiras horas de uso**, rode o motor **sem carga em baixa rotação** para evitar vazamentos e falhas precoces relatadas no Reclame Aqui.',
+      },
+      {
+        title: 'Erros de ficha e divergência de tanque antes do primeiro abastecimento',
+        text: 'Desconsidere os erros do anúncio (comprimento **6 cm** e **bateria 220V**) e confirme a capacidade real do tanque na etiqueta/manual recebido na caixa antes de abastecer, já que fontes citam **9 L, 11,2 L ou 15 L**.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo (ref.)', value: 'Toyama / TG3100CXR-Bivolt (201-025)' },
+      { label: 'Potência nominal / máxima', value: '2,8 kW / 3,1 kW (manual oficial: 2,8 kVA nominal / 3,1 kVA máxima)' },
+      { label: 'Fases / Tensão / Frequência', value: 'Monofásico / Bivolt 115V/230V (chave seletora) / 60 Hz' },
+      { label: 'Tomadas / Tecnologia', value: '2 tomadas (1× 115V e 1× 230V) / AVR + voltímetro' },
+      { label: 'Saída CC (carregador)', value: '12VDC 8A (manual oficial: 12 V ~ 8,3 A)' },
+      { label: 'Motor / Partida', value: '4 tempos, refrigerado a ar / Manual retrátil (sem bateria)' },
+      { label: 'Cilindrada', value: '196 cc (descrição ML e Loja Toyama) / 212 cc no site toyama.com.br' },
+      { label: 'Tanque de combustível', value: '9 L (ficha ML) / 15 L (descrição ML e Loja Toyama) / 11,2 L (toyama.com.br)' },
+      { label: 'Consumo / Autonomia declarada', value: '1,5 L/h / até 7,5 h' },
+      { label: 'Óleo do motor', value: '0,6 L (recomendado SAE 10W30)' },
+      { label: 'Peso', value: '52 kg (ficha ML) / 50 kg (descrição ML)' },
+      { label: 'Dimensões listadas', value: 'Erro ML: 6 × 45 × 46 cm (embalagem oficial no manual: 605 × 435 × 450 mm)' },
+      { label: 'Voltagem da bateria', value: 'Erro ML: 220V (manual confirma: não possui bateria)' },
+      { label: 'Silencioso / Ruído (dB)', value: 'Não / não informado no anúncio' },
+      { label: 'Acessórios inclusos', value: 'Kit de ferramentas + carregador 12VDC 8A (sem rodinhas)' },
+      { label: 'Garantia exibida', value: '3 meses de garantia de fábrica (Loja Dutra Maquinas)' },
+    ],
+    customFaqs: [
+      {
+        question: 'O gerador Toyama TG3100CXR toca geladeira e freezer ao mesmo tempo?',
+        answer:
+          'Sim. Ele entrega 2,8 kW nominais (3,1 kW de pico) com tecnologia AVR, e relatos reais de compradores confirmam uso simultâneo com freezer horizontal, geladeira e iluminação LED.',
+      },
+      {
+        question: 'O Toyama TG3100CXR tem partida elétrica ou rodinhas?',
+        answer:
+          'Não. A partida é manual retrátil (sem bateria de partida, apesar do erro 220V na ficha do ML) e não acompanha rodinhas, pesando entre 50 e 52 kg.',
+      },
+      {
+        question: 'Quantos litros cabem no tanque do Toyama TG3100CXR?',
+        answer:
+          'Há divergência entre fontes: a ficha do ML mostra 9 L, a descrição do anúncio e a Loja Toyama informam 15 L, e outra página da Toyama cita 11,2 L. Confira o tanque e o manual recebido antes de abastecer.',
+      },
+      {
+        question: 'Qual óleo usar no Toyama TG3100CXR?',
+        answer:
+          'Motor 4 tempos com capacidade de 0,6 L de óleo (recomendado SAE 10W30, conforme descrição do anúncio — confirme sempre na etiqueta e no manual físico).',
+      },
+      {
+        question: 'Onde baixar o manual oficial do Toyama TG3100CXR?',
+        answer:
+          'O manual oficial em PDF da Toyama (TY_TG_LT_M_MA_R021.pdf) está linkado diretamente na seção de conferência documental desta página.',
+      },
+    ],
+    showWhereToBuyBlock: true,
   },
   {
     code: '036',
@@ -2566,7 +2670,7 @@ export function getCatalogStats(): {
   activeCategories: Category[];
   dataUltimaVerificacao: string;
 } {
-  const inactiveCodes = new Set(['024', '035', '042']);
+  const inactiveCodes = new Set(['024', '034', '035', '042']);
   const activeProducts = PRODUCTS.filter((p) => !inactiveCodes.has(p.code));
   const activeCategories = CATEGORIES.filter((c) =>
     activeProducts.some((p) => p.categorySlug === c.slug)

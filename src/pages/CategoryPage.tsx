@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES, CATEGORY_BY_SLUG, getProductsByCategory } from '../data/catalog';
-import { getCategoryPath } from '../utils/routing';
+import { getTechGuideForCategory } from '../data/guides';
+import { getCategoryPath, getGuidePath } from '../utils/routing';
 
 interface CategoryPageProps {
   slug: string;
@@ -13,6 +14,7 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
   if (!category) return null;
 
   const products = getProductsByCategory(category.slug);
+  const techGuide = getTechGuideForCategory(category.slug);
   const otherCategories = CATEGORIES.filter((c) => c.slug !== category.slug);
 
   return (
@@ -67,6 +69,29 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
           </a>
         </div>
       </header>
+
+      {techGuide && (
+        <aside className="flex flex-col gap-3 rounded-2xl border border-[#1E4D2B]/25 bg-[#F3F7F4] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E4D2B]">
+              <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Guia técnico desta categoria</span>
+            </p>
+            <p className="font-display text-base font-bold text-[#1C1B18]">{techGuide.title}</p>
+          </div>
+          <a
+            href={getGuidePath(techGuide.slug)}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(getGuidePath(techGuide.slug));
+            }}
+            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1E4D2B] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#163B20] no-underline"
+          >
+            <span>Ler guia</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </aside>
+      )}
 
       <section aria-label={`Modelos em ${category.name}`} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (

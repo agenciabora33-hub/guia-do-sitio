@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 4 + 11 + 58); // 82 total active indexable routes
+  assert.equal(routes.length, 9 + 5 + 11 + 58); // 83 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -72,7 +72,7 @@ test('Honest JSON-LD schemas on Home and Product pages (zero fabricated ratings)
   assert.deepEqual(homeTypes, ['Organization', 'WebSite', 'Person', 'FAQPage']);
   assert.equal(HOME_FAQS.length, 5);
 
-  const sampleProduct = resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/');
+  const sampleProduct = resolveRoute('/artigos/gerador-toyama-tg3100cxr-bivolt/');
   const prodSeo = getRouteSeoMeta(sampleProduct);
   const prodTypes = prodSeo.jsonLd.map((s) => s['@type']);
   assert.deepEqual(prodTypes, ['Product', 'BreadcrumbList', 'FAQPage']);
@@ -904,7 +904,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     getTechGuideForCategory,
   } = await import('../data/guides.ts');
 
-  assert.equal(GUIDES.length, 4);
+  assert.equal(GUIDES.length, 5);
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   const inactiveCodes = new Set(['024', '035', '042']);
@@ -952,13 +952,65 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     }
   }
 
-  assert.ok(llms.includes('## Guias Técnicos e de Marca (4)'));
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (5)'));
   assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
   assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
 
   const robotsTxt = fs.readFileSync('public/robots.txt', 'utf-8');
   assert.ok(robotsTxt.includes('Allow: /'));
+  assert.ok(robotsTxt.includes('User-agent: Bingbot'));
   assert.ok(robotsTxt.includes('Sitemap: https://guiadositio.com.br/sitemap.xml'));
+
+  const headersTxt = fs.readFileSync('public/_headers', 'utf-8');
+  assert.equal(/\b(noarchive|nocache|nosnippet|data-nosnippet)\b/i.test(headersTxt), false);
+
+  const redirectsTxt = fs.readFileSync('public/_redirects', 'utf-8');
+  assert.ok(redirectsTxt.includes('/pilares/* /categorias/rocadeiras-a-gasolina/ 301'));
+
+  assert.ok(fs.existsSync('scripts/notify-indexnow.mjs'));
+  assert.ok(fs.existsSync('public/62f1a7e490df4efeb4019710679938ab.txt'));
+  assert.equal(
+    fs.readFileSync('public/62f1a7e490df4efeb4019710679938ab.txt', 'utf-8').trim(),
+    '62f1a7e490df4efeb4019710679938ab'
+  );
+});
+
+test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 active chainsaws inline and via cards', async () => {
+  const { GUIDE_BY_SLUG, getProductsBySlugs, getTechGuideForCategory } = await import(
+    '../data/guides.ts'
+  );
+  const guide = GUIDE_BY_SLUG.get('motosserra-uso-leve-ou-profissional');
+  assert.ok(guide, 'Expected motosserra-uso-leve-ou-profissional guide to exist');
+  assert.equal(
+    getTechGuideForCategory('motosserras-a-gasolina')?.slug,
+    'motosserra-uso-leve-ou-profissional'
+  );
+
+  const allChainsaws = PRODUCTS.filter((p) => p.categorySlug === 'motosserras-a-gasolina');
+  assert.equal(allChainsaws.length, 6);
+
+  const cardSlugs = guide.sections.flatMap((s) => s.productSlugs ?? []);
+  const cardProducts = getProductsBySlugs(cardSlugs);
+  assert.equal(cardProducts.length, cardSlugs.length);
+
+  const serialized = JSON.stringify(guide);
+  for (const cs of allChainsaws) {
+    assert.ok(cardSlugs.includes(cs.slug), `Missing card productSlug: ${cs.slug}`);
+    assert.ok(
+      serialized.includes(`/artigos/${cs.slug}/`),
+      `Missing inline article link for ${cs.slug}`
+    );
+  }
+
+  assert.equal(serialized.includes('[nao verificado]'), false);
+  assert.equal(/testamos|nosso laborat[oó]rio|medimos na pr[aá]tica/i.test(serialized), false);
+  assert.equal(serialized.includes('%'), false);
+  assert.ok(serialized.includes('IBAMA'));
+  assert.ok(serialized.includes('kickback'));
+  assert.ok(serialized.includes('motosserras-a-gasolina'));
+  assert.ok(guide.faqs.length >= 5);
+  assert.ok(guide.sections.some((s) => Boolean(s.table)));
+  assert.ok(guide.sections.some((s) => Boolean(s.callout)));
 });
 
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
@@ -987,4 +1039,57 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 
   assert.ok(generateSitemapXml().includes('<loc>https://guiadositio.com.br/sobre/</loc>'));
   assert.ok(generateLlmsTxt().includes('https://guiadositio.com.br/sobre/'));
+});
+
+test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
+  const fs = await import('node:fs');
+
+  assert.equal(PRODUCTS.length, 58);
+  assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
+  assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
+
+  const tg = PRODUCTS.find((p) => p.code === '074');
+  assert.ok(tg);
+  assert.equal(tg.slug, 'gerador-toyama-tg3100cxr-bivolt');
+  assert.equal(tg.categorySlug, 'geradores-e-estacoes-de-energia');
+  assert.equal(tg.sku, '201-025');
+  assert.equal(tg.availability, 'https://schema.org/InStock');
+  assert.equal(tg.price, 'R$ 1.699,00');
+  assert.equal(tg.priceDate, '28/12/2026');
+  assert.equal(tg.affiliateUrl, 'https://meli.la/1BJTnJ2');
+  assert.ok(tg.trustIndicators && tg.trustIndicators.rows.length === 3);
+  assert.ok(tg.specs && tg.specs.length === 16);
+  assert.ok(tg.safetyAlerts && tg.safetyAlerts.length === 3);
+  assert.ok(tg.customFaqs && tg.customFaqs.length === 5);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-toyama-tg3100cxr-bivolt/'));
+  assert.equal(seo.title, 'Gerador Toyama TG3100CXR é Bom? Vale a Pena?');
+  assert.ok(seo.description.length <= 155);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/gerador-toyama-tg3100cxr-bivolt/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '201-025');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const redirects = fs.readFileSync('public/_redirects', 'utf-8');
+  assert.ok(
+    redirects.includes('/artigos/gerador-toyama-tg3100cxr-3-1kw/ /artigos/gerador-toyama-tg3100cxr-bivolt/ 301')
+  );
+  assert.ok(
+    redirects.includes('/artigos/gerador-toyama-tg3100cxr-3-1kw /artigos/gerador-toyama-tg3100cxr-bivolt/ 301')
+  );
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/gerador-toyama-tg3100cxr-bivolt/'));
+  assert.equal(sitemap.includes('/artigos/gerador-toyama-tg3100cxr-3-1kw/'), false);
+  assert.ok(llms.includes('/artigos/gerador-toyama-tg3100cxr-bivolt/'));
+  assert.equal(llms.includes('/artigos/gerador-toyama-tg3100cxr-3-1kw/'), false);
+
+  const serialized = JSON.stringify(tg);
+  assert.equal(serialized.includes('203,88'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
 });

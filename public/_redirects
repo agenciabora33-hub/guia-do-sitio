@@ -3,9 +3,11 @@
 /sitemap/indexnow /sitemap.xml 301
 /IndexNow /sitemap.xml 301
 
-# Produtos inativos (024, 035, 042)
+# Produtos inativos (024, 034, 035, 042)
 /artigos/bomba-pressurizadora-tssaper-tbfl120 /categorias/bombas-pressurizadoras/ 301
 /artigos/bomba-pressurizadora-tssaper-tbfl120/ /categorias/bombas-pressurizadoras/ 301
+/artigos/gerador-toyama-tg3100cxr-3-1kw /artigos/gerador-toyama-tg3100cxr-bivolt/ 301
+/artigos/gerador-toyama-tg3100cxr-3-1kw/ /artigos/gerador-toyama-tg3100cxr-bivolt/ 301
 /artigos/gerador-inteligente-24v-1800w-caminhao-motorhome /categorias/geradores-e-estacoes-de-energia/ 301
 /artigos/gerador-inteligente-24v-1800w-caminhao-motorhome/ /categorias/geradores-e-estacoes-de-energia/ 301
 /artigos/central-cerca-eletrica-ecr-18-plus-jfl /categorias/cerca-eletrica-rural/ 301
@@ -42,6 +44,7 @@
 /pilares/agua-irrigacao/ /categorias/bombas-pressurizadoras/ 301
 /pilares/cerca-energia /categorias/cerca-eletrica-rural/ 301
 /pilares/cerca-energia/ /categorias/cerca-eletrica-rural/ 301
+/pilares/* /categorias/rocadeiras-a-gasolina/ 301
 
 # Antigos /guias/<categoria>/ -> novas rotas canônicas /categorias/<categoria>/
 /guias/rocadeiras-a-gasolina /categorias/rocadeiras-a-gasolina/ 301

@@ -16,7 +16,7 @@ if (PRODUCTS.length !== 58) {
   errors.push(`Esperados 58 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
-const inactiveCodes = new Set(['024', '035', '042']);
+const inactiveCodes = new Set(['024', '034', '035', '042']);
 const seenCodes = new Set<string>();
 const seenSlugs = new Set<string>();
 const categorySlugs = new Set(CATEGORIES.map((c) => c.slug));
@@ -97,6 +97,7 @@ for (const r of routes) {
 const redirectsText = fs.readFileSync(path.resolve(process.cwd(), 'public/_redirects'), 'utf-8');
 const requiredRedirects = [
   '/sitemap/IndexNow /sitemap.xml 301',
+  '/artigos/gerador-toyama-tg3100cxr-3-1kw/ /artigos/gerador-toyama-tg3100cxr-bivolt/ 301',
   '/artigos/gerador-inteligente-24v-1800w-caminhao-motorhome/ /categorias/geradores-e-estacoes-de-energia/ 301',
   '/artigos/central-cerca-eletrica-ecr-18-plus-jfl/ /categorias/cerca-eletrica-rural/ 301',
   '/manutencao/ /categorias/rocadeiras-a-gasolina/ 301',
@@ -112,6 +113,7 @@ const requiredRedirects = [
   '/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/ /artigos/rocadeira-mestri-m402-52cc-4em1/ 301',
   '/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/ /artigos/rocadeira-the-black-tools-bro520-52cc/ 301',
   '/manutencao/* /categorias/rocadeiras-a-gasolina/ 301',
+  '/pilares/* /categorias/rocadeiras-a-gasolina/ 301',
 ];
 for (const rule of requiredRedirects) {
   if (!redirectsText.includes(rule)) {
@@ -122,6 +124,14 @@ for (const rule of requiredRedirects) {
 const headersText = fs.readFileSync(path.resolve(process.cwd(), 'public/_headers'), 'utf-8');
 if (/X-Robots-Tag:\s*noindex/i.test(headersText)) {
   errors.push('public/_headers contém X-Robots-Tag: noindex.');
+}
+if (/\b(noarchive|nocache|nosnippet|data-nosnippet)\b/i.test(headersText)) {
+  errors.push('public/_headers contém diretiva proibida para Bing/Copilot.');
+}
+
+const robotsText = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf-8');
+if (!/User-agent:\s*Bingbot/i.test(robotsText) || !/Sitemap:\s*https:\/\/guiadositio\.com\.br\/sitemap\.xml/i.test(robotsText)) {
+  errors.push('public/robots.txt sem liberação explícita de Bingbot ou Sitemap.');
 }
 
 // 4. Post-build dist/ checks
@@ -150,11 +160,44 @@ if (isDist) {
       if (/noindex/i.test(html)) {
         errors.push(`dist/${rel}: contém "noindex" indevido em rota pública.`);
       }
+      if (/\b(noarchive|nocache|nosnippet|data-nosnippet)\b/i.test(html)) {
+        errors.push(`dist/${rel}: contém diretiva proibida (NOARCHIVE/NOCACHE/NOSNIPPET/DATA-NOSNIPPET).`);
+      }
       if (!/<meta\s+name="googlebot"\s+content="index,\s*follow"/i.test(html)) {
         errors.push(`dist/${rel}: falta googlebot index, follow.`);
       }
       if (!/<meta\s+name="bingbot"\s+content="index,\s*follow"/i.test(html)) {
         errors.push(`dist/${rel}: falta bingbot index, follow.`);
+      }
+      const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+      if (h1Count !== 1) {
+        errors.push(`dist/${rel}: esperado 1 <h1>, encontrado ${h1Count}.`);
+      }
+      for (const im of html.matchAll(/<img\b[^>]*>/gi)) {
+        if (im[0].includes('icon-64.png')) continue;
+        const altM = im[0].match(/\balt="([^"]*)"/i);
+        if (!altM || !altM[1].trim()) {
+          errors.push(`dist/${rel}: <img> sem alt descritivo.`);
+          break;
+        }
+      }
+      for (const m of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)"/gi)) {
+        const href = m[1];
+        if (href === '/') continue;
+        const clean = href.replace(/^\/|\/$/g, '');
+        const asIndex = path.join(distDir, clean, 'index.html');
+        const asFile = path.join(distDir, clean);
+        if (!fs.existsSync(asIndex) && !(fs.existsSync(asFile) && fs.statSync(asFile).isFile())) {
+          errors.push(`dist/${rel}: link interno quebrado -> ${href}`);
+        }
+      }
+    }
+    if (rel === 'sobre/index.html') {
+      if (!html.includes('AboutPage') || !html.includes('Person') || !html.includes('BreadcrumbList')) {
+        errors.push('dist/sobre/index.html: JSON-LD AboutPage/Person/BreadcrumbList incompleto.');
+      }
+      if (html.includes('[nao verificado]')) {
+        errors.push('dist/sobre/index.html: contém token cru [nao verificado].');
       }
     }
     if (rel === 'index.html') {
@@ -182,6 +225,12 @@ if (isDist) {
         errors.push(`dist/${rel}: bloco "Termômetro do anúncio no Mercado Livre" ausente.`);
       }
       if (
+        !html.includes('Outros modelos já analisados') &&
+        !html.includes('Continue navegando em')
+      ) {
+        errors.push(`dist/${rel}: bloco de modelos relacionados / navegação interna ausente.`);
+      }
+      if (
         !html.includes('https://schema.org/InStock') &&
         !html.includes('https://schema.org/LimitedAvailability')
       ) {
@@ -193,6 +242,12 @@ if (isDist) {
       if (html.includes('shippingDetails')) {
         errors.push(`dist/${rel}: shippingDetails não deve ser fabricado para links de afiliado.`);
       }
+    }
+  }
+
+  for (const requiredFile of ['sitemap.xml', 'robots.txt', 'llms.txt']) {
+    if (!fs.existsSync(path.join(distDir, requiredFile))) {
+      errors.push(`dist/${requiredFile} ausente.`);
     }
   }
 
@@ -217,6 +272,12 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(
-  `[validate-site] OK (${isDist ? 'pré + pós-build (dist/)' : 'pré-build'}) — ${CATEGORIES.length} categorias · ${PRODUCTS.length} produtos ativos · ${routes.length} URLs indexáveis.`
-);
+if (isDist) {
+  console.log(
+    `[validate-site] Relatório dist/: ${CATEGORIES.length} categorias · ${PRODUCTS.length} produtos ativos · ${routes.length} URLs indexáveis | 0 noindex/NOARCHIVE/NOCACHE/NOSNIPPET/DATA-NOSNIPPET | 0 links internos quebrados | 100% alt em fotos de produto | 1 H1 por página | sitemap.xml, robots.txt e llms.txt confirmados.`
+  );
+} else {
+  console.log(
+    `[validate-site] OK (pré-build) — ${CATEGORIES.length} categorias · ${PRODUCTS.length} produtos ativos · ${routes.length} URLs indexáveis.`
+  );
+}

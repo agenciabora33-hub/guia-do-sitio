@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileText,
   Info,
+  ShieldCheck,
   ThumbsDown,
   ThumbsUp,
   UserCheck,
@@ -140,8 +141,69 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
+
+          {product.trustIndicators && (
+            <p className="text-xs font-medium text-[#4A4E47]">
+              Por <strong className="text-[#1C1B18]">Cláudio Ribeiro</strong>, editor do Guia do
+              Sítio · Atualizado em {product.priceDate}
+            </p>
+          )}
         </div>
       </header>
+
+      {/* Indicadores de Confiança na Compra (quando fornecidos no produto) */}
+      {product.trustIndicators && (
+        <section
+          aria-labelledby="indicadores-confianca-heading"
+          className="rounded-2xl border border-[#1E4D2B]/30 bg-[#F3F7F4] p-6 sm:p-8 space-y-5"
+        >
+          <div className="space-y-1.5">
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E4D2B]">
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Em destaque · Verificado em {product.trustIndicators.checkedDate}</span>
+            </p>
+            <h2
+              id="indicadores-confianca-heading"
+              className="font-display text-2xl font-extrabold text-[#1C1B18]"
+            >
+              Indicadores de Confiança na Compra
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-[#1E4D2B]/20 bg-white">
+            <table className="w-full text-left text-sm sm:text-[15px]">
+              <thead className="border-b border-[#E6E6DF] bg-[#FAFAF7] text-xs uppercase tracking-wide text-[#4A4E47]">
+                <tr>
+                  <th className="px-4 py-3 font-bold">
+                    Indicador real verificado em {product.trustIndicators.checkedDate}
+                  </th>
+                  <th className="px-4 py-3 font-bold">Dado do anúncio no Mercado Livre</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F2F2EC]">
+                {product.trustIndicators.rows.map((row) => (
+                  <tr key={row.label}>
+                    <th
+                      scope="row"
+                      className="w-[38%] px-4 py-3 font-semibold text-[#1C1B18] align-top"
+                    >
+                      {row.label}
+                    </th>
+                    <td className="px-4 py-3 text-[#1E4D2B] font-medium align-top">
+                      {row.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="rounded-xl border border-[#E6E6DF] bg-white p-4 text-sm leading-[1.65] text-[#323630] sm:text-[15px]">
+            <strong className="text-[#1C1B18]">Avaliação do editor (Cláudio Ribeiro):</strong>{' '}
+            {product.trustIndicators.editorNote}
+          </p>
+        </section>
+      )}
 
       {/* Quick decision blocks: Prós, Contras, Para quem é indicado, Quem não deve comprar */}
       <section aria-label="Resumo prático de decisão" className="grid gap-5 md:grid-cols-2">
@@ -464,26 +526,26 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             {relatedProducts.map((rel) => {
               const relPath = getProductPath(rel.slug);
               return (
-                <li key={rel.slug}>
+                <li key={rel.slug} className="min-w-0">
                   <a
                     href={relPath}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(relPath);
                     }}
-                    className="flex items-center gap-3 rounded-xl border border-[#E6E6DF] bg-white p-3 transition-colors hover:border-[#1E4D2B] no-underline"
+                    className="flex min-w-0 items-center gap-3 rounded-xl border border-[#E6E6DF] bg-white p-3 transition-colors hover:border-[#1E4D2B] no-underline"
                   >
                     <img
                       src={rel.imageUrl}
-                      alt=""
+                      alt={rel.name}
                       width={52}
                       height={52}
                       loading="lazy"
                       decoding="async"
                       className="h-[52px] w-[52px] shrink-0 rounded-lg border border-[#F2F2EC] bg-white object-contain p-1"
                     />
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-bold text-[#1C1B18]">
+                    <span className="min-w-0 flex-1">
+                      <span className="block line-clamp-2 text-sm font-bold leading-snug text-[#1C1B18]">
                         {rel.name}
                       </span>
                       <span className="block text-xs text-[#4A4E47]">
