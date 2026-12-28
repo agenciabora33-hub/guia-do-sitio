@@ -2559,3 +2559,36 @@ export function getCategoryFirstImage(categorySlug: string): string {
   const first = PRODUCTS.find((p) => p.categorySlug === categorySlug);
   return first ? first.imageUrl : "/images/brand/logo-416w.jpg";
 }
+
+export function getCatalogStats(): {
+  totalProdutosAtivos: number;
+  totalCategorias: number;
+  activeCategories: Category[];
+  dataUltimaVerificacao: string;
+} {
+  const inactiveCodes = new Set(['024', '035', '042']);
+  const activeProducts = PRODUCTS.filter((p) => !inactiveCodes.has(p.code));
+  const activeCategories = CATEGORIES.filter((c) =>
+    activeProducts.some((p) => p.categorySlug === c.slug)
+  );
+
+  let latestKey = '';
+  let latestLabel = '';
+  for (const p of activeProducts) {
+    const parts = p.priceDate.split('/');
+    if (parts.length === 3) {
+      const isoKey = `${parts[2]}-${parts[1]}-${parts[0]}`;
+      if (isoKey > latestKey) {
+        latestKey = isoKey;
+        latestLabel = p.priceDate;
+      }
+    }
+  }
+
+  return {
+    totalProdutosAtivos: activeProducts.length,
+    totalCategorias: activeCategories.length,
+    activeCategories,
+    dataUltimaVerificacao: latestLabel,
+  };
+}

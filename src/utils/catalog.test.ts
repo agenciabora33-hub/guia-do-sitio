@@ -960,3 +960,31 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
   assert.ok(robotsTxt.includes('Allow: /'));
   assert.ok(robotsTxt.includes('Sitemap: https://guiadositio.com.br/sitemap.xml'));
 });
+
+test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
+  const { getCatalogStats } = await import('../data/catalog.ts');
+  const stats = getCatalogStats();
+  assert.equal(stats.totalProdutosAtivos, 58);
+  assert.equal(stats.totalCategorias, 11);
+  assert.equal(stats.dataUltimaVerificacao, '28/12/2026');
+
+  const seo = getRouteSeoMeta(resolveRoute('/sobre/'));
+  assert.equal(seo.title, 'Sobre o Guia do Sítio | Cláudio Ribeiro');
+  assert.ok(seo.description.length <= 155);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/sobre/');
+  assert.equal(seo.jsonLd.length, 2);
+
+  const about = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(about['@type'], 'AboutPage');
+  const person = about.mainEntity as Record<string, unknown>;
+  assert.equal(person['@type'], 'Person');
+  assert.equal(person.name, 'Cláudio Ribeiro');
+  assert.ok(String(person.jobTitle).includes('Programa de Afiliados do Mercado Livre'));
+
+  const breadcrumb = seo.jsonLd[1] as Record<string, unknown>;
+  assert.equal(breadcrumb['@type'], 'BreadcrumbList');
+
+  assert.ok(generateSitemapXml().includes('<loc>https://guiadositio.com.br/sobre/</loc>'));
+  assert.ok(generateLlmsTxt().includes('https://guiadositio.com.br/sobre/'));
+});

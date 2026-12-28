@@ -343,12 +343,38 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Sobre o Guia do Sítio | Cláudio Ribeiro',
       description:
-        'Conheça a proposta editorial do Guia do Sítio e a curadoria técnica conduzida por Cláudio Ribeiro para sítios e chácaras.',
+        'Conheça o Guia do Sítio, nossa metodologia documental, política de afiliados e links verificados do Mercado Livre. Editor responsável: Cláudio Ribeiro.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
       robots: INDEX_ROBOTS_DIRECTIVE,
-      jsonLd: [],
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'Sobre o Guia do Sítio',
+          url: canonical,
+          inLanguage: 'pt-BR',
+          description:
+            'Portal independente de análise documental e guias práticos para equipamentos rurais no Brasil, com links verificados do Mercado Livre.',
+          mainEntity: {
+            '@type': 'Person',
+            name: 'Cláudio Ribeiro',
+            jobTitle:
+              'Editor responsável e parceiro afiliado autorizado pelo Programa de Afiliados do Mercado Livre',
+            url: canonical,
+            sameAs: ['https://www.instagram.com/guiadositio'],
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Sobre', item: canonical },
+          ],
+        },
+      ],
     };
   }
 
