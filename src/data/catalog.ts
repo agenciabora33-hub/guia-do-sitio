@@ -856,6 +856,301 @@ export const PRODUCTS: Product[] = [
     showWhereToBuyBlock: true,
   },
   {
+    code: '075',
+    slug: 'estacao-energia-bluetti-ac180p-1440wh',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'BLUETTI',
+    name: 'Estação de Energia Portátil BLUETTI AC180P 1800W 1440Wh',
+    h1Title: 'Estação de Energia BLUETTI AC180P é Boa? Análise Completa para Sítio e Backup',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Estação BLUETTI AC180P é Boa? Vale a Pena?',
+    metaDescription:
+      'Análise da estação solar portátil BLUETTI AC180P (1.440 Wh, 1.800 W, LiFePO4): vendas, loja, avaliações reais, manual oficial e alertas no Mercado Livre.',
+    price: 'R$ 6.149,00',
+    priceNum: 6149.0,
+    priceDate: '28/12/2026',
+    affiliateUrl: 'https://meli.la/2siqVfE',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_903473-MLA99451974000_112025-F.webp',
+    summaryAnswer:
+      'A BLUETTI AC180P é uma estação de energia portátil silenciosa de 1.440 Wh (LiFePO4), saída CA de 1.800 W contínuos (2.700 W no modo Power Lifting) e tomada padrão brasileiro 120V/127V, ideal para backup residencial, home office, viagens, camping e alimentação silenciosa em sítios com recarga na tomada, carro ou painel solar (até 500 W). É a 3ª mais vendida entre geradores no Mercado Livre (+1.000 vendidos, 4,9/5 em 124 avaliações), vendida por loja MercadoLíder Platinum (+10 mil vendas), mas vale confirmar a diferença de garantia (24 meses no anúncio contra 5 anos na documentação oficial) e a disponibilidade de cabos de reposição antes da compra.',
+    manualUrl:
+      'https://s4.bluettipower.com/bluetti_lgf/support/2025/08/7bae6835-4976-4035-b5c8-949bda9b1db2.pdf',
+    extraManualLinks: [
+      {
+        url: 'https://energia.soldigital.com.br/manuais/ac180p-manual-br.pdf',
+        label: 'Manual AC180P em Português (PDF) ↗',
+      },
+      {
+        url: 'https://support.bluettipower.com/pt-br/products/ac180p',
+        label: 'Suporte oficial BLUETTI Brasil — AC180P ↗',
+      },
+      {
+        url: 'https://br.bluettipower.com/products/ac180p',
+        label: 'Página oficial BLUETTI Brasil — AC180P ↗',
+      },
+    ],
+    manualNote:
+      '**Manual oficial em português encontrado (PDF):** disponível diretamente na central de suporte da BLUETTI Brasil (`AC180P User Manual BR EN-PT.pdf`) e em espelho brasileiro em PDF. **Confronto direto com o anúncio do Mercado Livre em 28/12/2026:** (1) **Confusão técnica na ficha do ML (1,44 kW nominal)** — o número 1.440 refere-se à capacidade energética (**1.440 Wh**) e à entrada máxima de recarga CA (**1.440 W**); a saída contínua CA real da AC180P é **1.800 W** em onda senoidal pura, chegando a **2.700 W** apenas no modo **Power Lifting** para cargas resistivas de aquecimento; (2) **Garantia divergente (24 meses no ML contra 5 anos na documentação oficial BLUETTI)** — como a loja **AGE COMERCIO** não é Loja Oficial BLUETTI, confirme por escrito antes da compra a validade da garantia estendida de 5 anos no Brasil com a nota fiscal emitida; (3) **Omissões na ficha** — o anúncio não informa tecnologia **LiFePO4** (+3.500 ciclos até 80%), potência solar máxima (**500 W**, 12–60V, 10A MPPT), função **UPS (20 ms)**, lista completa das **9 saídas** nem acessórios inclusos; (4) **Voltagem 120V no título e 127V na descrição** — ambas operam aparelhos na faixa brasileira de 110–127V.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,9/5 em 124 avaliações** (**59 comentários de compradores** e **+1.000 vendidos** — selo MAIS VENDIDO, 3º em Geradores de Energia Elétricos na consulta de 28/12/2026). Pontos positivos recorrentes: compradores elogiam robustez, tomada padrão brasileiro, portabilidade, recarga rápida, uso com painéis solares e confiabilidade (inclusive com equipamentos sensíveis como impressora 3D). Alertas práticos e Reclame Aqui: a única crítica visível entre os 5 comentários exibidos é o **preço** (4/5, 40 votos úteis). Não foi possível abrir o modal completo dos 59 comentários nesta sessão para verificar eventuais avaliações de 1 a 3 estrelas. No **Reclame Aqui** (BLUETTI Power), há relato recente de **17/12/2026** sobre dificuldade para adquirir cabo de reposição para a linha AC180 com menos de 1 ano de uso, além de registro anterior (**30/10/2025**) sobre cobrança adicional após compra online — guarde bem os cabos originais. Oferta em 28/12/2026: **R$ 6.149,00** (13% OFF sobre R$ 7.100,00, **12x R$ 591,02** com acréscimo, sem desconto específico no Pix exibido, +10 disponíveis, frete grátis nacional conforme CEP, devolução grátis em 30 dias, Compra Garantida e 24 meses de garantia de fábrica exibidos). Vendedor: **AGE COMERCIO** (MercadoLíder Platinum, +10 mil vendas, +570 seguidores, +5 mil produtos; Bom atendimento, Entrega no prazo — **não é Loja Oficial BLUETTI**).',
+    trustIndicators: {
+      checkedDate: '28/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+1.000 vendidos (selo: MAIS VENDIDO — 3º em Geradores de Energia Elétricos)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'AGE COMERCIO — MercadoLíder Platinum com +10 mil vendas (+570 seguidores; Bom atendimento; Entrega no prazo — não é Loja Oficial BLUETTI)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,9 / 5 em 124 avaliações (59 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Em estações portáteis acima de R$ 6.000, os indicadores de confiança do anúncio são excelentes: mais de 1.000 unidades vendidas, nota quase máxima (4,9/5 em 124 avaliações) e loja MercadoLíder Platinum com +10 mil vendas. Os pontos de atenção para o comprador não estão na reputação do vendedor, mas sim na confirmação da garantia oficial (anúncio cita 24 meses, enquanto a documentação BLUETTI indica 5 anos), no custo inicial elevado e no cuidado com os cabos originais — há relato recente no Reclame Aqui (17/12/2026) sobre dificuldade para reposição de cabo.',
+    },
+    pros: [
+      'Alta confiança de compra: +1.000 vendidos, 3º mais vendido da categoria, 4,9/5 em 124 avaliações e loja AGE COMERCIO (MercadoLíder Platinum, +10 mil vendas)',
+      'Silenciosa, portátil (16 kg) e sem combustível: bateria LiFePO4 (+3.500 ciclos até 80%), onda senoidal pura, função UPS (20 ms) e 9 saídas incluindo tomada padrão brasileiro',
+      'Recarga rápida e versátil: 0–80% em ~45 min–1 h via tomada (1.440 W máx.), painel solar (até 500 W), carro 12/24V ou gerador',
+      'Controle e monitoramento via aplicativo BLUETTI e tela LCD clara',
+    ],
+    cons: [
+      'Preço elevado (R$ 6.149,00 em 28/12/2026): principal ressalva entre os comentários visíveis no Mercado Livre',
+      'Divergência na garantia e omissões na ficha: anúncio informa 24 meses (contra 5 anos na documentação oficial BLUETTI) e omite LiFePO4, entrada solar (500 W), lista das 9 saídas e acessórios inclusos',
+      'Restrição do modo Power Lifting (2.700 W): segundo o manual oficial, atua apenas em cargas resistivas de aquecimento (não em motores ou compressores pesados)',
+      'Alerta de reposição de cabo no Reclame Aqui (17/12/2026): relato de dificuldade para adquirir cabo substituto da linha AC180 com menos de 1 ano de uso',
+    ],
+    bestFor:
+      'Quem precisa de energia silenciosa, segura e imediata dentro de casa, escritório, trailer/camping ou sítio para alimentar geladeira, notebook, roteador, iluminação, ventiladores e TV sem fumaça nem gasolina.',
+    avoidIf:
+      'Quem precisa tocar cargas pesadas por longas horas (bombas de poço de alta potência ou motores grandes) com baixo custo de aquisição — para esse cenário, energia de rede ou gerador a combustão costumam entregar mais autonomia por real investido.',
+    safetyAlerts: [
+      {
+        title: 'Modo Power Lifting (2.700 W) não vale para motores ou compressores',
+        text: 'Segundo o manual oficial BLUETTI, o modo Power Lifting destina-se exclusivamente a **cargas resistivas de aquecimento**. Aparelhos com motor (bombas, compressores grandes) devem respeitar o limite contínuo de **1.800 W**.',
+      },
+      {
+        title: 'Limite de tensão solar (máximo 60V) e cuidado com os cabos originais',
+        text: 'Não conecte painéis solares com tensão de circuito aberto acima de **60V** (faixa aceita: **12–60V, 10A, até 500 W**). Guarde bem os cabos originais: há relato recente no Reclame Aqui (17/12/2026) sobre dificuldade para compra de cabo substituto da linha AC180.',
+      },
+      {
+        title: 'Divergência de garantia antes da compra (24 meses no ML contra 5 anos oficial)',
+        text: 'Como a loja **AGE COMERCIO** não é Loja Oficial BLUETTI, confirme por escrito antes de fechar o pedido como funciona a cobertura da garantia de **5 anos** no Brasil mediante nota fiscal.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'BLUETTI / AC180P - Tomada BR 120V' },
+      {
+        label: 'Capacidade / Química da bateria',
+        value: '1.440 Wh (apenas no título do ML) / LiFePO4 (+3.500 ciclos até 80% — manual)',
+      },
+      {
+        label: 'Saída contínua CA / Pico',
+        value: '1.800 W contínuos / 2.700 W Power Lifting (ficha ML erra ao listar 1,44 kW nominal)',
+      },
+      {
+        label: 'Tensão de saída / Onda',
+        value: '120V (título/modelo) e 127V (ficha/descrição) / Onda senoidal pura (manual)',
+      },
+      {
+        label: 'Função UPS (nobreak)',
+        value: '20 ms de comutação (manual/datasheet) — omitida no anúncio ML',
+      },
+      {
+        label: 'Saídas totais (9 portas)',
+        value: '2× CA, 4× USB-A, 1× USB-C 100W, 1× 12V/10A e 1× wireless 15W (manual)',
+      },
+      {
+        label: 'Recarga CA (modo Turbo)',
+        value: 'Até 1.440 W (0–80% em ~45 min–1 h; carga total 1,3–1,8 h)',
+      },
+      {
+        label: 'Entrada solar',
+        value: 'Até 500 W (12–60V, 10A, controlador MPPT) — manual (omitida no ML)',
+      },
+      { label: 'Dimensões / Peso', value: '34 × 24,7 × 31,7 cm / 16 kg' },
+      { label: 'Ruído', value: 'Silenciosa (valor exato em dB não informado no anúncio)' },
+      {
+        label: 'Garantia exibida',
+        value: '24 meses no ML / 5 anos na documentação oficial BLUETTI',
+      },
+    ],
+    customFaqs: [
+      {
+        question: 'A estação BLUETTI AC180P tem bateria LiFePO4 e tomada brasileira?',
+        answer:
+          'Sim. Segundo o manual e datasheet oficiais, ela utiliza bateria LiFePO4 de 1.440 Wh (mais de 3.500 ciclos até 80%) e este anúncio é a versão com tomada padrão brasileiro (120V/127V).',
+      },
+      {
+        question: 'Qual é a potência real de saída da BLUETTI AC180P?',
+        answer:
+          'A saída contínua CA é de 1.800 W em onda senoidal pura, chegando a 2.700 W no modo Power Lifting (exclusivo para cargas resistivas de aquecimento).',
+      },
+      {
+        question: 'Posso recarregar a BLUETTI AC180P com painel solar?',
+        answer:
+          'Sim. O controlador MPPT interno aceita até 500 W de entrada solar (12–60V, 10A), além de recarga rápida na tomada (1.440 W máx., 0–80% em ~45 min–1 h) e no carro (12/24V).',
+      },
+      {
+        question: 'A BLUETTI AC180P funciona como nobreak (UPS)?',
+        answer:
+          'Sim. Possui função UPS com tempo de comutação de 20 ms para manter roteadores, computadores e outros equipamentos essenciais ligados em queda de energia.',
+      },
+      {
+        question: 'Onde baixar o manual oficial em português da BLUETTI AC180P?',
+        answer:
+          'Diretamente pelo PDF oficial da BLUETTI Brasil ou na página de suporte oficial da BLUETTI Brasil, ambos linkados na seção Manual vs Anúncio desta análise.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '076',
+    slug: 'gerador-tekna-gt3500fb-bivolt',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'Tekna',
+    name: 'Gerador a Gasolina Tekna GT3500FB 6,5HP 3,1kVA Bivolt',
+    h1Title: 'Gerador Tekna GT3500FB 3,1kVA é Bom? Análise Completa para Sítio e Backup',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Gerador Tekna GT3500FB é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do gerador Tekna GT3500FB 3,1kVA bivolt 6,5HP: vendas, loja, 574 avaliações reais, alertas do manual oficial e divergências no Mercado Livre.',
+    price: 'R$ 1.849,48',
+    priceNum: 1849.48,
+    priceDate: '28/12/2026',
+    affiliateUrl: 'https://meli.la/2ggQiso',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_761417-MLA99505808542_112025-F.webp',
+    summaryAnswer:
+      'O Tekna GT3500FB é um gerador a gasolina 4 tempos (6,5 HP, 196 cc), 2.800 W nominais (3.100 W máximos), bivolt 115V/230V com AVR e tanque de 15 L (12 h de autonomia com 50% de carga), voltado para quedas de energia em sítios, chácaras e residências (geladeiras, freezers, lâmpadas, TV e internet). É o 4º mais vendido da categoria no Mercado Livre (+1.000 vendidos, 4,8/5 em 574 avaliações), mas exige cuidados rígidos no primeiro uso: vem sem óleo, não aceita gasolina aditivada e a ficha técnica do anúncio traz divergência entre Bifásico e Monofásico.',
+    manualUrl:
+      'https://product-hub-prd.madeiramadeira.com.br/862136/documents/e7a3866e-4602-4ecd-8d84-442c0982b68e1438808gt3500fbma.pdf',
+    extraManualLinks: [
+      {
+        url: 'https://teknapower.com.br/product/gerador-a-gasolina-gt3500fb/',
+        label: 'Página oficial Tekna — GT3500FB ↗',
+      },
+    ],
+    manualNote:
+      '**Manual oficial em português encontrado (`gt3500fbma.pdf`):** acessível em PDF e complementado pela página oficial da Tekna Brasil. **Confronto direto com o anúncio do Mercado Livre em 28/12/2026:** (1) **Divergência Bifásico contra Monofásico** — a tabela técnica do ML exibe **Bifásico**, mas a descrição do próprio anúncio e as fichas de revendas oficiais confirmam **Monofásico** (115V/230V com chave seletora); (2) **Cuidados obrigatórios omitidos no anúncio** — o equipamento **vem de fábrica sem óleo** (colocar **0,6 L de óleo 10W30**, nunca óleo 2T), **proíbe gasolina aditivada** (usar gasolina comum sem encher acima do limite da garganta) e apresenta **perda de rendimento acima de 1.000 m de altitude** (umidade abaixo de 95% e proteção contra chuva); (3) **Omissões na ficha do ML** — não informa dimensões exatas nem lista de acessórios inclusos na embalagem; (4) **Segurança elétrica** — a ligação à rede da residência deve ser feita exclusivamente por eletricista qualificado.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,8/5 em 574 avaliações** (**265 comentários de compradores** e **+1.000 vendidos** — selo MAIS VENDIDO, 4º em Geradores de Energia Elétricos na consulta de 28/12/2026). Pontos positivos recorrentes: compradores destacam bom custo-benefício em áreas rurais, funcionamento com **2 freezers + geladeira duplex** (em outro relato, lâmpadas + TV + internet no sítio) e nível de ruído aceitável para a categoria. Alertas práticos e Reclame Aqui: não foi possível abrir o filtro completo de avaliações de 1 a 3 estrelas nesta sessão. No **Reclame Aqui** (06/11/2025 a 22/12/2026), existem relatos recentes sobre defeito na primeira partida, vazamento de gasolina e negativa de garantia pela assistência (Nordtech) alegando mau uso. Oferta em 28/12/2026: **R$ 1.849,48** (sem desconto percentual exibido, **12x R$ 177,77**, sem desconto específico no Pix exibido, +25 disponíveis, frete grátis nacional conforme CEP, devolução grátis em 30 dias, Compra Garantida e 6 meses de garantia de fábrica exibidos). Vendedor: **ECOMMERCE BERTOCCHI** (+10 mil vendas, +1.300 seguidores, +500 produtos; Bom atendimento, Entrega no prazo — **não é Loja Oficial Tekna**).',
+    trustIndicators: {
+      checkedDate: '28/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+1.000 vendidos (selo: MAIS VENDIDO — 4º em Geradores de Energia Elétricos)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'ECOMMERCE BERTOCCHI — +10 mil vendas (+1.300 seguidores, +500 produtos; Bom atendimento; Entrega no prazo — não é Loja Oficial Tekna)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,8 / 5 em 574 avaliações (265 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Os indicadores de confiança do anúncio são sólidos: mais de 1.000 unidades vendidas (top 4 da categoria no ML), 4,8/5 em 574 avaliações reais e loja com mais de 10 mil vendas, bom atendimento e entrega no prazo. Antes de ligar pela primeira vez, siga o manual à risca (colocar 0,6 L de óleo 10W30, usar gasolina comum e contratar eletricista para ligação residencial), pois há relatos recentes no Reclame Aqui envolvendo defeito inicial e negativa de garantia por suposto mau uso.',
+    },
+    pros: [
+      'Ótima validação no anúncio: +1.000 vendidos, 4º mais vendido da categoria e 4,8/5 em 574 avaliações',
+      'Boa autonomia (12 h a 50% de carga): tanque de 15 L, motor 4 tempos 196 cc (6,5 HP), 43 kg (peso líquido) e 67 dB a 7 m declarados na descrição',
+      'Bivolt 115V/230V com AVR e 3 tomadas (2× 115V + 1× 230V): inclui seletor de tensão, voltímetro, alerta de nível de óleo e carregador de bateria 12V / 8,3A',
+      'Quadro reforçado e manual oficial em português acessível online',
+    ],
+    cons: [
+      'Vem sem óleo e exige gasolina comum (o manual proíbe expressamente gasolina aditivada e óleo 2T)',
+      'Divergência na ficha do ML: exibe Bifásico na tabela técnica, enquanto a descrição e o fabricante confirmam Monofásico; omite dimensões e acessórios inclusos',
+      'Partida manual retrátil e apenas 6 meses de garantia de fábrica exibidos no anúncio',
+      'Alertas recentes no Reclame Aqui (11/2025–12/2026): relatos sobre defeito na primeira partida, vazamento de gasolina e negativa de garantia (Nordtech) alegando mau uso',
+    ],
+    bestFor:
+      'Sítios, chácaras e residências que buscam um gerador portátil de 2,8 kW contínuos com tanque de 15 L, boa autonomia e 3 tomadas para manter geladeira, freezers, lâmpadas, TV e internet em quedas de energia.',
+    avoidIf:
+      'Quem precisa de partida elétrica, operação totalmente silenciosa ou pretende usar em altitudes acima de 1.000 m sem esperar queda de rendimento (alerta explícito do manual).',
+    safetyAlerts: [
+      {
+        title: 'Vem sem óleo e proíbe gasolina aditivada na primeira partida',
+        text: 'Antes de acionar a corda retrátil, abasteça **0,6 L de óleo SAE 10W30** (nunca use óleo 2T) e utilize **gasolina comum** sem encher acima do limite da garganta. Ignorar essa regra pode danificar o motor e resultar em negativa de garantia.',
+      },
+      {
+        title: 'Risco grave de choque e retorno na rede elétrica residencial',
+        text: 'A ligação do gerador ao quadro da residência deve ser feita exclusivamente por **eletricista qualificado** com chave de transferência. **Nunca ligue o gerador diretamente em uma tomada comum da casa** pelo risco de choque e retorno de energia na rede pública.',
+      },
+      {
+        title: 'Ventilação obrigatória e restrição de altitude e umidade',
+        text: 'Opere apenas em áreas abertas e ventiladas (risco de monóxido de carbono), protegido contra chuva e com umidade abaixo de **95%**. Acima de **1.000 m de altitude**, o manual oficial alerta para perda de rendimento.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'Tekna / GT3500FB' },
+      {
+        label: 'Fases',
+        value: 'DIVERGÊNCIA: ficha ML diz Bifásico (descrição e revendas: Monofásico)',
+      },
+      { label: 'Potência nominal / máxima', value: '2.800 W (2,8 kW) / 3.100 W (3,1 kW)' },
+      {
+        label: 'Motor / Cilindrada / Partida',
+        value: '4 tempos OHV (6,5 HP) / 196 cc / Manual retrátil',
+      },
+      {
+        label: 'Tensão / Tomadas / Frequência',
+        value: 'Bivolt 115V/230V (chave seletora) / 3 (2× 115V, 1× 230V) / 60 Hz',
+      },
+      { label: 'AVR / Voltímetro / Carregador', value: 'Sim / Sim / Sim (12V; 8,3A)' },
+      { label: 'Tanque / Autonomia (50% carga)', value: '15 L / 12 h' },
+      {
+        label: 'Óleo do motor / Alerta de nível',
+        value: '0,6 L de 10W30 (vem sem óleo) / Sim',
+      },
+      {
+        label: 'Nível de ruído (7 m)',
+        value: '67 dB (descrição; ficha marca É silencioso: Não)',
+      },
+      { label: 'Peso líquido / bruto', value: '43 kg / 47 kg' },
+      {
+        label: 'Dimensões / Acessórios inclusos',
+        value: 'Não informados no anúncio',
+      },
+      { label: 'Garantia exibida', value: '6 meses de garantia de fábrica' },
+    ],
+    customFaqs: [
+      {
+        question: 'O gerador Tekna GT3500FB vem com óleo no motor?',
+        answer:
+          'Não. O manual oficial alerta expressamente que o equipamento sai de fábrica sem óleo. Abasteça com 0,6 L de óleo 10W30 antes de ligar (nunca use óleo 2T).',
+      },
+      {
+        question: 'Posso usar gasolina aditivada no Tekna GT3500FB?',
+        answer:
+          'Não. O manual oficial recomenda não utilizar gasolina aditivada neste modelo.',
+      },
+      {
+        question: 'O Tekna GT3500FB é monofásico ou bifásico?',
+        answer:
+          'Embora a ficha técnica do Mercado Livre exiba Bifásico, a descrição do anúncio e as revendas oficiais confirmam que ele é Monofásico (115V/230V com chave seletora).',
+      },
+      {
+        question: 'Qual é a autonomia do tanque de 15 litros?',
+        answer:
+          'Segundo a descrição do anúncio, até 12 horas operando a 50% da carga.',
+      },
+      {
+        question: 'Onde baixar o manual oficial do Tekna GT3500FB?',
+        answer:
+          'Diretamente pelo PDF oficial (gt3500fbma.pdf) e pela página oficial da Tekna Brasil, ambos linkados na seção Manual vs Anúncio desta análise.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
     code: '036',
     slug: 'gerador-toyama-tg950th-110-850w',
     categorySlug: 'geradores-e-estacoes-de-energia',

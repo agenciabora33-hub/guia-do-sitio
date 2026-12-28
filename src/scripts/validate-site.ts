@@ -12,8 +12,8 @@ const errors: string[] = [];
 if (CATEGORIES.length !== 11) {
   errors.push(`Esperadas 11 categorias ativas, encontradas ${CATEGORIES.length}.`);
 }
-if (PRODUCTS.length !== 58) {
-  errors.push(`Esperados 58 produtos ativos, encontrados ${PRODUCTS.length}.`);
+if (PRODUCTS.length !== 60) {
+  errors.push(`Esperados 60 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
 const inactiveCodes = new Set(['024', '034', '035', '042']);

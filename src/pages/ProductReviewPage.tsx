@@ -202,6 +202,22 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             <strong className="text-[#1C1B18]">Avaliação do editor (Cláudio Ribeiro):</strong>{' '}
             {product.trustIndicators.editorNote}
           </p>
+
+          <div className="flex flex-col gap-3 border-t border-[#1E4D2B]/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="tabular-nums text-sm text-[#4A4E47]">
+              Referência: <strong className="text-[#1C1B18]">{product.price}</strong> em{' '}
+              {product.priceDate} (sujeito a alteração).
+            </p>
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
+            >
+              <span>Valor Atual no Mercado Livre</span>
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
         </section>
       )}
 

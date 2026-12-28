@@ -154,6 +154,112 @@ export const GUIDES: EditorialGuide[] = [
     ],
   },
   {
+    slug: 'marca-bluetti',
+    kind: 'brand',
+    title: 'Estações BLUETTI no Sítio: Guia da Marca e Modelos Analisados',
+    shortTitle: 'Guia de Marca: BLUETTI',
+    seoTitle: 'BLUETTI no Sítio: Guia da Marca e Modelos',
+    metaDescription:
+      'Conheça as 2 estações de energia portáteis BLUETTI analisadas no Guia do Sítio: Premium 30 V2 e AC180P, com manuais oficiais PDF e preços datados.',
+    summaryAnswer:
+      'A BLUETTI atua com estações de energia portáteis silenciosas baseadas em bateria LiFePO4, função nobreak (UPS) e recarga via tomada, carro ou painel solar. Com dois modelos ativos publicados no catálogo do Guia do Sítio — Premium 30 V2 e AC180P —, este guia reúne os cuidados comuns de documentação oficial, garantia nacional e escolha de potência para backup em sítios e residências.',
+    updatedAt: '28/12/2026',
+    brandMatch: 'BLUETTI',
+    relatedCategorySlugs: ['geradores-e-estacoes-de-energia'],
+    relatedGuideSlugs: ['marca-toyama'],
+    sections: [
+      {
+        heading: 'O que conferir antes de comprar uma estação BLUETTI no Brasil',
+        paragraphs: [
+          'As estações portáteis da BLUETTI atendem cenários onde silêncio, ausência de fumaça e partida instantânea fazem diferença — como dentro de casa, home office, camping ou áreas internas do sítio. Em anúncios de marketplace, porém, é comum encontrar omissões na ficha técnica (como química da bateria, potência máxima solar e lista completa de saídas) e divergências entre o prazo de garantia exibido pelo vendedor e o informado na documentação oficial.',
+          'Antes de fechar o pedido, confira sempre se o anúncio traz tomada no padrão brasileiro (120V/127V), se acompanha todos os cabos necessários (especialmente cabo solar, frequentemente vendido à parte) e se o vendedor emite nota fiscal para respaldo de garantia.',
+        ],
+        bullets: [
+          'Valide tensão de saída (120V/127V) e limite contínuo em watts antes de ligar equipamentos com motor ou aquecimento.',
+          'Confira o prazo de garantia exibido no anúncio e confirme a cobertura oficial da marca mediante nota fiscal.',
+          'Guarde bem os cabos originais e respeite a tensão máxima de entrada solar (Voc) especificada no manual oficial em PDF.',
+        ],
+      },
+      {
+        heading: 'Modelos BLUETTI ativos analisados no portal',
+        paragraphs: [
+          'No catálogo ativo de [geradores e estações de energia](/categorias/geradores-e-estacoes-de-energia/), estão publicadas as análises individuais da [Estação de Energia BLUETTI Premium 30 V2 320Wh 600W](/artigos/estacao-energia-bluetti-premium-30-v2/) (focada em backup compacto e leve para roteador, iluminação, notebook e CPAP) e da [Estação de Energia Portátil BLUETTI AC180P 1800W 1440Wh](/artigos/estacao-energia-bluetti-ac180p-1440wh/) (maior capacidade e saída contínua de 1.800 W para demandas residenciais e backup prolongado).',
+          'Cada análise confronta o anúncio do Mercado Livre diretamente com o manual oficial em português, destaca relatos públicos de compradores e traz a data exata da consulta de preço.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'As estações BLUETTI analisadas usam bateria LiFePO4?',
+        answer:
+          'Sim. Tanto a Premium 30 V2 (320 Wh) quanto a AC180P (1.440 Wh) utilizam química LiFePO4 de longa vida útil e contam com função nobreak (UPS) e onda senoidal pura, conforme os manuais oficiais.',
+      },
+      {
+        question: 'O modo Power Lifting serve para geladeira ou bombas de água?',
+        answer:
+          'Não. Segundo a documentação oficial da BLUETTI, o modo Power Lifting é voltado apenas para cargas resistivas de aquecimento. Motores e compressores devem respeitar a potência contínua nominal de saída de cada estação.',
+      },
+      {
+        question: 'Painéis e cabos solares vêm inclusos nas estações BLUETTI?',
+        answer:
+          'Normalmente os painéis solares são vendidos separadamente e é importante verificar na descrição do anúncio quais cabos acompanham a embalagem antes da compra.',
+      },
+    ],
+  },
+  {
+    slug: 'marca-tekna',
+    kind: 'brand',
+    title: 'Equipamentos Tekna no Sítio: Guia da Marca e Modelos Analisados',
+    shortTitle: 'Guia de Marca: Tekna',
+    seoTitle: 'Tekna no Sítio: Guia da Marca e Modelos',
+    metaDescription:
+      'Conheça os 3 equipamentos Tekna analisados no Guia do Sítio: cortador T430G40R, trator 17 HP e gerador GT3500FB com manuais e preços datados.',
+    summaryAnswer:
+      'A Tekna (operada no Brasil pela Nordtech) está presente em duas categorias ativas do Guia do Sítio: cortadores e tratores de grama e geradores de energia a gasolina. Com três modelos ativos publicados — cortador T430G40R, trator dirigível 17 HP e gerador GT3500FB —, este guia reúne orientações práticas de óleo, combustível, garantia e checagem documental.',
+    updatedAt: '28/12/2026',
+    brandMatch: 'Tekna',
+    relatedCategorySlugs: ['cortadores-e-tratores-de-grama', 'geradores-e-estacoes-de-energia'],
+    relatedGuideSlugs: ['marca-toyama', 'marca-bluetti'],
+    sections: [
+      {
+        heading: 'Cuidados práticos antes do primeiro uso em máquinas Tekna',
+        paragraphs: [
+          'Equipamentos a combustão 4 tempos da Tekna — sejam cortadores de grama, tratores ou geradores portáteis — exigem conferência rigorosa de nível de óleo no cárter antes da primeira partida, pois saem de fábrica secos para transporte seguro. Em geradores como o GT3500FB, o manual também alerta contra o uso de gasolina aditivada e exige aterramento e instalação segura.',
+          'Em compras feitas em revendedores terceiros no marketplace, guarde a nota fiscal original, siga o manual à risca (evitando negativa de garantia por mau uso) e confirme a existência de assistência autorizada Nordtech/Tekna próxima à sua região.',
+        ],
+        bullets: [
+          'Sempre abasteça óleo 4 tempos no nível especificado (ex.: 0,6 L de 10W30 no gerador GT3500FB) antes de puxar a partida.',
+          'Evite gasolina aditivada quando o manual recomendar gasolina comum e esgote o tanque em longos períodos parado.',
+          'Confira divergências comuns em fichas de marketplace (como fases elétricas ou acessórios inclusos) usando a documentação oficial.',
+        ],
+      },
+      {
+        heading: 'Modelos Tekna ativos analisados no portal',
+        paragraphs: [
+          'Na categoria de [cortadores e tratores de grama](/categorias/cortadores-e-tratores-de-grama/), estão analisados o [Cortador de Grama Tekna T430G40R 4 HP com Recolhedor](/artigos/cortador-grama-tekna-t430g40r-4hp/) e o [Trator Cortador de Grama Tekna 107 cm 17 HP](/artigos/trator-cortador-grama-tekna-107cm-17hp/). Já em [geradores e estações de energia](/categorias/geradores-e-estacoes-de-energia/), está publicada a análise do [Gerador a Gasolina Tekna GT3500FB 6,5HP 3,1kVA Bivolt](/artigos/gerador-tekna-gt3500fb-bivolt/).',
+          'Cada página traz o confronto direto entre manual e anúncio, relatos públicos de compradores, alertas de segurança e data exata da consulta de preço.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quem fabrica e presta assistência à marca Tekna no Brasil?',
+        answer:
+          'A Tekna faz parte do grupo Nordtech no Brasil. Antes de adquirir equipamentos maiores como tratores ou geradores, vale confirmar a disponibilidade de assistência técnica autorizada na sua região.',
+      },
+      {
+        question: 'Equipamentos Tekna 4 tempos chegam com óleo no cárter?',
+        answer:
+          'Não. Por segurança no transporte, modelos a gasolina 4 tempos como o gerador GT3500FB saem de fábrica sem óleo. Confira sempre a capacidade e especificação (ex.: 10W30) no manual oficial antes da primeira partida.',
+      },
+      {
+        question: 'Onde consultar os manuais oficiais dos modelos Tekna analisados?',
+        answer:
+          'Os links verificados para manuais em PDF e páginas oficiais da Tekna estão disponíveis na seção de conferência documental de cada review individual listado neste guia.',
+      },
+    ],
+  },
+  {
     slug: 'rocadeira-2-tempos-ou-4-tempos',
     kind: 'tech',
     title: 'Roçadeira 2 Tempos ou 4 Tempos: Entenda as Diferenças Técnicas',

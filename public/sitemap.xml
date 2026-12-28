@@ -133,6 +133,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://guiadositio.com.br/guias/marca-bluetti/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://guiadositio.com.br/guias/marca-tekna/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://guiadositio.com.br/guias/rocadeira-2-tempos-ou-4-tempos/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -307,7 +319,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://guiadositio.com.br/artigos/gerador-toyama-tg3100cxr-3-1kw/</loc>
+    <loc>https://guiadositio.com.br/artigos/gerador-toyama-tg3100cxr-bivolt/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://guiadositio.com.br/artigos/estacao-energia-bluetti-ac180p-1440wh/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://guiadositio.com.br/artigos/gerador-tekna-gt3500fb-bivolt/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

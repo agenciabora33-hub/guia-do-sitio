@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 58 active products', () => {
+test('PRD Master V5 catalog has exactly 11 categories and 60 active products', () => {
   assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 58);
+  assert.equal(PRODUCTS.length, 60);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 5 + 11 + 58); // 83 total active indexable routes
+  assert.equal(routes.length, 9 + 7 + 11 + 60); // 87 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -904,7 +904,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     getTechGuideForCategory,
   } = await import('../data/guides.ts');
 
-  assert.equal(GUIDES.length, 5);
+  assert.equal(GUIDES.length, 7);
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   const inactiveCodes = new Set(['024', '035', '042']);
@@ -932,8 +932,12 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
 
   const stihlGuide = GUIDES.find((g) => g.slug === 'marca-stihl')!;
   const toyamaGuide = GUIDES.find((g) => g.slug === 'marca-toyama')!;
+  const bluettiGuide = GUIDES.find((g) => g.slug === 'marca-bluetti')!;
+  const teknaGuide = GUIDES.find((g) => g.slug === 'marca-tekna')!;
   assert.equal(getProductsForBrandGuide(stihlGuide).length, 4);
   assert.equal(getProductsForBrandGuide(toyamaGuide).length, 7);
+  assert.equal(getProductsForBrandGuide(bluettiGuide).length, 2);
+  assert.equal(getProductsForBrandGuide(teknaGuide).length, 3);
 
   for (const p of PRODUCTS) {
     const rel = getRelatedProducts(p, 4);
@@ -952,7 +956,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     }
   }
 
-  assert.ok(llms.includes('## Guias Técnicos e de Marca (5)'));
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (7)'));
   assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
   assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
 
@@ -1016,7 +1020,7 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 58);
+  assert.equal(stats.totalProdutosAtivos, 60);
   assert.equal(stats.totalCategorias, 11);
   assert.equal(stats.dataUltimaVerificacao, '28/12/2026');
 
@@ -1044,7 +1048,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 58);
+  assert.equal(PRODUCTS.length, 60);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1090,6 +1094,114 @@ test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with tru
 
   const serialized = JSON.stringify(tg);
   assert.equal(serialized.includes('203,88'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 075 BLUETTI AC180P unlocks /guias/marca-bluetti/ with trustIndicators, honest JSON-LD and zero commission leak', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
+
+  const ac180p = PRODUCTS.find((p) => p.code === '075');
+  assert.ok(ac180p);
+  assert.equal(ac180p.slug, 'estacao-energia-bluetti-ac180p-1440wh');
+  assert.equal(ac180p.categorySlug, 'geradores-e-estacoes-de-energia');
+  assert.equal(ac180p.brand, 'BLUETTI');
+  assert.equal(ac180p.availability, 'https://schema.org/InStock');
+  assert.equal(ac180p.price, 'R$ 6.149,00');
+  assert.equal(ac180p.priceDate, '28/12/2026');
+  assert.equal(ac180p.affiliateUrl, 'https://meli.la/2siqVfE');
+  assert.ok(ac180p.trustIndicators && ac180p.trustIndicators.rows.length === 3);
+  assert.ok(ac180p.specs && ac180p.specs.length === 11);
+  assert.ok(ac180p.safetyAlerts && ac180p.safetyAlerts.length === 3);
+  assert.ok(ac180p.customFaqs && ac180p.customFaqs.length === 5);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/estacao-energia-bluetti-ac180p-1440wh/'));
+  assert.equal(seo.title, 'Estação BLUETTI AC180P é Boa? Vale a Pena?');
+  assert.equal(seo.description.length, 153);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/estacao-energia-bluetti-ac180p-1440wh/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.price, 6149);
+  assert.equal(offers.priceValidUntil, '2026-12-28');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const brandGuide = GUIDE_BY_SLUG.get('marca-bluetti');
+  assert.ok(brandGuide);
+  assert.equal(getBrandGuideForProduct(ac180p)?.slug, 'marca-bluetti');
+  assert.equal(getProductsForBrandGuide(brandGuide).length, 2);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/estacao-energia-bluetti-ac180p-1440wh/'));
+  assert.ok(sitemap.includes('/guias/marca-bluetti/'));
+  assert.ok(llms.includes('/artigos/estacao-energia-bluetti-ac180p-1440wh/'));
+  assert.ok(llms.includes('/guias/marca-bluetti/'));
+
+  const serialized = JSON.stringify(ac180p) + JSON.stringify(brandGuide);
+  assert.equal(serialized.includes('737,88'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 076 Tekna GT3500FB unlocks /guias/marca-tekna/ with trustIndicators, honest JSON-LD and zero commission leak', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
+
+  const tekna = PRODUCTS.find((p) => p.code === '076');
+  assert.ok(tekna);
+  assert.equal(tekna.slug, 'gerador-tekna-gt3500fb-bivolt');
+  assert.equal(tekna.categorySlug, 'geradores-e-estacoes-de-energia');
+  assert.equal(tekna.brand, 'Tekna');
+  assert.equal(tekna.availability, 'https://schema.org/InStock');
+  assert.equal(tekna.price, 'R$ 1.849,48');
+  assert.equal(tekna.priceDate, '28/12/2026');
+  assert.equal(tekna.affiliateUrl, 'https://meli.la/2ggQiso');
+  assert.ok(tekna.trustIndicators && tekna.trustIndicators.rows.length === 3);
+  assert.ok(tekna.specs && tekna.specs.length === 12);
+  assert.ok(tekna.safetyAlerts && tekna.safetyAlerts.length === 3);
+  assert.ok(tekna.customFaqs && tekna.customFaqs.length === 5);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-tekna-gt3500fb-bivolt/'));
+  assert.equal(seo.title, 'Gerador Tekna GT3500FB é Bom? Vale a Pena?');
+  assert.equal(seo.description.length, 149);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/gerador-tekna-gt3500fb-bivolt/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.price, 1849.48);
+  assert.equal(offers.priceValidUntil, '2026-12-28');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const brandGuide = GUIDE_BY_SLUG.get('marca-tekna');
+  assert.ok(brandGuide);
+  assert.equal(getBrandGuideForProduct(tekna)?.slug, 'marca-tekna');
+  assert.equal(getProductsForBrandGuide(brandGuide).length, 3);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/gerador-tekna-gt3500fb-bivolt/'));
+  assert.ok(sitemap.includes('/guias/marca-tekna/'));
+  assert.ok(llms.includes('/artigos/gerador-tekna-gt3500fb-bivolt/'));
+  assert.ok(llms.includes('/guias/marca-tekna/'));
+
+  const serialized = JSON.stringify(tekna) + JSON.stringify(brandGuide);
+  assert.equal(serialized.includes('221,94'), false);
   assert.equal(serialized.includes('12%'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });
