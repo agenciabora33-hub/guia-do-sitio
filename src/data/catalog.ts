@@ -1151,6 +1151,155 @@ export const PRODUCTS: Product[] = [
     showWhereToBuyBlock: true,
   },
   {
+    code: '077',
+    slug: 'gerador-toyama-tg1200cxh-127v',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'Toyama',
+    name: 'Gerador Portátil Toyama TG1200CXH-110 1,1kW 127V',
+    h1Title: 'Gerador Toyama TG1200CXH-110 1,1kW é Bom? Análise para Sítio e Camping',
+    sku: '200-001',
+    availability: 'https://schema.org/LimitedAvailability',
+    seoTitle: 'Gerador Toyama TG1200CXH-110 é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do gerador portátil Toyama TG1200CXH-110 (1,1 kW, 127V): ficha técnica, confronto com manual, alertas reais e confiança no Mercado Livre.',
+    price: 'R$ 1.583,90',
+    priceNum: 1583.9,
+    priceDate: '28/12/2026',
+    affiliateUrl: 'https://meli.la/2TU22vT',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_998501-MLA44180164428_112020-F.webp',
+    summaryAnswer:
+      'O Toyama TG1200CXH-110 é um gerador portátil a gasolina 4 tempos (96 cc), 1,0 kW nominal (1,1 kW máximo), monofásico em 127V (não é bivolt) e peso de 24 kg, voltado para uso ocasional em camping, pescarias e pequenas emergências (lâmpadas, ventiladores, TV, roteador e geladeira leve). É o 11º mais vendido da categoria no Mercado Livre (+1.000 vendidos, 4,5/5 em 155 avaliações), vendido pela Loja Oficial GUIMEPA (+10 mil vendas), mas exige atenção ao estoque baixo (5 unidades), à divergência oficial entre AVR e capacitor e à garantia exibida (12 meses contra relato de 3 meses no certificado).',
+    manualUrl: 'https://toyama.com.br/manuais/TY_TG_SW_MA_M_R00.pdf',
+    extraManualLinks: [
+      {
+        url: 'https://toyama.com.br/fichas-tecnicas/gerador%20gasolina/TY_200-001_TG1200CXH-110_DS_M_R01.pdf',
+        label: 'Ficha técnica oficial Toyama (PDF) ↗',
+      },
+      {
+        url: 'https://toyama.com.br/produto/gerador-a-gasolina-tg1200cxh-110/',
+        label: 'Página oficial Toyama — TG1200CXH-110 ↗',
+      },
+    ],
+    manualNote:
+      '**Manual e ficha técnica oficiais em PDF encontrados**, além da página oficial do produto no site da Toyama Brasil (`200-001`, Linha H — uso ocasional). **Confronto direto com o anúncio do Mercado Livre em 28/12/2026:** (1) **Divergência AVR contra capacitor** — o anúncio do ML e a ficha técnica PDF (01/2019) indicam **Com AVR**, enquanto a página oficial atual da Toyama descreve **rotor brushless com controle de tensão por capacitor** (confirme na etiqueta/manual da unidade entregue se for ligar eletrônicos sensíveis); (2) **Não é bivolt** — o manual destaca expressamente que o TG1200CXH não é bivolt; esta versão é **exclusivamente 127V** (existe versão separada 220V, código 200-002); (3) **Rótulos confusos no anúncio** — lista "Autonomia da bateria: 5 h" (na verdade é autonomia do tanque de 6 L) e consumo de 1 L/h contra 5 h em tanque de 6 L (equivaleria a ~1,2 L/h); (4) **Saída 12VDC e garantia** — verifique a polaridade com multímetro antes de conectar baterias (há relato isolado no Reclame Aqui em 11/01/2024 de polaridade invertida) e confirme o prazo de garantia (12 meses exibidos no ML contra relato de certificado físico de 3 meses).',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,5/5 em 155 avaliações** (**70 comentários de compradores** e **+1.000 vendidos** — selo MAIS VENDIDO, 11º em Geradores de Energia Elétricos na consulta de 28/12/2026). Pontos positivos recorrentes: compradores elogiam custo-benefício, leveza/compactação (24 kg), facilidade na partida e funcionamento em quedas de luz com geladeira, lâmpadas e televisão. Alertas práticos e Reclame Aqui: o próprio resumo do Mercado Livre aponta críticas sobre suporte técnico inadequado e problemas no carburador, além de relato de ruído moderado/alto (não é modelo silencioso). Não foi possível abrir o filtro completo de avaliações de 1 a 3 estrelas nesta sessão. No **Reclame Aqui** (Toyama do Brasil — selo RA 1000, nota **8,9/10**), há registros (2021–03/2025) citando garantia de fábrica de 3 meses no certificado físico (diferente dos 12 meses anunciados), polaridade invertida na saída 12V e oscilação de tensão. Oferta em 28/12/2026: **R$ 1.583,90** (**10x R$ 158,39 sem juros**, sem desconto específico no Pix exibido, **5 disponíveis** — selo ÚLTIMAS 5 UNIDADES; prazo/valor de frete e confirmação de frete/devolução grátis dependem do CEP, Compra Garantida e 12 meses de garantia de fábrica exibidos). Vendedor: **GUIMEPA** (Loja Oficial no ML, +10 mil vendas, +15,3 mil seguidores, +10 mil produtos — **é Loja Oficial da Guimepa, não Loja Oficial Toyama**; termômetro MercadoLíder não exibido no bloco principal).',
+    trustIndicators: {
+      checkedDate: '28/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+1.000 vendidos (selo: MAIS VENDIDO — 11º em Geradores de Energia Elétricos)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'GUIMEPA — Loja Oficial no ML com +10 mil vendas (+15,3 mil seguidores; +10 mil produtos — não é Loja Oficial Toyama; termômetro MercadoLíder não exibido no bloco principal)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,5 / 5 em 155 avaliações (70 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Os indicadores de confiança do anúncio são bons: o modelo já ultrapassa 1.000 vendas (top 11 da categoria no ML), soma 155 avaliações reais com nota 4,5/5 e é vendido por uma Loja Oficial com +10 mil vendas. Os cuidados antes da compra ficam por conta da potência compacta (1,0 kW nominal — não serve para cargas pesadas), do alerta de últimas 5 unidades, dos relatos sobre carburador e suporte e da confirmação da garantia real (12 meses no ML contra certificado físico de 3 meses relatado no Reclame Aqui).',
+    },
+    pros: [
+      'Leve e compacto (24 kg): fácil de carregar em camping, pescarias ou pequenas propriedades, com tanque de 6 L e autonomia declarada de até 5 horas',
+      'Motor 4 tempos (96 cc, TE35GH): dispensa mistura de óleo na gasolina, inclui filtro de ar duplo elemento, voltímetro e carregador de bateria auxiliar 12VDC / 8A',
+      'Boa validação de venda: +1.000 vendidos, 11º mais vendido da categoria e 4,5/5 em 155 avaliações via Loja Oficial GUIMEPA',
+      'Fabricante com selo RA 1000 (8,9 / 10) no Reclame Aqui',
+    ],
+    cons: [
+      'Potência limitada (1,0 kW nominal / 1,1 kW máxima) e 127V fixo (NÃO é bivolt): possui apenas 1 tomada 127V e não atende equipamentos de aquecimento acima de 1.000 W (ex.: airfryer de 1.500 W+ ou bombas grandes)',
+      'Divergência oficial sobre AVR: anúncio e ficha técnica PDF (01/2019) listam AVR, enquanto a página oficial atual da Toyama descreve rotor brushless com controle de tensão por capacitor',
+      'Rótulos confusos e garantia divergente: anúncio lista "Autonomia da bateria: 5 h" (autonomia do tanque), consumo 1 L/h contra 5 h em 6 L e 12 meses de garantia contra relato de certificado de 3 meses',
+      'Estoque baixo (5 unidades) e alertas práticos: resumo do ML cita críticas sobre suporte técnico e carburador; no Reclame Aqui (11/01/2024), há relato de polaridade invertida na saída 12V e oscilação de tensão',
+    ],
+    bestFor:
+      'Quem busca um gerador portátil leve (24 kg), de uso ocasional (Linha H), para iluminação, TV, ventilador, roteador, carregadores e pequenas cargas em 127V até 1.000 W contínuos em sítios, chácaras ou acampamentos.',
+    avoidIf:
+      'Quem precisa de equipamento bivolt ou 220V, silencioso, para uso contínuo/intenso ou para ligar ferramentas e eletrodomésticos acima de 1.000 W.',
+    safetyAlerts: [
+      {
+        title: 'Versão exclusivamente 127V — NÃO é bivolt',
+        text: 'O manual oficial alerta em destaque que o TG1200CXH **não é bivolt**. Esta versão (**200-001**) fornece apenas **127V monofásico** (1 tomada). Ligar aparelhos 220V ou tentar usar como bivolt pode causar danos.',
+      },
+      {
+        title: 'Limite real de 1.000 W contínuos e cuidado com cargas resistivas',
+        text: 'Apesar de comentário isolado citando "airfryer", a maioria dos aparelhos térmicos exige **1.400 W a 1.800 W**, acima do limite nominal de **1,0 kW** deste gerador. Mantenha o consumo abaixo de 1.000 W contínuos.',
+      },
+      {
+        title: 'Confira a polaridade da saída 12VDC e o óleo 4 tempos antes do uso',
+        text: 'Antes de conectar baterias na saída **12VDC / 8A**, confira a polaridade com multímetro (há relato isolado no Reclame Aqui de polaridade invertida). Abasteça **0,4 L de óleo SAE 10W30** no cárter (motor 4 tempos — nunca misture óleo na gasolina).',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Código', value: 'Toyama / TG1200CXH-110 (200-001)' },
+      { label: 'Linha / Intensidade de uso', value: 'Linha H — uso ocasional (site oficial)' },
+      { label: 'Potência nominal / máxima', value: '1,0 kW (1.000 W) / 1,1 kW (1,1 kVA)' },
+      { label: 'Fases / Tensão / Frequência', value: 'Monofásico / 127V fixo (não é bivolt) / 60 Hz' },
+      { label: 'Tomadas / Carregador auxiliar', value: '1× 127V / Saída 12VDC / 8A (manual: 8,3A)' },
+      {
+        label: 'Regulação de tensão',
+        value: 'DIVERGÊNCIA: ML e ficha PDF dizem AVR; página oficial diz brushless com capacitor',
+      },
+      {
+        label: 'Motor / Cilindrada / Partida',
+        value: 'TE35GH 4 tempos refrigerado a ar / 96 cc (3.600 RPM) / Manual retrátil',
+      },
+      {
+        label: 'Tanque / Autonomia declarada',
+        value: '6 L / até 5 horas (ML rotula erroneamente como "Autonomia da bateria")',
+      },
+      {
+        label: 'Consumo declarado',
+        value: '1 L/h no ML (6 L para 5 h equivaleria a ~1,2 L/h)',
+      },
+      { label: 'Óleo do motor', value: '0,4 L de óleo recomendado 10W30 (ficha técnica oficial)' },
+      { label: 'Filtro de ar / Adicional', value: 'Duplo elemento / Voltímetro analógico' },
+      { label: 'Silencioso / Ruído (dB)', value: 'Não / nível em dB não informado no anúncio' },
+      { label: 'Peso líquido / bruto', value: '24 kg / 26 kg' },
+      {
+        label: 'Dimensões (produto / caixa)',
+        value: '46 × 37 × 39 cm (ML) / Caixa 470 × 365 × 380 mm (ficha oficial)',
+      },
+      { label: 'Acessórios inclusos', value: 'Kit de ferramentas' },
+      {
+        label: 'Garantia exibida',
+        value: '12 meses no ML (relato no Reclame Aqui cita 3 meses no certificado físico)',
+      },
+    ],
+    customFaqs: [
+      {
+        question: 'O gerador Toyama TG1200CXH-110 é bivolt?',
+        answer:
+          'Não. Tanto o manual oficial quanto a descrição confirmam que ele não é bivolt: esta versão é exclusivamente 127V monofásica (existe versão separada 220V, código 200-002).',
+      },
+      {
+        question: 'Quantos litros de óleo vão no Toyama TG1200CXH-110?',
+        answer:
+          'Segundo a ficha técnica oficial da Toyama, 0,4 L de óleo 10W30 (motor 4 tempos — não misture óleo na gasolina).',
+      },
+      {
+        question: 'O Toyama TG1200CXH-110 tem AVR?',
+        answer:
+          'Há divergência documental: a ficha técnica PDF (01/2019) e o anúncio ML informam Com AVR, enquanto a página oficial atual da Toyama cita rotor brushless e controle por capacitor.',
+      },
+      {
+        question: 'Qual é a autonomia do tanque de 6 litros?',
+        answer:
+          'Até 5 horas de funcionamento, segundo a página oficial da Toyama e a descrição do anúncio.',
+      },
+      {
+        question: 'Onde baixar o manual oficial do Toyama TG1200CXH-110?',
+        answer:
+          'Diretamente pelo manual oficial Toyama (PDF) e pela ficha técnica oficial PDF, ambos linkados na seção Manual vs Anúncio desta análise.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
     code: '036',
     slug: 'gerador-toyama-tg950th-110-850w',
     categorySlug: 'geradores-e-estacoes-de-energia',

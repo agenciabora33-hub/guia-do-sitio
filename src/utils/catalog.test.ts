@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 60 active products', () => {
+test('PRD Master V5 catalog has exactly 11 categories and 61 active products', () => {
   assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 60);
+  assert.equal(PRODUCTS.length, 61);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 7 + 11 + 60); // 87 total active indexable routes
+  assert.equal(routes.length, 9 + 7 + 11 + 61); // 88 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -935,7 +935,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
   const bluettiGuide = GUIDES.find((g) => g.slug === 'marca-bluetti')!;
   const teknaGuide = GUIDES.find((g) => g.slug === 'marca-tekna')!;
   assert.equal(getProductsForBrandGuide(stihlGuide).length, 4);
-  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 7);
+  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 8);
   assert.equal(getProductsForBrandGuide(bluettiGuide).length, 2);
   assert.equal(getProductsForBrandGuide(teknaGuide).length, 3);
 
@@ -1020,7 +1020,7 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 60);
+  assert.equal(stats.totalProdutosAtivos, 61);
   assert.equal(stats.totalCategorias, 11);
   assert.equal(stats.dataUltimaVerificacao, '28/12/2026');
 
@@ -1048,7 +1048,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 60);
+  assert.equal(PRODUCTS.length, 61);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1202,6 +1202,61 @@ test('Código 076 Tekna GT3500FB unlocks /guias/marca-tekna/ with trustIndicator
 
   const serialized = JSON.stringify(tekna) + JSON.stringify(brandGuide);
   assert.equal(serialized.includes('221,94'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 077 Toyama TG1200CXH-110 joins /guias/marca-toyama/ (8 active) with sku 200-001, LimitedAvailability and zero commission leak', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
+
+  const tg1200 = PRODUCTS.find((p) => p.code === '077');
+  assert.ok(tg1200);
+  assert.equal(tg1200.slug, 'gerador-toyama-tg1200cxh-127v');
+  assert.equal(tg1200.categorySlug, 'geradores-e-estacoes-de-energia');
+  assert.equal(tg1200.brand, 'Toyama');
+  assert.equal(tg1200.sku, '200-001');
+  assert.equal(tg1200.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(tg1200.price, 'R$ 1.583,90');
+  assert.equal(tg1200.priceDate, '28/12/2026');
+  assert.equal(tg1200.affiliateUrl, 'https://meli.la/2TU22vT');
+  assert.ok(tg1200.trustIndicators && tg1200.trustIndicators.rows.length === 3);
+  assert.ok(tg1200.specs && tg1200.specs.length === 16);
+  assert.ok(tg1200.safetyAlerts && tg1200.safetyAlerts.length === 3);
+  assert.ok(tg1200.customFaqs && tg1200.customFaqs.length === 5);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-toyama-tg1200cxh-127v/'));
+  assert.equal(seo.title, 'Gerador Toyama TG1200CXH-110 é Bom? Vale a Pena?');
+  assert.equal(seo.description.length, 145);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/gerador-toyama-tg1200cxh-127v/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(productSchema.sku, '200-001');
+  assert.equal(offers.price, 1583.9);
+  assert.equal(offers.priceValidUntil, '2026-12-28');
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const toyamaGuide = GUIDE_BY_SLUG.get('marca-toyama');
+  assert.ok(toyamaGuide);
+  assert.equal(getBrandGuideForProduct(tg1200)?.slug, 'marca-toyama');
+  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 8);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/gerador-toyama-tg1200cxh-127v/'));
+  assert.ok(llms.includes('/artigos/gerador-toyama-tg1200cxh-127v/'));
+
+  const serialized = JSON.stringify(tg1200);
+  assert.equal(serialized.includes('190,07'), false);
   assert.equal(serialized.includes('12%'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });

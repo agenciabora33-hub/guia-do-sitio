@@ -103,7 +103,7 @@ export const GUIDES: EditorialGuide[] = [
     shortTitle: 'Guia de Marca: Toyama',
     seoTitle: 'Toyama no Sítio: Guia da Marca e Modelos',
     metaDescription:
-      'Veja os 7 equipamentos Toyama analisados no Guia do Sítio: roçadeiras 2T e 4T, motosserra, cortador de grama e geradores com manuais e preços datados.',
+      'Veja os 8 equipamentos Toyama analisados no Guia do Sítio: roçadeiras 2T e 4T, motosserra, cortador de grama e geradores com manuais e preços datados.',
     summaryAnswer:
       'A Toyama aparece em quatro categorias ativas do Guia do Sítio — roçadeiras a gasolina (2T e 4T), motosserras, cortadores de grama e geradores portáteis. Este guia organiza todas as análises já publicadas da marca, destacando pontos comuns de documentação técnica, assistência e cuidados de recebimento.',
     updatedAt: '28/12/2026',
@@ -131,7 +131,7 @@ export const GUIDES: EditorialGuide[] = [
       {
         heading: 'Categorias cobertas pelas análises Toyama',
         paragraphs: [
-          'Os 7 equipamentos ativos da marca reunidos abaixo cobrem tarefas distintas de rotina rural: limpeza de capim e bordas (roçadeiras laterais 2T e 4T), corte de lenha e poda (motosserra), corte de gramados residenciais amplos e energia de reserva com geradores portáteis.',
+          'Os 8 equipamentos ativos da marca reunidos abaixo cobrem tarefas distintas de rotina rural: limpeza de capim e bordas (roçadeiras laterais 2T e 4T), corte de lenha e poda (motosserra), corte de gramados residenciais amplos e energia de reserva com geradores portáteis.',
         ],
       },
     ],
