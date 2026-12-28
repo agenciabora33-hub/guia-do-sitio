@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 57 active products', () => {
+test('PRD Master V5 catalog has exactly 11 categories and 58 active products', () => {
   assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 57);
+  assert.equal(PRODUCTS.length, 58);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -28,7 +28,7 @@ test('PRD Master V5 catalog has exactly 11 categories and 57 active products', (
     assert.ok(p.imageUrl.startsWith('https://http2.mlstatic.com/'));
     assert.ok(p.imageUrl.includes('.webp'));
     assert.ok(p.price.startsWith('R$ '));
-    assert.ok(['20/12/2026', '27/12/2026'].includes(p.priceDate), `Unexpected priceDate on ${p.code}: ${p.priceDate}`);
+    assert.ok(['20/12/2026', '27/12/2026', '28/12/2026'].includes(p.priceDate), `Unexpected priceDate on ${p.code}: ${p.priceDate}`);
     assert.ok(p.affiliateUrl.startsWith('https://meli.la/'));
     assert.ok(p.pros.length >= 2);
     assert.ok(p.cons.length >= 2);
@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 11 + 57); // 77 total active indexable routes
+  assert.equal(routes.length, 9 + 11 + 58); // 78 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -100,12 +100,12 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   const sitemap = generateSitemapXml();
   const routes = getRegisteredRoutes();
   assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length);
-  assert.ok(sitemap.includes('<lastmod>2026-12-27</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-28</lastmod>'));
   assert.equal(sitemap.includes('gerador-inteligente-24v-1800w-caminhao-motorhome'), false);
   assert.equal(sitemap.includes('central-cerca-eletrica-ecr-18-plus-jfl'), false);
 
   const llms = generateLlmsTxt();
-  assert.ok(llms.includes('27 de Dezembro de 2026'));
+  assert.ok(llms.includes('28 de Dezembro de 2026'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
   assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
@@ -228,7 +228,7 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
 test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const vulcan = PRODUCTS.find((p) => p.code === '058');
   assert.ok(vulcan);
@@ -257,7 +257,7 @@ test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with com
 
 test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 official URLs, 12 specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const toyama = PRODUCTS.find((p) => p.code === '059');
   assert.ok(toyama);
@@ -288,7 +288,7 @@ test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 offici
 
 test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 official URLs, 13 specs, FAQs, 27/12/2026 date and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const toyama = PRODUCTS.find((p) => p.code === '060');
   assert.ok(toyama);
@@ -323,7 +323,7 @@ test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 offici
 
 test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official URLs, 18 specs, sku/gtin13 JSON-LD, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const branco = PRODUCTS.find((p) => p.code === '061');
   assert.ok(branco);
@@ -540,7 +540,7 @@ test('Código 066 Tramontina CE35P 1300W 220V joins cortadores-e-tratores-de-gra
 
 test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with LimitedAvailability, sku, 3 official URLs, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const honda = PRODUCTS.find((p) => p.code === '067');
   assert.ok(honda);
@@ -585,7 +585,7 @@ test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with 
 
 test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 official URLs, sku, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const toyama4t = PRODUCTS.find((p) => p.code === '068');
   assert.ok(toyama4t);
@@ -630,7 +630,7 @@ test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 
 
 test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 2 official PDFs, sku, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const umk450 = PRODUCTS.find((p) => p.code === '069');
   assert.ok(umk450);
@@ -676,7 +676,7 @@ test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 
 
 test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualUrl null, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const truerza = PRODUCTS.find((p) => p.code === '070');
   assert.ok(truerza);
@@ -713,7 +713,7 @@ test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualU
 
 test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailability, 3 official URLs, 14 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const fs55 = PRODUCTS.find((p) => p.code === '071');
   assert.ok(fs55);
@@ -756,7 +756,7 @@ test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailabili
 
 test('Código 072 Stihl FS 85 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 16);
+  assert.equal(catProducts.length, 17);
 
   const fs85 = PRODUCTS.find((p) => p.code === '072');
   assert.ok(fs85);
@@ -846,4 +846,50 @@ test('GSC indexing PRD: Grupo A 7 URLs are active & indexable; Grupo B and legac
 
   const headers = fs.readFileSync('public/_headers', 'utf-8');
   assert.equal(/X-Robots-Tag:\s*noindex/i.test(headers), false);
+});
+
+test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 17);
+
+  const fs120 = PRODUCTS.find((p) => p.code === '073');
+  assert.ok(fs120);
+  assert.equal(fs120.slug, 'rocadeira-stihl-fs-120');
+  assert.equal(fs120.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(fs120.sku, '4134-200-0396');
+  assert.equal(fs120.availability, 'https://schema.org/InStock');
+  assert.equal(fs120.price, 'R$ 2.010,00');
+  assert.equal(fs120.priceNum, 2010);
+  assert.equal(fs120.priceDate, '28/12/2026');
+  assert.equal(fs120.affiliateUrl, 'https://meli.la/1jpqho7');
+  assert.equal(fs120.specs?.length, 13);
+  assert.equal(fs120.customFaqs?.length, 5);
+  assert.equal(fs120.safetyAlerts?.length, 3);
+  assert.equal(fs120.extraManualLinks?.length, 1);
+  assert.equal(fs120.showWhereToBuyBlock, true);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-stihl-fs-120/'));
+  assert.equal(seo.title, 'Roçadeira Stihl FS 120 é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 42);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-stihl-fs-120/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  assert.equal(productSchema.sku, '4134-200-0396');
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-120/'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-28</lastmod>'));
+  assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-120/'));
+
+  const serialized = JSON.stringify(fs120);
+  assert.equal(serialized.includes('241,20'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('/guias/marca-stihl'), false);
+  assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
 });

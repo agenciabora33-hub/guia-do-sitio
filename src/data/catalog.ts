@@ -2450,6 +2450,101 @@ export const PRODUCTS: Product[] = [
     ],
     showWhereToBuyBlock: true,
   },
+  {
+    code: '073',
+    slug: 'rocadeira-stihl-fs-120',
+    name: 'Roçadeira Stihl FS 120 com Lâmina',
+    h1Title: 'Roçadeira Stihl FS 120 é Boa? Vale a Pena para Mato Alto e Capoeira?',
+    brand: 'Stihl',
+    sku: '4134-200-0396',
+    availability: 'https://schema.org/InStock',
+    categorySlug: 'rocadeiras-a-gasolina',
+    seoTitle: 'Roçadeira Stihl FS 120 é Boa? Vale a Pena?',
+    metaDescription: 'Análise da roçadeira Stihl FS 120 (30,8 cc, 1,8 cv, 6,4 kg) para mato alto e capoeira: manual oficial, divergências na ficha do ML e avaliações reais.',
+    summaryAnswer: 'A Stihl FS 120 é uma roçadeira a gasolina de 30,8 cc, 2 tempos (2-MIX), 1,8 cv (1,30 kW) e 6,4 kg, projetada para mato emaranhado, capoeiras altas, pecuária, fruticultura e manutenção pesada de sítios. Ela reúne excelente aprovação no catálogo do Mercado Livre (4,8/5 em 221 avaliações e +1.000 vendidos), mas vale conferir antes da compra as divergências da ficha do ML (como tanque 540 mL vs 640 mL oficial), o relato de lâmina ausente na caixa e a validade da garantia de 12 meses com vendedor terceiro.',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_875503-MLA119649149454_112026-F.webp',
+    price: 'R$ 2.010,00',
+    priceNum: 2010,
+    priceDate: '28/12/2026',
+    affiliateUrl: 'https://meli.la/1jpqho7',
+    manualUrl: 'https://www.stihl.com.br/pt/informacoes/manuais-instrucoes-seguranca/fs-120-41340112376',
+    extraManualUrl: 'https://www.stihl.com.br/pt/ap/rocadeira-fs-120-42',
+    extraManualLabel: 'Página Oficial do Produto Stihl FS 120 ↗',
+    extraManualLinks: [
+      {
+        url: 'https://comercialscardua.com.br/produtos/maquinas-diversas/aparador-cortador-de-grama/rocadeira-fs-120',
+        label: 'Ficha em Revenda Autorizada (Comercial Scardua) ↗',
+      },
+    ],
+    manualNote: 'Manual oficial encontrado diretamente no site da Stihl Brasil (Instrução de funcionamento Stihl FS 120), página oficial do produto (ref. `41342000396`, motor STIHL 2-MIX, compensador, 6,4 kg e círculo de corte de 420 mm) e ficha complementar de revenda autorizada (Comercial Scardua — tanque de `0,64 L` e rotação lenta de `2.800 rpm`). Confronto com o anúncio do Mercado Livre em 28/12/2026: (1) **Divergência no tanque de combustível** — o ML exibe `540 mL`, enquanto revendas autorizadas da Stihl FS 120 no Brasil listam `0,64 L` (`640 mL`); (2) **Pequena divergência no peso** — a Stihl Brasil informa `6,4 kg` sem ferramenta de corte e proteção, contra `6,3 kg` na ficha do ML; (3) **Omissões e marcações `Não` na ficha do ML** — o anúncio omite o diâmetro de corte (`420 mm` oficial) e as dimensões, além de marcar `Não` para sistema antivibração e regulação de guidão (confira diretamente no manual antes da montagem); (4) **Conferência de caixa obrigatória** — filme ou fotografe a abertura da embalagem ao receber, pois há relato de comprador sobre ausência da lâmina de 3 pontas prometida na descrição.',
+    thermometer: 'Avaliação no catálogo do Mercado Livre: **4,8/5 em 221 avaliações** (**107 comentários**, incluindo opiniões de outros países, e **+1.000 vendidos** na consulta de 28/12/2026). Pontos positivos recorrentes: compradores elogiam **facilidade de montagem**, **potência em mato variado**, **resistência**, **economia** e **durabilidade** quando a manutenção preventiva é seguida corretamente. Alertas práticos e Reclame Aqui: a aba completa de avaliações de 1 a 3 estrelas não pôde ser aberta na sessão de coleta. Entre os comentários visíveis, há o alerta de **facão/lâmina de 3 pontas não recebido na caixa**. No **Reclame Aqui**, existem registros entre `21/11/2025` e `06/09/2026` relatando defeito após menos de 1 hora de uso (compra via Mercado Livre), perda de força e divergências no atendimento/troca em assistência autorizada (um dos casos marcado como resolvido). Oferta registrada em 28/12/2026: R$ 2.010,00 (12x R$ 193,19; +50 disponíveis; frete grátis nacional, devolução grátis em 30 dias, Compra Garantida e 12 meses de garantia de fábrica declarados). Vendedor: **CRONIK PARTS** (MercadoLíder Gold, +500 vendas, +1.800 seguidores, bom atendimento e entrega no prazo — **não é Loja Oficial Stihl**).',
+    pros: [
+      'Força para vegetação exigente (30,8 cc, 1,8 cv / 1,30 kW): motor STIHL 2-MIX com compensador (mantém mistura ar-combustível estável mesmo com filtro parcialmente obstruído) e filtro de ar de longa duração',
+      'Eixo reto rígido e empunhadura multifuncional: boa transmissão de torque para lâmina de 3 pontas (DM 250-3) em capoeiras altas e mato denso',
+      'Alta aprovação e disponibilidade: 4,8/5 em 221 avaliações (107 comentários), +1.000 vendidos, +50 disponíveis, vendedor CRONIK PARTS (MercadoLíder Gold) e 12 meses de garantia de fábrica declarados',
+      'Manual oficial acessível: documentação publicada no site da Stihl Brasil',
+    ],
+    cons: [
+      'Vendedor não oficial (CRONIK PARTS): não é Loja Oficial Stihl; confirme nota fiscal e eventual exigência de entrega técnica para não perder a garantia de 12 meses',
+      'Alerta de item faltante nos comentários: um comprador avaliando o catálogo relatou que o facão/lâmina de 3 pontas não veio na caixa, apesar de anunciado',
+      'Divergências e omissões na ficha do ML: informa tanque de 540 mL (contra 0,64 L / 640 mL em revendas Stihl), peso 6,3 kg (contra 6,4 kg no site oficial), marca Não para sistema antivibração e regulação de guidão, e omite diâmetro de corte e dimensões',
+      'Relatos recentes de pós-venda no Reclame Aqui (2025–09/2026): ocorrências sobre defeito após menos de 1 hora de uso em compra via Mercado Livre e dificuldade de atendimento/troca em autorizada',
+    ],
+    bestFor: 'Donos de sítios, chácaras maiores, áreas agrícolas e prestadores de serviço que precisam encarar mato alto, vegetação emaranhada e capoeiras com um equipamento intermediário de marca consolidada.',
+    avoidIf: 'Você precisa apenas aparar grama residencial baixa em quintal pequeno (onde o peso de 6,4 kg e o motor de 30,8 cc sobram), ou prefere retirar em revenda autorizada física com entrega técnica imediata no balcão.',
+    safetyAlerts: [
+      {
+        title: 'Conferência obrigatória da lâmina de 3 pontas ao abrir a caixa',
+        text: 'O anúncio promete **lâmina de 3 pontas original Stihl**, mas há relato de comprador no catálogo informando que o **facão não veio na caixa**. Confirme o conteúdo com o vendedor **CRONIK PARTS** antes de comprar e **registre em vídeo ou foto a abertura da embalagem** dentro dos 30 dias de devolução grátis.',
+      },
+      {
+        title: 'Divergências e omissões na ficha do Mercado Livre',
+        text: 'O ML exibe tanque de **540 mL** (contra **640 mL / 0,64 L** em revendas autorizadas), peso **6,3 kg** (contra **6,4 kg** no site Stihl) e marca **Não** para sistema antivibração e regulação de guidão, além de omitir o diâmetro de corte (**420 mm** oficial). Confira os dados diretamente no manual Stihl antes da montagem.',
+      },
+      {
+        title: 'Vendedor terceiro (CRONIK PARTS) e garantia de 12 meses',
+        text: 'O vendedor **CRONIK PARTS** é MercadoLíder Gold (+500 vendas), mas **não é Loja Oficial Stihl**. Confirme a emissão da nota fiscal e eventuais requisitos de entrega técnica junto à rede autorizada antes de acionar a garantia declarada de **12 meses**.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'Stihl / 4134-200-0396 (FS 120)' },
+      { label: 'Motor / Cilindrada', value: '2 tempos (2-MIX no site Stihl) / 30,8 cc' },
+      { label: 'Potência declarada', value: '1,83 hp na ficha ML (1,8 hp na descrição; Stihl oficial: 1,30 kW / 1,80 PS)' },
+      { label: 'Peso declarado', value: '6,3 kg no ML (Stihl oficial: 6,4 kg sem ferramenta de corte e proteção)' },
+      { label: 'Tanque de combustível', value: '540 mL no ML (revendas autorizadas informam 640 mL / 0,64 L)' },
+      { label: 'Tanque de óleo', value: 'Não informado (motor 2T — mistura de gasolina e óleo 2T no tanque)' },
+      { label: 'Partida / Transmissão', value: 'Manual / Eixo reto rígido' },
+      { label: 'Guidão / Regulação', value: 'Aberto / Não na ficha ML (confirmar regulagem no manual)' },
+      { label: 'Sistema antivibração', value: 'Não na ficha ML (confirmar no manual oficial)' },
+      { label: 'Guarda de segurança', value: 'Sim' },
+      { label: 'Diâmetro do círculo de corte', value: 'Não informado no ML (Stihl oficial: 420 mm)' },
+      { label: 'Acessório anunciado', value: 'Lâmina de 3 pontas original Stihl (há relato de unidade entregue sem o facão)' },
+      { label: 'Garantia de fábrica', value: '12 meses (exibida no anúncio ML)' },
+    ],
+    customFaqs: [
+      {
+        question: 'A roçadeira Stihl FS 120 é indicada para capoeira alta e mato emaranhado?',
+        answer: 'Sim. Segundo a própria Stihl Brasil, a FS 120 (30,8 cc, 1,30 kW / 1,8 cv) foi projetada para mato emaranhado, capoeiras altas, agricultura, pecuária e manutenção de áreas maiores.',
+      },
+      {
+        question: 'A Stihl FS 120 usa motor 2 tempos ou 4 tempos?',
+        answer: 'Usa motor 2 tempos (STIHL 2-MIX), com mistura de gasolina e óleo 2T no tanque de combustível (listado como 540 mL no ML e 640 mL em fichas técnicas de revendas autorizadas).',
+      },
+      {
+        question: 'A lâmina de 3 pontas sempre vem inclusa no anúncio?',
+        answer: 'O anúncio promete lâmina de 3 pontas original Stihl, mas há comentário de comprador no catálogo relatando não tê-la recebido na caixa. Vale confirmar com o vendedor CRONIK PARTS antes de finalizar e conferir o conteúdo no recebimento.',
+      },
+      {
+        question: 'Onde baixar o manual oficial da Stihl FS 120?',
+        answer: 'O manual em português está disponível diretamente na página oficial de manuais da Stihl Brasil nos links de documentação oficial desta página.',
+      },
+      {
+        question: 'Este anúncio é vendido pela Loja Oficial da Stihl?',
+        answer: 'Não. Em 28/12/2026, o vendedor era CRONIK PARTS (MercadoLíder Gold, +500 vendas, +50 disponíveis e 12 meses de garantia de fábrica declarados). Confirme a emissão da nota fiscal e eventuais requisitos de garantia junto à Stihl.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
 ];
 
 export const CATEGORY_BY_SLUG = new Map<string, Category>(CATEGORIES.map((c) => [c.slug, c]));
