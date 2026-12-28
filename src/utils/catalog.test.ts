@@ -52,7 +52,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 11 + 58); // 78 total active indexable routes
+  assert.equal(routes.length, 9 + 4 + 11 + 58); // 82 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -892,4 +892,71 @@ test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 
   assert.equal(serialized.includes('/guias/marca-stihl'), false);
   assert.equal(serialized.includes('/guias/rocadeira-2-tempos-ou-4-tempos'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Priority guides (4), discreet related models, llms.txt and robots.txt meet SEO & ML item 5.3 compliance', async () => {
+  const fs = await import('node:fs');
+  const {
+    GUIDES,
+    getBrandGuideForProduct,
+    getProductsForBrandGuide,
+    getRelatedProducts,
+    getTechGuideForCategory,
+  } = await import('../data/guides.ts');
+
+  assert.equal(GUIDES.length, 4);
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  const inactiveCodes = new Set(['024', '035', '042']);
+
+  for (const g of GUIDES) {
+    const path = `/guias/${g.slug}/`;
+    const resolved = resolveRoute(path);
+    assert.equal(resolved.kind, 'guide', `Guide failed to resolve: ${path}`);
+    const seo = getRouteSeoMeta(resolved);
+    assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+    assert.ok(seo.title.length <= 60, `Guide title too long: ${seo.title}`);
+    assert.ok(
+      g.metaDescription.length >= 135 && g.metaDescription.length <= 155,
+      `Guide metaDescription out of range (${g.metaDescription.length}): ${g.slug}`
+    );
+    assert.equal(seo.canonical, `https://guiadositio.com.br${path}`);
+    assert.ok(sitemap.includes(`<loc>https://guiadositio.com.br${path}</loc>`));
+    assert.ok(llms.includes(`https://guiadositio.com.br${path}`));
+
+    const text = JSON.stringify(g).toLowerCase();
+    for (const banned of ['melhor que', 'mais barato que', 'alternativa superior', ' vs ']) {
+      assert.equal(text.includes(banned), false, `Banned comparative term "${banned}" in ${g.slug}`);
+    }
+  }
+
+  const stihlGuide = GUIDES.find((g) => g.slug === 'marca-stihl')!;
+  const toyamaGuide = GUIDES.find((g) => g.slug === 'marca-toyama')!;
+  assert.equal(getProductsForBrandGuide(stihlGuide).length, 4);
+  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 7);
+
+  for (const p of PRODUCTS) {
+    const rel = getRelatedProducts(p, 4);
+    assert.ok(rel.length <= 4);
+    assert.equal(rel.some((r) => r.slug === p.slug), false);
+    assert.equal(rel.some((r) => inactiveCodes.has(r.code)), false);
+    assert.equal(rel.every((r) => r.categorySlug === p.categorySlug), true);
+
+    const bg = getBrandGuideForProduct(p);
+    if (bg) {
+      assert.equal(resolveRoute(`/guias/${bg.slug}/`).kind, 'guide');
+    }
+    const tg = getTechGuideForCategory(p.categorySlug);
+    if (tg) {
+      assert.equal(resolveRoute(`/guias/${tg.slug}/`).kind, 'guide');
+    }
+  }
+
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (4)'));
+  assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
+  assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
+
+  const robotsTxt = fs.readFileSync('public/robots.txt', 'utf-8');
+  assert.ok(robotsTxt.includes('Allow: /'));
+  assert.ok(robotsTxt.includes('Sitemap: https://guiadositio.com.br/sitemap.xml'));
 });

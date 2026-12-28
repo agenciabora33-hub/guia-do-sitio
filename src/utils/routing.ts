@@ -1,4 +1,5 @@
 import { CATEGORY_BY_SLUG, PRODUCT_BY_SLUG } from '../data/catalog.ts';
+import { GUIDE_BY_SLUG } from '../data/guides.ts';
 
 export const SITE_ORIGIN = 'https://guiadositio.com.br';
 
@@ -12,6 +13,7 @@ export type AppRoute =
   | { kind: 'home'; path: '/' }
   | { kind: 'category'; slug: string; path: string }
   | { kind: 'product'; slug: string; path: string }
+  | { kind: 'guide'; slug: string; path: string }
   | { kind: 'links'; path: '/links/' }
   | { kind: 'sobre'; path: '/sobre/' }
   | { kind: 'como-avaliamos'; path: '/como-avaliamos/' }
@@ -61,6 +63,13 @@ export function resolveRoute(pathname: string): AppRoute {
     }
   }
 
+  if (path.startsWith('/guias/')) {
+    const slug = path.slice('/guias/'.length, -1);
+    if (GUIDE_BY_SLUG.has(slug)) {
+      return { kind: 'guide', slug, path };
+    }
+  }
+
   return { kind: 'not-found', path };
 }
 
@@ -74,4 +83,8 @@ export function getCategoryPath(slug: string): string {
 
 export function getProductPath(slug: string): string {
   return `/artigos/${slug}/`;
+}
+
+export function getGuidePath(slug: string): string {
+  return `/guias/${slug}/`;
 }

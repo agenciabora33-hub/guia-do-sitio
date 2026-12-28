@@ -176,6 +176,13 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               Sitemap
             </a>
+            {' · '}
+            <a
+              href="/llms.txt"
+              className="no-underline hover:text-white hover:underline underline-offset-4"
+            >
+              llms.txt
+            </a>
           </p>
         </div>
       </div>

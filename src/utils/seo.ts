@@ -5,6 +5,7 @@ import {
   getProductsByCategory,
   type Product,
 } from '../data/catalog.ts';
+import { GUIDE_BY_SLUG } from '../data/guides.ts';
 import { INSTITUTIONAL_PAGES } from '../data/institutionalContent.ts';
 import {
   SITE_ORIGIN,
@@ -278,6 +279,48 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
             ],
           },
           buildFaqSchema(faqs),
+        ],
+      };
+    }
+  }
+
+  if (route.kind === 'guide') {
+    const guide = GUIDE_BY_SLUG.get(route.slug);
+    if (guide) {
+      return {
+        title: guide.seoTitle,
+        description: guide.metaDescription,
+        canonical,
+        ogType: 'article',
+        image: DEFAULT_OG_IMAGE,
+        robots: INDEX_ROBOTS_DIRECTIVE,
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: guide.title,
+            description: guide.metaDescription,
+            author: {
+              '@type': 'Person',
+              name: 'Cláudio Ribeiro',
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'Guia do Sítio',
+              url: SITE_ORIGIN,
+            },
+            dateModified: '2026-12-28',
+            mainEntityOfPage: canonical,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_ORIGIN}/` },
+              { '@type': 'ListItem', position: 2, name: guide.shortTitle, item: canonical },
+            ],
+          },
+          buildFaqSchema(guide.faqs),
         ],
       };
     }

@@ -1,6 +1,7 @@
 import { AboutPage } from '../pages/AboutPage';
 import { CategoryPage } from '../pages/CategoryPage';
 import { ForAIsPage } from '../pages/ForAIsPage';
+import { GuidePage } from '../pages/GuidePage';
 import { HomePage } from '../pages/HomePage';
 import { InstitutionalPage } from '../pages/InstitutionalPage';
 import { LinksHubPage } from '../pages/LinksHubPage';
@@ -22,6 +23,8 @@ export function RouteViewServer({ route, onNavigate }: RouteViewServerProps) {
       return <CategoryPage slug={route.slug} onNavigate={onNavigate} />;
     case 'product':
       return <ProductReviewPage slug={route.slug} onNavigate={onNavigate} />;
+    case 'guide':
+      return <GuidePage slug={route.slug} onNavigate={onNavigate} />;
     case 'links':
       return <LinksHubPage onNavigate={onNavigate} />;
     case 'sobre':

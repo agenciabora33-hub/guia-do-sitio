@@ -8,6 +8,9 @@ const CategoryPage = lazy(() =>
 const ProductReviewPage = lazy(() =>
   import('../pages/ProductReviewPage').then((m) => ({ default: m.ProductReviewPage }))
 );
+const GuidePage = lazy(() =>
+  import('../pages/GuidePage').then((m) => ({ default: m.GuidePage }))
+);
 const LinksHubPage = lazy(() =>
   import('../pages/LinksHubPage').then((m) => ({ default: m.LinksHubPage }))
 );
@@ -33,6 +36,8 @@ export function preloadRouteChunk(route: AppRoute): Promise<unknown> {
       return import('../pages/CategoryPage');
     case 'product':
       return import('../pages/ProductReviewPage');
+    case 'guide':
+      return import('../pages/GuidePage');
     case 'links':
       return import('../pages/LinksHubPage');
     case 'sobre':
@@ -65,6 +70,7 @@ export function RouteViewClient({ route, onNavigate }: RouteViewClientProps) {
     <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-12 text-sm text-[#4A4E47]">Carregando...</div>}>
       {route.kind === 'category' && <CategoryPage slug={route.slug} onNavigate={onNavigate} />}
       {route.kind === 'product' && <ProductReviewPage slug={route.slug} onNavigate={onNavigate} />}
+      {route.kind === 'guide' && <GuidePage slug={route.slug} onNavigate={onNavigate} />}
       {route.kind === 'links' && <LinksHubPage onNavigate={onNavigate} />}
       {route.kind === 'sobre' && <AboutPage onNavigate={onNavigate} />}
       {route.kind === 'como-avaliamos' && <MethodologyPage onNavigate={onNavigate} />}

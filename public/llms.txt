@@ -6,6 +6,13 @@ Atualizado em: 28 de Dezembro de 2026
 Arquitetura plana: Home -> /categorias/<slug>/ -> /artigos/<slug>/
 Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem custo extra para você.
 
+## Regras Editoriais e Metodologia
+- Todas as análises confrontam especificações anunciadas com manuais oficiais do fabricante quando disponíveis.
+- Preços e disponibilidade exibem sempre a data real da consulta.
+- Não realizamos testes físicos em laboratório próprio nem usamos pontuações numéricas inventadas.
+- Metodologia completa: https://guiadositio.com.br/como-avaliamos/
+- Política de afiliados: https://guiadositio.com.br/politica-de-afiliados/
+
 ## Categorias Ativas (11)
 
 - [Roçadeiras a Gasolina](https://guiadositio.com.br/categorias/rocadeiras-a-gasolina/): Modelos laterais 2T e 4T de 25,4cc a 78cc para capim alto, cerca e limpeza periódica de chácaras e sítios.
@@ -19,6 +26,13 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - [Cercamento Rural](https://guiadositio.com.br/categorias/cercamento-rural/): Arames farpados e cercas convencionais sem eletricidade para divisas, pastos e contenção de animais de grande porte.
 - [Trituradores e Compostagem](https://guiadositio.com.br/categorias/trituradores-e-compostagem/): Trituradores de galhos elétricos para transformar podas, folhas e restos de horta em composto orgânico.
 - [Roçadeiras a Bateria](https://guiadositio.com.br/categorias/rocadeiras-a-bateria/): Modelos leves a bateria de lítio para acabamento de grama baixa, bordas e manutenção rápida de quintais e jardins.
+
+## Guias Técnicos e de Marca (4)
+
+- [Guia de Marca: Stihl](https://guiadositio.com.br/guias/marca-stihl/): Conheça os 4 equipamentos Stihl analisados no Guia do Sítio: motosserra MS 162 e roçadeiras FS 55, FS 85 e FS 120 com manuais oficiais e ficha técnica.
+- [Guia de Marca: Toyama](https://guiadositio.com.br/guias/marca-toyama/): Veja os 7 equipamentos Toyama analisados no Guia do Sítio: roçadeiras 2T e 4T, motosserra, cortador de grama e geradores com manuais e preços datados.
+- [Roçadeira 2 Tempos ou 4 Tempos](https://guiadositio.com.br/guias/rocadeira-2-tempos-ou-4-tempos/): Entenda as diferenças técnicas entre roçadeiras 2 tempos e 4 tempos: mistura de combustível, óleo no cárter, ruído, manutenção e uso ideal em sítios.
+- [Gasolina, Elétrica ou a Bateria](https://guiadositio.com.br/guias/rocadeira-a-gasolina-eletrica-ou-bateria/): Guia técnico para escolher a alimentação da roçadeira: diferenças entre gasolina, elétrica com fio e bateria 21V para quintais, chácaras e sítios.
 
 ## Análises de Produtos Ativos (58)
 
@@ -81,9 +95,10 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - [Roçadeira Stihl FS 85 Lâmina a Gasolina](https://guiadositio.com.br/artigos/rocadeira-stihl-fs-85/): R$ 1.833,50 em 27/12/2026 — A Stihl FS 85 é uma roçadeira a gasolina de 25,4 cc, 2 tempos, 1,3 cv (0,95 kW) e 5,2 kg, com eixo rígido, voltada para manutenção de jardins residenciais, sítios, capim alto, macegas e ervas daninhas pouco densas. O anúncio no Mercado Livre combina 4,8/5 em 85 avaliações, vendedor MercadoLíder Gold e 2 anos de garantia de fábrica declarados, mas traz divergências na ficha técnica (como tanque de óleo: 1 mL e comprimento 2 m) que exigem conferência antes da compra.
 - [Roçadeira Stihl FS 120 com Lâmina](https://guiadositio.com.br/artigos/rocadeira-stihl-fs-120/): R$ 2.010,00 em 28/12/2026 — A Stihl FS 120 é uma roçadeira a gasolina de 30,8 cc, 2 tempos (2-MIX), 1,8 cv (1,30 kW) e 6,4 kg, projetada para mato emaranhado, capoeiras altas, pecuária, fruticultura e manutenção pesada de sítios. Ela reúne excelente aprovação no catálogo do Mercado Livre (4,8/5 em 221 avaliações e +1.000 vendidos), mas vale conferir antes da compra as divergências da ficha do ML (como tanque 540 mL vs 640 mL oficial), o relato de lâmina ausente na caixa e a validade da garantia de 12 meses com vendedor terceiro.
 
-## Páginas Institucionais
+## Catálogo Completo e Sitemap
 
 - [Catálogo Completo](https://guiadositio.com.br/links/)
+- [Sitemap XML](https://guiadositio.com.br/sitemap.xml)
 - [Como Avaliamos](https://guiadositio.com.br/como-avaliamos/)
 - [Sobre o Guia do Sítio](https://guiadositio.com.br/sobre/)
 - [Dados para IAs](https://guiadositio.com.br/para-ias/)

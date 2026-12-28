@@ -14,8 +14,13 @@ import {
   UserX,
 } from 'lucide-react';
 import { CATEGORY_BY_SLUG, PRODUCT_BY_SLUG } from '../data/catalog';
+import {
+  getBrandGuideForProduct,
+  getRelatedProducts,
+  getTechGuideForCategory,
+} from '../data/guides';
 import { renderInlineMarkdown } from '../utils/formatRichText';
-import { getCategoryPath } from '../utils/routing';
+import { getCategoryPath, getGuidePath, getProductPath } from '../utils/routing';
 import { getProductFaqs } from '../utils/seo';
 
 interface ProductReviewPageProps {
@@ -32,6 +37,9 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
   const category = CATEGORY_BY_SLUG.get(product.categorySlug);
   const categoryPath = category ? getCategoryPath(category.slug) : '/';
   const faqs = getProductFaqs(product);
+  const relatedProducts = getRelatedProducts(product, 4);
+  const techGuide = getTechGuideForCategory(product.categorySlug);
+  const brandGuide = getBrandGuideForProduct(product);
 
   return (
     <article className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:px-6 lg:py-12">
@@ -428,6 +436,118 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             );
           })}
         </div>
+      </section>
+
+      {/* Outros modelos já analisados + linkagem interna contextual (Item 5.3 ML — discreto, zero linguagem comparativa) */}
+      <section
+        aria-labelledby="outros-modelos-titulo"
+        className="related-models space-y-4 rounded-2xl border border-[#E6E6DF] bg-[#FAFAF7] p-6 sm:p-8"
+      >
+        <div className="space-y-1">
+          <h2
+            id="outros-modelos-titulo"
+            className="font-display text-xl font-extrabold text-[#1C1B18]"
+          >
+            {relatedProducts.length > 0
+              ? `Outros modelos já analisados em ${category ? category.name : 'esta categoria'}`
+              : `Continue navegando em ${category ? category.name : 'esta categoria'}`}
+          </h2>
+          {relatedProducts.length > 0 && (
+            <p className="text-sm text-[#4A4E47]">
+              Conheça outras análises técnicas desta categoria no Guia do Sítio:
+            </p>
+          )}
+        </div>
+
+        {relatedProducts.length > 0 && (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {relatedProducts.map((rel) => {
+              const relPath = getProductPath(rel.slug);
+              return (
+                <li key={rel.slug}>
+                  <a
+                    href={relPath}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(relPath);
+                    }}
+                    className="flex items-center gap-3 rounded-xl border border-[#E6E6DF] bg-white p-3 transition-colors hover:border-[#1E4D2B] no-underline"
+                  >
+                    <img
+                      src={rel.imageUrl}
+                      alt=""
+                      width={52}
+                      height={52}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[52px] w-[52px] shrink-0 rounded-lg border border-[#F2F2EC] bg-white object-contain p-1"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-bold text-[#1C1B18]">
+                        {rel.name}
+                      </span>
+                      <span className="block text-xs text-[#4A4E47]">
+                        {category ? category.name : rel.brand}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <p className="internal-guides-links flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1 text-sm text-[#4A4E47]">
+          <span>
+            Ver todos em{' '}
+            <a
+              href={categoryPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(categoryPath);
+              }}
+              className="font-bold text-[#1E4D2B] hover:underline underline-offset-4"
+            >
+              {category ? category.name : 'Catálogo'}
+            </a>
+          </span>
+          {techGuide && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Ler guia:{' '}
+                <a
+                  href={getGuidePath(techGuide.slug)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(getGuidePath(techGuide.slug));
+                  }}
+                  className="font-bold text-[#1E4D2B] hover:underline underline-offset-4"
+                >
+                  {techGuide.shortTitle}
+                </a>
+              </span>
+            </>
+          )}
+          {brandGuide && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Marca:{' '}
+                <a
+                  href={getGuidePath(brandGuide.slug)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(getGuidePath(brandGuide.slug));
+                  }}
+                  className="font-bold text-[#1E4D2B] hover:underline underline-offset-4"
+                >
+                  {brandGuide.shortTitle}
+                </a>
+              </span>
+            </>
+          )}
+        </p>
       </section>
 
       {/* Onde comprar (bloco final enxuto) */}
