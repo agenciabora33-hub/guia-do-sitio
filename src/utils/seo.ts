@@ -35,7 +35,7 @@ export interface FaqItem {
   answer: string;
 }
 
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/brand/logo-416w.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/brand/og-share.jpg`;
 
 export const HOME_FAQS: FaqItem[] = [
   {
@@ -146,7 +146,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           '@type': 'Organization',
           name: 'Guia do Sítio',
           url: `${SITE_ORIGIN}/`,
-          logo: DEFAULT_OG_IMAGE,
+          logo: `${SITE_ORIGIN}/images/brand/logo-site.png`,
           sameAs: ['https://www.instagram.com/guiadositio'],
         },
         {
