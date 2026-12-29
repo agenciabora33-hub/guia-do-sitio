@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 61 active products', () => {
+test('PRD Master V5 catalog has exactly 11 categories and 62 active products', () => {
   assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 61);
+  assert.equal(PRODUCTS.length, 62);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -21,14 +21,17 @@ test('PRD Master V5 catalog has exactly 11 categories and 61 active products', (
     assert.ok(getCategoryFirstImage(cat.slug).includes('.webp'));
   }
 
-  const inactiveCodes = new Set(['024', '035', '042']);
+  const inactiveCodes = new Set(['004', '024', '034', '035', '042']);
   for (const p of PRODUCTS) {
     assert.equal(inactiveCodes.has(p.code), false, `Inactive code leaked: ${p.code}`);
     assert.ok(p.seoTitle.length <= 60, `Product title too long (${p.code}): ${p.seoTitle}`);
     assert.ok(p.imageUrl.startsWith('https://http2.mlstatic.com/'));
     assert.ok(p.imageUrl.includes('.webp'));
     assert.ok(p.price.startsWith('R$ '));
-    assert.ok(['20/12/2026', '27/12/2026', '28/12/2026'].includes(p.priceDate), `Unexpected priceDate on ${p.code}: ${p.priceDate}`);
+    assert.ok(
+      ['20/12/2026', '27/12/2026', '28/12/2026', '29/12/2026'].includes(p.priceDate),
+      `Unexpected priceDate on ${p.code}: ${p.priceDate}`
+    );
     assert.ok(p.affiliateUrl.startsWith('https://meli.la/'));
     assert.ok(p.pros.length >= 2);
     assert.ok(p.cons.length >= 2);
@@ -52,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 7 + 11 + 61); // 88 total active indexable routes
+  assert.equal(routes.length, 9 + 7 + 11 + 62); // 89 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -100,12 +103,12 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   const sitemap = generateSitemapXml();
   const routes = getRegisteredRoutes();
   assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length);
-  assert.ok(sitemap.includes('<lastmod>2026-12-28</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-29</lastmod>'));
   assert.equal(sitemap.includes('gerador-inteligente-24v-1800w-caminhao-motorhome'), false);
   assert.equal(sitemap.includes('central-cerca-eletrica-ecr-18-plus-jfl'), false);
 
   const llms = generateLlmsTxt();
-  assert.ok(llms.includes('28 de Dezembro de 2026'));
+  assert.ok(llms.includes('29 de Dezembro de 2026'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
   assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
@@ -831,7 +834,7 @@ test('GSC indexing PRD: Grupo A 7 URLs are active & indexable; Grupo B and legac
     ['/cerca-energia/', '/categorias/cerca-eletrica-rural/'],
     ['/manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/', '/artigos/rocadeira-mestri-m402-52cc-4em1/'],
     ['/manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/', '/artigos/rocadeira-the-black-tools-bro520-52cc/'],
-    ['/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/', '/artigos/rocadeira-nakasaki-78cc-3-8hp/'],
+    ['/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/', '/artigos/rocadeira-nakasaki-2t-78cc-3hp/'],
     ['/manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/', '/artigos/rocadeira-fortg-fg9130-43cc-2t/'],
     ['/manutencao/motosserra-a-gasolina-stihl-ms-162/', '/artigos/motosserra-a-gasolina-stihl-ms-162/'],
   ];
@@ -883,7 +886,7 @@ test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-120/'));
-  assert.ok(sitemap.includes('<lastmod>2026-12-28</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-29</lastmod>'));
   assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-120/'));
 
   const serialized = JSON.stringify(fs120);
@@ -935,7 +938,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
   const bluettiGuide = GUIDES.find((g) => g.slug === 'marca-bluetti')!;
   const teknaGuide = GUIDES.find((g) => g.slug === 'marca-tekna')!;
   assert.equal(getProductsForBrandGuide(stihlGuide).length, 4);
-  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 8);
+  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 9);
   assert.equal(getProductsForBrandGuide(bluettiGuide).length, 2);
   assert.equal(getProductsForBrandGuide(teknaGuide).length, 3);
 
@@ -1020,9 +1023,9 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 61);
+  assert.equal(stats.totalProdutosAtivos, 62);
   assert.equal(stats.totalCategorias, 11);
-  assert.equal(stats.dataUltimaVerificacao, '28/12/2026');
+  assert.equal(stats.dataUltimaVerificacao, '29/12/2026');
 
   const seo = getRouteSeoMeta(resolveRoute('/sobre/'));
   assert.equal(seo.title, 'Sobre o Guia do Sítio | Cláudio Ribeiro');
@@ -1048,7 +1051,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 61);
+  assert.equal(PRODUCTS.length, 62);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1248,7 +1251,7 @@ test('Código 077 Toyama TG1200CXH-110 joins /guias/marca-toyama/ (8 active) wit
   const toyamaGuide = GUIDE_BY_SLUG.get('marca-toyama');
   assert.ok(toyamaGuide);
   assert.equal(getBrandGuideForProduct(tg1200)?.slug, 'marca-toyama');
-  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 8);
+  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 9);
 
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
@@ -1260,3 +1263,137 @@ test('Código 077 Toyama TG1200CXH-110 joins /guias/marca-toyama/ (8 active) wit
   assert.equal(serialized.includes('12%'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
 });
+
+test('Código 078 Toyama TG8000CXER 7,2 kVA joins geradores-e-estacoes-de-energia with SKU 201-027, LimitedAvailability, 9 Toyama models and zero commission leak', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
+
+  const tg8000 = PRODUCTS.find((p) => p.code === '078');
+  assert.ok(tg8000);
+  assert.equal(tg8000.slug, 'gerador-toyama-tg8000cxer-bivolt');
+  assert.equal(tg8000.categorySlug, 'geradores-e-estacoes-de-energia');
+  assert.equal(tg8000.brand, 'Toyama');
+  assert.equal(tg8000.sku, '201-027');
+  assert.equal(tg8000.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(tg8000.price, 'R$ 4.499,90');
+  assert.equal(tg8000.priceDate, '28/12/2026');
+  assert.equal(tg8000.affiliateUrl, 'https://meli.la/1QgG9Xb');
+  assert.ok(tg8000.trustIndicators && tg8000.trustIndicators.rows.length === 3);
+  assert.ok(tg8000.specs && tg8000.specs.length === 15);
+  assert.ok(tg8000.safetyAlerts && tg8000.safetyAlerts.length === 3);
+  assert.ok(tg8000.customFaqs && tg8000.customFaqs.length === 5);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-toyama-tg8000cxer-bivolt/'));
+  assert.equal(seo.title, 'Gerador Toyama TG8000CXER é Bom? Vale a Pena?');
+  assert.equal(seo.description.length, 146);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/gerador-toyama-tg8000cxer-bivolt/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(productSchema.sku, '201-027');
+  assert.equal(offers.price, 4499.9);
+  assert.equal(offers.priceValidUntil, '2026-12-28');
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const toyamaGuide = GUIDE_BY_SLUG.get('marca-toyama');
+  assert.ok(toyamaGuide);
+  assert.equal(getBrandGuideForProduct(tg8000)?.slug, 'marca-toyama');
+  assert.equal(getProductsForBrandGuide(toyamaGuide).length, 9);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/gerador-toyama-tg8000cxer-bivolt/'));
+  assert.ok(llms.includes('/artigos/gerador-toyama-tg8000cxer-bivolt/'));
+
+  const serialized = JSON.stringify(tg8000);
+  assert.equal(serialized.includes('539,99'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with single-hop 301s, honest missing-PDF state and zero commission leak', async () => {
+  const fs = await import('node:fs');
+
+  assert.equal(PRODUCTS.length, 62);
+  assert.equal(PRODUCTS.some((p) => p.code === '004'), false);
+  assert.equal(resolveRoute('/artigos/rocadeira-nakasaki-78cc-3-8hp/').kind, 'not-found');
+
+  const nakasaki = PRODUCTS.find((p) => p.code === '079');
+  assert.ok(nakasaki);
+  assert.equal(nakasaki.slug, 'rocadeira-nakasaki-2t-78cc-3hp');
+  assert.equal(nakasaki.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(nakasaki.brand, 'K Nakasaki');
+  assert.equal(nakasaki.availability, 'https://schema.org/InStock');
+  assert.equal(nakasaki.manualUrl, null);
+  assert.equal(nakasaki.price, 'R$ 562,00');
+  assert.equal(nakasaki.priceDate, '29/12/2026');
+  assert.equal(nakasaki.affiliateUrl, 'https://meli.la/19YePnH');
+  assert.ok(nakasaki.trustIndicators && nakasaki.trustIndicators.rows.length === 3);
+  assert.ok(nakasaki.specs && nakasaki.specs.length === 10);
+  assert.ok(nakasaki.safetyAlerts && nakasaki.safetyAlerts.length === 3);
+  assert.ok(nakasaki.customFaqs && nakasaki.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-nakasaki-2t-78cc-3hp/'));
+  assert.equal(seo.title, 'Roçadeira Nakasaki 2T 78cc é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 46);
+  assert.equal(seo.description.length, 144);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/rocadeira-nakasaki-2t-78cc-3hp/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.price, 562);
+  assert.equal(offers.priceValidUntil, '2026-12-29');
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const redirects = fs.readFileSync('public/_redirects', 'utf-8');
+  assert.ok(
+    redirects.includes(
+      '/artigos/rocadeira-nakasaki-78cc-3-8hp /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301'
+    )
+  );
+  assert.ok(
+    redirects.includes(
+      '/artigos/rocadeira-nakasaki-78cc-3-8hp/ /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301'
+    )
+  );
+  assert.ok(
+    redirects.includes(
+      '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301'
+    )
+  );
+  assert.ok(
+    redirects.includes(
+      '/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/ /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301'
+    )
+  );
+  assert.equal(redirects.includes('/artigos/rocadeira-nakasaki-78cc-3-8hp/ 301'), false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-nakasaki-2t-78cc-3hp/'));
+  assert.equal(sitemap.includes('rocadeira-nakasaki-78cc-3-8hp'), false);
+  assert.ok(llms.includes('/artigos/rocadeira-nakasaki-2t-78cc-3hp/'));
+  assert.equal(llms.includes('rocadeira-nakasaki-78cc-3-8hp'), false);
+
+  const serialized = JSON.stringify(nakasaki);
+  assert.equal(serialized.includes('67,44'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+

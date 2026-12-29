@@ -3,7 +3,9 @@
 /sitemap/indexnow /sitemap.xml 301
 /IndexNow /sitemap.xml 301
 
-# Produtos inativos (024, 034, 035, 042)
+# Produtos inativos (004, 024, 034, 035, 042)
+/artigos/rocadeira-nakasaki-78cc-3-8hp /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301
+/artigos/rocadeira-nakasaki-78cc-3-8hp/ /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301
 /artigos/bomba-pressurizadora-tssaper-tbfl120 /categorias/bombas-pressurizadoras/ 301
 /artigos/bomba-pressurizadora-tssaper-tbfl120/ /categorias/bombas-pressurizadoras/ 301
 /artigos/gerador-toyama-tg3100cxr-3-1kw /artigos/gerador-toyama-tg3100cxr-bivolt/ 301
@@ -20,8 +22,8 @@
 /manutencao/rocadeira-gasolina-52cc-4-em-1-mestri-m-402/ /artigos/rocadeira-mestri-m402-52cc-4em1/ 301
 /manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools /artigos/rocadeira-the-black-tools-bro520-52cc/ 301
 /manutencao/rocadeira-lateral-4-em-1-52cc-the-black-tools/ /artigos/rocadeira-the-black-tools-bro520-52cc/ 301
-/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina /artigos/rocadeira-nakasaki-78cc-3-8hp/ 301
-/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/ /artigos/rocadeira-nakasaki-78cc-3-8hp/ 301
+/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301
+/manutencao/rocadeira-nakasaki-2t-78cc-3-8hp-profissional-gasolina/ /artigos/rocadeira-nakasaki-2t-78cc-3hp/ 301
 /manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t /artigos/rocadeira-fortg-fg9130-43cc-2t/ 301
 /manutencao/rocadeira-fortg-fg9130-43cc-semi-profissional-2t/ /artigos/rocadeira-fortg-fg9130-43cc-2t/ 301
 /manutencao/motosserra-a-gasolina-stihl-ms-162 /artigos/motosserra-a-gasolina-stihl-ms-162/ 301

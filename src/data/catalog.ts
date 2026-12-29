@@ -207,26 +207,133 @@ export const PRODUCTS: Product[] = [
     avoidIf: 'Você precisa de máquina robusta para uso profissional diário ou garantia de rede autorizada.',
   },
   {
-    code: '004',
-    slug: 'rocadeira-nakasaki-78cc-3-8hp',
+    code: '079',
+    slug: 'rocadeira-nakasaki-2t-78cc-3hp',
     categorySlug: 'rocadeiras-a-gasolina',
-    brand: 'Nakasaki',
-    name: 'Roçadeira Nakasaki 2T 78cc 3,8 HP Gasolina',
-    seoTitle: 'Roçadeira Nakasaki 78cc 3,8 HP é Boa? Análise',
-    metaDescription: 'Análise da roçadeira Nakasaki 2T 78cc 3,8 HP: ficha do anúncio, alertas sobre carretel e pós-venda da marca e preço de R$ 567,30 em 20/12/2026.',
-    price: 'R$ 567,30',
-    priceNum: 567.3,
-    priceDate: '20/12/2026',
-    affiliateUrl: 'https://meli.la/2CoFDy9',
-    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_623056-MLB118480274822_102026-F-rocadeira-nakasaki-2t-78cc-38hp-profissional-gasolina.webp',
-    summaryAnswer: 'Voltada a roçagens esporádicas em chácaras e terrenos com mato alto buscando preço de entrada baixo. O comprador deve estar atento à fragilidade do carretel de nylon original e ao suporte limitado da marca.',
+    brand: 'K Nakasaki',
+    name: 'Roçadeira Lateral Gasolina Nakasaki 2T Profissional 78cc',
+    h1Title: 'Roçadeira Nakasaki 2T 78cc é Boa? Análise Completa para Sítio e Chácara',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Roçadeira Nakasaki 2T 78cc é Boa? Vale a Pena?',
+    metaDescription:
+      'Análise da roçadeira lateral Nakasaki 2T 78cc (3/3,8 HP): vendas, loja Platinum, 1.579 avaliações e alertas sobre 75cc vs 78cc no Mercado Livre.',
+    price: 'R$ 562,00',
+    priceNum: 562,
+    priceDate: '29/12/2026',
+    affiliateUrl: 'https://meli.la/19YePnH',
+    imageUrl:
+      'https://http2.mlstatic.com/D_NQ_NP_2X_665420-MLB120778577088_112026-F-rocadeira-lateral-gasolina-nakasaki-2t-profissional-78cc-3hp.webp',
+    summaryAnswer:
+      'A Nakasaki 2T 78cc é uma roçadeira lateral a gasolina com lâmina de 3 pontas, carretel de nylon, tubo bipartido e cinto de sustentação, indicada para roçagens ocasionais de mato alto, capim grosso e acabamento em quintais, chácaras e pequenos sítios. É a 5ª mais vendida entre roçadeiras a combustão no Mercado Livre (+5 mil vendidos, 4,7/5 em 1.579 avaliações), comercializada por loja MercadoLíder Platinum (+100 mil vendas), mas exige atenção às inconsistências internas do anúncio (78cc vs 75cc, 3 HP vs 3,8 HP e óleo 2T não listado nos itens inclusos) e à ausência de manual oficial online.',
     manualUrl: null,
-    manualNote: 'Manual PDF oficial público não encontrado ([nao verificado]). A ficha do marketplace declara motor 2T 78cc, 3,8 HP, 12.000 rpm, tanque de 1 L, peso de 8 kg e lâmina 3 pontas de 25,5 cm. Garantia de fábrica e mistura exata não confirmadas em documento oficial do fabricante.',
-    thermometer: 'Avaliações elogiam entrega rápida e desempenho em mato baixo/médio. Em contrapartida, há relato direto de carretel de nylon quebrando já no primeiro uso e queixas no Reclame Aqui sobre perda de força e falta de suporte da marca Nakasaki (Não Recomendada). Avalie substituir o carretel por um modelo reforçado.',
-    pros: ['Preço de entrada competitivo para 78cc declarados', 'Acompanha lâmina 3 pontas, carretel e cinto'],
-    cons: ['Relatos de carretel original frágil logo nos primeiros usos', 'Sem manual oficial público e suporte nulo da marca'],
-    bestFor: 'Limpeza periódica de terrenos com cuidado na montagem e revisão de consumíveis.',
-    avoidIf: 'Você busca confiabilidade de uso diário ou assistência técnica formal no Brasil.',
+    manualNote:
+      '**Manual oficial em PDF não localizado publicamente** para a marca K Nakasaki nesta coleta — confira sempre o manual impresso enviado na caixa e a etiqueta de cilindrada no motor antes de abastecer. **Confronto direto com o anúncio do Mercado Livre em 29/12/2026:** (1) **78cc vs 75cc e 3 HP vs 3,8 HP** — o próprio anúncio contradiz a si mesmo entre título (78cc, 3 hp), ficha técnica (78cc, 3,8 hp) e lista de itens inclusos/comentário mais votado (75cc), algo recorrente em importações dessa linha; (2) **Conferir o óleo na caixa** — a descrição menciona "Lubrax incluso", mas a lista de Itens Inclusos não relaciona frasco de óleo 2T; confirme ao receber antes do primeiro uso e respeite a proporção indicada (1 L : 40 ml, API-TC); (3) **EPIs obrigatórios** — a lista de itens inclusos não menciona óculos, caneleira ou protetor auricular; providencie EPIs completos antes de operar.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,7/5 em 1.579 avaliações** (**779 comentários de compradores** e **+5 mil vendidos** — selo MAIS VENDIDO, 5º em A Combustão na consulta de 29/12/2026). Pontos positivos recorrentes: compradores elogiam força do motor, economia de combustível, qualidade percebida e bom desempenho em mato denso. Alertas práticos e fontes externas: o comentário mais votado (95 úteis) confirma a nomenclatura 75 cilindradas. Não foi possível abrir o filtro completo de avaliações de 1 a 3 estrelas nesta sessão. Fontes externas da categoria alertam para fragilidade do carretel de nylon original e cuidado com peças/suporte técnico em uso intenso. Oferta em 29/12/2026: **R$ 562,00** (**26% OFF com cupom sobre R$ 769,00**; 10x de R$ 56,20 sem juros; **+25 disponíveis**; frete grátis para todo o país conforme CEP, devolução grátis em 30 dias, Compra Garantida e 3 meses de garantia do vendedor). Vendedor: **Led Home** (Loja Oficial no ML, **MercadoLíder Platinum**, +100 mil vendas, +252,3 mil seguidores, +100 produtos; Bom atendimento, Entrega no prazo — descrição cita também LED TOOLS e Equipe Home House; **não é Loja Oficial da fabricante K Nakasaki**).',
+    trustIndicators: {
+      checkedDate: '29/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+5 mil vendidos (selo: MAIS VENDIDO — 5º em A Combustão)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Led Home — Loja Oficial, MercadoLíder Platinum com +100 mil vendas (+252,3 mil seguidores; Bom atendimento; Entrega no prazo — não é Loja Oficial K Nakasaki)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,7 / 5 em 1.579 avaliações (779 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Os indicadores comerciais do anúncio são muito fortes: +5 mil unidades vendidas (top 5 da categoria a combustão no ML), 4,7/5 em 1.579 avaliações reais e venda pela loja Led Home, que é MercadoLíder Platinum com mais de 100 mil entregas, frete grátis e devolução em 30 dias. O ponto de cautela não está no vendedor, mas sim na documentação: o próprio anúncio mistura 78cc e 75cc, 3 HP e 3,8 HP, não tem manual oficial em PDF público e oferece apenas 3 meses de garantia do vendedor.',
+    },
+    pros: [
+      'Altíssimo volume e nota no ML: +5 mil vendidos, 5ª mais vendida da categoria e 4,7/5 em 1.579 avaliações, com loja MercadoLíder Platinum (+100 mil vendas)',
+      'Preço de entrada competitivo (R$ 562,00 em 29/12/2026): 10x de R$ 56,20 sem juros, frete grátis e devolução grátis em 30 dias',
+      'Conjunto prático para iniciar: inclui lâmina de 3 pontas, carretel de nylon, cinto de sustentação, galão de mistura e kit de montagem, com tubo bipartido que facilita transporte e armazenamento',
+      'Trava de gatilho e carburador tipo diafragma',
+    ],
+    cons: [
+      'Inconsistência de cilindrada e potência no próprio anúncio: título diz 78cc 3hp, ficha técnica diz 78cc 3,8hp, mas a lista de itens inclusos e o comentário mais votado citam 75cc',
+      'Divergência sobre óleo 2T incluso: o texto da descrição cita "Lubrax incluso", mas a lista oficial de Itens Inclusos não lista frasco de óleo',
+      'Manual oficial em PDF ausente (não localizado publicamente) e garantia curta de apenas 3 meses do vendedor',
+      'Acessórios de entrada e suporte limitado: relatos externos sobre roçadeiras Nakasaki apontam fragilidade em acessórios (como carretel de nylon) e atenção extra à disponibilidade de peças/assistência para uso intenso',
+    ],
+    bestFor:
+      'Proprietários de quintais, chácaras e pequenos sítios que buscam uma roçadeira lateral de preço de entrada para roçagens esporádicas/ocasionais com lâmina de 3 pontas e nylon.',
+    avoidIf:
+      'Quem faz roçada profissional diária ou remunerada, precisa de rede ampla de assistência técnica autorizada ou exige ficha técnica auditada com manual oficial em PDF.',
+    safetyAlerts: [
+      {
+        title: 'Confira a cilindrada real e a documentação na caixa',
+        text: 'Como o anúncio mistura **78cc e 75cc** (e **3 HP contra 3,8 HP**) e não possui manual oficial em PDF público, confira a **etiqueta gravada no motor** e o manual impresso enviado na embalagem antes de colocar o equipamento em operação.',
+      },
+      {
+        title: 'Mistura 2 tempos e confirmação do óleo Lubrax na embalagem',
+        text: 'A descrição cita "Lubrax incluso", mas a lista de itens inclusos não lista frasco de óleo. Confirme na abertura da caixa e respeite a proporção indicada pelo vendedor: **1 L de gasolina para 40 ml de óleo 2T API-TC** (a descrição recomenda evitar óleo Stihl/Castrol).',
+      },
+      {
+        title: 'Providencie EPIs completos antes de operar',
+        text: 'A lista de itens inclusos não menciona **óculos de proteção, caneleira ou protetor auricular**. Utilize sempre equipamento de proteção individual completo ao trabalhar com lâmina de 3 pontas ou carretel de nylon.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'K NAKASAKI / Lateral Profissional 2T 78cc' },
+      {
+        label: 'Cilindrada',
+        value: 'DIVERGÊNCIA: título/ficha dizem 78 cc; Itens Inclusos e comentário citam 75 cc',
+      },
+      {
+        label: 'Potência do motor',
+        value: 'DIVERGÊNCIA: título diz 3 hp; ficha e descrição dizem 3,8 hp',
+      },
+      {
+        label: 'Rotação / Tanque / Motor',
+        value: '12.000 RPM / 1 L / 2 tempos, carburador diafragma',
+      },
+      {
+        label: 'Mistura de combustível',
+        value: '1 L de gasolina : 40 ml de óleo 2T API-TC (descrição recomenda evitar óleo Stihl/Castrol)',
+      },
+      {
+        label: 'Tubo / Eixo / Transmissão',
+        value: 'Bipartido / 26 × 9 mm (9 estrias) / encaixe 25,4 mm, rosca M10',
+      },
+      { label: 'Sentido de rotação', value: 'Anti-horário (visto pelo operador)' },
+      { label: 'Peso / Ruído (dB)', value: 'Não informado no anúncio' },
+      {
+        label: 'Itens inclusos listados',
+        value:
+          'Lâmina 3 pontas, carretel de nylon, cinto, galão de mistura e kit de montagem (óleo Lubrax citado no texto, mas ausente na lista)',
+      },
+      { label: 'Garantia exibida', value: '3 meses (garantia do vendedor)' },
+    ],
+    customFaqs: [
+      {
+        question: 'Qual é a mistura de combustível indicada para a Nakasaki 2T 78cc?',
+        answer:
+          'Segundo a descrição do anúncio, 1 litro de gasolina para 40 ml de óleo 2 tempos API-TC (o vendedor alerta para confirmar o óleo recomendado e evitar óleo Stihl/Castrol).',
+      },
+      {
+        question: 'A roçadeira Nakasaki 2T deste anúncio tem 75cc ou 78cc?',
+        answer:
+          'Há divergência no próprio anúncio: o título e a ficha técnica listam 78cc, mas a lista de Itens Inclusos e o comentário mais votado citam 75cc. Confira a gravação/etiqueta no motor ao receber.',
+      },
+      {
+        question: 'A Nakasaki 2T 78cc vem com óleo 2T e óculos de proteção?',
+        answer:
+          'A descrição menciona "Lubrax incluso", mas a lista de Itens Inclusos não lista nem óleo 2T nem óculos de proteção — confirme na abertura da caixa antes de operar.',
+      },
+      {
+        question: 'Qual é a garantia oferecida neste anúncio?',
+        answer:
+          '3 meses de garantia do vendedor (com frete grátis e devolução grátis em 30 dias pelo Mercado Livre).',
+      },
+    ],
+    showWhereToBuyBlock: true,
   },
   {
     code: '005',
@@ -1295,6 +1402,163 @@ export const PRODUCTS: Product[] = [
         question: 'Onde baixar o manual oficial do Toyama TG1200CXH-110?',
         answer:
           'Diretamente pelo manual oficial Toyama (PDF) e pela ficha técnica oficial PDF, ambos linkados na seção Manual vs Anúncio desta análise.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '078',
+    slug: 'gerador-toyama-tg8000cxer-bivolt',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'Toyama',
+    name: 'Gerador a Gasolina Toyama TG8000CXER 7,2 kVA Bivolt 25L',
+    h1Title: 'Gerador Toyama TG8000CXER 7,2 kVA é Bom? Análise Completa para Sítio e Fazenda',
+    sku: '201-027',
+    availability: 'https://schema.org/LimitedAvailability',
+    seoTitle: 'Gerador Toyama TG8000CXER é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do gerador Toyama TG8000CXER 7,2 kVA bivolt 25L: vendas, loja Platinum, 347 avaliações, manual oficial e alerta sobre bateria não inclusa.',
+    price: 'R$ 4.499,90',
+    priceNum: 4499.9,
+    priceDate: '28/12/2026',
+    affiliateUrl: 'https://meli.la/1QgG9Xb',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_680157-MLA99535755422_122025-F.webp',
+    summaryAnswer:
+      'O Toyama TG8000CXER é um gerador a gasolina de uso frequente (Linha X) com motor 4 tempos (420 cc, 15 HP), potência máxima de 7,2 kVA (6,5–6,6 kW/kVA nominal), bivolt 115V/230V com AVR, tanque de 25 L, rodas e partida elétrica + manual, indicado para sítios, chácaras, fazendas e residências (geladeiras, freezers, ordenhadeira, ar-condicionado e ferramentas elétricas). É o 8º mais vendido da categoria no Mercado Livre (+1.000 vendidos, 4,6/5 em 347 avaliações), vendido pela Loja Oficial Tork Tools (MercadoLíder Platinum, +250 mil vendas), mas atenção: não acompanha bateria 12V 18Ah, há apenas 4 unidades em estoque e exige cuidados no armazenamento de combustível.',
+    manualUrl: 'https://toyama.com.br/manuais/TY_TG_LT_M_MA_R021.pdf',
+    extraManualLinks: [
+      {
+        url: 'https://toyama.com.br/produto/gerador-a-gasolina-tg8000cxer-bivolt/',
+        label: 'Página oficial Toyama — TG8000CXER (201-027) ↗',
+      },
+      {
+        url: 'https://loja.toyama.com.br/gerador-a-gasolina-toyama-tg8000cxer-72-kw-115230v-com-avr/p',
+        label: 'Loja Toyama — TG8000CXER (201-027) ↗',
+      },
+    ],
+    manualNote:
+      '**Manual oficial em PDF encontrado** (`TY_TG_LT_M_MA_R021.pdf`), além da página oficial da Toyama Brasil e da Loja Toyama (`201-027`, Linha X — uso frequente). **Confronto direto com o anúncio do Mercado Livre em 28/12/2026:** (1) **Bateria ausente confirmada** — tanto a página oficial quanto a descrição do anúncio confirmam que a bateria **12V 18Ah** não acompanha o produto; (2) **Divergências de ficha** — além do número de tomadas (3 no ML contra 4 no site Toyama), potência nominal (6,5 kW contra 6,6 kVA), autonomia (7,5 h contra até 7 h) e dimensões (53 × 82 × 55 cm na ficha ML contra 69,7 × 55,4 × 56,6 cm na descrição), a ficha do Mercado Livre exibe "Autonomia da bateria: 7,5 h", rótulo equivocado para a autonomia do tanque de gasolina; (3) **Regras críticas de operação (manual)** — opere em ambiente ventilado com espaço livre ao redor, faça instalação residencial com eletricista qualificado e monitore a tensão antes de conectar eletrônicos sensíveis (devido ao relato pontual de oscilação acima de 300V registrado em 04/2026).',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,6/5 em 347 avaliações** (**98 comentários de compradores** e **+1.000 vendidos** — selo MAIS VENDIDO, 8º em Geradores de Energia Elétricos na consulta de 28/12/2026). Pontos positivos recorrentes: compradores elogiam força e capacidade — relato rural confirmou 3 horas seguidas alimentando casa e curral (lâmpadas, ordenha e geladeira) — além de partida elétrica prática e boa construção com rodas. Alertas práticos e Reclame Aqui: o comentário mais votado (24 úteis) alerta que não vem com bateria, outro (15 úteis) destaca o tanque reto dificultando drenar o restinho de gasolina em paradas longas e o resumo do ML cita o ruído (77 dB). Não foi possível abrir o filtro completo de avaliações de 1 a 3 estrelas nesta sessão. No **Reclame Aqui** (Toyama do Brasil — selo RA 1000, nota **8,9/10**), os dois casos encontrados (**20/05/2024** — falha no motor após 10 dias; **23/04/2026** — oscilação de tensão acima de 300V) foram resolvidos com nota 10 pela Toyama mediante envio de equipamento novo. Oferta em 28/12/2026: **R$ 4.499,90** (**18% OFF sobre R$ 5.499,90**; 12x de R$ 432,52 com acréscimo; opções em Pix e boleto; **4 disponíveis** — estoque baixo; envio para todo o país com frete grátis e prazo de devolução dependentes do CEP, Compra Garantida e 3 meses de garantia de fábrica exibidos). Vendedor: **Tork Tools** (Loja Oficial no ML, **MercadoLíder Platinum**, +250 mil vendas, +79,9 mil seguidores, +1.000 produtos; Bom atendimento, Entrega no prazo — **não é Loja Oficial Toyama**).',
+    trustIndicators: {
+      checkedDate: '28/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+1.000 vendidos (selo: MAIS VENDIDO — 8º em Geradores de Energia Elétricos)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Tork Tools — Loja Oficial, MercadoLíder Platinum com +250 mil vendas (+79,9 mil seguidores; Bom atendimento; Entrega no prazo — não é Loja Oficial Toyama)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,6 / 5 em 347 avaliações (98 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Os indicadores de confiança deste anúncio são muito fortes: mais de 1.000 unidades vendidas (top 8 da categoria no ML), 347 avaliações com média 4,6/5 e venda pela Tork Tools, uma Loja Oficial MercadoLíder Platinum com mais de 250 mil vendas. Os pontos de atenção não estão na loja, mas sim na compra separada da bateria 12V 18Ah para usar a partida elétrica, no estoque baixo (4 unidades), na garantia curta exibida (3 meses) e no nível de ruído (77 dB a 7 m).',
+    },
+    pros: [
+      'Altíssima confiança de compra: +1.000 vendidos, 8º mais vendido da categoria, 4,6/5 em 347 avaliações e Tork Tools (MercadoLíder Platinum, +250 mil vendas)',
+      'Alta capacidade para área rural: motor 420 cc (15 HP) da Linha X (uso frequente), 25 L de tanque (7 a 7,5 h de autonomia), AVR, chave seletora 115V/230V e rodas + alças de transporte',
+      'Partida dupla (elétrica e manual retrátil): com voltímetro, indicador de nível de combustível, alerta de nível de óleo, protetor de sobrecarga e carregador 12V / 8,3A',
+      'Pós-venda da fabricante validado no Reclame Aqui: mesmo em dois casos graves (2024 e 04/2026), a Toyama (RA 1000, 8,9/10) substituiu o equipamento e recebeu nota 10 dos clientes',
+    ],
+    cons: [
+      'Não acompanha bateria (12V 18Ah): custo extra obrigatório se quiser usar a partida elétrica desde o primeiro dia',
+      'Pesado (87 kg), barulhento (77 dB a 7 m) e garantia curta exibida (3 meses)',
+      'Divergências entre ficha ML e site oficial: número de tomadas (3 no ML contra 4 no site Toyama), potência nominal (6,5 kW contra 6,6 kVA), autonomia (7,5 h contra 7 h) e dimensões (53 × 82 × 55 cm contra 69,7 × 55,4 × 56,6 cm)',
+      'Detalhe prático de drenagem e estoque baixo: comprador relatou que o fundo reto do tanque dificulta escoar o restante da gasolina em paradas longas; apenas 4 unidades disponíveis em 28/12/2026',
+    ],
+    bestFor:
+      'Sítios, chácaras, fazendas e pequenos negócios que precisam tocar cargas maiores em queda de energia (ex.: geladeiras, freezers, lâmpadas, ordenhadeira, ar-condicionado ou ferramentas elétricas) e buscam um gerador com rodas e boa autonomia.',
+    avoidIf:
+      'Quem procura equipamento silencioso para áreas urbanas densas/camping leve, precisa de bateria já inclusa na caixa ou não precisa de 6,5+ kW de potência contínua.',
+    safetyAlerts: [
+      {
+        title: 'Bateria 12V 18Ah não inclusa na embalagem',
+        text: 'Tanto o anúncio no Mercado Livre quanto a página oficial da Toyama confirmam que a **bateria 12V 18Ah não acompanha o equipamento**. Considere esse custo adicional no orçamento se quiser usar a partida elétrica desde o primeiro dia (ou utilize a partida manual retrátil).',
+      },
+      {
+        title: 'Ventilação, instalação elétrica e checagem de tensão',
+        text: 'Opere sempre em **ambiente ventilado** e com espaço livre ao redor do equipamento (nunca em locais fechados). Faça ligação residencial com **eletricista qualificado** e confira a tensão no voltímetro/multímetro antes de conectar eletrônicos sensíveis (há relato isolado de oscilação acima de 300V em 04/2026, resolvido com troca pela Toyama).',
+      },
+      {
+        title: 'Armazenamento e drenagem do tanque de combustível',
+        text: 'Em períodos longos sem uso, evite deixar gasolina velha parada no tanque e no carburador — compradores alertam que o **fundo reto do tanque** dificulta escoar os últimos resíduos. Abasteça **1,1 L de óleo no cárter** (motor 4 tempos) e confira o alerta de nível de óleo antes da partida.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Código', value: 'Toyama / TG8000CXER (201-027)' },
+      { label: 'Linha / Intensidade de uso', value: 'Linha X — indicada para uso frequente (site oficial)' },
+      {
+        label: 'Potência nominal / máxima',
+        value: '6,5 kW nominal / 6,8 kW máx. / 7,2 kW arranque (site oficial: 6,6 kVA nominal / 7,2 kVA máx.)',
+      },
+      {
+        label: 'Fases / Tensão / Frequência',
+        value: 'Monofásico / Bivolt 115V/230V (chave seletora) / 60 Hz',
+      },
+      {
+        label: 'Tomadas',
+        value: 'DIVERGÊNCIA: ML diz 3 (2× 110V + 1× 220V); site Toyama diz 4 (2× 115V + 2× 230V)',
+      },
+      {
+        label: 'Regulador de tensão / Painel',
+        value: 'AVR / Voltímetro, indicador de combustível, protetor de sobrecarga e alerta de óleo',
+      },
+      {
+        label: 'Motor / Cilindrada / Rotação',
+        value: 'TF150FGE 4 tempos OHV (15,0 HP) / 420 cc / 3.600 RPM',
+      },
+      {
+        label: 'Partida / Bateria',
+        value: 'Elétrica + Manual retrátil / 12V 18Ah (NÃO acompanha bateria)',
+      },
+      { label: 'Carregador auxiliar CC', value: '12V / 8,3A (site oficial: 12VDC / 8A)' },
+      {
+        label: 'Tanque / Consumo / Autonomia',
+        value: '25 L / 3,33 L/h (ML) / 7,5 h (ML) contra até 7 h (site oficial)',
+      },
+      { label: 'Óleo do motor', value: '1,1 L (site oficial Toyama)' },
+      {
+        label: 'Nível de ruído (7 m)',
+        value: '77 dB (descrição; ficha marca "É silencioso: Não")',
+      },
+      {
+        label: 'Peso / Dimensões',
+        value: '87 kg / 53 × 82 × 55 cm (ficha ML) contra 69,7 × 55,4 × 56,6 cm (descrição ML)',
+      },
+      { label: 'Acessórios inclusos', value: 'Kit de ferramentas e rodas (sem bateria)' },
+      { label: 'Garantia exibida', value: '3 meses de garantia de fábrica' },
+    ],
+    customFaqs: [
+      {
+        question: 'O gerador Toyama TG8000CXER vem com bateria para partida elétrica?',
+        answer:
+          'Não. Tanto o anúncio quanto o site oficial da Toyama confirmam que a bateria (12V 18Ah) não acompanha o gerador — ela precisa ser comprada à parte (mas é possível dar partida manual retrátil).',
+      },
+      {
+        question: 'Quantos litros de óleo vão no Toyama TG8000CXER?',
+        answer:
+          'Segundo o site oficial da Toyama, a capacidade de óleo do motor 4 tempos (420 cc) é de 1,1 litro.',
+      },
+      {
+        question: 'O Toyama TG8000CXER tem rodas de transporte?',
+        answer:
+          'Sim. O modelo inclui rodas e alças no quadro tubular para facilitar a movimentação dos seus 87 kg.',
+      },
+      {
+        question: 'Qual é a autonomia do tanque de 25 litros?',
+        answer:
+          'Entre 7 horas (site oficial da Toyama) e 7,5 horas (anúncio no Mercado Livre) na potência nominal.',
+      },
+      {
+        question: 'Onde baixar o manual oficial do Toyama TG8000CXER?',
+        answer:
+          'Disponível em PDF oficial da Toyama (TY_TG_LT_M_MA_R021.pdf), além da página oficial e da Loja Toyama linkadas na seção Manual vs Anúncio desta análise.',
       },
     ],
     showWhereToBuyBlock: true,
@@ -3114,7 +3378,7 @@ export function getCatalogStats(): {
   activeCategories: Category[];
   dataUltimaVerificacao: string;
 } {
-  const inactiveCodes = new Set(['024', '034', '035', '042']);
+  const inactiveCodes = new Set(['004', '024', '034', '035', '042']);
   const activeProducts = PRODUCTS.filter((p) => !inactiveCodes.has(p.code));
   const activeCategories = CATEGORIES.filter((c) =>
     activeProducts.some((p) => p.categorySlug === c.slug)

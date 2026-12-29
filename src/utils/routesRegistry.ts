@@ -2,7 +2,7 @@ import { CATEGORIES, PRODUCTS } from '../data/catalog.ts';
 import { GUIDES } from '../data/guides.ts';
 import { SITE_ORIGIN, getCategoryPath, getGuidePath, getProductPath } from './routing.ts';
 
-export const AUDIT_LASTMOD = '2026-12-28';
+export const AUDIT_LASTMOD = '2026-12-29';
 
 export interface RegisteredRoute {
   path: string;
@@ -77,7 +77,7 @@ export function generateLlmsTxt(): string {
 
 > Portal editorial brasileiro de análises técnicas independentes para equipamentos de sítios, chácaras e pequenas propriedades rurais. Editor responsável: Cláudio Ribeiro (@guiadositio).
 
-Atualizado em: 28 de Dezembro de 2026
+Atualizado em: 29 de Dezembro de 2026
 Arquitetura plana: Home -> /categorias/<slug>/ -> /artigos/<slug>/
 Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem custo extra para você.
 

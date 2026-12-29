@@ -12,11 +12,11 @@ const errors: string[] = [];
 if (CATEGORIES.length !== 11) {
   errors.push(`Esperadas 11 categorias ativas, encontradas ${CATEGORIES.length}.`);
 }
-if (PRODUCTS.length !== 61) {
-  errors.push(`Esperados 61 produtos ativos, encontrados ${PRODUCTS.length}.`);
+if (PRODUCTS.length !== 62) {
+  errors.push(`Esperados 62 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
-const inactiveCodes = new Set(['024', '034', '035', '042']);
+const inactiveCodes = new Set(['004', '024', '034', '035', '042']);
 const seenCodes = new Set<string>();
 const seenSlugs = new Set<string>();
 const categorySlugs = new Set(CATEGORIES.map((c) => c.slug));
@@ -61,7 +61,7 @@ for (const p of PRODUCTS) {
   if (!p.imageUrl.startsWith('https://http2.mlstatic.com/') || !p.imageUrl.includes('.webp')) {
     errors.push(`Produto ${p.code}: imageUrl inválido ou não-.webp (${p.imageUrl}).`);
   }
-  if (!p.price.startsWith('R$ ') || !['20/12/2026', '27/12/2026', '28/12/2026'].includes(p.priceDate)) {
+  if (!p.price.startsWith('R$ ') || !['20/12/2026', '27/12/2026', '28/12/2026', '29/12/2026'].includes(p.priceDate)) {
     errors.push(`Produto ${p.code}: preço/data inválido (${p.price} / ${p.priceDate}).`);
   }
   if (!p.affiliateUrl.startsWith('https://meli.la/')) {
