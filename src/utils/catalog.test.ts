@@ -63,6 +63,11 @@ test('All registered public routes are indexable with exact directives and <= 60
     const seo = getRouteSeoMeta(resolved);
     assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE, `Wrong robots on ${r.path}`);
     assert.ok(seo.title.length <= 60, `Title > 60 chars on ${r.path}: ${seo.title}`);
+    assert.equal(
+      /\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description),
+      false,
+      `Date leaked in share description on ${r.path}: ${seo.description}`
+    );
   }
 
   const notFoundSeo = getRouteSeoMeta(resolveRoute('/nao-existe/'));

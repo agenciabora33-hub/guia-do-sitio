@@ -103,7 +103,7 @@ export const GUIDES: EditorialGuide[] = [
     shortTitle: 'Guia de Marca: Toyama',
     seoTitle: 'Toyama no Sítio: Guia da Marca e Modelos',
     metaDescription:
-      'Veja os 9 equipamentos Toyama analisados no Guia do Sítio: roçadeiras 2T e 4T, motosserra, cortador de grama e geradores com manuais e preços datados.',
+      'Veja os 9 equipamentos Toyama analisados no Guia do Sítio: roçadeiras 2T e 4T, motosserra, cortador de grama e geradores com manuais e ficha técnica.',
     summaryAnswer:
       'A Toyama aparece em quatro categorias ativas do Guia do Sítio — roçadeiras a gasolina (2T e 4T), motosserras, cortadores de grama e geradores portáteis. Este guia organiza todas as análises já publicadas da marca, destacando pontos comuns de documentação técnica, assistência e cuidados de recebimento.',
     updatedAt: '28/12/2026',
@@ -160,7 +160,7 @@ export const GUIDES: EditorialGuide[] = [
     shortTitle: 'Guia de Marca: BLUETTI',
     seoTitle: 'BLUETTI no Sítio: Guia da Marca e Modelos',
     metaDescription:
-      'Conheça as 2 estações de energia portáteis BLUETTI analisadas no Guia do Sítio: Premium 30 V2 e AC180P, com manuais oficiais PDF e preços datados.',
+      'Conheça as 2 estações de energia portáteis BLUETTI analisadas no Guia do Sítio: Premium 30 V2 e AC180P, com manuais oficiais PDF e ficha técnica.',
     summaryAnswer:
       'A BLUETTI atua com estações de energia portáteis silenciosas baseadas em bateria LiFePO4, função nobreak (UPS) e recarga via tomada, carro ou painel solar. Com dois modelos ativos publicados no catálogo do Guia do Sítio — Premium 30 V2 e AC180P —, este guia reúne os cuidados comuns de documentação oficial, garantia nacional e escolha de potência para backup em sítios e residências.',
     updatedAt: '28/12/2026',
@@ -213,7 +213,7 @@ export const GUIDES: EditorialGuide[] = [
     shortTitle: 'Guia de Marca: Tekna',
     seoTitle: 'Tekna no Sítio: Guia da Marca e Modelos',
     metaDescription:
-      'Conheça os 3 equipamentos Tekna analisados no Guia do Sítio: cortador T430G40R, trator 17 HP e gerador GT3500FB com manuais e preços datados.',
+      'Conheça os 3 equipamentos Tekna analisados no Guia do Sítio: cortador T430G40R, trator 17 HP e gerador GT3500FB com manuais e análise técnica.',
     summaryAnswer:
       'A Tekna (operada no Brasil pela Nordtech) está presente em duas categorias ativas do Guia do Sítio: cortadores e tratores de grama e geradores de energia a gasolina. Com três modelos ativos publicados — cortador T430G40R, trator dirigível 17 HP e gerador GT3500FB —, este guia reúne orientações práticas de óleo, combustível, garantia e checagem documental.',
     updatedAt: '28/12/2026',

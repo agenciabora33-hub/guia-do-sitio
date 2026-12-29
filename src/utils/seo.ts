@@ -46,7 +46,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'Por que os preços exibem uma data de verificação?',
     answer:
-      'Valores e condições no Mercado Livre mudam com frequência conforme estoque e promoções. Exibimos sempre o preço coletado com sua data de referência (20/12/2026) e orientamos confirmar o valor atual no anúncio antes de concluir a compra.',
+      'Valores e condições no Mercado Livre mudam com frequência conforme estoque e promoções. Exibimos o preço de referência coletado e orientamos confirmar o valor atual no anúncio antes de concluir a compra.',
   },
   {
     question: 'Como funciona o bloco Manual vs Anúncio?',
@@ -132,7 +132,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
   if (route.kind === 'home') {
     const title = 'Guia do Sítio: Análises e Guias de Compra Rural';
     const description =
-      'Análises técnicas de equipamentos rurais com fotos reais, manuais oficiais verificados e preços datados de 20/12/2026 no Mercado Livre.';
+      'Análises técnicas de equipamentos rurais com fotos reais, manuais oficiais verificados e fichas comparativas do Mercado Livre.';
     return {
       title,
       description,
@@ -334,7 +334,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 62 equipamentos rurais ativos organizados em 11 categorias com fotos reais, manuais oficiais e preços datados de coleta.',
+        'Consulte os 62 equipamentos rurais ativos organizados em 11 categorias com fotos reais, manuais oficiais e análises completas.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,

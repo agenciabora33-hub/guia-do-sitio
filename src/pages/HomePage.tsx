@@ -41,8 +41,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <p className="max-w-2xl text-base leading-[1.65] text-[#4A4E47] sm:text-lg">
             Confrontamos anúncios do Mercado Livre com manuais oficiais dos fabricantes, checamos
             restrições de uso e reunimos relatos reais de compradores. Tudo organizado em{' '}
-            {CATEGORIES.length} categorias diretas, com fotos reais e preços verificados em
-            20/12/2026.
+            {CATEGORIES.length} categorias diretas, com fotos reais e análises objetivas para
+            escolher com segurança.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -180,8 +180,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Destaques do catálogo
             </h2>
             <p className="text-base text-[#4A4E47]">
-              Um equipamento de cada categoria com foto real, preço coletado em 20/12/2026 e leitura
-              crítica da ficha.
+              Um equipamento de cada categoria com foto real e leitura crítica da ficha.
             </p>
           </div>
           <a
@@ -240,8 +239,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
             e verificável.
           </p>
           <p>
-            A curadoria editorial é assinada por <strong>Cláudio Ribeiro</strong> e atualizada em
-            lote com preços datados (20/12/2026). Como valores, estoques e fretes mudam
+            A curadoria editorial é assinada por <strong>Cláudio Ribeiro</strong> e atualizada
+            periodicamente com preços de referência. Como valores, estoques e fretes mudam
             diariamente, cada análise traz links diretos para que você confirme o valor atual no
             anúncio oficial do Mercado Livre antes de decidir.
           </p>
