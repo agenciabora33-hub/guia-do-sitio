@@ -17,19 +17,21 @@ export function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="inline-flex items-center gap-2.5 text-white no-underline"
+              aria-label="Guia do Sítio — Página inicial"
+              className="inline-flex items-center rounded-lg bg-[#FAFAF7] px-3 py-2 no-underline"
             >
-              <img
-                src="/images/brand/icon-64.png"
-                alt=""
-                width={32}
-                height={32}
-                loading="lazy"
-                className="h-8 w-8 rounded-lg bg-white p-0.5 object-contain"
-              />
-              <span className="font-display text-xl font-extrabold tracking-tight text-white">
-                Guia do Sítio
-              </span>
+              <picture className="inline-flex shrink-0 items-center">
+                <source type="image/webp" srcSet="/images/brand/logo-site.webp" />
+                <img
+                  src="/images/brand/logo-site.png"
+                  alt="Guia do Sítio"
+                  width={560}
+                  height={162}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-9 w-auto shrink-0 object-contain"
+                />
+              </picture>
             </a>
             <p className="text-sm leading-[1.6] text-[#E6ECE7]">
               Guias independentes e análises documentais de equipamentos para sítios, chácaras e

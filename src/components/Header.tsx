@@ -46,25 +46,27 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E6DF] bg-[#FAFAF7]/95 backdrop-blur-md">
       <div className="mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
-        {/* Left: Crisp brand mark without horizontal clipping or focus frame */}
+        {/* Left: Full brand logo image only */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('/');
           }}
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[#1E4D2B] no-underline outline-none focus-visible:underline"
+          aria-label="Guia do Sítio — Página inicial"
+          className="inline-flex shrink-0 items-center whitespace-nowrap no-underline outline-none focus-visible:underline"
         >
-          <img
-            src="/images/brand/icon-64.png"
-            alt=""
-            width={32}
-            height={32}
-            className="h-8 w-8 shrink-0 rounded-lg object-contain"
-          />
-          <span className="font-display text-lg font-extrabold tracking-tight text-[#1E4D2B] sm:text-xl">
-            Guia do Sítio
-          </span>
+          <picture className="inline-flex shrink-0 items-center">
+            <source type="image/webp" srcSet="/images/brand/logo-site.webp" />
+            <img
+              src="/images/brand/logo-site.png"
+              alt="Guia do Sítio"
+              width={560}
+              height={162}
+              decoding="async"
+              className="h-9 w-auto shrink-0 object-contain sm:h-10"
+            />
+          </picture>
         </a>
 
         {/* Center (desktop): Direct flat nav with category dropdown */}
