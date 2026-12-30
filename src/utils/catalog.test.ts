@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 8 + 12 + 68); // 97 total active indexable routes
+  assert.equal(routes.length, 9 + 12 + 12 + 68); // 101 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -912,7 +912,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     getTechGuideForCategory,
   } = await import('../data/guides.ts');
 
-  assert.equal(GUIDES.length, 8);
+  assert.equal(GUIDES.length, 12);
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   const inactiveCodes = new Set(['024', '035', '042']);
@@ -966,7 +966,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     }
   }
 
-  assert.ok(llms.includes('## Guias Técnicos e de Marca (8)'));
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (12)'));
   assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
   assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
 
@@ -1795,4 +1795,46 @@ test('Código 085 Vonder PC 020 joins pulverizadores-rurais (7 active) with SKU 
   assert.equal(serialized.includes('17%'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
   assert.equal(serialized.includes('[não verificado]'), false);
+});
+
+test('PRD Mestre 30/12/2026: /guias/rocadeira-43cc-ou-52cc/ + 3 Onda 1 brushcutter guides are live, compliant, cross-linked and zero broken links', async () => {
+  const { GUIDE_BY_SLUG } = await import('../data/guides.ts');
+  const slugs = [
+    'rocadeira-43cc-ou-52cc',
+    'mistura-oleo-2-tempos-rocadeira',
+    'fio-de-nylon-ou-lamina-rocadeira',
+    'qual-rocadeira-comprar-para-sitio',
+  ];
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+
+  for (const slug of slugs) {
+    const g = GUIDE_BY_SLUG.get(slug);
+    assert.ok(g, `Missing guide: ${slug}`);
+    assert.equal(g.updatedAt, '30/12/2026');
+    assert.equal(g.faqs.length, 4);
+
+    const seo = getRouteSeoMeta(resolveRoute(`/guias/${slug}/`));
+    assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+    assert.equal(seo.canonical, `https://guiadositio.com.br/guias/${slug}/`);
+    assert.ok(seo.title.length <= 60, `Title too long on ${slug}: ${seo.title}`);
+    assert.ok(
+      seo.description.length >= 135 && seo.description.length <= 155,
+      `metaDescription length ${seo.description.length} out of range on ${slug}`
+    );
+    assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+    assert.ok(sitemap.includes(`/guias/${slug}/`));
+    assert.ok(llms.includes(`/guias/${slug}/`));
+
+    const serialized = JSON.stringify(g);
+    const matches = [...serialized.matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]);
+    assert.ok(matches.length >= 4, `Expected internal links in ${slug}`);
+    for (const target of matches) {
+      assert.notEqual(
+        resolveRoute(target).kind,
+        'not-found',
+        `Broken internal link ${target} inside ${slug}`
+      );
+    }
+  }
 });

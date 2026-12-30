@@ -334,7 +334,14 @@ export const GUIDES: EditorialGuide[] = [
       'A principal diferença entre roçadeiras 2 tempos (2T) e 4 tempos (4T) está no ciclo do motor e no sistema de lubrificação: motores 2T usam mistura de gasolina com óleo 2T no mesmo tanque, enquanto motores 4T recebem gasolina pura em um reservatório e óleo lubrificante em um cárter separado.',
     updatedAt: '28/12/2026',
     relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
-    relatedGuideSlugs: ['rocadeira-a-gasolina-eletrica-ou-bateria', 'marca-stihl', 'marca-toyama'],
+    relatedGuideSlugs: [
+      'mistura-oleo-2-tempos-rocadeira',
+      'rocadeira-43cc-ou-52cc',
+      'rocadeira-a-gasolina-eletrica-ou-bateria',
+      'qual-rocadeira-comprar-para-sitio',
+      'marca-stihl',
+      'marca-toyama',
+    ],
     sections: [
       {
         heading: 'Como funciona o motor 2 tempos (2T)',
@@ -398,7 +405,13 @@ export const GUIDES: EditorialGuide[] = [
       'Roçadeiras a gasolina entregam maior autonomia e força para capim alto e áreas extensas sem tomada próxima; modelos elétricos com fio atendem jardins residenciais próximos da rede elétrica; e versões a bateria priorizam leveza, baixo ruído e ausência de fios ou combustível em acabamentos leves.',
     updatedAt: '28/12/2026',
     relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria', 'cortadores-e-tratores-de-grama'],
-    relatedGuideSlugs: ['rocadeira-2-tempos-ou-4-tempos', 'marca-stihl', 'marca-toyama'],
+    relatedGuideSlugs: [
+      'qual-rocadeira-comprar-para-sitio',
+      'rocadeira-43cc-ou-52cc',
+      'rocadeira-2-tempos-ou-4-tempos',
+      'marca-stihl',
+      'marca-toyama',
+    ],
     sections: [
       {
         heading: 'Quando faz sentido usar roçadeira a gasolina',
@@ -630,6 +643,408 @@ export const GUIDES: EditorialGuide[] = [
         question: 'Por que os preços exibidos nos cards têm data de coleta?',
         answer:
           'Preços, estoques e fretes no Mercado Livre mudam com frequência. Mostrar o valor junto da data real da consulta garante transparência e serve como referência editorial antes de você conferir o valor atualizado diretamente na oferta.',
+      },
+    ],
+  },
+  {
+    slug: 'rocadeira-43cc-ou-52cc',
+    kind: 'tech',
+    title: 'Roçadeira 43cc ou 52cc: Como Dimensionar para o Sítio',
+    shortTitle: 'Roçadeira 43cc ou 52cc',
+    seoTitle: 'Roçadeira 43cc ou 52cc: Como Dimensionar para o Sítio',
+    metaDescription:
+      'Entenda a diferença técnica entre roçadeiras 43cc e 52cc: peso, torque, vegetação, consumo e critérios práticos para escolher sem erro no sítio.',
+    summaryAnswer:
+      'A escolha entre 43cc e 52cc depende principalmente da densidade da vegetação e do tempo contínuo de operação. Motores na faixa de 41,5cc a 43cc tendem a equilibrar peso menor e ergonomia para manutenção periódica de quintais e chácaras, enquanto motores de 52cc entregam reserva de torque para capim fechado, braquiária e uso frequente com lâmina metálica.',
+    updatedAt: '30/12/2026',
+    readingTime: '7 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
+    relatedGuideSlugs: [
+      'rocadeira-2-tempos-ou-4-tempos',
+      'rocadeira-a-gasolina-eletrica-ou-bateria',
+      'mistura-oleo-2-tempos-rocadeira',
+      'fio-de-nylon-ou-lamina-rocadeira',
+      'qual-rocadeira-comprar-para-sitio',
+    ],
+    sections: [
+      {
+        id: 'criterios-tecnicos',
+        heading: 'Critérios objetivos entre a faixa 43cc e a faixa 52cc',
+        paragraphs: [
+          'Antes de olhar apenas o número de cilindradas no título do anúncio, vale cruzar o tamanho da área com o estágio do mato e a duração típica de cada sessão de roçada. Na prática de campo, subir de faixa traz mais folga em touceiras fechadas, mas também exige ajuste cuidadoso do cinto e atenção ao consumo por hora.',
+        ],
+        table: {
+          caption: 'Parâmetros conceituais de dimensionamento (referência editorial)',
+          headers: ['Critério', 'Faixa 41,5cc a 43cc (2T)', 'Faixa 52cc (2T)'],
+          rows: [
+            [
+              'Peso e ergonomia',
+              'Geralmente mais fácil de manobrar em declives, bordas e perto de cercas',
+              'Exige cinto duplo bem regulado e apoio de ombro reforçado em jornadas longas',
+            ],
+            [
+              'Torque sob carga',
+              'Adequado para grama alta e mato ralo a médio; pode cair rotação em touceiras fechadas',
+              'Maior reserva de cilindrada para capim denso e lâminas metálicas',
+            ],
+            [
+              'Consumo e mistura 2T',
+              'Consumo geralmente moderado; sempre seguir a proporção óleo/gasolina do manual',
+              'Tende a consumir mais combustível por hora em aceleração máxima',
+            ],
+            [
+              'Perfil típico de terreno',
+              'Quintais amplos, chácaras e manutenção recorrente com fio de nylon',
+              'Sítios médios, capim alto, braquiária e rebrotas lenhosas leves',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'faixa-43cc',
+        heading: 'Quando faz sentido ficar na faixa 43cc (uso moderado)',
+        paragraphs: [
+          'Se a propriedade recebe manutenção regular e a maior parte do serviço usa carretel de nylon em grama, capim fino e ervas daninhas, a faixa de 41,5cc a 43cc costuma oferecer ótimo equilíbrio entre manobrabilidade e economia de combustível.',
+          'No catálogo ativo do portal em [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), você pode consultar individualmente as análises técnicas de modelos dessa faixa: [Toyama TBC43H 42,7cc](/artigos/rocadeira-toyama-tbc43h-43cc/), [FortG FG9130 43cc](/artigos/rocadeira-fortg-fg9130-43cc-2t/) e [Vonder RGP 415E 41,5cc (Partida Elétrica)](/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/).',
+        ],
+        bullets: [
+          'Boa opção quando a área tem manutenção periódica com grama alta e mato fino.',
+          'Favorece sessões curtas com menor fadiga nos braços e ombros.',
+          'Confirme sempre o tipo de partida (manual retrátil ou elétrica) e o peso real com tanque cheio.',
+        ],
+      },
+      {
+        id: 'faixa-52cc',
+        heading: 'Quando partir para 52cc (capim denso e lâmina)',
+        paragraphs: [
+          'Quando o terreno fica semanas sem limpeza, acumula braquiária fechada ou exige cortes frequentes com lâmina metálica de 3 pontas, a folga de torque da faixa 52cc ajuda a manter a rotação estável sem forçar tanto o motor sob carga.',
+          'Entre as análises individuais publicadas no Guia do Sítio para essa cilindrada, consulte [Vulcan Trent VR520HB 52cc](/artigos/rocadeira-vulcan-vr520hb-52cc/), [Branco BR-52G 52cc](/artigos/rocadeira-branco-br-52g/), [Toyama TBC52H 52cc](/artigos/rocadeira-toyama-tbc52h-52cc/) e [The Black Tools BRO520 52cc](/artigos/rocadeira-the-black-tools-bro520-52cc/).',
+        ],
+        bullets: [
+          'Indicada quando há capim grosso, braquiária fechada ou rebrotas lenhosas leves.',
+          'Exige atenção extra ao ajuste do cinto de sustentação e à proteção contra projeção de pedras.',
+          'Em anúncios de marketplace, valide peso a seco, tubo (26 mm ou 28 mm) e acessórios inclusos no manual oficial.',
+        ],
+        callout: {
+          tone: 'tip',
+          title: 'Regra de ouro antes de abastecer',
+          text: 'Tanto em motores 43cc quanto 52cc de ciclo 2 tempos, nunca use gasolina pura. Confira a tabela prática por litro no nosso guia de mistura de óleo 2T e siga sempre a proporção indicada no manual da sua máquina.',
+        },
+      },
+      {
+        id: 'checklist-43-52',
+        heading: 'Checklist pré-compra para não errar na cilindrada',
+        paragraphs: [
+          'Use estes pontos rápidos ao revisar a ficha técnica e o manual oficial antes de fechar o pedido:',
+        ],
+        bullets: [
+          'Confirme a potência nominal em kW ou HP e a proporção exata de óleo 2T no manual do fabricante.',
+          'Verifique se a haste é inteiriça ou bipartida e o diâmetro do eixo/tubo antes de planejar ponteiras extras.',
+          'Confira se o kit acompanha cinto duplo, protetor de corte, carretel de nylon, lâmina e ferramentas de montagem.',
+          'Para entender a diferença entre motores com mistura e cárter separado, consulte o guia [Roçadeira 2 Tempos ou 4 Tempos](/guias/rocadeira-2-tempos-ou-4-tempos/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Roçadeira 52cc gasta muito mais gasolina que uma 43cc?',
+        answer:
+          'O consumo varia conforme a abertura do acelerador e a resistência do mato. Em vegetação fechada, um motor 52cc tende a consumir um pouco mais por hora, mas pode concluir a mesma área com menos esforço e menos passadas.',
+      },
+      {
+        question: 'Posso usar lâmina metálica em roçadeira 43cc?',
+        answer:
+          'Muitas roçadeiras na faixa de 41,5cc a 43cc aceitam lâmina de 3 pontas quando o manual autoriza e o protetor correto está instalado. Em áreas com pedras, use apenas fio de nylon.',
+      },
+      {
+        question: 'A cilindrada sozinha define a durabilidade da máquina?',
+        answer:
+          'Não. Qualidade de carburador, filtragem de ar, proporção correta da mistura de óleo 2T, combustível fresco e reaperto periódico dos parafusos pesam tanto quanto a cilindrada nominal.',
+      },
+      {
+        question: 'Onde consultar a proporção certa de óleo 2 tempos?',
+        answer:
+          'A proporção oficial (25:1, 40:1 ou 50:1) consta sempre no manual de instruções do fabricante. Você também pode conferir a conversão pronta em ml por litro no guia Mistura de Óleo 2T para Roçadeira.',
+      },
+    ],
+  },
+  {
+    slug: 'mistura-oleo-2-tempos-rocadeira',
+    kind: 'tech',
+    title: 'Mistura de Óleo 2T para Roçadeira: Tabela 25:1, 40:1 e 50:1',
+    shortTitle: 'Mistura de Óleo 2T para Roçadeira',
+    seoTitle: 'Mistura de Óleo 2T para Roçadeira: Tabela 25:1 e 50:1',
+    metaDescription:
+      'Aprenda a mistura correta de óleo 2 tempos e gasolina para roçadeira (25:1, 40:1 e 50:1) com tabela prática por litro para evitar danos ao motor.',
+    summaryAnswer:
+      'A regra de ouro para roçadeiras 2 tempos é seguir sempre a proporção indicada no manual oficial do fabricante (e no rótulo do óleo 2T utilizado): as mais comuns são 25:1 (40 ml de óleo por litro de gasolina), 40:1 (25 ml/L) e 50:1 (20 ml/L). Nunca abasteça gasolina pura nem faça a medição no olho, pois óleo de menos funde o pistão e óleo demais carboniza a vela e o escapamento.',
+    updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'motosserras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-2-tempos-ou-4-tempos',
+      'rocadeira-43cc-ou-52cc',
+      'fio-de-nylon-ou-lamina-rocadeira',
+      'qual-rocadeira-comprar-para-sitio',
+    ],
+    sections: [
+      {
+        id: 'tabela-mistura',
+        heading: 'Tabela prática de mistura óleo 2T por litro de gasolina',
+        paragraphs: [
+          'Use sempre um recipiente dosador graduado e próprio para combustível. Adicione primeiro parte da gasolina, depois a medida exata de óleo 2 tempos, complete com o restante da gasolina e agite bem antes de abastecer o tanque da roçadeira.',
+        ],
+        table: {
+          caption: 'Conversão exata de óleo 2 tempos (em ml) para 1 L, 2 L e 5 L de gasolina comum',
+          headers: ['Proporção', 'Óleo por 1 L', 'Óleo por 2 L', 'Óleo por 5 L', 'Uso mais comum'],
+          rows: [
+            ['25:1', '40 ml', '80 ml', '200 ml', 'Maioria dos motores 2T com óleo mineral convencional'],
+            ['40:1', '25 ml', '50 ml', '125 ml', 'Alguns óleos semissintéticos ou sintéticos quando indicado no manual'],
+            ['50:1', '20 ml', '40 ml', '100 ml', 'Linhas com óleo sintético específico recomendado pelo fabricante'],
+          ],
+        },
+        callout: {
+          tone: 'warning',
+          title: 'Atenção a erros frequentes em anúncios de marketplace',
+          text: 'Muitas fichas automáticas exibem "tanque de óleo separado" ou capacidades absurdas (como 900 ml ou 5 L) em roçadeiras 2 tempos. Motores 2T não têm cárter de óleo: a lubrificação vai sempre misturada diretamente à gasolina no tanque principal.',
+        },
+      },
+      {
+        id: 'erros-comuns',
+        heading: 'Erros comuns que travam o motor ou carbonizam a vela',
+        paragraphs: [
+          'Grande parte das falhas de partida, perda de força e queixas em garantia nasce de pequenos descuidos no preparo e armazenamento do combustível:',
+        ],
+        bullets: [
+          '**Gasolina velha ou parada no tanque:** evite guardar gasolina misturada por mais de 30 dias. Combustível oxidado entope membranas do carburador e resseca mangueiras.',
+          '**Óleo errado (de carro ou 4 tempos):** nunca use óleo 10W30, 15W40 ou óleo queimado na mistura. Apenas óleo específico para motores 2 tempos refrigerados a ar queima corretamente.',
+          '**Mistura sem agitar ou direto no tanque:** sempre misture fora da máquina em frasco dosador limpo e agite vigorosamente para homogeneizar antes de despejar.',
+          '**Confundir 2 tempos com 4 tempos:** em roçadeiras 4T a gasolina entra pura e o óleo vai no cárter. Veja detalhes no guia [Roçadeira 2 Tempos ou 4 Tempos](/guias/rocadeira-2-tempos-ou-4-tempos/).',
+        ],
+      },
+      {
+        id: 'conferencias-manuais',
+        heading: 'Exemplos de conferência documental em modelos do catálogo',
+        paragraphs: [
+          'Na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), nossas análises conferem a proporção de óleo 2T diretamente nos manuais e fichas oficiais disponíveis. Entre os exemplos já documentados estão:',
+        ],
+        bullets: [
+          '[Nakasaki 2T 78cc (079)](/artigos/rocadeira-nakasaki-2t-78cc-3hp/) — manual em PDF não localizado publicamente; o guia alerta para conferir o manual impresso da caixa antes de definir entre 25:1 e outra proporção.',
+          '[Vulcan Trent VR520HB 52cc (058)](/artigos/rocadeira-vulcan-vr520hb-52cc/) e [Vulcan VR620H 62cc (081)](/artigos/rocadeira-vulcan-vr620h-62cc/) — atenção ao erro de ficha do ML que cita tanque de óleo separado em motor 2T; proporção oficial 25:1 (40 ml/L).',
+          '[Vonder RGP 415E 41,5cc (083)](/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/) — ficha oficial Vonder confirma mistura 25:1 (40 ml de óleo 2T por litro de gasolina comum) com frasco dosador incluso.',
+          '[Stihl FS 55 (071)](/artigos/rocadeira-stihl-fs-55/), [Stihl FS 85 (072)](/artigos/rocadeira-stihl-fs-85/) e [Stihl FS 120 (073)](/artigos/rocadeira-stihl-fs-120/) — todas operam em ciclo 2 tempos com mistura no próprio tanque; siga rigorosamente o manual oficial Stihl para o tipo de óleo utilizado.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Posso usar gasolina aditivada na mistura 2 tempos?',
+        answer:
+          'A recomendação mais segura é seguir o manual do fabricante — muitos manuais brasileiros indicam gasolina comum fresca de posto confiável, evitando aditivada antiga ou com excesso de solventes que podem ressecar diafragmas do carburador.',
+      },
+      {
+        question: 'O que acontece se eu colocar óleo 2T a mais na gasolina?',
+        answer:
+          'O excesso de óleo gera fumaça densa, suja rapidamente a vela de ignição, carboniza o escapamento e reduz a potência do motor. Meça sempre com frasco graduado.',
+      },
+      {
+        question: 'Por quanto tempo posso guardar a gasolina já misturada com óleo 2T?',
+        answer:
+          'O ideal é preparar apenas o volume que será usado na semana e não ultrapassar cerca de 30 dias armazenada em galão bem vedado e protegido do sol e calor.',
+      },
+      {
+        question: 'E se a minha roçadeira for ficar parada por mais de um mês?',
+        answer:
+          'Esgote o combustível do tanque e deixe o motor funcionar brevemente em marcha lenta até apagar sozinho, evitando acúmulo de resina no carburador.',
+      },
+    ],
+  },
+  {
+    slug: 'fio-de-nylon-ou-lamina-rocadeira',
+    kind: 'tech',
+    title: 'Fio de Nylon, Lâmina de 3 Pontas ou Fio de Aço: Quando Usar na Roçadeira',
+    shortTitle: 'Fio de Nylon ou Lâmina na Roçadeira',
+    seoTitle: 'Fio de Nylon ou Lâmina na Roçadeira: Quando Usar',
+    metaDescription:
+      'Entenda quando usar fio de nylon, lâmina de 3 pontas ou fio de aço na roçadeira com segurança, evitando quebras, acidentes e desgaste no equipamento.',
+    summaryAnswer:
+      'Use fio de nylon para grama, capim fino e cortes próximos a muros, calçadas, cercas e áreas com pedras — ele reduz o risco de tranco e arremesso grave. Use lâmina de 3 pontas (ou disco específico autorizado no manual) apenas em capim alto, mato denso e moitas sem pedras escondidas. Já acessórios de fio de aço têm uso restrito em frestas de calçada e exigem cautela redobrada contra ejeção de arames e fragmentos.',
+    updatedAt: '30/12/2026',
+    readingTime: '7 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
+    relatedGuideSlugs: [
+      'rocadeira-43cc-ou-52cc',
+      'mistura-oleo-2-tempos-rocadeira',
+      'qual-rocadeira-comprar-para-sitio',
+      'rocadeira-a-gasolina-eletrica-ou-bateria',
+    ],
+    sections: [
+      {
+        id: 'nylon-ou-lamina',
+        heading: 'Quando usar fio de nylon e quando usar lâmina de 3 pontas',
+        paragraphs: [
+          'Escolher o implemento de corte adequado ao terreno protege o operador, evita empenamento do eixo cardan e prolonga a vida útil da caixa de transmissão. O erro mais comum é tentar economizar tempo usando lâmina metálica perto de mourões, pedras ou meio-fio.',
+        ],
+        table: {
+          caption: 'Guia prático de aplicação por tipo de vegetação e solo (uso seguro)',
+          headers: ['Implemento', 'Indicação principal', 'Principal cuidado de segurança'],
+          rows: [
+            [
+              'Fio de nylon (carretel)',
+              'Grama, capim fino, acabamento perto de muros, árvores, cercas e terrenos com pedras',
+              'Use a bitola indicada no manual e respeite a faca aparadora da guarda de proteção',
+            ],
+            [
+              'Lâmina de 3 pontas',
+              'Capim alto, braquiária, macegas e ervas daninhas fibrosas em terreno limpo',
+              'Nunca opere em locais com pedras, tocos ocultos, arame ou concreto (risco de rebote)',
+            ],
+            [
+              'Fio de aço (trançado / escova)',
+              'Uso pontual em frestas de calçadas, paralelepípedos e limo/mato entre blocos',
+              'Risco elevado de soltar pontas metálicas e sobrecarregar a transmissão em rotações altas',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'fio-de-aco',
+        heading: 'Fio de aço para roçadeira: cuidados essenciais antes de usar',
+        paragraphs: [
+          'Acessórios de fio de aço e cabeçotes tipo escova ganharam grande interesse de busca para limpar ervas daninhas entre calçadas e bloquetes. Apesar de eficientes em áreas pontuais de concreto, eles não substituem o nylon no gramado nem a lâmina no pasto.',
+        ],
+        bullets: [
+          'Verifique no manual oficial se a sua roçadeira aceita cabeçotes metálicos pesados — em máquinas leves ou de eixo fino, o peso extra pode acelerar o desgaste da embreagem e das engrenagens.',
+          'Durante o uso, fios metálicos sofrem fadiga e podem se romper em alta velocidade, sendo arremessados como pequenos projéteis.',
+          'Mantenha pessoas, animais e veículos a pelo menos 15 metros de distância (consulte o raio de segurança do manual do seu modelo).',
+        ],
+      },
+      {
+        id: 'epi-obrigatorio',
+        heading: 'EPI obrigatório e conferência de modelos do catálogo',
+        paragraphs: [
+          'Qualquer implemento de corte — seja nylon, lâmina metálica ou fio de aço — exige equipamento de proteção individual completo e a guarda protetora devidamente instalada na haste.',
+        ],
+        bullets: [
+          '**Proteção facial e ocular:** óculos de segurança junto com viseira telada ou policarbonato contra pedras e fragmentos.',
+          '**Proteção auditiva:** protetor auricular ou abafador (roçadeiras a gasolina superam facilmente 100 dB).',
+          '**Proteção de pernas, mãos e pés:** perneira ou caneleira resistente, calça comprida, luvas aderentes e bota fechada.',
+          'Confira nas análises individuais como cada máquina trata o sistema de corte e a guarda protetora em [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/): [Stihl FS 85 (072)](/artigos/rocadeira-stihl-fs-85/), [Stihl FS 120 (073)](/artigos/rocadeira-stihl-fs-120/), [Branco BR-52G (061)](/artigos/rocadeira-branco-br-52g/) e [Toyama TBC52H (060)](/artigos/rocadeira-toyama-tbc52h-52cc/).',
+          'Para dimensionar a cilindrada adequada ao tipo de implemento, leia também [Roçadeira 43cc ou 52cc](/guias/rocadeira-43cc-ou-52cc/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Posso usar lâmina de 3 pontas perto de pedras ou meio-fio?',
+        answer:
+          'Não. O impacto da lâmina metálica em pedras, arames ou concreto pode causar rebote perigoso, trincar o disco e danificar a transmissão. Nessas áreas use apenas carretel de nylon.',
+      },
+      {
+        question: 'Fio de aço estraga a roçadeira?',
+        answer:
+          'Em uso ocasional em frestas de calçada e respeitando a compatibilidade de rosca e peso do fabricante, pode ser usado com cautela. Em máquinas leves ou em impacto contínuo no chão duro, o peso extra força embreagem e rolamentos.',
+      },
+      {
+        question: 'Qual espessura de fio de nylon escolher?',
+        answer:
+          'Consulte sempre o limite do carretel e do manual da sua roçadeira (geralmente entre 2,0 mm e 3,0 mm em modelos laterais a gasolina). Fios grossos demais sobrecarregam motores menores.',
+      },
+      {
+        question: 'Preciso usar perneira mesmo trabalhando só com fio de nylon?',
+        answer:
+          'Sim. Mesmo com nylon, pequenas pedras, cacos e galhos são arremessados em alta velocidade contra as canelas. Óculos, viseira, protetor auricular, perneira e bota são indispensáveis.',
+      },
+    ],
+  },
+  {
+    slug: 'qual-rocadeira-comprar-para-sitio',
+    kind: 'tech',
+    title: 'Qual Roçadeira Comprar para Sítio e Chácara: Guia por Cenário de Terreno',
+    shortTitle: 'Qual Roçadeira Comprar para Sítio',
+    seoTitle: 'Qual Roçadeira Comprar para Sítio e Chácara?',
+    metaDescription:
+      'Guia prático para escolher a roçadeira ideal por tamanho de terreno e tipo de mato: quintal, chácara, capim alto ou pasto denso, sem erro na compra.',
+    summaryAnswer:
+      'A roçadeira certa para o seu sítio ou chácara deve ser escolhida pela combinação de três fatores reais: tipo de vegetação, tamanho da área e frequência de uso — não apenas pela cilindrada ou preço. Abaixo organizamos os cenários práticos mais comuns com links individuais para as análises documentais já publicadas no portal, sem ranking nem comparação direta entre anúncios.',
+    updatedAt: '30/12/2026',
+    readingTime: '8 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
+    relatedGuideSlugs: [
+      'rocadeira-43cc-ou-52cc',
+      'rocadeira-2-tempos-ou-4-tempos',
+      'rocadeira-a-gasolina-eletrica-ou-bateria',
+      'mistura-oleo-2-tempos-rocadeira',
+      'fio-de-nylon-ou-lamina-rocadeira',
+    ],
+    sections: [
+      {
+        id: 'quintal-pequeno',
+        heading: 'Cenário 1 — Quintal pequeno, jardim e acabamento leve',
+        paragraphs: [
+          'Para bordas de gramado, canteiros, calçadas e áreas pequenas perto da casa onde silêncio, leveza e zero mistura de combustível contam mais do que potência bruta, vale olhar primeiro a categoria de [roçadeiras a bateria](/categorias/rocadeiras-a-bateria/).',
+          'Entre os modelos individuais já analisados nesse perfil estão [The Black Tools TCG21C-2B 21V](/artigos/rocadeira-a-bateria-the-black-tools-tcg21c-2b/) e [LUCKSYS 21V com 2 Baterias e Rodas](/artigos/rocadeira-a-bateria-lucksys-21v-2-baterias-rodas/).',
+        ],
+      },
+      {
+        id: 'chacara-periodica',
+        heading: 'Cenário 2 — Chácara de manutenção periódica (grama e mato médio)',
+        paragraphs: [
+          'Quando o terreno já exige autonomia sem depender de bateria ou extensão elétrica, mas a roçada acontece regularmente antes de o mato virar capoeira, modelos a gasolina leves ou intermediários oferecem boa ergonomia.',
+          'Consulte individualmente na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/): [Toyama TBC43H 42,7cc](/artigos/rocadeira-toyama-tbc43h-43cc/), [Stihl FS 55 (071)](/artigos/rocadeira-stihl-fs-55/) e [Vonder RGP 415E 41,5cc com Partida Elétrica (083)](/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/).',
+        ],
+      },
+      {
+        id: 'sitio-capim-alto',
+        heading: 'Cenário 3 — Sítio médio com capim alto, braquiária e pasto',
+        paragraphs: [
+          'Em terrenos maiores que passam semanas entre uma limpeza e outra, com capim denso ou uso frequente de lâmina de 3 pontas, é importante contar com cilindrada e construção compatíveis com carga contínua.',
+          'As análises documentais disponíveis para esse cenário incluem: [Branco BR-52G 52cc](/artigos/rocadeira-branco-br-52g/), [Vulcan Trent VR520HB 52cc](/artigos/rocadeira-vulcan-vr520hb-52cc/), [Vulcan VR620H 62cc (081)](/artigos/rocadeira-vulcan-vr620h-62cc/) e [Stihl FS 120 (073)](/artigos/rocadeira-stihl-fs-120/).',
+        ],
+      },
+      {
+        id: 'operacao-silenciosa-4t',
+        heading: 'Cenário 4 — Operação mais silenciosa e sem mistura de óleo 2T',
+        paragraphs: [
+          'Quem prefere abastecer com gasolina pura e controlar o óleo separadamente no cárter — reduzindo fumaça e ruído durante o trabalho em áreas residenciais amplas ou condomínios — pode avaliar modelos com motor 4 tempos.',
+          'No catálogo ativo, confira as fichas individuais de [Honda UMK435 35,8cc 4T](/artigos/rocadeira-honda-umk435-4-tempos/), [Honda UMK450 47,9cc 4T](/artigos/rocadeira-honda-umk450-4-tempos/) e [Toyama TBC40X-4S 38,9cc 4T](/artigos/rocadeira-toyama-tbc40x-4s-4-tempos/).',
+        ],
+      },
+      {
+        id: 'checklist-pre-compra',
+        heading: 'Checklist pré-compra para qualquer cenário',
+        paragraphs: [
+          'Antes de finalizar o pedido em qualquer categoria, confirme estes cinco pontos práticos:',
+        ],
+        bullets: [
+          '**Manual oficial e código do modelo:** valide cilindrada, potência, peso real abastecido e tipo de óleo ou mistura antes de comprar.',
+          '**Garantia e nota fiscal:** em vendedores terceiros, confirme emissão de nota fiscal e prazo real de fábrica (evite confiar apenas no resumo automático do anúncio).',
+          '**Estoque e itens inclusos:** verifique se cinto, lâmina, carretel, frasco dosador e protetor de corte constam na caixa — registre vídeo ao abrir.',
+          '**Rede de assistência e peças:** marcas com código de fabricante claro facilitam encontrar filtros, velas, molas de partida e carretéis depois de anos de uso.',
+          '**EPIs completos:** separe orçamento para óculos, viseira, protetor auricular, perneira/caneleira e bota fechada.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Qual o maior erro ao escolher uma roçadeira para sítio?',
+        answer:
+          'Olhar apenas o número de cilindradas ou o menor preço, ignorando o tipo de vegetação, o peso abastecido, a existência de manual oficial e a disponibilidade de peças de reposição.',
+      },
+      {
+        question: 'Roçadeira 4 tempos dispensa totalmente o óleo?',
+        answer:
+          'Não. Ela dispensa misturar óleo na gasolina, mas possui cárter próprio que exige verificação de nível e trocas periódicas de óleo lubrificante conforme o manual.',
+      },
+      {
+        question: 'Vale a pena ter roçadeira a bateria em um sítio grande?',
+        answer:
+          'Modelos a bateria 21V são práticos como apoio rápido para jardins e acabamentos perto da sede. Para capim alto, pasto ou grandes metragens longe de tomadas, máquinas a gasolina oferecem autonomia muito maior.',
+      },
+      {
+        question: 'Qual equipamento de proteção devo comprar junto com a roçadeira?',
+        answer:
+          'No mínimo óculos de segurança, viseira facial, protetor auricular, luvas, calça comprida com perneira/caneleira e bota fechada antiderrapante.',
       },
     ],
   },

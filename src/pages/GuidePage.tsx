@@ -344,10 +344,40 @@ export function GuidePage({ slug, onNavigate }: GuidePageProps) {
 
         <p className="text-base leading-[1.7] text-[#323630]">{guide.summaryAnswer}</p>
 
-        <p className="text-xs font-medium text-[#4A4E47]">
-          Por <strong className="text-[#1C1B18]">Cláudio Ribeiro</strong>, editor do Guia do Sítio ·
-          Atualizado em {guide.updatedAt}
-        </p>
+        <div className="space-y-1 text-xs font-medium text-[#4A4E47]">
+          <p>
+            Por <strong className="text-[#1C1B18]">Cláudio Ribeiro</strong> — editor do Guia do
+            Sítio e parceiro afiliado autorizado pelo Programa de Afiliados do Mercado Livre ·
+            Atualizado em {guide.updatedAt}
+          </p>
+          <p>
+            Canais oficiais:{' '}
+            <a
+              href="https://www.youtube.com/@Guia-Do-S%C3%ADtio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+            >
+              YouTube @Guia-Do-Sítio
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://www.instagram.com/guiadositio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+            >
+              Instagram @guiadositio
+            </a>{' '}
+            ·{' '}
+            <a
+              href="mailto:guia-do-sitio33@gmail.com"
+              className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+            >
+              guia-do-sitio33@gmail.com
+            </a>
+          </p>
+        </div>
 
         {tocSections.length >= 3 && (
           <nav
@@ -649,7 +679,10 @@ export function GuidePage({ slug, onNavigate }: GuidePageProps) {
           <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Ver catálogo completo</span>
         </a>
-        <span>Revisão editorial: Cláudio Ribeiro · Atualizado em {guide.updatedAt}</span>
+        <span>
+          Cláudio Ribeiro — parceiro afiliado autorizado do Mercado Livre · Atualizado em{' '}
+          {guide.updatedAt}
+        </span>
       </footer>
     </article>
   );

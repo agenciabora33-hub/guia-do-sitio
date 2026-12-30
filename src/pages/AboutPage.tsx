@@ -282,6 +282,15 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <span>Ver catálogo completo</span>
         </a>
         <a
+          href="https://www.youtube.com/@Guia-Do-S%C3%ADtio"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#E6E6DF] bg-white px-5 py-2.5 text-sm font-bold text-[#1C1B18] hover:border-[#C85A17] hover:text-[#C85A17] no-underline"
+        >
+          <span>YouTube @Guia-Do-Sítio</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+        <a
           href="https://www.instagram.com/guiadositio"
           target="_blank"
           rel="noopener noreferrer"
@@ -289,6 +298,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         >
           <span>Instagram @guiadositio</span>
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+        <a
+          href="mailto:guia-do-sitio33@gmail.com"
+          className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#E6E6DF] bg-white px-5 py-2.5 text-sm font-bold text-[#1C1B18] hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+        >
+          <span>guia-do-sitio33@gmail.com</span>
         </a>
       </div>
     </article>
