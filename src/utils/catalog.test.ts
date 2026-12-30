@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 12 + 12 + 68); // 101 total active indexable routes
+  assert.equal(routes.length, 9 + 12 + 23 + 68); // 112 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -912,7 +912,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     getTechGuideForCategory,
   } = await import('../data/guides.ts');
 
-  assert.equal(GUIDES.length, 12);
+  assert.equal(GUIDES.length, 23);
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   const inactiveCodes = new Set(['024', '035', '042']);
@@ -943,11 +943,15 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
   const bluettiGuide = GUIDES.find((g) => g.slug === 'marca-bluetti')!;
   const teknaGuide = GUIDES.find((g) => g.slug === 'marca-tekna')!;
   const vulcanGuide = GUIDES.find((g) => g.slug === 'marca-vulcan')!;
+  const hondaGuide = GUIDES.find((g) => g.slug === 'marca-honda')!;
+  const vonderGuide = GUIDES.find((g) => g.slug === 'marca-vonder')!;
   assert.equal(getProductsForBrandGuide(stihlGuide).length, 4);
   assert.equal(getProductsForBrandGuide(toyamaGuide).length, 9);
   assert.equal(getProductsForBrandGuide(bluettiGuide).length, 2);
   assert.equal(getProductsForBrandGuide(teknaGuide).length, 3);
   assert.equal(getProductsForBrandGuide(vulcanGuide).length, 5);
+  assert.equal(getProductsForBrandGuide(hondaGuide).length, 2);
+  assert.equal(getProductsForBrandGuide(vonderGuide).length, 6);
 
   for (const p of PRODUCTS) {
     const rel = getRelatedProducts(p, 4);
@@ -966,7 +970,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     }
   }
 
-  assert.ok(llms.includes('## Guias Técnicos e de Marca (12)'));
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (23)'));
   assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
   assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
 
@@ -1851,3 +1855,193 @@ test('PRD Mestre 30/12/2026: /guias/rocadeira-43cc-ou-52cc/ + 3 Onda 1 brushcutt
     }
   }
 });
+
+test('PRD Onda 2 30/12/2026: /guias/marca-honda/, /guias/rocadeira-nao-liga-o-que-verificar/, /guias/marca-vulcan/ and /guias/marca-vonder/ are live, compliant, cross-linked and zero broken links', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getTechGuidesForCategory } = await import(
+    '../data/guides.ts'
+  );
+  const slugs = [
+    'marca-honda',
+    'rocadeira-nao-liga-o-que-verificar',
+    'marca-vulcan',
+    'marca-vonder',
+  ];
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+
+  const gasGuides = getTechGuidesForCategory('rocadeiras-a-gasolina').map((g) => g.slug);
+  assert.ok(gasGuides.includes('rocadeira-nao-liga-o-que-verificar'));
+
+  for (const code of ['067', '069']) {
+    const p = PRODUCTS.find((item) => item.code === code)!;
+    assert.equal(getBrandGuideForProduct(p)?.slug, 'marca-honda');
+  }
+  for (const code of ['019', '022', '049', '083', '084', '085']) {
+    const p = PRODUCTS.find((item) => item.code === code)!;
+    assert.equal(getBrandGuideForProduct(p)?.slug, 'marca-vonder');
+  }
+  for (const code of ['010', '058', '080', '081', '082']) {
+    const p = PRODUCTS.find((item) => item.code === code)!;
+    assert.equal(getBrandGuideForProduct(p)?.slug, 'marca-vulcan');
+  }
+
+  for (const slug of slugs) {
+    const g = GUIDE_BY_SLUG.get(slug);
+    assert.ok(g, `Missing guide: ${slug}`);
+    assert.equal(g.updatedAt, '30/12/2026');
+    assert.ok(g.faqs.length >= 3);
+
+    const seo = getRouteSeoMeta(resolveRoute(`/guias/${slug}/`));
+    assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+    assert.equal(seo.canonical, `https://guiadositio.com.br/guias/${slug}/`);
+    const schemaTypes = seo.jsonLd.map((d) => (d as Record<string, unknown>)['@type']);
+    assert.ok(schemaTypes.includes('Article'));
+    assert.ok(schemaTypes.includes('BreadcrumbList'));
+    assert.ok(schemaTypes.includes('FAQPage'));
+    assert.ok(seo.title.length <= 60, `Title too long on ${slug}: ${seo.title}`);
+    assert.ok(
+      seo.description.length >= 135 && seo.description.length <= 155,
+      `metaDescription length ${seo.description.length} out of range on ${slug}`
+    );
+    assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+    assert.ok(sitemap.includes(`/guias/${slug}/`));
+    assert.ok(llms.includes(`/guias/${slug}/`));
+
+    const serialized = JSON.stringify(g);
+    const matches = [...serialized.matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]);
+    assert.ok(matches.length >= 3, `Expected internal links in ${slug}`);
+    for (const target of matches) {
+      assert.notEqual(
+        resolveRoute(target).kind,
+        'not-found',
+        `Broken internal link ${target} inside ${slug}`
+      );
+    }
+    for (const relSlug of g.relatedGuideSlugs) {
+      assert.ok(GUIDE_BY_SLUG.has(relSlug), `Missing relatedGuideSlug ${relSlug} in ${slug}`);
+    }
+  }
+});
+
+test('PRD Onda 3 30/12/2026: 4 final brushcutter guides (Branco, Multifuncional, Haste, EPI) are live, compliant, cross-linked and zero broken links', async () => {
+  const { GUIDE_BY_SLUG, getTechGuidesForCategory } = await import('../data/guides.ts');
+  const slugs = [
+    'rocadeira-branco-e-boa',
+    'rocadeira-multifuncional-vale-a-pena',
+    'rocadeira-haste-inteirica-ou-bipartida',
+    'epi-para-rocadeira',
+  ];
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+
+  const gasGuides = getTechGuidesForCategory('rocadeiras-a-gasolina').map((g) => g.slug);
+  for (const s of slugs) {
+    assert.ok(gasGuides.includes(s), `Missing ${s} on rocadeiras-a-gasolina`);
+  }
+  const batGuides = getTechGuidesForCategory('rocadeiras-a-bateria').map((g) => g.slug);
+  assert.ok(batGuides.includes('epi-para-rocadeira'));
+
+  for (const slug of slugs) {
+    const g = GUIDE_BY_SLUG.get(slug);
+    assert.ok(g, `Missing guide: ${slug}`);
+    assert.equal(g.updatedAt, '30/12/2026');
+    assert.ok(g.faqs.length >= 3);
+
+    const seo = getRouteSeoMeta(resolveRoute(`/guias/${slug}/`));
+    assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+    assert.equal(seo.canonical, `https://guiadositio.com.br/guias/${slug}/`);
+    const schemaTypes = seo.jsonLd.map((d) => (d as Record<string, unknown>)['@type']);
+    assert.ok(schemaTypes.includes('Article'));
+    assert.ok(schemaTypes.includes('BreadcrumbList'));
+    assert.ok(schemaTypes.includes('FAQPage'));
+    assert.ok(seo.title.length <= 60, `Title too long on ${slug}: ${seo.title}`);
+    assert.ok(
+      seo.description.length >= 135 && seo.description.length <= 155,
+      `metaDescription length ${seo.description.length} out of range on ${slug}`
+    );
+    assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+    assert.ok(sitemap.includes(`/guias/${slug}/`));
+    assert.ok(llms.includes(`/guias/${slug}/`));
+
+    const serialized = JSON.stringify(g);
+    const matches = [...serialized.matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]);
+    assert.ok(matches.length >= 3, `Expected internal links in ${slug}`);
+    for (const target of matches) {
+      assert.notEqual(
+        resolveRoute(target).kind,
+        'not-found',
+        `Broken internal link ${target} inside ${slug}`
+      );
+    }
+    for (const relSlug of g.relatedGuideSlugs) {
+      assert.ok(GUIDE_BY_SLUG.has(relSlug), `Missing relatedGuideSlug ${relSlug} in ${slug}`);
+    }
+  }
+});
+
+test('PRD Onda 4 30/12/2026: 4 brushcutter cluster closing guides + core legacy guides are live, compliant, cross-linked and zero broken links', async () => {
+  const { GUIDE_BY_SLUG, getTechGuidesForCategory } = await import('../data/guides.ts');
+  const slugs = [
+    'como-colocar-fio-no-carretel-rocadeira',
+    'enxada-rotativa-para-rocadeira-vale-a-pena',
+    'consumo-gasolina-rocadeira-por-hora',
+    'manutencao-e-graxa-ponteira-rocadeira',
+  ];
+  const coreCheckSlugs = ['marca-stihl', 'marca-toyama', 'rocadeira-2-tempos-ou-4-tempos'];
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+
+  const gasGuides = getTechGuidesForCategory('rocadeiras-a-gasolina').map((g) => g.slug);
+  for (const s of slugs) {
+    assert.ok(gasGuides.includes(s), `Missing ${s} on rocadeiras-a-gasolina`);
+  }
+  const batGuides = getTechGuidesForCategory('rocadeiras-a-bateria').map((g) => g.slug);
+  assert.ok(batGuides.includes('como-colocar-fio-no-carretel-rocadeira'));
+
+  for (const s of coreCheckSlugs) {
+    const g = GUIDE_BY_SLUG.get(s);
+    assert.ok(g && g.sections.length >= 2 && g.faqs.length >= 3, `Core guide incomplete: ${s}`);
+    assert.equal(resolveRoute(`/guias/${s}/`).kind, 'guide');
+    assert.ok(sitemap.includes(`/guias/${s}/`));
+  }
+
+  for (const slug of slugs) {
+    const g = GUIDE_BY_SLUG.get(slug);
+    assert.ok(g, `Missing guide: ${slug}`);
+    assert.equal(g.updatedAt, '30/12/2026');
+    assert.ok(g.faqs.length >= 3);
+
+    const seo = getRouteSeoMeta(resolveRoute(`/guias/${slug}/`));
+    assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+    assert.equal(seo.canonical, `https://guiadositio.com.br/guias/${slug}/`);
+    const schemaTypes = seo.jsonLd.map((d) => (d as Record<string, unknown>)['@type']);
+    assert.ok(schemaTypes.includes('Article'));
+    assert.ok(schemaTypes.includes('BreadcrumbList'));
+    assert.ok(schemaTypes.includes('FAQPage'));
+    assert.ok(seo.title.length <= 60, `Title too long on ${slug}: ${seo.title}`);
+    assert.ok(
+      seo.description.length >= 135 && seo.description.length <= 155,
+      `metaDescription length ${seo.description.length} out of range on ${slug}`
+    );
+    assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+    assert.ok(sitemap.includes(`/guias/${slug}/`));
+    assert.ok(llms.includes(`/guias/${slug}/`));
+
+    const serialized = JSON.stringify(g);
+    const matches = [...serialized.matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]);
+    assert.ok(matches.length >= 3, `Expected internal links in ${slug}`);
+    for (const target of matches) {
+      assert.notEqual(
+        resolveRoute(target).kind,
+        'not-found',
+        `Broken internal link ${target} inside ${slug}`
+      );
+    }
+    for (const relSlug of g.relatedGuideSlugs) {
+      assert.ok(GUIDE_BY_SLUG.has(relSlug), `Missing relatedGuideSlug ${relSlug} in ${slug}`);
+    }
+  }
+});
+
+
+

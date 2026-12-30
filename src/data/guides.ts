@@ -262,14 +262,15 @@ export const GUIDES: EditorialGuide[] = [
   {
     slug: 'marca-vulcan',
     kind: 'brand',
-    title: 'Equipamentos Vulcan no Sítio: Guia da Marca e Modelos Analisados',
+    title: 'Equipamentos Vulcan Trent São Bons? Guia da Marca para Sítios e Chácaras',
     shortTitle: 'Guia de Marca: Vulcan',
-    seoTitle: 'Vulcan no Sítio: Guia da Marca e Modelos',
+    seoTitle: 'Equipamentos Vulcan São Bons? Guia da Marca no Sítio',
     metaDescription:
-      'Conheça os 5 equipamentos Vulcan analisados no Guia do Sítio: motosserra, roçadeiras VR520HB e VR620H, gerador VGI4000 e soprador SV260S.',
+      'Conheça os pontos fortes e alertas dos equipamentos Vulcan Trent analisados no Guia do Sítio: roçadeiras VR520HB e VR620H, motosserra, gerador e soprador.',
     summaryAnswer:
-      'A Vulcan (Vulcan Trent) marca presença em quatro categorias ativas do Guia do Sítio: motosserras a gasolina, roçadeiras a gasolina, geradores inverter e sopradores de folhas. Com cinco modelos ativos publicados — motosserra VSL550 55cc, roçadeiras VR520HB 52cc e VR620H 62cc, gerador inverter VGI4000 127V e soprador SV260S 26cc —, este guia reúne cuidados de documentação, óleo, voltagem e nota fiscal.',
+      'A Vulcan Trent se destaca pelo equilíbrio entre preço acessível, presença em Loja Oficial no Mercado Livre e bom suporte pós-venda — com reputação Ótima no Reclame Aqui (nota 8,9/10 e 93,8% de reclamações resolvidas). Como em qualquer linha de entrada ou intermediária, a regra é sempre conferir a ficha oficial do fabricante, pois encontramos pequenos erros de digitação em anúncios da plataforma.',
     updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
     brandMatch: 'Vulcan',
     relatedCategorySlugs: [
       'rocadeiras-a-gasolina',
@@ -279,36 +280,50 @@ export const GUIDES: EditorialGuide[] = [
     ],
     relatedGuideSlugs: [
       'marca-toyama',
+      'mistura-oleo-2-tempos-rocadeira',
+      'rocadeira-nao-liga-o-que-verificar',
       'motosserra-uso-leve-ou-profissional',
       'rocadeira-2-tempos-ou-4-tempos',
     ],
     sections: [
       {
-        heading: 'Cuidados práticos antes de comprar equipamentos Vulcan',
+        id: 'modelos-vulcan-analisados',
+        heading: 'Equipamentos Vulcan já analisados no Guia do Sítio',
         paragraphs: [
-          'Os produtos Vulcan analisados no portal abrangem tanto motores 2 tempos (motosserra VSL550, roçadeiras VR520HB e VR620H e soprador SV260S) quanto motor 4 tempos (gerador inverter VGI4000). Por isso, o primeiro cuidado é não confundir a lubrificação: em máquinas 2 tempos, o óleo 2T vai misturado à gasolina na proporção indicada no manual; já no gerador 4 tempos, o óleo 10W30 vai em cárter separado.',
-          'Em anúncios de marketplace — mesmo em grandes lojas — vale conferir código de modelo, vazão, voltagem e acessórios inclusos antes da compra. No gerador VGI4000, a descrição cita o código VGI4000-2 (usado em revendas para a versão 220V) em um anúncio 127V; na roçadeira VR620H, a ficha lista equivocadamente tanque de óleo de 900 mL mesmo sendo motor 2T; no soprador SV260S, o resumo automático exibe 7.833 m³/min em vez de 7,83 m³/min; e na VR520HB, confira se a nota fiscal identifica corretamente a haste bipartida (VR520HB).',
+          'Os 5 modelos ativos da marca no portal cobrem quatro categorias — roçadeiras a gasolina, motosserras, sopradores de folhas e geradores inverter —, descritos por cenário de uso:',
         ],
         bullets: [
-          'Confirme sempre o manual impresso na caixa e a etiqueta técnica do equipamento ao receber o pedido.',
-          'Nos modelos 2 tempos (VSL550, VR520HB, VR620H e SV260S), prepare a mistura de combustível com precisão e use EPIs completos (incluindo protetor auricular e óculos).',
-          'No gerador inverter VGI4000 (4 tempos), abasteça 350 ml de óleo 10W30 no cárter e valide a voltagem (127V ou 220V) antes do pagamento.',
-          'Guarde a nota fiscal para acionamento de garantia e localização de assistência autorizada pelo portal oficial Vulcan Trent.',
+          '**Roçadeira 52 cc com haste bipartida:** [Vulcan Trent VR520HB (52 cc, 2,5 HP)](/artigos/rocadeira-vulcan-vr520hb-52cc/) — voltada a capim fechado e fácil transporte no porta-malas (atenção à conferência da nota fiscal identificando o modelo VR520HB).',
+          '**Roçadeira 62 cc para vegetação pesada:** [Vulcan VR620H (62 cc, 3 HP)](/artigos/rocadeira-vulcan-vr620h-62cc/) — análise com ficha oficial confirmando consumo de ~2 L/h e mistura 25:1 (corrigindo erro do anúncio sobre "tanque de óleo de 900 mL" em motor 2T).',
+          '**Motosserra a gasolina:** [Vulcan VSL550 (55 cc, 3 HP, sabre 18")](/artigos/motosserra-vulcan-vsl550-55cc-18pol/) — para corte de lenha e manejo ocasional em sítio.',
+          '**Soprador de folhas a gasolina:** [Vulcan SV260S (26 cc, 0,9 HP)](/artigos/soprador-vulcan-sv260s-26cc/) — para limpeza de calçadas e quintais amplos (alerta: vazão real de 470 m³/h ou 7,83 m³/min, e não 7.833 m³/min como digitado no resumo do anúncio).',
+          '**Gerador inverter:** [Vulcan VGI4000 (4 kVA, 127V)](/artigos/gerador-inverter-vulcan-vgi4000-127v/) — onda senoidal pura em motor 4 tempos para emergências e equipamentos sensíveis (atenção à divergência de código VGI4000-2 na descrição).',
         ],
       },
       {
-        heading: 'Modelos Vulcan ativos analisados no portal',
+        id: 'pontos-atencao-vulcan',
+        heading: 'Pontos de atenção antes de comprar um equipamento Vulcan',
         paragraphs: [
-          'Em [motosserras a gasolina](/categorias/motosserras-a-gasolina/), está publicada a análise da [Motosserra Vulcan VSL550 55cc 3 HP Sabre 18"](/artigos/motosserra-vulcan-vsl550-55cc-18pol/). Na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), entram a [Roçadeira Lateral Vulcan Trent VR520HB 52cc 2,5 HP](/artigos/rocadeira-vulcan-vr520hb-52cc/) e a [Roçadeira Vulcan VR620H Gasolina 62cc 3HP](/artigos/rocadeira-vulcan-vr620h-62cc/). Em [geradores e estações de energia](/categorias/geradores-e-estacoes-de-energia/), está disponível o review do [Gerador Inverter Vulcan VGI4000 4kVA 127V](/artigos/gerador-inverter-vulcan-vgi4000-127v/). Já em [sopradores de folhas](/categorias/sopradores-de-folhas/), entra o [Soprador de Folhas Vulcan SV260S 26cc 0,9HP](/artigos/soprador-vulcan-sv260s-26cc/).',
-          'Cada análise confronta os dados do anúncio no Mercado Livre com fontes verificadas e manuais disponíveis, apresenta indicadores reais da loja e exibe a data exata da consulta de preço.',
+          'Os modelos Vulcan analisados reúnem tanto motores 2 tempos (motosserra VSL550, roçadeiras VR520HB e VR620H e soprador SV260S) quanto motor 4 tempos (gerador inverter VGI4000). Por isso, confirme sempre o ciclo do motor antes do primeiro abastecimento.',
+        ],
+        bullets: [
+          '**Confronte sempre a descrição do anúncio:** em máquinas 2 tempos, ignore campos automáticos do Mercado Livre que citam "tanque de óleo" separado — a lubrificação vai misturada na gasolina (25:1 na maioria dos modelos).',
+          '**Confira voltagem e óleo 4T:** no gerador inverter VGI4000, valide se a etiqueta é 127V ou 220V antes de ligar qualquer aparelho e abasteça o cárter com 350 ml de óleo 10W30.',
+          '**Prefira vendedores verificados / Loja Oficial:** facilita o atendimento em garantia e a conferência de nota fiscal e modelo exato da etiqueta.',
+          '**Use EPIs completos:** óculos, viseira, protetor auricular, luvas, perneira e bota fechada em qualquer operação com roçadeira, motosserra ou soprador.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Quais equipamentos Vulcan estão analisados atualmente no Guia do Sítio?',
+        question: 'A marca Vulcan Trent tem boa reputação no pós-venda?',
         answer:
-          'Atualmente há cinco modelos ativos: a motosserra VSL550 55cc (sabre 18"), a roçadeira lateral VR520HB 52cc (tubo bipartido), a roçadeira VR620H 62cc (3 HP), o gerador inverter a gasolina VGI4000 4kVA 127V e o soprador de folhas SV260S 26cc.',
+          'Sim. No levantamento público do Reclame Aqui, a Vulcan aparece com selo Ótima, nota 8,9/10 e 93,8% das reclamações resolvidas.',
+      },
+      {
+        question: 'Toda roçadeira Vulcan usa mistura 25:1?',
+        answer:
+          'A proporção 25:1 (40 ml de óleo 2T por litro de gasolina) é a mais comum nos modelos 2T da marca, mas sempre confirme no manual específico da caixa antes do primeiro uso.',
       },
       {
         question: 'Todos os produtos Vulcan usam óleo misturado na gasolina?',
@@ -316,9 +331,160 @@ export const GUIDES: EditorialGuide[] = [
           'Não. Os motores 2 tempos (motosserra VSL550, roçadeiras VR520HB e VR620H e soprador SV260S) exigem mistura de gasolina com óleo 2T no mesmo tanque. Já o gerador inverter VGI4000 tem motor 4 tempos e recebe óleo 10W30 em cárter separado.',
       },
       {
-        question: 'Onde solicitar suporte e assistência técnica Vulcan no Brasil?',
+        question: 'Onde encontrar outros modelos de roçadeira e soprador?',
         answer:
-          'A fabricante mantém canais oficiais nos sites vulcanequipamentos.com.br e vulcantrent.com.br. Guarde a nota fiscal e confira o código exato da etiqueta ao abrir chamado de garantia.',
+          'Navegue pelas categorias [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/) e [Sopradores de Folhas](/categorias/sopradores-de-folhas/) para consultar todas as análises ativas.',
+      },
+    ],
+  },
+  {
+    slug: 'marca-honda',
+    kind: 'brand',
+    title: 'Roçadeira Honda 4 Tempos Vale a Pena? Guia da Marca no Sítio',
+    shortTitle: 'Guia de Marca: Honda',
+    seoTitle: 'Roçadeira Honda 4 Tempos Vale a Pena? Guia da Marca',
+    metaDescription:
+      'Entenda quando vale investir em uma roçadeira Honda 4 tempos (sem mistura 2T), garantia oficial e modelos UMK435 e UMK450 analisados no Guia do Sítio.',
+    summaryAnswer:
+      'A linha de roçadeiras Honda 4 tempos faz sentido para sítios, chácaras, pomares, condomínios e prestadores de serviço que buscam gasolina pura (sem mistura de óleo 2T), menos fumaça, ruído reduzido e operação em qualquer ângulo (360°). O investimento inicial é mais alto que o de máquinas 2T de entrada, por isso compensa principalmente quando há uso frequente e foco em durabilidade de longo prazo.',
+    updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
+    brandMatch: 'Honda',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-2-tempos-ou-4-tempos',
+      'qual-rocadeira-comprar-para-sitio',
+      'rocadeira-nao-liga-o-que-verificar',
+    ],
+    sections: [
+      {
+        id: 'diferenciais-honda-4t',
+        heading: 'O que diferencia um motor Honda 4 tempos na prática?',
+        paragraphs: [
+          'Diferente das roçadeiras 2 tempos tradicionais, a linha lateral Honda analisada no Guia do Sítio utiliza motores 4 tempos (ciclo Otto) com cárter independente e projeto voltado a conforto acústico e simplicidade no abastecimento.',
+        ],
+        bullets: [
+          '**Zero mistura de óleo na gasolina:** o óleo lubrificante vai separado no cárter (com troca periódica como em um carro), reduzindo erro humano no abastecimento.',
+          '**Menor fumaça e ruído mais suave:** especialmente útil em condomínios rurais, pousadas e áreas próximas a residências.',
+          '**Lubrificação 360°:** os motores 4T da linha permitem trabalhar inclinados ou em qualquer posição sem falta de lubrificação interna.',
+          '**Rede de assistência consolidada:** exige atenção ao prazo e às condições de garantia junto à concessionária autorizada no momento da compra e na emissão da nota fiscal.',
+        ],
+      },
+      {
+        id: 'modelos-honda-analisados',
+        heading: 'Modelos Honda já analisados no Guia do Sítio',
+        paragraphs: [
+          'Na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), já temos duas análises documentais completas com manuais oficiais em PDF da Honda Brasil:',
+        ],
+        bullets: [
+          '**Uso leve a moderado e alta portabilidade:** [Roçadeira Honda UMK435 (35,8 cc, motor GX35)](/artigos/rocadeira-honda-umk435-4-tempos/) — voltada a pomares, condomínios e áreas que valorizam menor peso e até 3 anos de garantia oficial Honda (conferindo óleo 10W-30 e graxa no primeiro uso).',
+          '**Mais torque em áreas médias e grandes:** [Roçadeira Honda UMK450 (47,9 cc, 2,0 HP)](/artigos/rocadeira-honda-umk450-4-tempos/) — voltada a pastos, sítios maiores e trabalho contínuo com lâmina ou carretel automático.',
+        ],
+        callout: {
+          tone: 'warning',
+          title: 'Atenção a erros de unidade na ficha técnica do marketplace',
+          text: 'Em cadastros automáticos, já encontramos capacidades listadas como "630 L" e "130 L" em vez de 630 mL de gasolina e 130 mL de óleo. Confira sempre o manual oficial em PDF da Honda antes do primeiro abastecimento.',
+        },
+      },
+      {
+        id: 'quando-nao-compensa-honda',
+        heading: 'Quando NÃO faz sentido investir em uma Honda 4T?',
+        paragraphs: [
+          'Embora a arquitetura 4 tempos ofereça operação prática no dia a dia, existem cenários em que o investimento inicial pode ficar acima da necessidade real:',
+        ],
+        bullets: [
+          'Se a roçada acontece apenas poucas vezes por ano em quintal pequeno — nesse caso, equipamentos de manutenção ocasional ou a bateria podem atender com menor desembolso.',
+          'Se você busca uma opção de entrada apenas para acabamento leve de bordas próximas à tomada ou dentro da sede.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Roçadeira Honda precisa misturar óleo na gasolina?',
+        answer:
+          'Não. Os modelos 4 tempos usam gasolina pura no tanque e óleo lubrificante separado no cárter.',
+      },
+      {
+        question: 'Posso inclinar uma roçadeira Honda 4 tempos durante o corte?',
+        answer:
+          'Sim. A arquitetura de lubrificação 360° da marca foi projetada para operar em qualquer posição sem cortar óleo do motor.',
+      },
+      {
+        question: 'A manutenção da roçadeira 4T é mais complicada?',
+        answer:
+          'No dia a dia costuma ser mais simples por eliminar o preparo da mistura 2T, exigindo apenas acompanhar o nível e fazer as trocas periódicas de óleo conforme o manual.',
+      },
+    ],
+  },
+  {
+    slug: 'marca-vonder',
+    kind: 'brand',
+    title: 'Equipamentos Vonder São Bons para Sítio e Chácara? Guia da Marca',
+    shortTitle: 'Guia de Marca: Vonder',
+    seoTitle: 'Ferramentas Vonder São Boas? Guia da Marca no Sítio',
+    metaDescription:
+      'Veja reputação RA1000 e análises documentais de equipamentos Vonder para sítio: roçadeira RGP 415E, soprador ISV 1846B, pulverizador PC 020 e mais.',
+    summaryAnswer:
+      'A Vonder se destaca pelo suporte documental e pós-venda consistentes entre as marcas analisadas pelo Guia do Sítio: mantém fichas e manuais públicos em português, rede ampla de peças e selo máximo RA1000 no Reclame Aqui (9,4/10 nos últimos 6 meses, 100% respondidas em média de 15 h e 95,5% resolvidas). O principal cuidado é checar na página oficial o prazo exato de garantia e o peso real, porque alguns anúncios resumem ou divergem desses dados.',
+    updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
+    brandMatch: 'Vonder',
+    relatedCategorySlugs: [
+      'rocadeiras-a-gasolina',
+      'sopradores-de-folhas',
+      'pulverizadores-rurais',
+      'bombas-pressurizadoras',
+      'cortadores-e-tratores-de-grama',
+    ],
+    relatedGuideSlugs: [
+      'rocadeira-nao-liga-o-que-verificar',
+      'mistura-oleo-2-tempos-rocadeira',
+      'marca-vulcan',
+      'qual-rocadeira-comprar-para-sitio',
+    ],
+    sections: [
+      {
+        id: 'modelos-vonder-analisados',
+        heading: 'Equipamentos Vonder já analisados no Guia do Sítio',
+        paragraphs: [
+          'Com 6 modelos ativos em cinco categorias distintas, a Vonder cobre desde manutenção de áreas verdes e limpeza de folhas até pulverização e pressurização hidráulica:',
+        ],
+        bullets: [
+          '**Roçadeira com partida elétrica:** [Vonder RGP 415E (41,5 cc, 2,1 HP)](/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/) — indicada para quem quer evitar esforço repetido no cordão (6 meses de garantia oficial e até 9,5 kg com combustível).',
+          '**Soprador a bateria intercambiável:** [Vonder ISV 1846B (36V, kit com 2 baterias 4,0 Ah)](/artigos/soprador-vonder-isv1846b-bateria-36v/) — leve (2,1 kg corpo), motor brushless, até 208 km/h no modo Turbo e 12 meses de garantia oficial.',
+          '**Pulverização manual agrícola:** [Vonder PC 020 (20 litros)](/artigos/pulverizador-vonder-pc-020-20-litros/) — alavanca reversível, bicos guardados dentro do tanque e kit de reposição identificado (código 62.47.200.014).',
+          '**Pulverização compacta:** [Pulverizador Manual 2L Vonder](/artigos/pulverizador-manual-vonder-2l/) — voltado a hortas pequenas e aplicações domésticas.',
+          '**Água e jardim:** [Bomba Pressurizadora 1/2 CV com Pressostato Vonder](/artigos/bomba-pressurizadora-vonder-1-2cv-pressostato/) e [Cortador de Grama Gasolina 22" 6,5 HP Tracionado Vonder (MGV 226T)](/artigos/cortador-grama-vonder-mgv226t-22pol-6-5hp/).',
+        ],
+      },
+      {
+        id: 'o-que-conferir-vonder',
+        heading: 'O que conferir antes de fechar pedido Vonder',
+        paragraphs: [
+          'Mesmo em uma marca com ampla rede de assistência e páginas oficiais bem detalhadas, três checagens evitam surpresas no recebimento e na garantia:',
+        ],
+        bullets: [
+          '**Garantia legal + contratual:** alguns anúncios no Mercado Livre exibem apenas os 90 dias legais, enquanto a Vonder soma garantia contratual adicional em parte da linha (ex.: 6 meses na RGP 415E e 12 meses no ISV 1846B).',
+          '**Baterias intercambiáveis:** nos equipamentos da linha I/IBV que usam duas baterias (36V), nunca misture capacidades (Ah) diferentes.',
+          '**Acessórios internos e peso real:** no PC 020, o saquinho com os bicos vai dentro do reservatório — confira antes de acionar suporte; além disso, valide sempre o peso na ficha oficial.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'A Vonder tem boa reputação no Reclame Aqui?',
+        answer:
+          'Sim. A empresa possui selo máximo RA1000, nota média 9,4/10 nos últimos 6 meses e 95,5% de índice de resolução.',
+      },
+      {
+        question: 'Onde consultar a documentação oficial da Vonder?',
+        answer:
+          'Na própria página de cada produto no site oficial da fabricante (vonder.com.br), sempre linkada na seção de conferência documental de cada análise do Guia do Sítio.',
+      },
+      {
+        question: 'As baterias de 18V Vonder funcionam em outras ferramentas da marca?',
+        answer:
+          'Sim, desde que sejam ferramentas da linha intercambiável Vonder (I/IBV). Em aparelhos que exigem 2 baterias (36V), use sempre duas unidades de mesma capacidade (Ah).',
       },
     ],
   },
@@ -336,9 +502,11 @@ export const GUIDES: EditorialGuide[] = [
     relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
     relatedGuideSlugs: [
       'mistura-oleo-2-tempos-rocadeira',
+      'rocadeira-nao-liga-o-que-verificar',
       'rocadeira-43cc-ou-52cc',
       'rocadeira-a-gasolina-eletrica-ou-bateria',
       'qual-rocadeira-comprar-para-sitio',
+      'marca-honda',
       'marca-stihl',
       'marca-toyama',
     ],
@@ -782,6 +950,7 @@ export const GUIDES: EditorialGuide[] = [
     readingTime: '6 min de leitura',
     relatedCategorySlugs: ['rocadeiras-a-gasolina', 'motosserras-a-gasolina'],
     relatedGuideSlugs: [
+      'rocadeira-nao-liga-o-que-verificar',
       'rocadeira-2-tempos-ou-4-tempos',
       'rocadeira-43cc-ou-52cc',
       'fio-de-nylon-ou-lamina-rocadeira',
@@ -886,6 +1055,9 @@ export const GUIDES: EditorialGuide[] = [
     readingTime: '7 min de leitura',
     relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
     relatedGuideSlugs: [
+      'como-colocar-fio-no-carretel-rocadeira',
+      'epi-para-rocadeira',
+      'rocadeira-haste-inteirica-ou-bipartida',
       'rocadeira-43cc-ou-52cc',
       'mistura-oleo-2-tempos-rocadeira',
       'qual-rocadeira-comprar-para-sitio',
@@ -989,6 +1161,14 @@ export const GUIDES: EditorialGuide[] = [
       'rocadeira-a-gasolina-eletrica-ou-bateria',
       'mistura-oleo-2-tempos-rocadeira',
       'fio-de-nylon-ou-lamina-rocadeira',
+      'rocadeira-nao-liga-o-que-verificar',
+      'rocadeira-branco-e-boa',
+      'rocadeira-multifuncional-vale-a-pena',
+      'rocadeira-haste-inteirica-ou-bipartida',
+      'epi-para-rocadeira',
+      'marca-honda',
+      'marca-vulcan',
+      'marca-vonder',
     ],
     sections: [
       {
@@ -1058,6 +1238,694 @@ export const GUIDES: EditorialGuide[] = [
         question: 'Qual equipamento de proteção devo comprar junto com a roçadeira?',
         answer:
           'No mínimo óculos de segurança, viseira facial, protetor auricular, luvas, calça comprida com perneira/caneleira e bota fechada antiderrapante.',
+      },
+    ],
+  },
+  {
+    slug: 'rocadeira-nao-liga-o-que-verificar',
+    kind: 'tech',
+    title: 'Roçadeira a Gasolina Não Liga? Checklist de 6 Passos Antes de Ir à Oficina',
+    shortTitle: 'Roçadeira Não Liga: Checklist',
+    seoTitle: 'Roçadeira Não Liga? Checklist de Vela e Carburador',
+    metaDescription:
+      'Roçadeira a gasolina dando trabalho para ligar? Confira o passo a passo de combustível, afogador, vela, filtro de ar e partida sem danificar o motor.',
+    summaryAnswer:
+      'Na maioria dos casos em que uma roçadeira a gasolina custa a pegar, a causa está em combustível velho no tanque, motor afogado, vela suja ou carbonizada ou filtro de ar entupido. Antes de desmontar o carburador ou puxar o cordão até arrebentar, siga este checklist seguro em 6 passos na ordem abaixo.',
+    updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'manutencao-e-graxa-ponteira-rocadeira',
+      'consumo-gasolina-rocadeira-por-hora',
+      'mistura-oleo-2-tempos-rocadeira',
+      'fio-de-nylon-ou-lamina-rocadeira',
+      'rocadeira-2-tempos-ou-4-tempos',
+      'marca-vonder',
+    ],
+    sections: [
+      {
+        id: 'chave-e-afogador',
+        heading: '1. Chave liga/desliga e posição do afogador',
+        paragraphs: [
+          'Parece simples, mas é a falha número um: confirme se o botão de parada está em ON (I). Na partida a frio, feche o afogador, dê alguns toques no bulbo injetor até o combustível circular sem bolhas e puxe o cordão até o primeiro estalo. Assim que o motor der sinal, abra o afogador imediatamente para evitar afogar.',
+        ],
+      },
+      {
+        id: 'combustivel-e-proporcao',
+        heading: '2. Idade e proporção do combustível',
+        paragraphs: [
+          'Mistura 2T parada por mais de 30 dias perde octanagem e cria verniz no carburador. Se a máquina ficou guardada por semanas, esgote o tanque antigo e abasteça com mistura nova na proporção exata do manual — confira a tabela completa em [Mistura de Óleo 2T para Roçadeira (25:1, 40:1 e 50:1)](/guias/mistura-oleo-2-tempos-rocadeira/).',
+        ],
+      },
+      {
+        id: 'vela-ignicao',
+        heading: '3. Vela de ignição molhada ou carbonizada',
+        paragraphs: [
+          'Retire o cachimbo e solte a vela com a chave apropriada para inspecionar o eletrodo:',
+        ],
+        bullets: [
+          '**Vela encharcada:** sinal de motor afogado. Seque a ponta com pano limpo, puxe o cordão algumas vezes sem a vela para expulsar o excesso de combustível do cilindro e reinstale.',
+          '**Vela preta e com crosta:** limpe com cuidado (ou troque por vela nova equivalente indicada no manual), conferindo a folga do eletrodo.',
+        ],
+      },
+      {
+        id: 'filtro-de-ar',
+        heading: '4. Filtro de ar e tela do escapamento',
+        paragraphs: [
+          'Filtro de ar saturado de poeira impede a entrada correta de oxigênio e deixa o motor pesado ou apagando ao acelerar. Lave com água e sabão neutro (quando for espuma lavável) e só reinstale totalmente seco. Em motores 2T antigos, a tela antichamas do escapamento também pode entupir com óleo queimado.',
+        ],
+      },
+      {
+        id: 'partida-a-quente',
+        heading: '5. Motor afogado na partida a quente',
+        paragraphs: [
+          'Quando a roçadeira já está quente e não quer religar, não feche o afogador. Mantenha o afogador aberto, trave o acelerador meio aberto (conforme orientação do manual) e puxe o cordão com firmeza.',
+        ],
+      },
+      {
+        id: 'assistencia-e-partida-eletrica',
+        heading: '6. Quando procurar assistência técnica ou avaliar partida elétrica',
+        paragraphs: [
+          'Se há combustível novo, vela seca com faísca e filtro limpo, mas a máquina continua morrendo em marcha lenta ou não sustenta aceleração, é provável que os diafragmas do carburador estejam ressecados ou haja entrada falsa de ar — aí vale levar à assistência. Para quem sente desconforto com puxadas repetidas no cordão, também existem opções com partida elétrica auxiliar, como documentamos na análise da [Roçadeira Vonder RGP 415E](/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/).',
+        ],
+        bullets: [
+          'Explore todos os modelos em [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/).',
+          'Outras análises úteis: [Roçadeira Stihl FS 55](/artigos/rocadeira-stihl-fs-55/), [Toyama TBC52H](/artigos/rocadeira-toyama-tbc52h-52cc/) e [FortG FG9130](/artigos/rocadeira-fortg-fg9130-43cc-2t/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Por que a roçadeira pega e morre quando acelero?',
+        answer:
+          'As causas mais frequentes são combustível velho, filtro de combustível sujo dentro do tanque, regulagem pobre do carburador ou afogador ainda fechado.',
+      },
+      {
+        question: 'Posso puxar o cordão várias vezes com o afogador fechado?',
+        answer:
+          'Não. Após o primeiro sinal de ignição, abra o afogador imediatamente para não encharcar a vela e dificultar a partida.',
+      },
+      {
+        question: 'Como guardar a roçadeira quando vou ficar meses sem usar?',
+        answer:
+          'Esgote a gasolina do tanque, ligue o motor até queimar todo o combustível do carburador e armazene em local seco.',
+      },
+    ],
+  },
+  {
+    slug: 'rocadeira-branco-e-boa',
+    kind: 'tech',
+    title: 'Roçadeira Branco é Boa? O Que Saber Antes de Escolher a BR-52G (52cc)',
+    shortTitle: 'Roçadeira Branco é Boa? (BR-52G)',
+    seoTitle: 'Roçadeira Branco é Boa? O Que Saber Sobre a BR-52G',
+    metaDescription:
+      'Entenda para qual tipo de sítio a roçadeira Branco BR-52G (51,7 cc, tubo 28 mm) faz sentido, cuidados com peso real e onde consultar o manual oficial.',
+    summaryAnswer:
+      'A linha de roçadeiras Branco (com destaque para a BR-52G) atende bem proprietários de sítios e chácaras de médio porte que precisam encarar capim alto, pasto fechado e vegetação densa com estrutura robusta — tubo inteiriço de 28 mm e eixo cardã de 9 estrias. O principal cuidado está no peso líquido real (9,3 kg), que exige cinto duplo bem ajustado para evitar fadiga em jornadas longas.',
+    updatedAt: '30/12/2026',
+    readingTime: '5 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-43cc-ou-52cc',
+      'rocadeira-haste-inteirica-ou-bipartida',
+      'mistura-oleo-2-tempos-rocadeira',
+      'epi-para-rocadeira',
+    ],
+    sections: [
+      {
+        id: 'pontos-fortes-br52g',
+        heading: 'Pontos fortes documentados na Branco BR-52G',
+        paragraphs: [
+          'Na conferência técnica realizada pelo Guia do Sítio, a Branco BR-52G reúne especificações voltadas a vegetação pesada e rotina rural frequente:',
+        ],
+        bullets: [
+          '**Construção voltada ao mato denso:** motor 2 tempos de 51,7 cc e 2,0 cv, acoplado a tubo inteiro de 28 mm e transmissão por eixo cardã rígido (9 estrias).',
+          '**Documentação oficial acessível:** a fabricante disponibiliza manual oficial para conferência de mistura, manutenção e segurança.',
+          '**Uso versátil:** aceita trabalho com carretel de nylon e lâmina metálica dentro das especificações do manual.',
+        ],
+      },
+      {
+        id: 'limitacoes-e-cuidados-br52g',
+        heading: 'Limitações e cuidados antes de comprar',
+        paragraphs: [
+          'Mesmo com estrutura reforçada, avalie se a ergonomia e o transporte combinam com a sua propriedade antes de fechar o pedido:',
+        ],
+        bullets: [
+          '**Peso real acima de modelos leves:** com 9,3 kg (3,4 kg + 5,9 kg), ela pede pausas regulares e regulagem correta do cinto de sustentação em ombros e quadril.',
+          '**Não é ideal para gramados pequenos residenciais:** para acabamento leve de jardim, equipamentos mais leves ou a bateria oferecem melhor ergonomia.',
+          '**Mistura e EPIs:** siga rigorosamente a proporção de óleo 2T do manual (veja o guia [Mistura de Óleo 2T para Roçadeira](/guias/mistura-oleo-2-tempos-rocadeira/)) e opere com [EPI completo](/guias/epi-para-rocadeira/).',
+        ],
+      },
+      {
+        id: 'onde-ler-analise-br52g',
+        heading: 'Onde ler a análise completa',
+        paragraphs: [
+          'Confira a ficha verificada, alertas e manual oficial na página individual da [Roçadeira a Gasolina Branco BR-52G 52cc](/artigos/rocadeira-branco-br-52g/).',
+          'Veja também os guias [Roçadeira 43cc ou 52cc](/guias/rocadeira-43cc-ou-52cc/) e [Haste Inteiriça ou Bipartida](/guias/rocadeira-haste-inteirica-ou-bipartida/), além da categoria de [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'A roçadeira Branco BR-52G aguenta capim alto e pasto fechado?',
+        answer:
+          'Sim. Seus 51,7 cc (2,0 cv), tubo inteiriço de 28 mm e eixo cardã de 9 estrias foram dimensionados para vegetação densa em uso frequente em sítios e chácaras.',
+      },
+      {
+        question: 'Qual é o peso real da Branco BR-52G?',
+        answer:
+          'O peso líquido informado na análise documental é de 9,3 kg, exigindo uso correto do cinto duplo de sustentação.',
+      },
+      {
+        question: 'Posso transportar a BR-52G facilmente em porta-malas pequeno?',
+        answer:
+          'Como o tubo é inteiriço, ela ocupa mais comprimento no transporte do que modelos de haste bipartida — meça o espaço do veículo antes de levar para outro terreno.',
+      },
+    ],
+  },
+  {
+    slug: 'rocadeira-multifuncional-vale-a-pena',
+    kind: 'tech',
+    title: 'Roçadeira Multifuncional (4 em 1 ou com Motopoda) Vale a Pena no Sítio?',
+    shortTitle: 'Roçadeira Multifuncional Vale a Pena?',
+    seoTitle: 'Roçadeira Multifuncional 4 em 1 Vale a Pena no Sítio?',
+    metaDescription:
+      'Veja prós, contras e limites reais das roçadeiras multifuncionais com motopoda e poda cerca viva antes de comprar para sítio ou chácara.',
+    summaryAnswer:
+      'A roçadeira multifuncional vale a pena para uso ocasional ou hobby em chácaras pequenas, onde um único motor permite roçar capim, podar galhos altos (motopoda) e aparar cerca viva ocupando pouco espaço. Já para uso profissional diário ou mato muito pesado, equipamentos dedicados com haste inteiriça costumam oferecer menor folga mecânica e maior durabilidade.',
+    updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'motosserras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-haste-inteirica-ou-bipartida',
+      'qual-rocadeira-comprar-para-sitio',
+      'epi-para-rocadeira',
+      'rocadeira-43cc-ou-52cc',
+    ],
+    sections: [
+      {
+        id: 'vantagens-multifuncionais',
+        heading: 'Vantagens práticas dos kits multifuncionais',
+        paragraphs: [
+          'Para quem cuida de uma chácara nos fins de semana e não quer lotar o quartinho de ferramentas, reunir várias funções em um único conjunto oferece ganhos práticos claros:',
+        ],
+        bullets: [
+          '**Economia de espaço e manutenção de um único motor:** em vez de cuidar de combustível, vela e filtro de ar de 3 máquinas diferentes, você mantém apenas um conjunto motor.',
+          '**Versatilidade no fim de semana:** basta trocar a ponteira para passar da limpeza de cerca ao corte de galhos médios em pomares.',
+          '**Transporte facilitado:** por precisarem acoplar acessórios, esses kits usam haste bipartida e cabem com facilidade no porta-malas.',
+        ],
+      },
+      {
+        id: 'limitacoes-multifuncionais',
+        heading: 'Pontos de atenção e limitações reais',
+        paragraphs: [
+          'Antes de escolher um modelo 4 em 1, considere os limites mecânicos e de documentação encontrados nas análises do portal:',
+        ],
+        bullets: [
+          '**Acoplamento central é ponto de desgaste:** cada engate rápido sofre esforço e vibração; aperte bem o manípulo e faça revisão periódica dos parafusos e da lubrificação do eixo.',
+          '**Peso da ponteira na altura:** com o extensor e a motopoda acoplados, o conjunto fica mais cansativo nos braços em podas prolongadas.',
+          '**Potência anunciada e potência real:** fique atento a anúncios que exageram cavalos-vapor (HP) — sempre confira o valor em watts (W) ou cilindradas reais (cc).',
+          '**Suporte e manual oficial:** nem todo kit importado possui manual em português ou peças de reposição rápidas.',
+        ],
+      },
+      {
+        id: 'exemplos-multifuncionais',
+        heading: 'Exemplos de multifuncionais já analisadas no Guia do Sítio',
+        paragraphs: [
+          'Na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), documentamos diferentes kits multifuncionais por cenário de uso:',
+        ],
+        bullets: [
+          '**Com manual oficial em português:** [Roçadeira FortG FG9130 43cc 2T Multifuncional](/artigos/rocadeira-fortg-fg9130-43cc-2t/) — kit documentado (roçadeira, podador de galhos e cerca viva) para uso hobby em chácaras.',
+          '**Kits 52cc de entrada:** [The Black Tools BRO520 52cc 4 em 1](/artigos/rocadeira-the-black-tools-bro520-52cc/) e [Mestri M-402 52cc 4 em 1](/artigos/rocadeira-mestri-m402-52cc-4em1/) (atenção: potência real próxima de 1.450 W, cerca de 1,94 HP).',
+          '**Kit com motopoda de entrada:** [Knakasaki 75cc 3,6 HP + Motopoda](/artigos/rocadeira-knakasaki-75cc-motopoda/) (atenção ao suporte limitado da marca no Brasil).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'A motopoda acoplada na roçadeira substitui uma motosserra?',
+        answer:
+          'Não. Ela é ideal para podas ocasionais de galhos altos e finos a médios; para corte de toras e lenha pesada, o equipamento adequado está na categoria Motosserras a Gasolina.',
+      },
+      {
+        question: 'Qual é o principal cuidado na hora de montar uma multifuncional?',
+        answer:
+          'Garantir que o eixo interno encaixe totalmente nas estrias do acoplamento e apertar a trava de segurança antes de acelerar.',
+      },
+      {
+        question: 'Roçadeira 4 em 1 serve para prestador de serviço diário?',
+        answer:
+          'Em geral não é a escolha mais indicada para jornada pesada diária, pois o acoplamento desmontável sofre mais desgaste que uma haste inteiriça dedicada.',
+      },
+    ],
+  },
+  {
+    slug: 'rocadeira-haste-inteirica-ou-bipartida',
+    kind: 'tech',
+    title: 'Haste Inteiriça ou Bipartida na Roçadeira: Qual Aguenta Mais (26 mm ou 28 mm)?',
+    shortTitle: 'Haste Inteiriça ou Bipartida',
+    seoTitle: 'Haste Inteiriça ou Bipartida na Roçadeira: Qual Escolher',
+    metaDescription:
+      'Entenda a diferença prática entre haste inteiriça e bipartida e entre tubos de 26 mm e 28 mm na roçadeira antes de escolher o modelo para seu sítio.',
+    summaryAnswer:
+      'A haste inteiriça entrega maior rigidez, menos folga e melhor durabilidade para uso frequente em capim denso, enquanto a haste bipartida (desmontável) prioriza praticidade de transporte e armazenamento. Já no diâmetro externo do tubo, 28 mm tende a suportar melhor esforço contínuo e vibração do que 26 mm.',
+    updatedAt: '30/12/2026',
+    readingTime: '6 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-multifuncional-vale-a-pena',
+      'fio-de-nylon-ou-lamina-rocadeira',
+      'rocadeira-branco-e-boa',
+      'epi-para-rocadeira',
+    ],
+    sections: [
+      {
+        id: 'comparativo-haste',
+        heading: 'Diferenças entre haste inteiriça e haste bipartida',
+        paragraphs: [
+          'A estrutura do tubo define tanto a facilidade para levar a máquina no carro quanto o comportamento do eixo sob esforço contínuo no mato:',
+        ],
+        table: {
+          caption: 'Principais diferenças técnicas entre haste inteiriça e haste bipartida',
+          headers: ['Critério', 'Haste Inteiriça', 'Haste Bipartida (Desmontável)'],
+          rows: [
+            ['Rigidez estrutural', 'Maior (sem emenda central)', 'Menor (possui junta de acoplamento)'],
+            ['Transporte em carro', 'Ocupa mais espaço (~1,8 m)', 'Cabe facilmente no porta-malas'],
+            ['Acoplar acessórios', 'Não costuma permitir', 'Permite usar podador e cerca viva'],
+            ['Manutenção e folga', 'Menos pontos de afrouxamento', 'Exige checagem periódica do aperto'],
+          ],
+        },
+      },
+      {
+        id: 'tubo-26mm-ou-28mm',
+        heading: 'Diferença prática entre tubo de 26 mm e 28 mm',
+        paragraphs: [
+          'O diâmetro do tubo de alumínio e o tipo de eixo interno (geralmente 7 ou 9 estrias) influenciam diretamente na estabilidade da roçadeira quando trabalha sob carga:',
+        ],
+        bullets: [
+          '**Tubo 26 mm:** mais comum em modelos de entrada e uso ocasional — deixa o conjunto mais leve, mas requer cuidado em impactos com moitas grossas ou uso prolongado de lâminas metálicas.',
+          '**Tubo 28 mm:** mais robusto e estável sob torque elevado — costuma aparecer em roçadeiras intermediárias e pesadas feitas para sítios com capim fechado.',
+        ],
+      },
+      {
+        id: 'exemplos-reais-haste',
+        heading: 'Exemplos reais já documentados no portal',
+        paragraphs: [
+          'Na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), você pode conferir como essas especificações aparecem na prática:',
+        ],
+        bullets: [
+          '**Haste inteiriça e tubo 28 mm:** [Roçadeira Branco BR-52G](/artigos/rocadeira-branco-br-52g/) e [Roçadeira Toyama TBC52H](/artigos/rocadeira-toyama-tbc52h-52cc/).',
+          '**Haste bipartida:** [Roçadeira Vulcan Trent VR520HB](/artigos/rocadeira-vulcan-vr520hb-52cc/) e [Roçadeira Nakasaki 2T 78cc](/artigos/rocadeira-nakasaki-2t-78cc-3hp/) (tubo 26 × 9 mm, 9 estrias).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Haste bipartida quebra fácil?',
+        answer:
+          'Não necessariamente em uso ocasional dentro da especificação. O segredo é manter o eixo encaixado corretamente, lubrificar com graxa adequada e revisar o aperto da emenda antes de cada roçada.',
+      },
+      {
+        question: 'Qual é a importância do número de estrias no eixo?',
+        answer:
+          'O número de estrias (como 9 estrias) precisa coincidir exatamente entre motor, ponteira de transmissão e acessórios de reposição para evitar patinamento ou quebra.',
+      },
+      {
+        question: 'Quem leva a roçadeira no carro todo fim de semana deve escolher qual?',
+        answer:
+          'A haste bipartida facilita muito o transporte em veículos de passeio; se você tiver caminhonete, carretinha ou deixar a máquina no próprio sítio, a haste inteiriça traz mais rigidez.',
+      },
+    ],
+  },
+  {
+    slug: 'epi-para-rocadeira',
+    kind: 'tech',
+    title: 'EPI Obrigatório para Usar Roçadeira: Checklist de Segurança Antes de Ligar',
+    shortTitle: 'EPI para Roçadeira: Checklist',
+    seoTitle: 'EPI para Roçadeira: O Que Usar Antes de Ligar a Máquina',
+    metaDescription:
+      'Checklist completo de EPI obrigatório para usar roçadeira com segurança: caneleira, viseira, óculos, protetor auricular, luvas e bota reforçada.',
+    summaryAnswer:
+      'Nunca ligue uma roçadeira — seja a gasolina, elétrica ou a bateria — sem usar óculos de proteção com viseira facial, protetor auricular, caneleira ou perneira resistente, calçado fechado reforçado, luvas antiderrapantes e calça comprida. A maior parte dos kits vendidos no varejo não inclui esses equipamentos na caixa, então eles devem entrar no orçamento antes da primeira roçada.',
+    updatedAt: '30/12/2026',
+    readingTime: '5 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
+    relatedGuideSlugs: [
+      'fio-de-nylon-ou-lamina-rocadeira',
+      'rocadeira-nao-liga-o-que-verificar',
+      'qual-rocadeira-comprar-para-sitio',
+      'rocadeira-branco-e-boa',
+    ],
+    sections: [
+      {
+        id: 'itens-indispensaveis-epi',
+        heading: 'Os 6 itens indispensáveis',
+        paragraphs: [
+          'Mesmo em terrenos aparentemente limpos, o cabeçote da roçadeira arremessa pedrinhas, gravetos e fragmentos de nylon em alta velocidade. Monte seu kit completo antes da primeira partida:',
+        ],
+        bullets: [
+          '**Caneleira / Perneira de proteção:** protege as pernas contra pedras, galhos secos, fragmentos de nylon e estilhaços arremessados pela rotação do cabeçote — especialmente importante perto de cercas e cascalho.',
+          '**Óculos de proteção + Viseira facial:** use sempre os dois juntos. A viseira de tela ou acrílico bloqueia objetos maiores no rosto, enquanto os óculos protegem os olhos contra poeira fina e detritos laterais.',
+          '**Protetor auricular (plugue ou concha):** roçadeiras a combustão costumam ultrapassar 100 a 114 dB próximos ao operador; mesmo modelos a bateria ou sopradores (como o Vonder ISV 1846B, 102 dB(A)) exigem proteção auditiva.',
+          '**Calçado fechado (preferencialmente bota com biqueira):** nunca roçar de chinelo, sandália ou tênis fino de tecido.',
+          '**Luvas antiderrapantes:** melhoram a pegada no guidão, reduzem o impacto de pequenos galhos nas mãos e ajudam a amortecer parte da vibração.',
+          '**Calça comprida resistente e cinto duplo regulado:** evite roupas largas ou cordões soltos que possam enroscar em partes móveis ou na vegetação.',
+        ],
+      },
+      {
+        id: 'area-segura-rocadeira',
+        heading: 'Regras rápidas de área segura',
+        paragraphs: [
+          'Além do equipamento individual, preparar o terreno reduz drasticamente o risco de acidentes com terceiros e danos ao eixo de corte:',
+        ],
+        bullets: [
+          'Mantenha crianças, animais e outras pessoas a uma distância segura (os manuais costumam recomendar pelo menos 15 metros de raio livre ao redor do operador).',
+          'Faça uma inspeção visual no terreno antes de começar para retirar arames, garrafas, ferros e pedras grandes.',
+          'Nunca troque lâmina ou limpe o cabeçote com o motor ligado — desligue e aguarde a parada completa.',
+        ],
+      },
+      {
+        id: 'referencias-epi-catalogo',
+        heading: 'Referências de manuais e análises no Guia do Sítio',
+        paragraphs: [
+          'Confira alertas específicos de ausência de EPI na caixa em análises como a [Roçadeira Nakasaki 2T 78cc](/artigos/rocadeira-nakasaki-2t-78cc-3hp/) e a [Roçadeira Stihl FS 120](/artigos/rocadeira-stihl-fs-120/).',
+          'Explore também [Fio de Nylon ou Lâmina na Roçadeira](/guias/fio-de-nylon-ou-lamina-rocadeira/), [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/) e [Roçadeiras a Bateria](/categorias/rocadeiras-a-bateria/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Preciso usar EPI mesmo com roçadeira a bateria?',
+        answer:
+          'Sim. Apesar do ruído menor e da ausência de gasolina, o cabeçote em alta rotação ainda arremessa pedrinhas, terra e restos vegetais.',
+      },
+      {
+        question: 'A viseira de tela substitui os óculos de proteção?',
+        answer:
+          'Não. Fragmentos finos e poeira passam pelas frestas da tela; o uso combinado de óculos vedados por baixo da viseira é a prática recomendada pelos fabricantes.',
+      },
+      {
+        question: 'As roçadeiras já vêm com caneleira e protetor auricular?',
+        answer:
+          'Na maioria dos anúncios não. Normalmente vêm apenas o cinto de sustentação, ferramentas básicas e, em alguns casos, um par de óculos simples.',
+      },
+    ],
+  },
+  {
+    slug: 'como-colocar-fio-no-carretel-rocadeira',
+    kind: 'tech',
+    title: 'Como Colocar e Enrolar Fio de Nylon no Carretel da Roçadeira (Passo a Passo)',
+    shortTitle: 'Colocar Fio no Carretel',
+    seoTitle: 'Como Colocar Fio de Nylon no Carretel da Roçadeira',
+    metaDescription:
+      'Aprenda passo a passo como colocar e enrolar fio de nylon no carretel da roçadeira sem travar, escolher a espessura certa e evitar quebras rápidas.',
+    summaryAnswer:
+      'Para recarregar o carretel sem travar a saída automática, desligue a máquina, corte cerca de 3 a 4 metros de fio na espessura recomendada pelo manual, dobre ao meio no encaixe central e enrole as duas pontas no mesmo sentido indicado pela seta da tampa, mantendo tensão firme e sem cruzar voltas.',
+    updatedAt: '30/12/2026',
+    readingTime: '5 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina', 'rocadeiras-a-bateria'],
+    relatedGuideSlugs: [
+      'fio-de-nylon-ou-lamina-rocadeira',
+      'epi-para-rocadeira',
+      'manutencao-e-graxa-ponteira-rocadeira',
+      'consumo-gasolina-rocadeira-por-hora',
+    ],
+    sections: [
+      {
+        id: 'passo-a-passo-carretel',
+        heading: 'Passo a passo seguro para recarregar o carretel',
+        paragraphs: [
+          'Siga esta ordem sempre que precisar trocar ou reabastecer o fio de nylon para evitar que as camadas travem na saída:',
+        ],
+        bullets: [
+          '**Desligue a roçadeira e solte a tampa:** nunca faça a troca com o motor ligado. Em carretéis "bate-libera" (semiautomáticos), pressione as duas travas laterais e retire o tambor interno.',
+          '**Limpe resíduos internos:** retire grama seca, terra e pedaços velhos de nylon — sujeira acumulada é a principal causa de carretel travado.',
+          '**Meça e dobre o fio ao meio:** corte o comprimento recomendado para o modelo (normalmente entre 3 m e 5 m no fio dobrado) e encaixe a dobra central no vão ou gancho do separador.',
+          '**Enrole seguindo a seta:** mantenha os dois fios paralelos (cada um em seu canal ou lado, conforme o modelo), puxando firmemente sempre no sentido da seta marcada no carretel. Não deixe uma volta passar por cima da outra.',
+          '**Prenda nas travas laterais e passe pelos ilhós:** deixe cerca de 15 cm de cada lado, encaixe cada ponta nos furos metálicos (ilhós) da carcaça e feche a tampa conferindo o clique das travas.',
+          '**Ajuste o tamanho antes de acelerar:** a faca limitadora na saia de proteção corta o excesso automaticamente na primeira aceleração.',
+        ],
+      },
+      {
+        id: 'erros-fio-arrebentar',
+        heading: '3 erros que fazem o fio arrebentar toda hora',
+        paragraphs: [
+          'Quando o nylon quebra repetidamente mesmo após uma recarga correta, verifique estes três pontos antes de culpar o carretel:',
+        ],
+        bullets: [
+          '**Usar fio grosso demais para a potência do motor:** além de travar nos ilhós, força a embreagem e derruba a rotação.',
+          '**Trabalhar encostando o nylon direto em muro ou arame:** use a ponta do fio em varredura leve — encostar o centro do carretel desgasta o plástico e derrete o nylon por atrito.',
+          '**Fio ressecado guardado no sol:** nylon velho fica quebradiço; em regiões muito secas, guardar o rolo em local sombreado ajuda a preservar flexibilidade.',
+        ],
+      },
+      {
+        id: 'conteudos-relacionados-carretel',
+        heading: 'Conteúdos relacionados',
+        paragraphs: [
+          'Combine este guia com [Fio de Nylon ou Lâmina na Roçadeira: Quando Usar](/guias/fio-de-nylon-ou-lamina-rocadeira/), [EPI Obrigatório para Usar Roçadeira](/guias/epi-para-rocadeira/) e o catálogo completo de [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Qual lado deve ser enrolado o fio de nylon no carretel?',
+        answer:
+          'Sempre no sentido indicado pela seta em alto-relevo no próprio tambor do carretel (em geral no sentido oposto ao giro do cabeçote, para que o fio se solte ao bater no chão).',
+      },
+      {
+        question: 'Quantos metros de fio cabem em um carretel comum?',
+        answer:
+          'Em carretéis domésticos e intermediários, costuma variar entre 3 m e 5 m dobrados ao meio; colocar fio demais faz as camadas rasparem na tampa e travarem.',
+      },
+      {
+        question: 'Por que o fio gruda dentro do carretel durante o uso?',
+        answer:
+          'Normalmente por atrito excessivo ao bater em obstáculos rígidos, fio fino demais ou voltas cruzadas durante a montagem.',
+      },
+    ],
+  },
+  {
+    slug: 'enxada-rotativa-para-rocadeira-vale-a-pena',
+    kind: 'tech',
+    title: 'Capinadeira / Enxada Rotativa para Roçadeira Vale a Pena? O Que Conferir Antes',
+    shortTitle: 'Enxada Rotativa para Roçadeira',
+    seoTitle: 'Enxada Rotativa para Roçadeira Vale a Pena? Guia',
+    metaDescription:
+      'Entenda quando a capinadeira ou enxada rotativa acoplada à roçadeira funciona, como conferir estrias e tubo e quais cuidados protegem o motor.',
+    summaryAnswer:
+      'A enxada rotativa (capinadeira) acoplada à roçadeira funciona bem para soltar terra leve, preparar canteiros de horta e fazer capina superficial entre linhas de plantio. Porém, ela não substitui um motocultivador em solo duro ou compactado nem em áreas grandes — e exige conferir exatamente o diâmetro do tubo (26 mm ou 28 mm) e o número de estrias do eixo antes de comprar.',
+    updatedAt: '30/12/2026',
+    readingTime: '5 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-haste-inteirica-ou-bipartida',
+      'rocadeira-multifuncional-vale-a-pena',
+      'consumo-gasolina-rocadeira-por-hora',
+      'epi-para-rocadeira',
+    ],
+    sections: [
+      {
+        id: 'onde-entrega-resultado',
+        heading: 'Onde a enxada rotativa para roçadeira entrega resultado',
+        paragraphs: [
+          'Quando usada dentro do limite mecânico de uma roçadeira lateral, a ponteira capinadeira agiliza tarefas repetitivas em espaços menores:',
+        ],
+        bullets: [
+          '**Horta e canteiros já trabalhados:** ótimo alcance entre fileiras estreitas, economizando tempo em relação à enxada manual.',
+          '**Capina superficial:** ajuda a revolver e soltar mato rasteiro em solo úmido ou arenoso.',
+          '**Corredores de jardim e estufas:** mais fácil de manobrar que máquinas de solo maiores.',
+        ],
+      },
+      {
+        id: 'conferencias-obrigatorias-enxada',
+        heading: 'O que conferir obrigatoriamente antes de comprar o acessório',
+        paragraphs: [
+          'Antes de encomendar qualquer implemento rotativo acoplável, valide quatro itens técnicos no seu equipamento e no terreno:',
+        ],
+        bullets: [
+          '**Diâmetro externo do tubo:** a maioria das roçadeiras usa 26 mm ou 28 mm — um acessório de medida errada não fixa com segurança.',
+          '**Número de estrias do eixo cardã:** conte as estrias do eixo da sua máquina (geralmente 9 estrias ou 7 estrias). Se não bater exatamente, o acessório não transmite rotação.',
+          '**Esforço no motor e embreagem:** capinar exige torque constante em baixa ou média velocidade; motores muito fracos tendem a aquecer rápido e desgastar sapatas de embreagem.',
+          '**Limpeza de pedras e raízes grossas:** terrenos com entulho, pedras grandes ou raízes lenhosas podem quebrar as lâminas ou a caixa de engrenagens da enxada.',
+        ],
+      },
+      {
+        id: 'dica-editorial-enxada',
+        heading: 'Dica editorial antes de investir',
+        paragraphs: [
+          'Se você tem uma roçadeira robusta de tubo 28 mm — como exemplificamos nas análises de [Toyama TBC52H](/artigos/rocadeira-toyama-tbc52h-52cc/), [Branco BR-52G](/artigos/rocadeira-branco-br-52g/) ou [Vulcan VR620H](/artigos/rocadeira-vulcan-vr620h-62cc/) —, confirme sempre no manual do fabricante se o uso de implementos rotativos não compromete a garantia.',
+          'Consulte também [Haste Inteiriça ou Bipartida e Tubo 26 mm ou 28 mm](/guias/rocadeira-haste-inteirica-ou-bipartida/), [Roçadeira Multifuncional 4 em 1 Vale a Pena?](/guias/rocadeira-multifuncional-vale-a-pena/) e [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Enxada rotativa para roçadeira quebra terra seca e compactada?',
+        answer:
+          'Não é indicada para solo muito duro ou pedregoso. Ela rende melhor em terra já solta ou levemente úmida; para abrir solo compactado, o mais adequado é um motocultivador dedicado.',
+      },
+      {
+        question: 'Como saber se a capinadeira serve na minha roçadeira?',
+        answer:
+          'Meça o diâmetro externo do tubo (26 mm ou 28 mm) e conte as estrias da ponta do eixo cardã (7 ou 9 estrias na maioria dos modelos).',
+      },
+      {
+        question: 'A enxada rotativa pode estragar a embreagem da roçadeira?',
+        answer:
+          'Se usada com aceleração travada em solo pesado demais ou em motor subdimensionado, sim — faça passadas leves e pausas para resfriamento.',
+      },
+    ],
+  },
+  {
+    slug: 'consumo-gasolina-rocadeira-por-hora',
+    kind: 'tech',
+    title: 'Quanto Gasta de Gasolina uma Roçadeira por Hora? Exemplos Reais de Manuais',
+    shortTitle: 'Consumo de Gasolina por Hora',
+    seoTitle: 'Quanto Gasta uma Roçadeira por Hora? Consumo Real',
+    metaDescription:
+      'Saiba quantos litros por hora uma roçadeira a gasolina consome em média (2T e 4T), exemplos reais de manuais e dicas para economizar combustível.',
+    summaryAnswer:
+      'O consumo real de uma roçadeira a gasolina varia conforme cilindrada, tipo de motor (2T ou 4T), acessório (nylon ou lâmina) e densidade do mato. Nas fichas oficiais já verificadas pelo Guia do Sítio, um modelo intermediário de 41,5 cc (Vonder RGP 415E) marca cerca de 1,10 L/h, enquanto um modelo pesado de 62 cc (Vulcan VR620H) chega a cerca de 2,0 L/h sob carga.',
+    updatedAt: '30/12/2026',
+    readingTime: '5 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-2-tempos-ou-4-tempos',
+      'mistura-oleo-2-tempos-rocadeira',
+      'manutencao-e-graxa-ponteira-rocadeira',
+      'rocadeira-43cc-ou-52cc',
+    ],
+    sections: [
+      {
+        id: 'exemplos-consumo-oficial',
+        heading: 'Exemplos reais confirmados em manuais e fichas oficiais',
+        paragraphs: [
+          'Nem toda fabricante publica consumo exato em litros por hora, mas os dados já confirmados no catálogo ajudam a estimar o gasto no sítio:',
+        ],
+        bullets: [
+          '**Vonder RGP 415E (41,5 cc, 2,1 HP, 2T):** tanque de 1,10 L com consumo aproximado oficial de 1,10 L/h (cerca de 1 hora por tanque em uso nominal) — veja a [análise completa da Vonder RGP 415E](/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/).',
+          '**Vulcan VR620H (62 cc, 3,0 HP, 2T):** tanque de 1,2 L com consumo aproximado oficial de ~2,0 L/h (cerca de 30 minutos de autonomia por tanque) — veja a [análise completa da Vulcan VR620H](/artigos/rocadeira-vulcan-vr620h-62cc/).',
+        ],
+        callout: {
+          tone: 'info',
+          title: 'Sobre estimativas em modelos sem L/h publicado',
+          text: 'Para equipamentos que não trazem consumo em L/h no manual oficial, trate qualquer número como estimativa e considere o tamanho do tanque e o tempo de acelerador aberto durante a roçada.',
+        },
+      },
+      {
+        id: 'fatores-aumentam-consumo',
+        heading: '4 fatores que fazem o tanque acabar mais rápido',
+        paragraphs: [
+          'A mesma roçadeira pode apresentar variações expressivas de autonomia conforme o terreno e o estado de manutenção:',
+        ],
+        bullets: [
+          '**Capim fechado e aceleração constante no talo:** em mato denso, o motor trabalha em carga máxima durante toda a passada.',
+          '**Fio de nylon gasto ou grosso demais:** nylon fora de medida exige mais rotação para cortar a mesma faixa.',
+          '**Filtro de ar sujo ou vela carbonizada:** restringem a combustão e aumentam o consumo de gasolina sem entregar força.',
+          '**Proporção incorreta de óleo 2T:** excesso de óleo prejudica a queima e gera perda de eficiência.',
+        ],
+      },
+      {
+        id: 'dicas-economizar-combustivel',
+        heading: 'Dicas rápidas para economizar combustível no sítio',
+        paragraphs: [
+          'Pequenos ajustes na preparação reduzem o gasto mensal sem forçar o motor:',
+        ],
+        bullets: [
+          'Troque do nylon para **lâmina de 3 pontas** quando o capim estiver alto em terreno limpo sem pedras (menos passadas por metro quadrado).',
+          'Mantenha o fio de nylon na espessura recomendada pelo manual e limpe o filtro de ar periodicamente.',
+          'Avalie se um modelo 4 tempos faz sentido para uso frequente — entenda as diferenças no guia [Roçadeira 2 Tempos ou 4 Tempos](/guias/rocadeira-2-tempos-ou-4-tempos/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Roçadeira 4 tempos gasta menos gasolina que 2 tempos?',
+        answer:
+          'Em geral, motores 4 tempos tendem a apresentar queima mais eficiente e não consomem óleo misturado no tanque — apenas exigem trocas periódicas de óleo no cárter.',
+      },
+      {
+        question: 'Por que a roçadeira de maior cilindrada pode render melhor mesmo bebendo mais?',
+        answer:
+          'Em mato alto e fechado, uma máquina com folga de torque pode finalizar a área em menos passadas e sem trabalhar engasgada.',
+      },
+      {
+        question: 'Como calcular o custo mensal da roçada?',
+        answer:
+          'Multiplique o consumo aproximado em L/h pelas horas médias de uso no mês, somando o custo do óleo 2T (ou troca de óleo em motores 4T).',
+      },
+    ],
+  },
+  {
+    slug: 'manutencao-e-graxa-ponteira-rocadeira',
+    kind: 'tech',
+    title: 'Como Engraxar a Ponteira e Fazer Manutenção Preventiva da Roçadeira',
+    shortTitle: 'Graxa na Ponteira e Manutenção',
+    seoTitle: 'Como Engraxar a Ponteira e Cuidar da Roçadeira',
+    metaDescription:
+      'Guia prático de manutenção preventiva da roçadeira: qual graxa usar na ponteira, limpeza do filtro de ar, vela e cuidados para durar mais safras.',
+    summaryAnswer:
+      'A manutenção preventiva básica de uma roçadeira se resume a engraxar a caixa de engrenagens da ponteira com graxa adequada (conforme o intervalo do manual, em geral a cada 20 a 30 horas de uso), limpar o filtro de ar, conferir o aperto dos parafusos e nunca deixar gasolina velha parada no tanque.',
+    updatedAt: '30/12/2026',
+    readingTime: '5 min de leitura',
+    relatedCategorySlugs: ['rocadeiras-a-gasolina'],
+    relatedGuideSlugs: [
+      'rocadeira-nao-liga-o-que-verificar',
+      'mistura-oleo-2-tempos-rocadeira',
+      'como-colocar-fio-no-carretel-rocadeira',
+      'consumo-gasolina-rocadeira-por-hora',
+    ],
+    sections: [
+      {
+        id: 'como-engraxar-ponteira',
+        heading: '1. Como engraxar a ponteira (caixa de engrenagens)',
+        paragraphs: [
+          'A ponteira concentra o esforço mecânico e o calor na ponta da haste; fazer a lubrificação periódica evita travamento prematuro das engrenagens:',
+        ],
+        bullets: [
+          'Desligue a roçadeira e aguarde esfriar completamente.',
+          'Localize o parafuso de lubrificação (bujão lateral) na caixa metálica logo acima do cabeçote de corte e remova-o com a chave correta.',
+          'Aplique graxa indicada pelo fabricante (muitos manuais pedem graxa à base de lítio ou graxa específica para transmissão/alta temperatura — evite encher em excesso para não vazar pelo retentor).',
+          'Gire levemente o cabeçote com a mão para distribuir a graxa nas engrenagens e recoloque o parafuso sem espanar a rosca.',
+        ],
+      },
+      {
+        id: 'checklist-manutencao-preventiva',
+        heading: '2. Checklist rápido antes e depois de cada roçada',
+        paragraphs: [
+          'Cinco minutos de inspeção antes de ligar e após terminar protegem tanto o operador quanto o conjunto motor:',
+        ],
+        bullets: [
+          '**Antes de ligar:** verifique aperto do guidão, da guarda de proteção, da porca da lâmina ou carretel e o nível e idade do combustível.',
+          '**Depois de usar:** limpe capim e terra acumulados no cabeçote e nas aletas de refrigeração do motor (sujeira ali causa superaquecimento).',
+          '**A cada poucos tanques:** confira o filtro de ar (espuma lavável deve voltar 100% seca) e inspecione a cor e limpeza da vela.',
+          '**Ao guardar por semanas ou meses:** esgote o tanque e funcione o motor até queimar o restante do carburador.',
+        ],
+      },
+      {
+        id: 'garantia-vida-util-manutencao',
+        heading: 'Relação com a garantia e vida útil',
+        paragraphs: [
+          'Manutenção preventiva simples reduz quase todas as falhas que levam a roçadeira à oficina — como travamento de ponteira seca, vela carbonizada e carburador entupido.',
+          'Confira também o [Checklist: Roçadeira Não Liga](/guias/rocadeira-nao-liga-o-que-verificar/), a tabela de [Mistura de Óleo 2T](/guias/mistura-oleo-2-tempos-rocadeira/) e a categoria de [Roçadeiras a Gasolina](/categorias/rocadeiras-a-gasolina/).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Posso usar qualquer graxa na ponteira da roçadeira?',
+        answer:
+          'Prefira sempre a graxa especificada no manual do fabricante (em geral graxa de transmissão/alta temperatura ou à base de lítio NLGI 2, nunca graxa muito líquida ou óleo fino que escapa pelo retentor).',
+      },
+      {
+        question: 'De quanto em quanto tempo devo engraxar a ponteira?',
+        answer:
+          'O intervalo varia conforme o fabricante e a intensidade de uso, ficando com frequência na faixa de 20 a 30 horas de trabalho — confira sempre a recomendação exata do manual.',
+      },
+      {
+        question: 'Eixo cardã interno também precisa de lubrificação?',
+        answer:
+          'Sim, em revisões periódicas (especialmente em modelos de haste bipartida ou uso intenso) a lubrificação leve do eixo interno reduz atrito e desgaste nas estrias.',
       },
     ],
   },
