@@ -1798,7 +1798,7 @@ test('Código 085 Vonder PC 020 joins pulverizadores-rurais (7 active) with SKU 
 });
 
 test('PRD Mestre 30/12/2026: /guias/rocadeira-43cc-ou-52cc/ + 3 Onda 1 brushcutter guides are live, compliant, cross-linked and zero broken links', async () => {
-  const { GUIDE_BY_SLUG } = await import('../data/guides.ts');
+  const { GUIDE_BY_SLUG, getTechGuidesForCategory } = await import('../data/guides.ts');
   const slugs = [
     'rocadeira-43cc-ou-52cc',
     'mistura-oleo-2-tempos-rocadeira',
@@ -1807,6 +1807,15 @@ test('PRD Mestre 30/12/2026: /guias/rocadeira-43cc-ou-52cc/ + 3 Onda 1 brushcutt
   ];
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
+
+  const gasGuides = getTechGuidesForCategory('rocadeiras-a-gasolina').map((g) => g.slug);
+  assert.ok(gasGuides.includes('mistura-oleo-2-tempos-rocadeira'));
+  assert.ok(gasGuides.includes('fio-de-nylon-ou-lamina-rocadeira'));
+  assert.ok(gasGuides.includes('qual-rocadeira-comprar-para-sitio'));
+
+  const batGuides = getTechGuidesForCategory('rocadeiras-a-bateria').map((g) => g.slug);
+  assert.ok(batGuides.includes('fio-de-nylon-ou-lamina-rocadeira'));
+  assert.ok(batGuides.includes('qual-rocadeira-comprar-para-sitio'));
 
   for (const slug of slugs) {
     const g = GUIDE_BY_SLUG.get(slug);
@@ -1817,6 +1826,10 @@ test('PRD Mestre 30/12/2026: /guias/rocadeira-43cc-ou-52cc/ + 3 Onda 1 brushcutt
     const seo = getRouteSeoMeta(resolveRoute(`/guias/${slug}/`));
     assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
     assert.equal(seo.canonical, `https://guiadositio.com.br/guias/${slug}/`);
+    const schemaTypes = seo.jsonLd.map((d) => (d as Record<string, unknown>)['@type']);
+    assert.ok(schemaTypes.includes('Article'));
+    assert.ok(schemaTypes.includes('BreadcrumbList'));
+    assert.ok(schemaTypes.includes('FAQPage'));
     assert.ok(seo.title.length <= 60, `Title too long on ${slug}: ${seo.title}`);
     assert.ok(
       seo.description.length >= 135 && seo.description.length <= 155,

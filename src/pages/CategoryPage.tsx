@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES, CATEGORY_BY_SLUG, getProductsByCategory } from '../data/catalog';
-import { getTechGuideForCategory } from '../data/guides';
+import { getTechGuidesForCategory } from '../data/guides';
 import { getCategoryPath, getGuidePath } from '../utils/routing';
 
 interface CategoryPageProps {
@@ -14,7 +14,9 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
   if (!category) return null;
 
   const products = getProductsByCategory(category.slug);
-  const techGuide = getTechGuideForCategory(category.slug);
+  const categoryGuides = getTechGuidesForCategory(category.slug);
+  const primaryGuide = categoryGuides[0] ?? null;
+  const extraGuides = categoryGuides.slice(1);
   const otherCategories = CATEGORIES.filter((c) => c.slug !== category.slug);
 
   return (
@@ -70,26 +72,51 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
         </div>
       </header>
 
-      {techGuide && (
-        <aside className="flex flex-col gap-3 rounded-2xl border border-[#1E4D2B]/25 bg-[#F3F7F4] p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E4D2B]">
-              <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Guia técnico desta categoria</span>
-            </p>
-            <p className="font-display text-base font-bold text-[#1C1B18]">{techGuide.title}</p>
+      {primaryGuide && (
+        <aside className="space-y-4 rounded-2xl border border-[#1E4D2B]/25 bg-[#F3F7F4] p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E4D2B]">
+                <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Guia técnico desta categoria</span>
+              </p>
+              <p className="font-display text-base font-bold text-[#1C1B18]">
+                {primaryGuide.title}
+              </p>
+            </div>
+            <a
+              href={getGuidePath(primaryGuide.slug)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(getGuidePath(primaryGuide.slug));
+              }}
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1E4D2B] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#163B20] no-underline"
+            >
+              <span>Ler guia</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
           </div>
-          <a
-            href={getGuidePath(techGuide.slug)}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(getGuidePath(techGuide.slug));
-            }}
-            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1E4D2B] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#163B20] no-underline"
-          >
-            <span>Ler guia</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
+          {extraGuides.length > 0 && (
+            <div className="flex flex-wrap gap-2 border-t border-[#1E4D2B]/15 pt-3">
+              {extraGuides.map((g) => {
+                const href = getGuidePath(g.slug);
+                return (
+                  <a
+                    key={g.slug}
+                    href={href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(href);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E4D2B]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+                  >
+                    <span>{g.shortTitle}</span>
+                    <ArrowRight className="h-3 w-3 shrink-0 text-[#1E4D2B]" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </aside>
       )}
 

@@ -810,6 +810,19 @@ export const GUIDES: EditorialGuide[] = [
         },
       },
       {
+        id: 'como-preparar-4-passos',
+        heading: 'Como preparar a mistura em 4 passos sem erro',
+        paragraphs: [
+          'Seguir uma sequência fixa evita decantação de óleo no fundo do carburador e garante lubrificação uniforme desde a primeira partida:',
+        ],
+        bullets: [
+          '**1. Use gasolina comum limpa e recente:** prefira combustível recém-comprado em posto confiável e evite guardar mistura pronta por mais de 30 dias.',
+          '**2. Meça com frasco graduado ou seringa:** coloque primeiro metade da gasolina em um galão próprio (nunca misture diretamente no tanque da roçadeira).',
+          '**3. Adicione a medida exata de óleo 2T e agite:** acrescente o volume correspondente à tabela, feche bem o galão e agite por cerca de 20 a 30 segundos.',
+          '**4. Complete o restante da gasolina e agite novamente:** isso garante distribuição homogênea antes de abastecer o equipamento.',
+        ],
+      },
+      {
         id: 'erros-comuns',
         heading: 'Erros comuns que travam o motor ou carbonizam a vela',
         paragraphs: [
@@ -1074,6 +1087,17 @@ export function getTechGuideForCategory(categorySlug: string): EditorialGuide | 
     return GUIDE_BY_SLUG.get('motosserra-uso-leve-ou-profissional') ?? null;
   }
   return null;
+}
+
+export function getTechGuidesForCategory(categorySlug: string): EditorialGuide[] {
+  const primary = getTechGuideForCategory(categorySlug);
+  const extras = GUIDES.filter(
+    (g) =>
+      g.kind === 'tech' &&
+      g.relatedCategorySlugs.includes(categorySlug) &&
+      g.slug !== primary?.slug
+  );
+  return primary ? [primary, ...extras] : extras;
 }
 
 export function getProductsBySlugs(slugs: string[]): Product[] {
