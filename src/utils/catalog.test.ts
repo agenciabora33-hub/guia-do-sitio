@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 12 categories and 65 active products', () => {
+test('PRD Master V5 catalog has exactly 12 categories and 68 active products', () => {
   assert.equal(CATEGORIES.length, 12);
-  assert.equal(PRODUCTS.length, 65);
+  assert.equal(PRODUCTS.length, 68);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 8 + 12 + 65); // 94 total active indexable routes
+  assert.equal(routes.length, 9 + 8 + 12 + 68); // 97 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -236,7 +236,7 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
 test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const vulcan = PRODUCTS.find((p) => p.code === '058');
   assert.ok(vulcan);
@@ -265,7 +265,7 @@ test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with com
 
 test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 official URLs, 12 specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const toyama = PRODUCTS.find((p) => p.code === '059');
   assert.ok(toyama);
@@ -296,7 +296,7 @@ test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 offici
 
 test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 official URLs, 13 specs, FAQs, 27/12/2026 date and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const toyama = PRODUCTS.find((p) => p.code === '060');
   assert.ok(toyama);
@@ -331,7 +331,7 @@ test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 offici
 
 test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official URLs, 18 specs, sku/gtin13 JSON-LD, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const branco = PRODUCTS.find((p) => p.code === '061');
   assert.ok(branco);
@@ -548,7 +548,7 @@ test('Código 066 Tramontina CE35P 1300W 220V joins cortadores-e-tratores-de-gra
 
 test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with LimitedAvailability, sku, 3 official URLs, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const honda = PRODUCTS.find((p) => p.code === '067');
   assert.ok(honda);
@@ -593,7 +593,7 @@ test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with 
 
 test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 official URLs, sku, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const toyama4t = PRODUCTS.find((p) => p.code === '068');
   assert.ok(toyama4t);
@@ -638,7 +638,7 @@ test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 
 
 test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 2 official PDFs, sku, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const umk450 = PRODUCTS.find((p) => p.code === '069');
   assert.ok(umk450);
@@ -684,7 +684,7 @@ test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 
 
 test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualUrl null, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const truerza = PRODUCTS.find((p) => p.code === '070');
   assert.ok(truerza);
@@ -721,7 +721,7 @@ test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualU
 
 test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailability, 3 official URLs, 14 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const fs55 = PRODUCTS.find((p) => p.code === '071');
   assert.ok(fs55);
@@ -764,7 +764,7 @@ test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailabili
 
 test('Código 072 Stihl FS 85 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const fs85 = PRODUCTS.find((p) => p.code === '072');
   assert.ok(fs85);
@@ -858,7 +858,7 @@ test('GSC indexing PRD: Grupo A 7 URLs are active & indexable; Grupo B and legac
 
 test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 18);
+  assert.equal(catProducts.length, 19);
 
   const fs120 = PRODUCTS.find((p) => p.code === '073');
   assert.ok(fs120);
@@ -1030,7 +1030,7 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 65);
+  assert.equal(stats.totalProdutosAtivos, 68);
   assert.equal(stats.totalCategorias, 12);
   assert.equal(stats.dataUltimaVerificacao, '30/12/2026');
 
@@ -1058,7 +1058,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 65);
+  assert.equal(PRODUCTS.length, 68);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1329,7 +1329,7 @@ test('Código 078 Toyama TG8000CXER 7,2 kVA joins geradores-e-estacoes-de-energi
 test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with single-hop 301s, honest missing-PDF state and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 65);
+  assert.equal(PRODUCTS.length, 68);
   assert.equal(PRODUCTS.some((p) => p.code === '004'), false);
   assert.equal(resolveRoute('/artigos/rocadeira-nakasaki-78cc-3-8hp/').kind, 'not-found');
 
@@ -1408,7 +1408,7 @@ test('Código 080 Vulcan VGI4000 127V unlocks /guias/marca-vulcan/ with 3 active
     '../data/guides.ts'
   );
 
-  assert.equal(PRODUCTS.length, 65);
+  assert.equal(PRODUCTS.length, 68);
   const vgi = PRODUCTS.find((p) => p.code === '080');
   assert.ok(vgi);
   assert.equal(vgi.slug, 'gerador-inverter-vulcan-vgi4000-127v');
@@ -1475,7 +1475,7 @@ test('Código 081 Vulcan VR620H 62cc 3HP joins rocadeiras-a-gasolina and /guias/
     '../data/guides.ts'
   );
 
-  assert.equal(PRODUCTS.length, 65);
+  assert.equal(PRODUCTS.length, 68);
   const vr620 = PRODUCTS.find((p) => p.code === '081');
   assert.ok(vr620);
   assert.equal(vr620.slug, 'rocadeira-vulcan-vr620h-62cc');
@@ -1536,13 +1536,13 @@ test('Código 082 Vulcan SV260S creates /categorias/sopradores-de-folhas/ (12 ca
   );
 
   assert.equal(CATEGORIES.length, 12);
-  assert.equal(PRODUCTS.length, 65);
+  assert.equal(PRODUCTS.length, 68);
   const cat = CATEGORIES.find((c) => c.slug === 'sopradores-de-folhas');
   assert.ok(cat);
   assert.equal(cat.name, 'Sopradores de Folhas');
   assert.equal(cat.fallbackCode, '082');
   assert.equal(cat.fallbackUrl, 'https://meli.la/18UULXA');
-  assert.equal(getProductsByCategory('sopradores-de-folhas').length, 1);
+  assert.equal(getProductsByCategory('sopradores-de-folhas').length, 2);
 
   const sv = PRODUCTS.find((p) => p.code === '082');
   assert.ok(sv);
@@ -1597,4 +1597,202 @@ test('Código 082 Vulcan SV260S creates /categorias/sopradores-de-folhas/ (12 ca
   assert.equal(serialized.includes('57,48'), false);
   assert.equal(serialized.includes('12%'), false);
   assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 083 Vonder RGP 415E joins rocadeiras-a-gasolina (19 active) with SKU 68.04.000.415, verified official page and zero commission leak', () => {
+  const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
+  assert.equal(catProducts.length, 19);
+
+  const vonder = PRODUCTS.find((p) => p.code === '083');
+  assert.ok(vonder);
+  assert.equal(vonder.slug, 'rocadeira-vonder-rgp-415e-partida-eletrica');
+  assert.equal(vonder.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(vonder.brand, 'Vonder');
+  assert.equal(vonder.sku, '68.04.000.415');
+  assert.equal(vonder.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(
+    vonder.manualUrl,
+    'https://www.vonder.com.br/produto/roadeira_a_gasolina_com_partida_eltrica_21_cv_415_cma_cc_rgp_415e_vonder/12502'
+  );
+  assert.equal(vonder.price, 'R$ 1.782,90');
+  assert.equal(vonder.priceNum, 1782.9);
+  assert.equal(vonder.priceDate, '30/12/2026');
+  assert.equal(vonder.affiliateUrl, 'https://meli.la/2pQ8Skc');
+  assert.ok(vonder.trustIndicators && vonder.trustIndicators.rows.length === 3);
+  assert.ok(vonder.specs && vonder.specs.length === 19);
+  assert.ok(vonder.safetyAlerts && vonder.safetyAlerts.length === 3);
+  assert.ok(vonder.customFaqs && vonder.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/'));
+  assert.equal(seo.title, 'Roçadeira Vonder RGP 415E é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 45);
+  assert.ok(seo.description.length >= 135 && seo.description.length <= 155);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(productSchema.sku, '68.04.000.415');
+  assert.equal(offers.price, 1782.9);
+  assert.equal(offers.priceValidUntil, '2026-12-30');
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/'));
+  assert.ok(llms.includes('/artigos/rocadeira-vonder-rgp-415e-partida-eletrica/'));
+
+  const vonderActive = PRODUCTS.filter((p) => p.brand === 'Vonder');
+  assert.deepEqual(
+    vonderActive.map((p) => p.code).sort(),
+    ['019', '022', '049', '083', '084', '085']
+  );
+
+  const serialized = JSON.stringify(vonder);
+  assert.equal(serialized.includes('303,09'), false);
+  assert.equal(serialized.includes('17%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+  assert.equal(serialized.includes('[não verificado]'), false);
+});
+
+test('Código 084 Vonder ISV 1846B joins sopradores-de-folhas (2 active) with SKU 60.04.184.600, verified official page and zero commission leak', () => {
+  const catProducts = getProductsByCategory('sopradores-de-folhas');
+  assert.equal(catProducts.length, 2);
+  assert.deepEqual(
+    catProducts.map((p) => p.code).sort(),
+    ['082', '084']
+  );
+
+  const isv = PRODUCTS.find((p) => p.code === '084');
+  assert.ok(isv);
+  assert.equal(isv.slug, 'soprador-vonder-isv1846b-bateria-36v');
+  assert.equal(isv.categorySlug, 'sopradores-de-folhas');
+  assert.equal(isv.brand, 'Vonder');
+  assert.equal(isv.sku, '60.04.184.600');
+  assert.equal(isv.availability, 'https://schema.org/InStock');
+  assert.equal(
+    isv.manualUrl,
+    'https://www.vonder.com.br/produto/soprador_de_folhas_bateria_intercambivel_de_18_v__18_v_36_v_sem_baterias_e_sem_carregador_isv_1846b_vonder/12886'
+  );
+  assert.equal(isv.price, 'R$ 1.820,60');
+  assert.equal(isv.priceNum, 1820.6);
+  assert.equal(isv.priceDate, '30/12/2026');
+  assert.equal(isv.affiliateUrl, 'https://meli.la/28P5m46');
+  assert.ok(isv.trustIndicators && isv.trustIndicators.rows.length === 3);
+  assert.ok(isv.specs && isv.specs.length === 11);
+  assert.ok(isv.safetyAlerts && isv.safetyAlerts.length === 3);
+  assert.ok(isv.customFaqs && isv.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/soprador-vonder-isv1846b-bateria-36v/'));
+  assert.equal(seo.title, 'Soprador Vonder ISV 1846B é Bom? Vale a Pena?');
+  assert.equal(seo.title.length, 45);
+  assert.ok(seo.description.length >= 135 && seo.description.length <= 155);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/soprador-vonder-isv1846b-bateria-36v/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(productSchema.sku, '60.04.184.600');
+  assert.equal(offers.price, 1820.6);
+  assert.equal(offers.priceValidUntil, '2026-12-30');
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/soprador-vonder-isv1846b-bateria-36v/'));
+  assert.ok(llms.includes('/artigos/soprador-vonder-isv1846b-bateria-36v/'));
+
+  const vonderActive = PRODUCTS.filter((p) => p.brand === 'Vonder');
+  assert.deepEqual(
+    vonderActive.map((p) => p.code).sort(),
+    ['019', '022', '049', '083', '084', '085']
+  );
+
+  const serialized = JSON.stringify(isv);
+  assert.equal(serialized.includes('309,50'), false);
+  assert.equal(serialized.includes('17%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+  assert.equal(serialized.includes('[não verificado]'), false);
+});
+
+test('Código 085 Vonder PC 020 joins pulverizadores-rurais (7 active) with SKU 62.40.020.000, verified official product/kit pages and zero commission leak', () => {
+  const catProducts = getProductsByCategory('pulverizadores-rurais');
+  assert.equal(catProducts.length, 7);
+
+  const pc = PRODUCTS.find((p) => p.code === '085');
+  assert.ok(pc);
+  assert.equal(pc.slug, 'pulverizador-vonder-pc-020-20-litros');
+  assert.equal(pc.categorySlug, 'pulverizadores-rurais');
+  assert.equal(pc.brand, 'Vonder');
+  assert.equal(pc.sku, '62.40.020.000');
+  assert.equal(pc.availability, 'https://schema.org/InStock');
+  assert.equal(
+    pc.manualUrl,
+    'https://www.vonder.com.br/produto/pulverizador_costal_agrcola_20_litros_pc_020_vonder/10989'
+  );
+  assert.equal(pc.extraManualLinks?.length, 1);
+  assert.equal(
+    pc.extraManualLinks?.[0].url,
+    'https://www.vonder.com.br/produto/jogo_para_pulverizador_agrcola_20_litros_pc_020_vonder/9510'
+  );
+  assert.equal(pc.price, 'R$ 189,99');
+  assert.equal(pc.priceNum, 189.99);
+  assert.equal(pc.priceDate, '30/12/2026');
+  assert.equal(pc.affiliateUrl, 'https://meli.la/1AZ1rJ6');
+  assert.ok(pc.trustIndicators && pc.trustIndicators.rows.length === 3);
+  assert.ok(pc.specs && pc.specs.length === 12);
+  assert.ok(pc.safetyAlerts && pc.safetyAlerts.length === 3);
+  assert.ok(pc.customFaqs && pc.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/pulverizador-vonder-pc-020-20-litros/'));
+  assert.equal(seo.title, 'Pulverizador Vonder PC 020 é Bom? Vale a Pena?');
+  assert.equal(seo.title.length, 46);
+  assert.ok(seo.description.length >= 135 && seo.description.length <= 155);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/pulverizador-vonder-pc-020-20-litros/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(productSchema.sku, '62.40.020.000');
+  assert.equal(offers.price, 189.99);
+  assert.equal(offers.priceValidUntil, '2026-12-30');
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/pulverizador-vonder-pc-020-20-litros/'));
+  assert.ok(llms.includes('/artigos/pulverizador-vonder-pc-020-20-litros/'));
+
+  const vonderActive = PRODUCTS.filter((p) => p.brand === 'Vonder');
+  assert.deepEqual(
+    vonderActive.map((p) => p.code).sort(),
+    ['019', '022', '049', '083', '084', '085']
+  );
+
+  const serialized = JSON.stringify(pc);
+  assert.equal(serialized.includes('32,30'), false);
+  assert.equal(serialized.includes('17%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+  assert.equal(serialized.includes('[não verificado]'), false);
 });

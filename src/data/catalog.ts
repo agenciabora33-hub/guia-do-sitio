@@ -2484,6 +2484,149 @@ export const PRODUCTS: Product[] = [
     showWhereToBuyBlock: true,
   },
   {
+    code: '083',
+    slug: 'rocadeira-vonder-rgp-415e-partida-eletrica',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'Vonder',
+    sku: '68.04.000.415',
+    name: 'Roçadeira a Gasolina Vonder RGP 415E 41,5cc 2,1 HP',
+    h1Title:
+      'Roçadeira a Gasolina Vonder RGP 415E (41,5 cc, Partida Elétrica): Análise Técnica Completa',
+    availability: 'https://schema.org/LimitedAvailability',
+    seoTitle: 'Roçadeira Vonder RGP 415E é Boa? Vale a Pena?',
+    metaDescription:
+      'Análise da roçadeira Vonder RGP 415E 41,5cc com partida elétrica: bateria 12V, página oficial Vonder, vendas na Loja Oficial, prós e contras.',
+    price: 'R$ 1.782,90',
+    priceNum: 1782.9,
+    priceDate: '30/12/2026',
+    affiliateUrl: 'https://meli.la/2pQ8Skc',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_723747-MLA95958570940_102025-O.webp',
+    summaryAnswer:
+      'A Vonder RGP 415E é indicada para sítios, chácaras e condomínios de pequeno a médio porte que buscam uma roçadeira 2 tempos de 41,5 cc (2,1 HP) com o conforto da partida elétrica por bateria 12V removível (além da partida retrátil de reserva). Seu ponto de atenção é o peso de 8,9 kg a seco (9,5 kg com combustível), a ausência de sistema antivibração informado na ficha e o estoque crítico (apenas 1 unidade exibida em 30/12/2026).',
+    manualUrl:
+      'https://www.vonder.com.br/produto/roadeira_a_gasolina_com_partida_eltrica_21_cv_415_cma_cc_rgp_415e_vonder/12502',
+    manualNote:
+      '**Página oficial da fabricante localizada** na Vonder (código **68.04.000.415**; o link do arquivo PDF dentro da própria página da Vonder apresentou erro de codificação/acesso durante a checagem — confira sempre o manual impresso enviado na embalagem). **Confronto direto com o anúncio do Mercado Livre em 30/12/2026:** (1) **Divergência de garantia (erro no anúncio)** — o anúncio do Mercado Livre exibe **3 meses de garantia de fábrica**, mas a página oficial da Vonder confirma **90 dias de garantia legal + 3 meses de garantia contratual** (**6 meses no total** para uso não locadora; apenas para locadoras vale a garantia única de 90 dias); (2) **Omissão de peso abastecido** — o anúncio lista apenas **8,9 kg (a seco)**, omitindo o peso com combustível informado pela Vonder (**9,5 kg**); (3) **Confirmações importantes** — cilindrada (41,5 cm³), potência (2,1 HP / 1,55 kW), mistura 25:1 (40 ml/L), tanque (1,10 L), consumo (1,10 L/h), rotação (11.000 RPM), eixo cardan (8 mm × 9 estrias), ruído (114 dB) e bateria 12 V / 2 Ah conferem entre anúncio e site oficial.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,7/5 em 81 avaliações** (**+100 vendidos** na consulta de 30/12/2026; posição em mais vendidos não confirmada na captura). **Reputação da marca no Reclame Aqui (dados públicos):** a Vonder possui selo máximo **RA1000**, com nota média **9,4/10 nos últimos 6 meses** (**9,3/10** no histórico geral), **100% das reclamações respondidas** (15 h tempo médio), **95,5% resolvidas** e **89,2% voltariam a fazer negócio**. Pontos positivos recorrentes: compradores elogiam a praticidade da partida elétrica no dia a dia ("Recomendo. Partida elétrica ajuda muito. Máquina resistente"), a facilidade de recarregar a bateria e o desempenho geral para manutenção de áreas verdes. Alertas práticos e reclamações reais: (1) **Vibração elevada** — relato de comprador informando que a roçadeira "vibra muito quando acelera", compatível com a ficha sem sistema antivibração; (2) **Falha na partida elétrica após garantia** — relato pontual de pane no sistema elétrico logo após o término da garantia (a partida retrátil de reserva mantém o motor operável manualmente); (3) **Conferência de caixa na entrega** — há relato de embalagem danificada, ausência pontual de chaves/cobertura do protetor e dificuldade em soltar parafusos do guidão; (4) **Cinto duplo** — reclamação específica de abril de 2026 no Reclame Aqui sobre desgaste/defeito no cinto de suporte da RGP 415E. Oferta registrada em 30/12/2026: **R$ 1.782,90** (de R$ 1.911,90 — **6% OFF**, ou até **12x de R$ 171,37**; **1 unidade disponível — estoque crítico**). Vendedor: **Vonder — Loja Oficial verificada** (+250 mil vendas; selos "Bom atendimento" e "Entrega no prazo").',
+    trustIndicators: {
+      checkedDate: '30/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+100 vendidos no anúncio do Mercado Livre (1 unidade disponível em 30/12/2026)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Vonder — Loja Oficial verificada com +250 mil vendas (Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,7 / 5 em 81 avaliações no anúncio oficial',
+        },
+      ],
+      editorNote:
+        'A compra é feita diretamente na Loja Oficial da Vonder (+250 mil vendas), o que reduz risco de falsificação ou falta de nota fiscal e combina com a reputação máxima RA1000 da marca no Reclame Aqui (9,4/10 nos últimos 6 meses, 95,5% de resolução). Embora o volume de +100 vendidos seja mais moderado do que o de roçadeiras de entrada sem partida elétrica, a média de 4,7/5 em 81 avaliações reflete boa aceitação — desde que o comprador confira a montagem, o estoque unitário restante e os itens da caixa no ato do recebimento.',
+    },
+    pros: [
+      'Partida elétrica + manual retrátil (Easy-Start): acompanha bateria de íons de lítio 12 V / 2 Ah e fonte bivolt automática, eliminando o esforço repetido no cordão',
+      'Saída USB (5 V / 1 A) na bateria: permite carregar celular ou lanterna em áreas sem tomada',
+      'Conjunto pronto para uso: inclui lâmina 3 pontas (255 mm), carretel de nylon, cinto duplo com liberação rápida, frasco dosador e kit de ferramentas',
+      'Pós-venda sólido: Loja Oficial Vonder (+250 mil vendas) e reputação RA1000 no Reclame Aqui (100% respondidas)',
+    ],
+    cons: [
+      'Peso elevado com tanque cheio: 8,9 kg a seco e 9,5 kg com combustível (valor informado apenas no site oficial)',
+      'Vibração perceptível: ficha do Mercado Livre informa ausência de sistema antivibração (ah = 5,5 m/s²), e há relato real de vibração forte ao acelerar',
+      'Componente extra sujeito a falha pós-garantia: partida elétrica e bateria adicionam peças eletrônicas que podem demandar assistência técnica após o término da garantia',
+      'Estoque crítico: apenas 1 unidade exibida em 30/12/2026',
+    ],
+    bestFor:
+      'Donos de sítios, chácaras e condomínios que roçam grama, capim e ervas daninhas com frequência, valorizam facilidade de partida e buscam assistência técnica nacional pelo código 68.04.000.415.',
+    avoidIf:
+      'Quem precisa de uma roçadeira ultraleve para uso diário de várias horas sem sentir cansaço nos ombros e vibração nos braços, ou locadoras/operadores de roçada pesada contínua que exigem motor acima de 50 cc e sistema antivibração profissional.',
+    safetyAlerts: [
+      {
+        title: 'Conferência de embalagem e itens ao receber',
+        text: 'Há relato de embalagem danificada e ausência pontual de chaves/cobertura do protetor na entrega. **Registre vídeo ao abrir a caixa** e confira todos os acessórios (bateria 12V, fonte bivolt, lâmina, carretel, cinto, dosador e chaves) dentro dos 30 dias de devolução grátis.',
+      },
+      {
+        title: 'Uso seguro de lâmina, nylon e EPIs completos',
+        text: 'Utilize **óculos de proteção, protetor auricular (ruído de 114 dB), perneira/caneleira, luvas e calçado fechado**. Em terrenos com pedras, a Vonder recomenda usar **apenas o carretel de nylon** — nunca opere com a lâmina de 3 pontas.',
+      },
+      {
+        title: 'Mistura 2 tempos e cuidado com o peso abastecido',
+        text: 'Use gasolina comum com óleo 2T na proporção **25:1 (40 ml por 1 litro)** com o frasco dosador incluso. Ajuste bem o cinto duplo antes de ligar para compensar os **9,5 kg** com o tanque cheio.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Código', value: 'Vonder / RGP 415E / 68.04.000.415' },
+      { label: 'Linha', value: 'Profissional' },
+      { label: 'Tipo de motor', value: '2 tempos, a gasolina' },
+      { label: 'Cilindrada', value: '41,5 cm³ (41,5 cc)' },
+      { label: 'Potência', value: '2,1 HP (1,55 kW)' },
+      { label: 'Sistema de partida', value: 'Elétrica + manual retrátil (Easy-Start)' },
+      {
+        label: 'Bateria / Saída auxiliar',
+        value: 'Íons de lítio 12 V - 2 Ah / saída USB 5 V - 1 A',
+      },
+      { label: 'Rotação máxima', value: '11.000 RPM' },
+      { label: 'Tanque / Consumo aprox.', value: '1,10 L / 1,10 L/h' },
+      {
+        label: 'Mistura combustível : óleo 2T',
+        value: '25:1 (40 ml de óleo 2T por 1 L de gasolina comum)',
+      },
+      { label: 'Sistema de ignição / Carburador', value: 'CDI / Diafragma' },
+      {
+        label: 'Sistema de corte',
+        value: 'Fio de nylon ou lâmina 3 pontas (máx. 255 mm)',
+      },
+      {
+        label: 'Tubo / Eixo cardan / Rosca',
+        value: 'Tubo 28 mm / cardan 8 mm × 9 estrias / M10 × 1,25 mm (rosca esquerda)',
+      },
+      { label: 'Flange para lâmina', value: '25,4 mm' },
+      { label: 'Comprimento total', value: '1,81 m' },
+      { label: 'Peso (a seco / com combustível)', value: '8,9 kg / 9,5 kg' },
+      {
+        label: 'Ruído (a 7 m) / Vibração',
+        value: '114 dB / ah = 5,5 m/s² (k = 1,5 m/s²)',
+      },
+      {
+        label: 'Itens inclusos',
+        value:
+          'Lâmina 3 pontas, carretel com fio de nylon, cinto duplo, frasco dosador, fonte bivolt automática, kit ferramentas, bateria 12V 2Ah',
+      },
+      {
+        label: 'Garantia oficial Vonder',
+        value: '6 meses (90 dias legal + 3 meses contratual; locadoras: 90 dias)',
+      },
+    ],
+    customFaqs: [
+      {
+        question: 'A roçadeira Vonder RGP 415E funciona sem a bateria?',
+        answer:
+          'Sim. Além da partida elétrica com bateria 12 V - 2 Ah, o modelo possui sistema manual retrátil (Easy-Start), permitindo ligar o motor normalmente caso a bateria descarregue ou esteja fora da máquina.',
+      },
+      {
+        question: 'Qual é a proporção correta de óleo 2 tempos na Vonder RGP 415E?',
+        answer:
+          'A Vonder recomenda gasolina comum misturada com óleo 2 tempos na proporção 25:1, ou seja, 40 ml de óleo para cada 1 litro de gasolina. Utilize o frasco dosador que acompanha o kit.',
+      },
+      {
+        question: 'Qual é a garantia real da Vonder RGP 415E?',
+        answer:
+          'Embora o anúncio no Mercado Livre mencione 3 meses, o fabricante oferece 90 dias de garantia legal somados a 3 meses de garantia contratual (6 meses no total para uso comum; para locadoras, 90 dias).',
+      },
+      {
+        question: 'A Vonder RGP 415E aguenta lâmina e fio de nylon?',
+        answer:
+          'Sim. Ela sai de fábrica com lâmina 3 pontas (diâmetro máximo permitido de 255 mm) e carretel com fio de nylon. Em terrenos com pedras, a fabricante recomenda usar apenas o carretel de nylon.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
     code: '059',
     slug: 'rocadeira-toyama-tbc43h-43cc',
     categorySlug: 'rocadeiras-a-gasolina',
@@ -3802,6 +3945,277 @@ export const PRODUCTS: Product[] = [
         question: 'Qual é a mistura de combustível recomendada?',
         answer:
           'Motor 2 tempos: 25:1 com óleo comum ou 50:1 com óleo especial sintético (conforme catálogo do produto — confirme no manual impresso da caixa).',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '084',
+    slug: 'soprador-vonder-isv1846b-bateria-36v',
+    categorySlug: 'sopradores-de-folhas',
+    brand: 'Vonder',
+    sku: '60.04.184.600',
+    name: 'Soprador de Folhas a Bateria Vonder ISV 1846B 36V com 2 Baterias 4Ah e Carregador',
+    h1Title:
+      'Soprador de Folhas a Bateria Vonder ISV 1846B (36V, Kit com 2 Baterias): Análise Técnica Completa',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Soprador Vonder ISV 1846B é Bom? Vale a Pena?',
+    metaDescription:
+      'Soprador de folhas a bateria Vonder ISV 1846B 36V brushless com 2 baterias 4Ah e carregador: leve (2,1 kg), 208 km/h e análise do manual oficial.',
+    price: 'R$ 1.820,60',
+    priceNum: 1820.6,
+    priceDate: '30/12/2026',
+    affiliateUrl: 'https://meli.la/28P5m46',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_739865-MLU78571067118_082024-O.webp',
+    summaryAnswer:
+      'O Vonder ISV 1846B é indicado para quem quer limpar calçadas, jardins, decks, oficinas e áreas de chácaras com alta vazão de ar (828 m³/h) sem lidar com gasolina, óleo 2 tempos ou fumaça. Ele pesa apenas 2,1 kg (corpo), tem motor brushless com 4 níveis mais modo Turbo (208 km/h) e já vem neste kit pronto para usar com 2 baterias intercambiáveis 18 V / 4,0 Ah e carregador duplo bivolt.',
+    manualUrl:
+      'https://www.vonder.com.br/produto/soprador_de_folhas_bateria_intercambivel_de_18_v__18_v_36_v_sem_baterias_e_sem_carregador_isv_1846b_vonder/12886',
+    manualNote:
+      '**Página oficial da fabricante localizada** na Vonder (código base **60.04.184.600** — o link do arquivo PDF dentro da própria página da Vonder apresentou erro de codificação/acesso durante a checagem; confira sempre o manual impresso enviado na embalagem). **Confronto direto com o anúncio do Mercado Livre em 30/12/2026:** (1) **Atenção ao código base** — a página oficial da Vonder descreve a versão *bare tool* (sem baterias e sem carregador), enquanto o anúncio analisado no Mercado Livre vende o **kit completo** com **2 baterias 18 V / 4,0 Ah** e **carregador duplo bivolt ICBV 1841**; (2) **Confirmações importantes** — velocidade no modo Turbo (208 km/h), vazão máxima (828 m³/h), rotação (23.000 RPM), ruído (102 dB(A)), peso do corpo (2,1 kg), motor brushless e garantia de 1 ano (90 dias legal + 9 meses contratual; locadoras: 90 dias) conferem entre anúncio e fabricante; (3) **Omissão no anúncio** — o anúncio resume apenas o valor máximo (208 km/h e 828 m³/h), omitindo a tabela dos 4 níveis intermediários, a regra operacional de usar sempre **2 baterias de mesma capacidade (Ah)** e o peso total já com as duas baterias instaladas (não informado publicamente).',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,9/5 em 58 avaliações** (**30 comentários escritos**; o aviso do ML indica inclusão de opiniões de outros países; **+100 vendidos**, posição em mais vendidos não confirmada). **Reputação da marca no Reclame Aqui (dados públicos):** a Vonder possui selo máximo **RA1000**, nota média **9,4/10 nos últimos 6 meses**, **100% das reclamações respondidas** (15 h tempo médio), **95,5% resolvidas** e **89,2% voltariam a fazer negócio**. Pontos positivos recorrentes: compradores destacam a força do modo Turbo para remover folhas presas, a leveza no manuseio, a qualidade das baterias intercambiáveis e a autonomia prática de **25 a 30 minutos na potência máxima**. Alertas práticos e limitações: não foram encontradas reclamações nos 5 comentários visíveis inicialmente no anúncio nem queixas recorrentes específicas do modelo ISV 1846B indexadas no Reclame Aqui (comentários adicionais atrás de "Mostrar todas as opiniões" não auditados nesta coleta). Oferta registrada em 30/12/2026: **R$ 1.820,60** (em até **12x de R$ 174,99**; **+5 disponíveis**). Vendedor: **Vonder — Loja Oficial verificada**, MercadoLíder Platinum (+50 mil vendas; selos "Bom atendimento" e "Entrega no prazo").',
+    trustIndicators: {
+      checkedDate: '30/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+100 vendidos no anúncio do Mercado Livre (+5 disponíveis em 30/12/2026)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Vonder — Loja Oficial verificada, MercadoLíder Platinum com +50 mil vendas (Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,9 / 5 em 58 avaliações (30 comentários escritos; inclui opiniões de outros países)',
+        },
+      ],
+      editorNote:
+        'O conjunto de confiança é muito forte: Loja Oficial Vonder com selo MercadoLíder Platinum, nota 4,9/5 em 58 avaliações e reputação máxima RA1000 da marca no Reclame Aqui (9,4/10 nos últimos 6 meses, 95,5% de resolução). Embora o investimento inicial (R$ 1.820,60) seja superior ao de modelos somente-ferramenta, o kit com 2 baterias 18 V 4,0 Ah + carregador duplo bivolt ICBV 1841 evita surpresas de compra separada e aproveita a linha intercambiável Vonder (IBV).',
+    },
+    pros: [
+      'Pronto para uso com 2 baterias 18 V / 4,0 Ah: sistema 18 V + 18 V = 36 V com carregador duplo bivolt automático (ICBV 1841) incluso',
+      'Baterias intercambiáveis: compatíveis com outras ferramentas Vonder da linha I / IBV (18 V)',
+      'Leve e potente: apenas 2,1 kg (sem baterias), motor brushless (sem escovas), 4 velocidades + modo Turbo (208 km/h e 828 m³/h)',
+      'Operação limpa e prática: sem mistura de combustível, sem partida no cordão e com LEDs indicadores de velocidade e carga individual de cada bateria',
+      'Garantia real de 1 ano: 90 dias legal + 9 meses contratual Vonder (para locadoras: 90 dias)',
+    ],
+    cons: [
+      'Exige sempre 2 baterias iguais: não funciona com apenas 1 bateria conectada; ambas precisam ter a mesma capacidade (Ah)',
+      'Sem função aspirador ou triturador: atua exclusivamente soprando resíduos leves ou secando superfícies lisas',
+      'Autonomia limitada na potência máxima: relato real aponta 25 a 30 min em carga cheia na rotação máxima — grandes áreas exigem par extra de baterias',
+      'Preço mais elevado no kit completo: exige investimento acima de R$ 1.800 em razão das duas baterias de 4,0 Ah e carregador duplo',
+    ],
+    bestFor:
+      'Donos de sítios residenciais, chácaras, condomínios e oficinas que limpam folhas, grama cortada, serragem e superfícies molhadas e preferem praticidade sem gasolina, especialmente quem já possui ou pretende montar a linha intercambiável Vonder 18V.',
+    avoidIf:
+      'Quem precisa soprar folhas úmidas/pesadas em áreas muito extensas por várias horas seguidas sem tomada ou par extra de baterias, ou procura função de aspiração/trituração integrada.',
+    safetyAlerts: [
+      {
+        title: 'Use sempre duas baterias de mesma capacidade (Ah)',
+        text: 'O fabricante determina operar o ISV 1846B exclusivamente com **duas baterias conectadas (18 V + 18 V = 36 V)** de **mesma amperagem (Ah)** — nunca misture uma bateria 2,0 Ah com uma 4,0 Ah no mesmo uso.',
+      },
+      {
+        title: 'Ruído de 102 dB(A) mesmo sendo a bateria',
+        text: 'Apesar de dispensar motor a combustão, o nível de ruído atinge **102 dB(A)**. Mantenha o uso de **protetor auricular e óculos de proteção** em áreas com poeira e detritos soltos arremessados a até 208 km/h.',
+      },
+      {
+        title: 'Conferência do kit completo na entrega',
+        text: 'Como a referência base **60.04.184.600** também existe avulsa (*bare tool*), confira ao abrir a caixa se o pacote traz o **soprador ISV 1846B, 2 baterias 18 V 4,0 Ah, carregador duplo bivolt ICBV 1841 e alça tiracolo**.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Código', value: 'Vonder / ISV 1846B / 60.04.184.600 (ferramenta)' },
+      { label: 'Alimentação / Motor', value: '18 V + 18 V (36 V), bateria íons de lítio / Brushless' },
+      {
+        label: 'Baterias e carregador do kit',
+        value: '2× 18 V 4,0 Ah (IBV) + carregador duplo bivolt ICBV 1841',
+      },
+      {
+        label: 'Velocidade do ar por nível',
+        value: 'Nível 1: 90 / Nível 2: 108 / Nível 3: 133 / Nível 4: 151 / TURBO: 208 km/h',
+      },
+      {
+        label: 'Vazão de ar por nível',
+        value: 'Nível 1: 396 / Nível 2: 444 / Nível 3: 528 / Nível 4: 600 / TURBO: 828 m³/h',
+      },
+      { label: 'Rotação máxima', value: '23.000 RPM' },
+      { label: 'Nível de ruído', value: '102 dB(A)' },
+      {
+        label: 'Peso aproximado (corpo)',
+        value: '2,1 kg (peso com as 2 baterias acopladas não informado pelo fabricante)',
+      },
+      { label: 'Função aspirador / triturador', value: 'Não / Não' },
+      {
+        label: 'Itens inclusos no kit',
+        value:
+          'Soprador ISV 1846B, 2 baterias 18V 4,0 Ah, 1 carregador duplo bivolt ICBV 1841, alça tiracolo',
+      },
+      {
+        label: 'Garantia oficial Vonder',
+        value: '12 meses (90 dias legal + 9 meses contratual; locadoras: 90 dias)',
+      },
+    ],
+    customFaqs: [
+      {
+        question: 'O soprador Vonder ISV 1846B já vem com baterias e carregador neste anúncio?',
+        answer:
+          'Sim. Diferente da versão vendida avulsa (60.04.184.600), o kit deste anúncio inclui 2 baterias de íons de lítio 18 V / 4,0 Ah e 1 carregador duplo bivolt automático ICBV 1841.',
+      },
+      {
+        question: 'O Vonder ISV 1846B funciona com apenas uma bateria?',
+        answer:
+          'Não. Segundo o fabricante, ele opera exclusivamente com duas baterias conectadas (18 V + 18 V = 36 V), e ambas devem ter a mesma capacidade (Ah).',
+      },
+      {
+        question: 'Quanto tempo dura a bateria do soprador Vonder ISV 1846B?',
+        answer:
+          'Não há tempo fixo oficial no manual para cada nível; em relatos de compradores, a autonomia média na potência máxima fica entre 25 e 30 minutos com o par de 4,0 Ah.',
+      },
+      {
+        question: 'Qual é a diferença de velocidade entre os níveis e o modo Turbo?',
+        answer:
+          'Segundo a Vonder: Nível 1 (90 km/h, 396 m³/h), Nível 2 (108 km/h, 444 m³/h), Nível 3 (133 km/h, 528 m³/h), Nível 4 (151 km/h, 600 m³/h) e Turbo (208 km/h, 828 m³/h).',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '085',
+    slug: 'pulverizador-vonder-pc-020-20-litros',
+    categorySlug: 'pulverizadores-rurais',
+    brand: 'Vonder',
+    sku: '62.40.020.000',
+    name: 'Pulverizador Manual Costal 20 Litros Vonder PC 020',
+    h1Title: 'Pulverizador Manual Costal 20L Vonder PC 020: Análise Técnica Completa',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Pulverizador Vonder PC 020 é Bom? Vale a Pena?',
+    metaDescription:
+      'Pulverizador manual costal Vonder PC 020 20L com 3 bicos e alavanca reversível: ideal para hortas e sítios. Veja manual oficial, preço e alertas.',
+    price: 'R$ 189,99',
+    priceNum: 189.99,
+    priceDate: '30/12/2026',
+    affiliateUrl: 'https://meli.la/1AZ1rJ6',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_802841-MLA111484217266_052026-O.webp',
+    summaryAnswer:
+      'O Vonder PC 020 é um pulverizador costal manual de 20 litros indicado para hortas, jardins, pomares e sítios de pequeno a médio porte que buscam aplicação de adubo foliar, água, defensivos ou álcool 70% líquido sem depender de bateria ou motor. Seu diferencial prático é a alavanca reversível (destros e canhotos), trava no gatilho e boa disponibilidade de peças de reposição da marca, com atenção ao peso real abastecido e à divergência de peso/pressão encontrada no anúncio.',
+    manualUrl:
+      'https://www.vonder.com.br/produto/pulverizador_costal_agrcola_20_litros_pc_020_vonder/10989',
+    extraManualLinks: [
+      {
+        url: 'https://www.vonder.com.br/produto/jogo_para_pulverizador_agrcola_20_litros_pc_020_vonder/9510',
+        label: 'Jogo oficial de acessórios e reposição Vonder (62.47.200.014) ↗',
+      },
+    ],
+    manualNote:
+      '**Página oficial da fabricante localizada** na Vonder (código **62.40.020.000** — o link do arquivo PDF dentro da própria página da Vonder apresentou erro de codificação/acesso durante a checagem; confira sempre o manual impresso enviado na embalagem). **Confronto direto com o anúncio do Mercado Livre em 30/12/2026:** (1) **Divergência de peso** — o anúncio do Mercado Livre informa **2,5 kg**, enquanto a página oficial da Vonder lista **4,25 kg** (diferença de 1,75 kg vazio, importante considerar no conforto com 20 L de líquido); (2) **Divergência interna de pressão no anúncio** — o bloco de destaques do ML indica **3 bar**, mas a tabela de ficha técnica do mesmo anúncio marca **4 bar**; (3) **Omissão útil corrigida pela Vonder** — o anúncio diz apenas *"Acessórios incluídos: Sim"*, sem listar os itens; o site oficial esclarece que o jogo vai **acondicionado dentro do reservatório** (essencial para o comprador não achar que faltam peças ao abrir a caixa) e que o kit oficial da PC 020 (**62.47.200.014**) traz **3 bicos** (cone duplo Y, leque curvo e ducha reto), anéis o-ring, êmbolo, cones de encaixe e trava do cabo.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,7/5 em 12.244 avaliações** (**4.764 comentários escritos**; o aviso do ML indica inclusão de opiniões de outros países; **+50 mil vendidos — 8º em Pulverizadores Manuais, selo MAIS VENDIDO**). **Reputação da marca no Reclame Aqui (dados públicos):** a Vonder possui selo máximo **RA1000**, com nota média **9,4/10 nos últimos 6 meses**, **100% das reclamações respondidas** (15 h tempo médio), **95,5% resolvidas** e **89,2% voltariam a fazer negócio**. Pontos positivos recorrentes: compradores elogiam a pressão rápida, a leveza percebida, a variedade de bicos e o custo-benefício — com vários relatos de clientes comprando uma segunda unidade (uma para adubo foliar e outra para defensivo, evitando contaminação cruzada). Alertas práticos e reclamações reais: (1) **Alça e desgaste com uso repetido** — há reclamação no Reclame Aqui (05/06/2026) relatando quebra de alça após cerca de 5 usos em unidade adquirida no varejo, e um relato pontual no ML mencionando quebra após 1 ano de uso frequente (não diário); (2) **Local dos bicos** — sempre confira dentro do tanque ao receber a caixa; (3) **Lavagem pós-uso** — enxaguar com água limpa preserva os anéis o-ring e o êmbolo. Oferta registrada em 30/12/2026: **R$ 189,99** (de R$ 333,48 — **43% OFF**, em até **6x de R$ 31,67 sem juros**; **+50 disponíveis**). Vendedor: **Vonder — Loja Oficial verificada**, MercadoLíder Platinum (+250 mil vendas; selos "Bom atendimento" e "Entrega no prazo").',
+    trustIndicators: {
+      checkedDate: '30/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+50 mil vendidos — 8º em Pulverizadores Manuais (selo MAIS VENDIDO; +50 disponíveis)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Vonder — Loja Oficial verificada, MercadoLíder Platinum com +250 mil vendas (Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,7 / 5 em 12.244 avaliações (4.764 comentários escritos; inclui opiniões de outros países)',
+        },
+      ],
+      editorNote:
+        'É um dos anúncios com maior histórico de vendas e validação real da categoria: mais de 50 mil unidades vendidas, nota 4,7/5 em 12.244 avaliações e venda direta pela Loja Oficial Vonder (MercadoLíder Platinum, +250 mil vendas), somados à reputação máxima RA1000 da marca no Reclame Aqui. Mesmo com garantia curta de 90 dias, a facilidade de comprar o kit de vedação e bicos originais (62.47.200.014) ajuda a manter o equipamento em operação por várias safras.',
+    },
+    pros: [
+      'Validado em altíssima escala: +50 mil vendidos, 8º mais vendido da categoria e 4,7/5 em 12.244 avaliações',
+      'Ergonomia ambidestra: alavanca reversível para destros e canhotos, formato anatômico e trava no gatilho para reduzir fadiga',
+      'Versatilidade de uso: aceita pulverizações agrícolas gerais e álcool 70% líquido (não em gel)',
+      'Peças de reposição fáceis: jogo oficial de bicos e vedações (62.47.200.014) facilmente encontrado no mercado',
+    ],
+    cons: [
+      'Divergência técnica no anúncio: peso informado no ML (2,5 kg) difere bastante do site oficial (4,25 kg), e a pressão varia entre 3 bar e 4 bar dentro da própria página',
+      'Garantia de fábrica curta: apenas 90 dias',
+      'Não indicado para produtos agressivos: proibido usar com solventes, ácidos, inflamáveis ou tintas',
+      'Esforço manual com 20 L nas costas: cheio, ultrapassa 24 kg no ombro/lombar e exige bombeamento contínuo',
+    ],
+    bestFor:
+      'Pequenos produtores, sitiantes, jardineiros e horticultores que aplicam calda, adubo foliar ou defensivos em áreas onde um equipamento manual de baixo custo e fácil manutenção resolve bem.',
+    avoidIf:
+      'Quem precisa pulverizar grandes lavouras diariamente sem esforço físico de bombeamento manual (ou tem restrição de peso nas costas), ou pretende aplicar tintas, solventes, ácidos ou álcool em gel.',
+    safetyAlerts: [
+      {
+        title: 'Onde ficam os bicos e acessórios ao receber',
+        text: 'A Vonder guarda o saquinho com os **3 bicos, anéis o-ring, êmbolo, cones e trava do cabo dentro do próprio reservatório de 20 litros**. Verifique o interior do tanque antes de abrir reclamação por item faltante.',
+      },
+      {
+        title: 'Líquidos permitidos e proibições de segurança',
+        text: 'Aceita água, defensivos, fertilizantes, adubo foliar e **álcool 70% líquido (nunca em gel)**. É **proibido** usar **solventes, ácidos, materiais inflamáveis ou tintas** (risco de dano às vedações e acidente).',
+      },
+      {
+        title: 'Lavagem após o uso e limite de peso nas costas',
+        text: 'Enxágue tanque, mangueira e bicos com água limpa após aplicar calda ou defensivo para evitar ressecamento prematuro dos o-rings e do êmbolo. Lembre que cheio (20 L + 4,25 kg oficial), o conjunto **ultrapassa 24 kg** nas costas.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Código', value: 'Vonder / PC 020 / 62.40.020.000' },
+      {
+        label: 'Tipo / Acionamento',
+        value: 'Costal agrícola manual / alavanca reversível (compressão prévia)',
+      },
+      { label: 'Material do reservatório', value: 'Polietileno (PE)' },
+      { label: 'Capacidade do tanque', value: '20 litros' },
+      {
+        label: 'Peso (Vonder oficial vs ML)',
+        value: '4,25 kg (site oficial Vonder) / 2,5 kg (anúncio ML)',
+      },
+      {
+        label: 'Pressão máxima (anúncio ML)',
+        value: '3 bar (resumo) vs 4 bar (ficha) — confirmar no manual impresso',
+      },
+      { label: 'Comprimento da mangueira / lança', value: '1,2 m / 56 cm' },
+      { label: 'Dimensões (A × L × C)', value: '51 × 19 × 38 cm' },
+      {
+        label: 'Compatibilidade de líquidos',
+        value: 'Água, defensivos, fertilizantes, adubo foliar e álcool 70% líquido (não em gel)',
+      },
+      {
+        label: 'Proibições de uso',
+        value: 'Solventes, ácidos, materiais inflamáveis ou tintas',
+      },
+      {
+        label: 'Jogo de acessórios (62.47.200.014)',
+        value:
+          '3 bicos (1 cone duplo Y, 1 leque curvo, 1 ducha reto), anéis o-ring, êmbolo, cones de encaixe da lança e trava do cabo (dentro do tanque)',
+      },
+      { label: 'Garantia de fábrica', value: '90 dias' },
+    ],
+    customFaqs: [
+      {
+        question: 'Onde ficam os acessórios e bicos do Vonder PC 020 quando a caixa chega?',
+        answer:
+          'Segundo a Vonder, o jogo de acessórios para montagem e manutenção vai acondicionado dentro do próprio reservatório de 20 litros.',
+      },
+      {
+        question: 'A alavanca do pulverizador Vonder PC 020 serve para canhotos?',
+        answer:
+          'Sim. O modelo permite reversão da alavanca para operar tanto com a mão esquerda quanto com a direita.',
+      },
+      {
+        question: 'Posso colocar álcool 70% ou solventes no Vonder PC 020?',
+        answer:
+          'Pode usar álcool 70% líquido (nunca em gel). A Vonder proíbe o uso de solventes, ácidos, materiais inflamáveis ou tintas.',
+      },
+      {
+        question: 'Qual é a garantia e onde encontrar peças de reposição?',
+        answer:
+          'A garantia de fábrica é de 90 dias. O jogo de manutenção e bicos (62.47.200.014) é vendido separadamente em assistências autorizadas e lojas de ferramentas.',
       },
     ],
     showWhereToBuyBlock: true,
