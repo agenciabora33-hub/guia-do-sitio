@@ -61,7 +61,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'Como escolher a categoria certa para o meu sítio ou chácara?',
     answer:
-      'Comece pela tarefa real da propriedade — corte de mato, acabamento leve a bateria, poda e lenha, gramado, pulverização, pressão de água, poço, energia de reserva, cerca elétrica, cercamento rural ou trituradores e compostagem — e navegue diretamente pelas 11 categorias do portal.',
+      'Comece pela tarefa real da propriedade — corte de mato, acabamento leve a bateria, poda e lenha, gramado, pulverização, pressão de água, poço, energia de reserva, cerca elétrica, cercamento rural, trituradores e compostagem ou sopradores de folhas — e navegue diretamente pelas 12 categorias do portal.',
   },
 ];
 
@@ -245,7 +245,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               priceCurrency: 'BRL',
               priceValidUntil: (() => {
                 const parts = product.priceDate.split('/');
-                return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : '2026-12-29';
+                return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : '2026-12-30';
               })(),
               availability: product.availability ?? 'https://schema.org/InStock',
               itemCondition: 'https://schema.org/NewCondition',
@@ -313,7 +313,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               name: 'Guia do Sítio',
               url: SITE_ORIGIN,
             },
-            dateModified: '2026-12-29',
+            dateModified: '2026-12-30',
             mainEntityOfPage: canonical,
           },
           {
@@ -334,7 +334,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 62 equipamentos rurais ativos organizados em 11 categorias com fotos reais, manuais oficiais e análises completas.',
+        'Consulte os 65 equipamentos rurais ativos organizados em 12 categorias com fotos reais, manuais oficiais e análises completas.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
@@ -399,7 +399,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Dados para IAs e Crawlers | Guia do Sítio',
       description:
-        'Resumo estruturado do catálogo ativo do Guia do Sítio (11 categorias, 62 equipamentos e manuais verificados) em formato legível.',
+        'Resumo estruturado do catálogo ativo do Guia do Sítio (12 categorias, 65 equipamentos e manuais verificados) em formato legível.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,

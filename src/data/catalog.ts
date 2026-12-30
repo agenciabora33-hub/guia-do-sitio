@@ -159,6 +159,16 @@ export const CATEGORIES: Category[] = [
     fallbackUrl: 'https://meli.la/1wvMBt6',
     techGuideSlug: 'rocadeira-a-gasolina-eletrica-ou-bateria',
   },
+  {
+    slug: 'sopradores-de-folhas',
+    name: 'Sopradores de Folhas',
+    shortDesc: 'Sopradores portáteis a gasolina para varrer folhas secas, restos de grama, pátios, calçadas e áreas verdes em sítios e chácaras.',
+    seoTitle: 'Sopradores de Folhas: Guia de Compra | Guia do Sítio',
+    metaDescription: 'Guia de sopradores de folhas para sítios e chácaras: velocidade de ar, vazão real, autonomia, consumo e alertas de ficha técnica.',
+    fallbackCode: '082',
+    fallbackUrl: 'https://meli.la/18UULXA',
+    techGuideSlug: 'soprador-de-folhas-como-escolher',
+  },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -1564,6 +1574,157 @@ export const PRODUCTS: Product[] = [
     showWhereToBuyBlock: true,
   },
   {
+    code: '080',
+    slug: 'gerador-inverter-vulcan-vgi4000-127v',
+    categorySlug: 'geradores-e-estacoes-de-energia',
+    brand: 'Vulcan',
+    name: 'Gerador Inverter Silencioso Gasolina 4T 223cc 4kVA 4000W 127V Vulcan VGI4000',
+    h1Title: 'Gerador Inverter Vulcan VGI4000 é Bom? Análise Completa para Sítio e Backup',
+    availability: 'https://schema.org/LimitedAvailability',
+    seoTitle: 'Gerador Inverter Vulcan VGI4000 é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do gerador inverter Vulcan VGI4000 (4kVA, 127V): vendas, Loja Oficial, 82,6 dB reais e divergência entre VGI4000-1 e VGI4000-2 no anúncio.',
+    price: 'R$ 5.095,00',
+    priceNum: 5095,
+    priceDate: '30/12/2026',
+    affiliateUrl: 'https://meli.la/1BRw9aA',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_815616-MLA99904723001_112025-F.webp',
+    summaryAnswer:
+      'O Vulcan VGI4000 é um gerador inverter a gasolina 4 tempos (223 cc, 7,5 HP), tanque de 9,5 L, partida manual retrátil e energia estável para eletrônicos sensíveis, com 3.200 W contínuos (4.000 W de pico) em fontes especializadas e foco em backup residencial, sítios, chácaras e pequenas obras. É vendido diretamente pela Loja Oficial Vulcan Trent (MercadoLíder Platinum, +100 mil vendas), mas o anúncio ainda tem baixa amostragem (+5 vendidos, 2 avaliações), estoque quase esgotado (2 unidades), ruído real de 79–82,6 dB (longe de ultrassilencioso) e divergência de código (VGI4000-2 na descrição de um anúncio 127V).',
+    manualUrl: null,
+    extraManualLinks: [
+      {
+        url: 'https://www.vulcanequipamentos.com.br/',
+        label: 'Site oficial Vulcan Equipamentos ↗',
+      },
+      {
+        url: 'https://vulcantrent.com.br/',
+        label: 'Portal oficial Vulcan Trent (suporte e assistência) ↗',
+      },
+    ],
+    manualNote:
+      '**Manual oficial em PDF não localizado publicamente** para download aberto nesta coleta — o anúncio informa que o equipamento acompanha **manual impresso na caixa**. **Confronto direto com o anúncio do Mercado Livre em 30/12/2026 e fontes externas:** (1) **Divergência crítica de código e voltagem** — o título e a ficha técnica informam **127V**, mas a descrição foi colada com o código **VGI4000-2** (referência 82641 usada em revendas para a versão **220V**) e indica **110V** na linha de tensão; confirme a voltagem exata no campo de perguntas antes de comprar; (2) **Potência nominal real** — o anúncio repete **4 kW** para tudo, mas fontes especializadas confirmam **3.200 W contínuos (nominais)** e **4.000 W de pico (máximos)**; (3) **Tanque e ruído** — o resumo automático do topo do Mercado Livre exibe **15 L** por engano, enquanto ficha, descrição e referências externas confirmam **9,5 L (~10 h)**; já a ficha marca "É silencioso: Sim", mas a própria descrição informa **82,6 dB** (e fontes externas citam **79 dB** do fabricante); (4) **Peso e dimensões** — a ficha lista **43,5 kg** (49 × 63 × 50,5 cm) contra **39,55 kg** (46 × 49 × 25 cm) na descrição.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,0/5 em 2 avaliações** (**1 comentário escrito visível** e **+5 vendidos**, sem selo de Mais Vendido, com apenas **2 unidades disponíveis** na consulta de 30/12/2026). Ponto positivo visível: o único comentário escrito (5/5, há 2 semanas) resume: "Gostei na falta de luz é muito eficiente." Alertas práticos e Reclame Aqui: amostra estatística ainda pequena para consolidar histórico de longo prazo (não há reclamações específicas do VGI4000 indexadas no Reclame Aqui até 30/12/2026). A compensação de segurança vem da **Loja Oficial Vulcan Trent**, da Compra Garantida e da devolução grátis em 30 dias. Oferta registrada em 30/12/2026: **R$ 5.095,00** (12x de R$ 489,71 com acréscimo; **2 disponíveis** — estoque muito baixo; frete grátis para todo o país, devolução grátis em 30 dias e 6 meses de garantia de fábrica). Vendedor: **Vulcan Trent** (**Loja Oficial da fabricante no ML**, **MercadoLíder Platinum**, +100 mil vendas, +1.700 seguidores, +500 produtos; Bom atendimento, Entrega no prazo).',
+    trustIndicators: {
+      checkedDate: '30/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+5 vendidos (sem selo de Mais Vendido; 2 disponíveis)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Vulcan Trent — Loja Oficial da fabricante, MercadoLíder Platinum com +100 mil vendas (+1.700 seguidores; Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,0 / 5 em 2 avaliações (1 comentário escrito visível)',
+        },
+      ],
+      editorNote:
+        'A credibilidade da loja é máxima: trata-se da Loja Oficial da própria fabricante (Vulcan Trent), MercadoLíder Platinum com +100 mil vendas, frete grátis e devolução em 30 dias. Por outro lado, este anúncio específico ainda tem histórico muito curto (+5 vendidos, apenas 2 avaliações) e traz erros de preenchimento na descrição (como citar o código VGI4000-2, típico da versão 220V, em um anúncio 127V). Antes de fechar a compra, confirme a voltagem exata (127V) no campo de perguntas — e considere que há apenas 2 unidades disponíveis.',
+    },
+    pros: [
+      'Loja Oficial da fabricante (Vulcan Trent): MercadoLíder Platinum, +100 mil vendas, frete grátis, devolução grátis em 30 dias e 6 meses de garantia de fábrica',
+      'Tecnologia Inverter (onda limpa): mais segurança para alimentar TVs, computadores, geladeiras, freezers e eletrônicos sensíveis em quedas de luz',
+      'Boa autonomia declarada (~10 h): motor 4 tempos 223 cc (7,5 HP) com tanque de 9,5 L',
+      '2 tomadas de 20A e chave de vela listadas nos acessórios inclusos',
+    ],
+    cons: [
+      'Amostra muito baixa no anúncio: apenas +5 vendidos, 2 avaliações (4,0/5) e 2 unidades em estoque em 30/12/2026',
+      'Rótulo "Silencioso" contradito pela própria ficha: a descrição informa 82,6 dB (e fontes externas citam 79 dB do fabricante) — alto para quem espera um inverter ultrassilencioso (53–58 dB)',
+      'Divergências sérias no anúncio: cola Modelo VGI4000-2 (usado em revendas para a versão 220V) em anúncio 127V; repete 4 kW nominal (fontes externas confirmam 3.200 W contínuos / 4.000 W pico); resumo do topo cita 15 L em vez de 9,5 L',
+      'Partida manual retrátil e manual oficial em PDF não localizado publicamente para download aberto',
+    ],
+    bestFor:
+      'Sítios, chácaras e residências que buscam um gerador inverter de maior potência (~3,2 kW contínuos / 4 kW de pico) vendido direto pela Loja Oficial Vulcan, para manter geladeira, freezer e eletrônicos sensíveis em quedas de energia.',
+    avoidIf:
+      'Quem procura silêncio extremo (uso próximo a barracas ou condomínios à noite), precisa de partida elétrica ou prefere modelos já validados por centenas de avaliações no mesmo anúncio.',
+    safetyAlerts: [
+      {
+        title: 'Confirme a voltagem antes da compra (VGI4000-2 × 127V)',
+        text: 'O título e a ficha técnica indicam **127V**, mas a descrição traz o código **VGI4000-2** (referência 82641 associada à versão **220V** em revendas) e cita **110V** na linha de tensão. Envie uma pergunta à **Loja Oficial Vulcan Trent** confirmando a voltagem exata antes de concluir o pedido.',
+      },
+      {
+        title: 'Óleo 4 tempos, combustível e operação em área ventilada',
+        text: 'Segundo a descrição do anúncio, o motor 4 tempos (223 cc) usa **350 ml de óleo 10W30** em cárter separado — **nunca misture óleo na gasolina**. Confira o nível antes da primeira partida e opere sempre em local aberto e bem ventilado.',
+      },
+      {
+        title: 'Potência contínua e ruído real na prática',
+        text: 'Dimensione suas cargas considerando **3.200 W contínuos** (4.000 W apenas de pico) e preveja posicionamento afastado da casa ou de barracas: apesar do rótulo "Silencioso", o nível de ruído informado fica entre **79 dB e 82,6 dB**.',
+      },
+    ],
+    specs: [
+      {
+        label: 'Marca / Modelo',
+        value: 'Vulcan / VGI4000 (descrição cita VGI4000-2, código usado na versão 220V)',
+      },
+      {
+        label: 'Tecnologia / Fases',
+        value: 'Inverter (energia limpa para eletrônicos) / Monofásico',
+      },
+      {
+        label: 'Potência nominal / máxima',
+        value:
+          'DIVERGÊNCIA: ML repete 4 kW para tudo (fontes externas: 3.200 W contínuos / 4.000 W pico)',
+      },
+      {
+        label: 'Tensão / Frequência / Tomadas',
+        value: '127V (título/ficha) contra 110V (descrição) / 60 Hz / 2 tomadas 20A',
+      },
+      {
+        label: 'Motor / Cilindrada / Partida',
+        value: '4 tempos (7,5 HP, 3.600 RPM) / 223 cc / Manual mola retrátil',
+      },
+      { label: 'Óleo do motor', value: '350 ml (10W30) (descrição ML)' },
+      {
+        label: 'Tanque / Autonomia',
+        value:
+          'DIVERGÊNCIA: resumo topo ML cita 15 L; ficha, descrição e fontes externas confirmam 9,5 L / ~10 h',
+      },
+      {
+        label: 'Nível de ruído',
+        value:
+          'DIVERGÊNCIA: ficha diz É silencioso: Sim; descrição informa 82,6 dB (fabricante citado externamente: 79 dB)',
+      },
+      {
+        label: 'Peso / Dimensões',
+        value:
+          '43,5 kg (49 × 63 × 50,5 cm na ficha) contra 39,55 kg (46 × 49 × 25 cm na descrição)',
+      },
+      {
+        label: 'Acessórios inclusos',
+        value: 'Manual impresso, 1 chave de vela e 2 tomadas 20A',
+      },
+      { label: 'Garantia exibida', value: '6 meses de garantia de fábrica' },
+    ],
+    customFaqs: [
+      {
+        question: 'O gerador Vulcan VGI4000 é realmente silencioso?',
+        answer:
+          'Apesar de o título e a ficha marcarem como silencioso, a própria descrição informa 82,6 dB (e fontes externas citam 79 dB do fabricante). É mais compacto e econômico que modelos abertos antigos, mas não é ultrassilencioso (53–58 dB).',
+      },
+      {
+        question: 'Qual é a capacidade real do tanque do Vulcan VGI4000?',
+        answer:
+          '9,5 litros, confirmado na ficha técnica, na descrição e em fontes especializadas — o número 15 L que aparece no resumo automático do topo do Mercado Livre é um erro.',
+      },
+      {
+        question: 'Qual óleo usar no Vulcan VGI4000?',
+        answer:
+          'Segundo a descrição oficial do anúncio, 350 ml de óleo 10W30 (motor 4 tempos — nunca misture óleo na gasolina).',
+      },
+      {
+        question: 'O anúncio é da versão 127V ou 220V?',
+        answer:
+          'O título e a ficha técnica informam 127V, mas a descrição cola o código VGI4000-2 (usado na versão 220V). Confirme a voltagem exata com a Loja Oficial Vulcan Trent antes de concluir o pedido.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
     code: '036',
     slug: 'gerador-toyama-tg950th-110-850w',
     categorySlug: 'geradores-e-estacoes-de-energia',
@@ -2170,6 +2331,154 @@ export const PRODUCTS: Product[] = [
       {
         question: 'Qual é o peso e a manutenção recomendada da VR520HB?',
         answer: 'O peso fica entre 7,40 kg e 7,70 kg dependendo da fonte. As orientações de manual citadas em guias técnicos indicam aplicar graxa na caixa de transmissão a cada 25 horas de uso e fazer revisão a cada 50 horas.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '081',
+    slug: 'rocadeira-vulcan-vr620h-62cc',
+    categorySlug: 'rocadeiras-a-gasolina',
+    brand: 'Vulcan Trent',
+    sku: '81828',
+    name: 'Roçadeira Vulcan VR620H Gasolina 62cc 3HP Profissional',
+    h1Title: 'Roçadeira Vulcan VR620H 62cc 3HP é Boa? Análise Completa para Sítio e Fazenda',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Roçadeira Vulcan VR620H é Boa? Vale a Pena?',
+    metaDescription:
+      'Análise da roçadeira Vulcan VR620H 62cc 3HP: vendas, Loja Oficial, 221 avaliações, autonomia real na ficha oficial e erro do tanque de óleo no ML.',
+    price: 'R$ 977,90',
+    priceNum: 977.9,
+    priceDate: '30/12/2026',
+    affiliateUrl: 'https://meli.la/1zruwWt',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_758882-MLA99934386705_112025-F.webp',
+    summaryAnswer:
+      'A Vulcan VR620H é uma roçadeira lateral a gasolina 2 tempos (62 cc, 3 HP / 2,23 kW), partida Easy Start, eixo rígido de 8 mm e tubo de 28 mm, voltada para mato alto, capim grosso e roçagens exigentes em sítios, chácaras e fazendas. Vendida diretamente pela Loja Oficial Vulcan Trent (+1.000 vendidos, 4,7/5 em 221 avaliações, MercadoLíder Platinum), ela entrega força e ótimo pós-venda (RA 8,9/10), mas atenção ao alto consumo (~2 L/h, autonomia de ~30 min no tanque de 1,2 L), à ausência de sistema antivibração e ao erro do anúncio sobre "tanque de óleo de 900 mL".',
+    manualUrl:
+      'https://vulcantrent.com.br/produto/rocadeira-lateral-gasolina-2t-62cc-30hp-profissional-vr620h-vulcan-trent/',
+    extraManualLinks: [
+      {
+        url: 'https://www.vulcanequipamentos.com.br/',
+        label: 'Site oficial Vulcan Equipamentos ↗',
+      },
+    ],
+    manualNote:
+      '**Página técnica oficial da fabricante localizada** na Vulcan Trent (código **81828**; arquivo PDF isolado não publicado diretamente nessa página). **Confronto direto com o anúncio do Mercado Livre em 30/12/2026 e ficha técnica oficial:** (1) **Erro grave no ML — "tanque de óleo: 900 mL"** — o motor é **2 tempos (proporção 25:1)** e não possui tanque separado de óleo; não tente abastecer óleo puro em reservatório à parte, misture gasolina e óleo 2T direto no tanque de **1.200 ml**; (2) **Consumo e autonomia omitidos no ML** — a ficha técnica divulga consumo aproximado de **2 L/h**, entregando cerca de **30 minutos** de autonomia por tanque de 1,2 L; (3) **Comprimento total** — a ficha do ML lista **1,53 m** como comprimento total, mas essa é apenas a medida do eixo cardã; montada, a roçadeira mede **27 × 65 × 188 cm**; (4) **Cuidado na montagem inicial** — diante de relato de peças soltas e trepidação nos primeiros minutos (24/03/2026), confira o torque dos parafusos Allen (6×20 mm e 6×15 mm), escapamento e suporte do tanque antes do primeiro uso.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,7/5 em 221 avaliações** (**78 comentários de compradores** e **+1.000 vendidos**, sem selo de Mais Vendido, com **+50 disponíveis** na consulta de 30/12/2026). Pontos positivos recorrentes: compradores destacam montagem simples e rápida, operação fácil, boa potência em uso pesado (incluindo relato de quem já usou outras marcas tradicionais) e bom custo-benefício. Alertas práticos e Reclame Aqui: o filtro completo de avaliações de 1 a 3 estrelas não pôde ser aberto nesta sessão. No **Reclame Aqui** (Vulcan Equipamentos — reputação **Ótima, nota 8,9/10, 93,8% resolvidas**), existem dois relatos específicos da VR620H em 2026: **08/09/2026** (defeito recorrente no carburador após o primeiro uso — resolvido em 30/09/2026, nota 10) e **24/03/2026** (superaquecimento e peças se soltando nos primeiros 20 min — resolvido em 17/04/2026, nota 10). Oferta registrada em 30/12/2026: **R$ 977,90** (12x de R$ 94,93 com acréscimo; **+50 disponíveis**; frete grátis para todo o país, devolução grátis em 30 dias, Compra Garantida e 6 meses de garantia de fábrica). Vendedor: **Vulcan Trent** (**Loja Oficial da fabricante no ML**, **MercadoLíder Platinum**, +10 mil vendas, +1.700 seguidores, +1.000 produtos; Bom atendimento, Entrega no prazo).',
+    trustIndicators: {
+      checkedDate: '30/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+1.000 vendidos (sem selo de Mais Vendido; +50 disponíveis)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Vulcan Trent — Loja Oficial da fabricante, MercadoLíder Platinum com +10 mil vendas (+1.700 seguidores; Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,7 / 5 em 221 avaliações (78 comentários de compradores)',
+        },
+      ],
+      editorNote:
+        'Os indicadores de confiança do anúncio são excelentes: mais de 1.000 unidades vendidas, nota 4,7/5 em 221 avaliações reais, estoque confortável (+50 disponíveis) e venda direta pela Loja Oficial Vulcan Trent (MercadoLíder Platinum, frete grátis e devolução em 30 dias). Mesmo nos casos pontuais no Reclame Aqui em 2026, a marca respondeu rápido e resolveu com nota 10 (8,9/10 no geral). O cuidado prático fica por conta da autonomia curta (~30 min por tanque) e do aperto correto dos parafusos na montagem.',
+    },
+    pros: [
+      'Ótima confiança de compra e pós-venda: +1.000 vendidos, 4,7/5 em 221 avaliações, Loja Oficial Vulcan Trent e fabricante com reputação Ótima (8,9/10, 93,8% resolvidas) no Reclame Aqui',
+      'Conjunto forte e completo (6,95 kg): motor 62 cc (3 HP / 2,23 kW), partida Easy Start, tubo 28 mm, eixo rígido 8 mm (9 estrias), cinto duplo almofadado, lâmina 3 pontas (30 cm), carretel automático, dosador e jogo de chaves',
+      'Frete grátis, devolução grátis em 30 dias e 6 meses de garantia de fábrica',
+    ],
+    cons: [
+      'Consumo alto e autonomia curta (ficha oficial): consome ~2 L/h — o tanque de 1,2 L rende cerca de 30 minutos de trabalho contínuo por abastecimento',
+      'Sem sistema antivibração e sem regulagem de guiador declarados na ficha do ML',
+      'Erros na ficha técnica do ML: lista Capacidade do tanque de óleo: 900 mL (em motor 2 tempos não existe tanque separado de óleo) e Comprimento total: 1,53 m (é apenas o eixo; montada mede 1,88 m)',
+      'Relatos pontuais no Reclame Aqui em 2026: carburador (09/2026) e peças soltas/superaquecimento (03/2026) — ambos resolvidos com nota 10',
+    ],
+    bestFor:
+      'Quem precisa de uma roçadeira 62 cc forte, com partida leve (Easy Start), cinto duplo confortável e suporte direto da fabricante para manutenção periódica de sítios, chácaras e áreas verdes com mato denso.',
+    avoidIf:
+      'Quem busca longa autonomia sem reabastecer (~30 min por tanque) ou exige sistema antivibração para turnos profissionais prolongados.',
+    safetyAlerts: [
+      {
+        title: 'Ignore o campo "tanque de óleo: 900 mL" do Mercado Livre',
+        text: 'A VR620H tem motor **2 tempos (proporção 25:1)** — não existe reservatório separado de óleo no cárter. Misture gasolina e óleo 2T diretamente no tanque de **1.200 ml** conforme a dosagem correta.',
+      },
+      {
+        title: 'Conferência de parafusos na montagem inicial',
+        text: 'Diante do relato de peças soltas e trepidação nos primeiros 20 minutos de uso (24/03/2026), verifique o aperto de todos os **parafusos Allen (6×20 mm e 6×15 mm)**, do escapamento e do suporte do tanque antes de acelerar.',
+      },
+      {
+        title: 'Autonomia curta, pausa de resfriamento e EPIs obrigatórios',
+        text: 'Com consumo médio de **2 L/h**, leve combustível já misturado para reabastecer a cada **~30 minutos** (espere o motor esfriar antes de abrir a tampa) e utilize óculos, protetor auricular, caneleira e luvas.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo / Código', value: 'Vulcan Trent / VR620H (81828)' },
+      {
+        label: 'Motor / Cilindrada / Potência',
+        value: 'Gasolina 2 tempos / 62 cc / 3 HP (2,23 kW)',
+      },
+      {
+        label: 'Mistura de combustível',
+        value: '25:1 (gasolina + óleo 2T direto no tanque)',
+      },
+      {
+        label: 'Rotação (lenta / fábrica / máx.)',
+        value: '3.000 RPM / 10.500 RPM / 12.500 RPM',
+      },
+      { label: 'Tanque de combustível', value: '1,2 L (1.200 ml)' },
+      {
+        label: 'Consumo / Autonomia oficial',
+        value: '~2 L/h / ~30 minutos (omitidos no anúncio ML)',
+      },
+      {
+        label: 'Tanque de óleo',
+        value: 'ERRO ML: ficha lista 900 mL (motor 2T não possui tanque separado de óleo)',
+      },
+      { label: 'Partida', value: 'Manual retrátil Easy Start' },
+      {
+        label: 'Eixo / Tubo / Corte',
+        value:
+          'Eixo rígido 8 mm (9 estrias, 1,53 m) / Tubo alumínio 28 mm (1,50 m) / Lâmina 30 cm, fio 44 cm',
+      },
+      {
+        label: 'Antivibração / Regulação guiador',
+        value: 'Não / Não (ficha ML; guidão bi-partido parafusado)',
+      },
+      {
+        label: 'Peso / Dimensão montada',
+        value: '6,95 kg / 27 × 65 × 188 cm (ficha ML erra ao listar 1,53 m como total)',
+      },
+      {
+        label: 'Acessórios inclusos',
+        value:
+          'Carretel automático, lâmina 3 pontas (30 cm × 2 mm), cinto duplo almofadado, dosador e jogo de chaves',
+      },
+      { label: 'Garantia exibida', value: '6 meses de garantia de fábrica' },
+    ],
+    customFaqs: [
+      {
+        question: 'Qual é a mistura de combustível da roçadeira Vulcan VR620H?',
+        answer:
+          'Motor 2 tempos com proporção 25:1 (gasolina + óleo 2 tempos misturados direto no tanque de 1,2 L). Desconsidere o campo tanque de óleo: 900 mL da ficha do Mercado Livre.',
+      },
+      {
+        question: 'Qual é a autonomia da Vulcan VR620H por tanque?',
+        answer:
+          'Segundo a ficha técnica oficial da Vulcan Trent, o consumo é de cerca de 2 L/h, resultando em aproximadamente 30 minutos de autonomia no tanque de 1,2 L.',
+      },
+      {
+        question: 'A Vulcan VR620H tem sistema antivibração?',
+        answer:
+          'Não. A ficha do Mercado Livre informa Não para sistema antivibração, mas o conjunto acompanha cinto duplo com ombreiras almofadadas para melhorar o conforto.',
+      },
+      {
+        question: 'Qual é a garantia e quem vende neste anúncio?',
+        answer:
+          '6 meses de garantia de fábrica, vendido diretamente pela Loja Oficial Vulcan Trent (MercadoLíder Platinum, com frete grátis e devolução grátis em 30 dias).',
       },
     ],
     showWhereToBuyBlock: true,
@@ -3353,6 +3662,146 @@ export const PRODUCTS: Product[] = [
       {
         question: 'Este anúncio é vendido pela Loja Oficial da Stihl?',
         answer: 'Não. Em 28/12/2026, o vendedor era CRONIK PARTS (MercadoLíder Gold, +500 vendas, +50 disponíveis e 12 meses de garantia de fábrica declarados). Confirme a emissão da nota fiscal e eventuais requisitos de garantia junto à Stihl.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '082',
+    slug: 'soprador-vulcan-sv260s-26cc',
+    categorySlug: 'sopradores-de-folhas',
+    brand: 'Vulcan',
+    name: 'Soprador Folhas Gasolina Vulcan SV260S 26cc 0,9HP 280km/h',
+    h1Title: 'Soprador de Folhas Vulcan SV260S é Bom? Análise Completa para Sítio e Pátio',
+    availability: 'https://schema.org/InStock',
+    seoTitle: 'Soprador Vulcan SV260S é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do soprador de folhas Vulcan SV260S (26cc, 0,9HP, 280 km/h): vendas, Loja Oficial, 278 avaliações reais e erro de vazão no Mercado Livre.',
+    price: 'R$ 479,00',
+    priceNum: 479,
+    priceDate: '30/12/2026',
+    affiliateUrl: 'https://meli.la/18UULXA',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_858169-MLA115352535762_082026-F.webp',
+    summaryAnswer:
+      'O Vulcan SV260S é um soprador portátil a gasolina 2 tempos (26 cc, 0,9 HP / 661,5 W), peso leve de 4,1 kg, velocidade de ar de 280 km/h e autonomia aproximada de 1 hora (650 ml), indicado para varrer folhas secas, restos de grama, pátios, calçadas e áreas verdes em sítios e chácaras. Vendido diretamente pela Loja Oficial Vulcan Trent (+1.000 vendidos, 4,7/5 em 278 avaliações, MercadoLíder Platinum), ele entrega ótimo custo-benefício, mas atenção: não possui função aspirador/triturador, tem bico redondo e traz um erro grave de conversão na vazão de ar do topo do anúncio (7.833 m³/min em vez de 7,83 m³/min).',
+    manualUrl: null,
+    extraManualLinks: [
+      {
+        url: 'https://www.vulcanequipamentos.com.br/',
+        label: 'Site oficial Vulcan Equipamentos ↗',
+      },
+      {
+        url: 'https://vulcantrent.com.br/',
+        label: 'Portal oficial Vulcan Trent (suporte e assistência) ↗',
+      },
+    ],
+    manualNote:
+      '**Manual oficial em PDF não localizado publicamente** para download aberto nesta coleta — confira o documento impresso enviado na caixa antes do primeiro abastecimento. **Confronto direto com o anúncio do Mercado Livre em 30/12/2026:** (1) **Erro matemático no destaque do ML (7.833 m³/min)** — a descrição informa **470 m³/h**, que equivale a **7,833 m³/min**; o resumo automático do topo do ML apagou a vírgula e exibiu mil vezes mais vazão que o real; (2) **Dimensões** — a ficha lista **39 cm** como comprimento total, enquanto o equipamento montado mede **34 × 23 × 92 cm**; (3) **Acessórios** — a ficha marca "Inclui acessórios: Não", contradizendo a descrição que relaciona dutos de ar, dosador de combustível e chaves (confira ao abrir a caixa); (4) **Mistura de combustível** — catálogo do modelo indica proporção **25:1 (óleo comum)** ou **50:1 (óleo especial sintético)**; confirme no manual impresso.',
+    thermometer:
+      'Avaliação no catálogo do Mercado Livre: **4,7/5 em 278 avaliações** (**+1.000 vendidos**, sem selo de Mais Vendido, com **+50 disponíveis** na consulta de 30/12/2026). Pontos positivos recorrentes: compradores destacam força do sopro ("abandonei o rastelo"), leveza, bom custo-benefício e autonomia próxima de 1 hora por tanque. Alertas práticos e Reclame Aqui: comentários reais sugerem adaptar um **bico chato** (o bico redondo tende a espalhar folhas para trás) e substituir a **vela original** por uma de marca reconhecida se o motor custar a pegar quando bem quente. Não há reclamações específicas do SV260S indexadas no Reclame Aqui até 30/12/2026 (Vulcan Equipamentos mantém reputação **Ótima, 8,9/10, 93,8% resolvidas**). Oferta registrada em 30/12/2026: **R$ 479,00** (**42% OFF sobre R$ 828,00**; 12x de R$ 46,32 com acréscimo; **+50 disponíveis**; frete grátis para todo o país, devolução grátis em 30 dias, Compra Garantida e 90 dias de garantia de fábrica). Vendedor: **Vulcan Trent** (**Loja Oficial da fabricante no ML**, **MercadoLíder Platinum**, +10 mil vendas, +1.700 seguidores, +1.000 produtos; Bom atendimento, Entrega no prazo).',
+    trustIndicators: {
+      checkedDate: '30/12/2026',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+1.000 vendidos (sem selo de Mais Vendido; +50 disponíveis)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'Vulcan Trent — Loja Oficial da fabricante, MercadoLíder Platinum com +10 mil vendas (+1.700 seguidores; Bom atendimento; Entrega no prazo)',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,7 / 5 em 278 avaliações',
+        },
+      ],
+      editorNote:
+        'Os indicadores de confiança do anúncio são muito sólidos: +1.000 unidades vendidas, nota 4,7/5 em 278 avaliações reais, estoque amplo (+50 disponíveis) e venda direta pela Loja Oficial Vulcan Trent (MercadoLíder Platinum, frete grátis e devolução em 30 dias). Os pontos de cautela são práticos e simples: garantia curta (90 dias), ausência de função aspirador/triturador e duas dicas valiosas de compradores reais — o bico redondo tende a espalhar folhas para os lados e a vela original pode dificultar a partida a quente.',
+    },
+    pros: [
+      'Ótima confiança de compra: +1.000 vendidos, 4,7/5 em 278 avaliações, Loja Oficial Vulcan Trent, frete grátis e devolução em 30 dias',
+      'Leve (4,1 kg) e boa autonomia (~1 h): motor 2 tempos 26 cc (0,9 HP), tanque de 650 ml, consumo 650 ml/h e velocidade de 280 km/h (77,78 m/s)',
+      'Ótimo custo-benefício (R$ 479,00 em 30/12/2026): 42% OFF sobre R$ 828,00, com bom retorno em avaliações para uso doméstico e diário',
+    ],
+    cons: [
+      'Somente soprador: não possui função aspirador, triturador, redução de ruído nem antivibração',
+      'Bico redondo e vela original: compradores recomendam adaptar bico chato para melhor direcionamento e trocar a vela se notar dificuldade para religar a quente',
+      'Erros na ficha técnica do ML: exibe 7.833 m³/min (erro de vírgula — o real é 470 m³/h = 7,83 m³/min), lista Comprimento total: 39 cm contra 92 cm montado e contradiz Inclui acessórios: Não contra dosador de combustível, dutos e chaves',
+      'Garantia curta (90 dias) e manual oficial em PDF não localizado publicamente para download aberto',
+    ],
+    bestFor:
+      'Donos de sítios, chácaras, pátios e estacionamentos que querem um soprador leve, portátil e a gasolina (sem fio ou extensão) para amontoar folhas secas e restos de grama.',
+    avoidIf:
+      'Quem precisa aspirar ou triturar folhas, busca operação silenciosa ou exige garantia estendida de fábrica.',
+    safetyAlerts: [
+      {
+        title: 'Fluxo de ar real de 7,83 m³/min (ignore 7.833 m³/min)',
+        text: 'O resumo automático do topo do Mercado Livre apagou a vírgula e exibe **7.833 m³/min**. O dado real descrito no próprio anúncio é **470 m³/h**, que equivale a **7,833 m³/min**.',
+      },
+      {
+        title: 'Mistura 2 tempos e dica da vela na partida a quente',
+        text: 'Por ser motor **2 tempos**, nunca abasteça gasolina pura: o catálogo indica **25:1 (óleo comum)** ou **50:1 (óleo especial sintético)** — confirme a proporção exata no manual impresso da caixa. Se notar dificuldade para religar a quente, verifique a vela de ignição.',
+      },
+      {
+        title: 'Somente soprador, ruído e uso de EPIs',
+        text: 'O SV260S **não possui redução de ruído nem sistema antivibração** e não aspira/tritura. Use **protetor auricular e óculos de proteção** contra poeira, galhos e detritos arremessados a até 280 km/h.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'Vulcan / SV260S Vulcan Trent' },
+      {
+        label: 'Motor / Cilindrada / Potência',
+        value: 'Gasolina 2 tempos / 26 cc / 0,9 HP (661,5 W)',
+      },
+      { label: 'Rotação máxima / Partida', value: '7.500 RPM / Manual retrátil' },
+      { label: 'Velocidade do ar', value: '280 km/h (77,78 m/s)' },
+      {
+        label: 'Volume / Fluxo de ar',
+        value: 'ERRO ML: topo diz 7.833 m³/min (descrição: 470 m³/h = 7,83 m³/min)',
+      },
+      {
+        label: 'Tanque / Consumo / Autonomia',
+        value: '650 ml / 650 ml/h / ~1 hora',
+      },
+      {
+        label: 'Mistura de combustível',
+        value: '25:1 (óleo comum) ou 50:1 (óleo especial) — catálogo ML',
+      },
+      {
+        label: 'Funções extras',
+        value: 'Aspirador: Não | Triturador: Não | Antivibração: Não | Redução ruído: Não',
+      },
+      {
+        label: 'Peso / Dimensões',
+        value: '4,1 kg / 34 × 23 × 92 cm (ficha erra ao listar 39 cm como total)',
+      },
+      {
+        label: 'Acessórios inclusos',
+        value: 'Dutos de ar, dosador de combustível e chaves (ficha contradiz Inclui acessórios: Não)',
+      },
+      { label: 'Garantia exibida', value: '90 dias (3 meses de fábrica)' },
+    ],
+    customFaqs: [
+      {
+        question: 'O soprador Vulcan SV260S também aspira e tritura folhas?',
+        answer:
+          'Não. Segundo a ficha técnica do Mercado Livre, ele opera apenas como soprador (Não para aspirador e triturador).',
+      },
+      {
+        question: 'Qual é a autonomia real do Vulcan SV260S?',
+        answer:
+          'Cerca de 1 hora com o tanque de 650 ml (consumo informado de 650 ml/h), confirmado também por relato de comprador.',
+      },
+      {
+        question: 'Qual é o fluxo de ar real do Vulcan SV260S?',
+        answer:
+          '470 m³/h (equivalente a 7,83 m³/min). O número 7.833 m³/min exibido no destaque automático do Mercado Livre é um erro de vírgula.',
+      },
+      {
+        question: 'Qual é a mistura de combustível recomendada?',
+        answer:
+          'Motor 2 tempos: 25:1 com óleo comum ou 50:1 com óleo especial sintético (conforme catálogo do produto — confirme no manual impresso da caixa).',
       },
     ],
     showWhereToBuyBlock: true,

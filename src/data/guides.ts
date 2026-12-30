@@ -260,6 +260,69 @@ export const GUIDES: EditorialGuide[] = [
     ],
   },
   {
+    slug: 'marca-vulcan',
+    kind: 'brand',
+    title: 'Equipamentos Vulcan no Sítio: Guia da Marca e Modelos Analisados',
+    shortTitle: 'Guia de Marca: Vulcan',
+    seoTitle: 'Vulcan no Sítio: Guia da Marca e Modelos',
+    metaDescription:
+      'Conheça os 5 equipamentos Vulcan analisados no Guia do Sítio: motosserra, roçadeiras VR520HB e VR620H, gerador VGI4000 e soprador SV260S.',
+    summaryAnswer:
+      'A Vulcan (Vulcan Trent) marca presença em quatro categorias ativas do Guia do Sítio: motosserras a gasolina, roçadeiras a gasolina, geradores inverter e sopradores de folhas. Com cinco modelos ativos publicados — motosserra VSL550 55cc, roçadeiras VR520HB 52cc e VR620H 62cc, gerador inverter VGI4000 127V e soprador SV260S 26cc —, este guia reúne cuidados de documentação, óleo, voltagem e nota fiscal.',
+    updatedAt: '30/12/2026',
+    brandMatch: 'Vulcan',
+    relatedCategorySlugs: [
+      'rocadeiras-a-gasolina',
+      'sopradores-de-folhas',
+      'geradores-e-estacoes-de-energia',
+      'motosserras-a-gasolina',
+    ],
+    relatedGuideSlugs: [
+      'marca-toyama',
+      'motosserra-uso-leve-ou-profissional',
+      'rocadeira-2-tempos-ou-4-tempos',
+    ],
+    sections: [
+      {
+        heading: 'Cuidados práticos antes de comprar equipamentos Vulcan',
+        paragraphs: [
+          'Os produtos Vulcan analisados no portal abrangem tanto motores 2 tempos (motosserra VSL550, roçadeiras VR520HB e VR620H e soprador SV260S) quanto motor 4 tempos (gerador inverter VGI4000). Por isso, o primeiro cuidado é não confundir a lubrificação: em máquinas 2 tempos, o óleo 2T vai misturado à gasolina na proporção indicada no manual; já no gerador 4 tempos, o óleo 10W30 vai em cárter separado.',
+          'Em anúncios de marketplace — mesmo em grandes lojas — vale conferir código de modelo, vazão, voltagem e acessórios inclusos antes da compra. No gerador VGI4000, a descrição cita o código VGI4000-2 (usado em revendas para a versão 220V) em um anúncio 127V; na roçadeira VR620H, a ficha lista equivocadamente tanque de óleo de 900 mL mesmo sendo motor 2T; no soprador SV260S, o resumo automático exibe 7.833 m³/min em vez de 7,83 m³/min; e na VR520HB, confira se a nota fiscal identifica corretamente a haste bipartida (VR520HB).',
+        ],
+        bullets: [
+          'Confirme sempre o manual impresso na caixa e a etiqueta técnica do equipamento ao receber o pedido.',
+          'Nos modelos 2 tempos (VSL550, VR520HB, VR620H e SV260S), prepare a mistura de combustível com precisão e use EPIs completos (incluindo protetor auricular e óculos).',
+          'No gerador inverter VGI4000 (4 tempos), abasteça 350 ml de óleo 10W30 no cárter e valide a voltagem (127V ou 220V) antes do pagamento.',
+          'Guarde a nota fiscal para acionamento de garantia e localização de assistência autorizada pelo portal oficial Vulcan Trent.',
+        ],
+      },
+      {
+        heading: 'Modelos Vulcan ativos analisados no portal',
+        paragraphs: [
+          'Em [motosserras a gasolina](/categorias/motosserras-a-gasolina/), está publicada a análise da [Motosserra Vulcan VSL550 55cc 3 HP Sabre 18"](/artigos/motosserra-vulcan-vsl550-55cc-18pol/). Na categoria de [roçadeiras a gasolina](/categorias/rocadeiras-a-gasolina/), entram a [Roçadeira Lateral Vulcan Trent VR520HB 52cc 2,5 HP](/artigos/rocadeira-vulcan-vr520hb-52cc/) e a [Roçadeira Vulcan VR620H Gasolina 62cc 3HP](/artigos/rocadeira-vulcan-vr620h-62cc/). Em [geradores e estações de energia](/categorias/geradores-e-estacoes-de-energia/), está disponível o review do [Gerador Inverter Vulcan VGI4000 4kVA 127V](/artigos/gerador-inverter-vulcan-vgi4000-127v/). Já em [sopradores de folhas](/categorias/sopradores-de-folhas/), entra o [Soprador de Folhas Vulcan SV260S 26cc 0,9HP](/artigos/soprador-vulcan-sv260s-26cc/).',
+          'Cada análise confronta os dados do anúncio no Mercado Livre com fontes verificadas e manuais disponíveis, apresenta indicadores reais da loja e exibe a data exata da consulta de preço.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Quais equipamentos Vulcan estão analisados atualmente no Guia do Sítio?',
+        answer:
+          'Atualmente há cinco modelos ativos: a motosserra VSL550 55cc (sabre 18"), a roçadeira lateral VR520HB 52cc (tubo bipartido), a roçadeira VR620H 62cc (3 HP), o gerador inverter a gasolina VGI4000 4kVA 127V e o soprador de folhas SV260S 26cc.',
+      },
+      {
+        question: 'Todos os produtos Vulcan usam óleo misturado na gasolina?',
+        answer:
+          'Não. Os motores 2 tempos (motosserra VSL550, roçadeiras VR520HB e VR620H e soprador SV260S) exigem mistura de gasolina com óleo 2T no mesmo tanque. Já o gerador inverter VGI4000 tem motor 4 tempos e recebe óleo 10W30 em cárter separado.',
+      },
+      {
+        question: 'Onde solicitar suporte e assistência técnica Vulcan no Brasil?',
+        answer:
+          'A fabricante mantém canais oficiais nos sites vulcanequipamentos.com.br e vulcantrent.com.br. Guarde a nota fiscal e confira o código exato da etiqueta ao abrir chamado de garantia.',
+      },
+    ],
+  },
+  {
     slug: 'rocadeira-2-tempos-ou-4-tempos',
     kind: 'tech',
     title: 'Roçadeira 2 Tempos ou 4 Tempos: Entenda as Diferenças Técnicas',
@@ -577,7 +640,11 @@ export const GUIDE_BY_SLUG = new Map<string, EditorialGuide>(GUIDES.map((g) => [
 export function getBrandGuideForProduct(product: Product): EditorialGuide | null {
   const brandNorm = product.brand.trim().toLowerCase();
   return (
-    GUIDES.find((g) => g.kind === 'brand' && g.brandMatch?.toLowerCase() === brandNorm) ?? null
+    GUIDES.find((g) => {
+      if (g.kind !== 'brand' || !g.brandMatch) return false;
+      const target = g.brandMatch.toLowerCase();
+      return brandNorm === target || brandNorm.startsWith(`${target} `);
+    }) ?? null
   );
 }
 

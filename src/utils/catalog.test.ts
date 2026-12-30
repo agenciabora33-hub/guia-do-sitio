@@ -10,9 +10,9 @@ import { generateLlmsTxt, generateSitemapXml, getRegisteredRoutes } from './rout
 import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
-test('PRD Master V5 catalog has exactly 11 categories and 62 active products', () => {
-  assert.equal(CATEGORIES.length, 11);
-  assert.equal(PRODUCTS.length, 62);
+test('PRD Master V5 catalog has exactly 12 categories and 65 active products', () => {
+  assert.equal(CATEGORIES.length, 12);
+  assert.equal(PRODUCTS.length, 65);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -29,7 +29,7 @@ test('PRD Master V5 catalog has exactly 11 categories and 62 active products', (
     assert.ok(p.imageUrl.includes('.webp'));
     assert.ok(p.price.startsWith('R$ '));
     assert.ok(
-      ['20/12/2026', '27/12/2026', '28/12/2026', '29/12/2026'].includes(p.priceDate),
+      ['20/12/2026', '27/12/2026', '28/12/2026', '29/12/2026', '30/12/2026'].includes(p.priceDate),
       `Unexpected priceDate on ${p.code}: ${p.priceDate}`
     );
     assert.ok(p.affiliateUrl.startsWith('https://meli.la/'));
@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 7 + 11 + 62); // 89 total active indexable routes
+  assert.equal(routes.length, 9 + 8 + 12 + 65); // 94 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -108,12 +108,12 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   const sitemap = generateSitemapXml();
   const routes = getRegisteredRoutes();
   assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length);
-  assert.ok(sitemap.includes('<lastmod>2026-12-29</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-30</lastmod>'));
   assert.equal(sitemap.includes('gerador-inteligente-24v-1800w-caminhao-motorhome'), false);
   assert.equal(sitemap.includes('central-cerca-eletrica-ecr-18-plus-jfl'), false);
 
   const llms = generateLlmsTxt();
-  assert.ok(llms.includes('29 de Dezembro de 2026'));
+  assert.ok(llms.includes('30 de Dezembro de 2026'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
   assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
@@ -236,7 +236,7 @@ test('Código 056 Trapp TR-200 1,5CV and trituradores-e-compostagem category hav
 
 test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with complete specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const vulcan = PRODUCTS.find((p) => p.code === '058');
   assert.ok(vulcan);
@@ -265,7 +265,7 @@ test('Código 058 Vulcan Trent VR520HB 52cc joins rocadeiras-a-gasolina with com
 
 test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 official URLs, 12 specs, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const toyama = PRODUCTS.find((p) => p.code === '059');
   assert.ok(toyama);
@@ -296,7 +296,7 @@ test('Código 059 Toyama TBC43H 42,7cc joins rocadeiras-a-gasolina with 3 offici
 
 test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 official URLs, 13 specs, FAQs, 27/12/2026 date and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const toyama = PRODUCTS.find((p) => p.code === '060');
   assert.ok(toyama);
@@ -331,7 +331,7 @@ test('Código 060 Toyama TBC52H 51,6cc joins rocadeiras-a-gasolina with 2 offici
 
 test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official URLs, 18 specs, sku/gtin13 JSON-LD, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const branco = PRODUCTS.find((p) => p.code === '061');
   assert.ok(branco);
@@ -548,7 +548,7 @@ test('Código 066 Tramontina CE35P 1300W 220V joins cortadores-e-tratores-de-gra
 
 test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with LimitedAvailability, sku, 3 official URLs, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const honda = PRODUCTS.find((p) => p.code === '067');
   assert.ok(honda);
@@ -593,7 +593,7 @@ test('Código 067 Honda UMK435 35,8cc 4 Tempos joins rocadeiras-a-gasolina with 
 
 test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 official URLs, sku, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const toyama4t = PRODUCTS.find((p) => p.code === '068');
   assert.ok(toyama4t);
@@ -638,7 +638,7 @@ test('Código 068 Toyama TBC40X-4S 4T 38,9cc joins rocadeiras-a-gasolina with 3 
 
 test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 2 official PDFs, sku, 13 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const umk450 = PRODUCTS.find((p) => p.code === '069');
   assert.ok(umk450);
@@ -684,7 +684,7 @@ test('Código 069 Honda UMK450 47,9cc 4 Tempos joins rocadeiras-a-gasolina with 
 
 test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualUrl null, 12 specs, 3 alerts, FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const truerza = PRODUCTS.find((p) => p.code === '070');
   assert.ok(truerza);
@@ -721,7 +721,7 @@ test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualU
 
 test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailability, 3 official URLs, 14 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const fs55 = PRODUCTS.find((p) => p.code === '071');
   assert.ok(fs55);
@@ -764,7 +764,7 @@ test('Código 071 Stihl FS 55 joins rocadeiras-a-gasolina with LimitedAvailabili
 
 test('Código 072 Stihl FS 85 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const fs85 = PRODUCTS.find((p) => p.code === '072');
   assert.ok(fs85);
@@ -858,7 +858,7 @@ test('GSC indexing PRD: Grupo A 7 URLs are active & indexable; Grupo B and legac
 
 test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 official URLs, 13 specs, 3 alerts, 5 FAQs and zero commission leak', () => {
   const catProducts = getProductsByCategory('rocadeiras-a-gasolina');
-  assert.equal(catProducts.length, 17);
+  assert.equal(catProducts.length, 18);
 
   const fs120 = PRODUCTS.find((p) => p.code === '073');
   assert.ok(fs120);
@@ -891,7 +891,7 @@ test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-120/'));
-  assert.ok(sitemap.includes('<lastmod>2026-12-29</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-30</lastmod>'));
   assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-120/'));
 
   const serialized = JSON.stringify(fs120);
@@ -912,7 +912,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     getTechGuideForCategory,
   } = await import('../data/guides.ts');
 
-  assert.equal(GUIDES.length, 7);
+  assert.equal(GUIDES.length, 8);
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   const inactiveCodes = new Set(['024', '035', '042']);
@@ -942,10 +942,12 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
   const toyamaGuide = GUIDES.find((g) => g.slug === 'marca-toyama')!;
   const bluettiGuide = GUIDES.find((g) => g.slug === 'marca-bluetti')!;
   const teknaGuide = GUIDES.find((g) => g.slug === 'marca-tekna')!;
+  const vulcanGuide = GUIDES.find((g) => g.slug === 'marca-vulcan')!;
   assert.equal(getProductsForBrandGuide(stihlGuide).length, 4);
   assert.equal(getProductsForBrandGuide(toyamaGuide).length, 9);
   assert.equal(getProductsForBrandGuide(bluettiGuide).length, 2);
   assert.equal(getProductsForBrandGuide(teknaGuide).length, 3);
+  assert.equal(getProductsForBrandGuide(vulcanGuide).length, 5);
 
   for (const p of PRODUCTS) {
     const rel = getRelatedProducts(p, 4);
@@ -964,7 +966,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     }
   }
 
-  assert.ok(llms.includes('## Guias Técnicos e de Marca (7)'));
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (8)'));
   assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
   assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
 
@@ -1028,9 +1030,9 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 62);
-  assert.equal(stats.totalCategorias, 11);
-  assert.equal(stats.dataUltimaVerificacao, '29/12/2026');
+  assert.equal(stats.totalProdutosAtivos, 65);
+  assert.equal(stats.totalCategorias, 12);
+  assert.equal(stats.dataUltimaVerificacao, '30/12/2026');
 
   const seo = getRouteSeoMeta(resolveRoute('/sobre/'));
   assert.equal(seo.title, 'Sobre o Guia do Sítio | Cláudio Ribeiro');
@@ -1056,7 +1058,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 62);
+  assert.equal(PRODUCTS.length, 65);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1327,7 +1329,7 @@ test('Código 078 Toyama TG8000CXER 7,2 kVA joins geradores-e-estacoes-de-energi
 test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with single-hop 301s, honest missing-PDF state and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 62);
+  assert.equal(PRODUCTS.length, 65);
   assert.equal(PRODUCTS.some((p) => p.code === '004'), false);
   assert.equal(resolveRoute('/artigos/rocadeira-nakasaki-78cc-3-8hp/').kind, 'not-found');
 
@@ -1401,4 +1403,198 @@ test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with sin
   assert.equal(serialized.includes('[nao verificado]'), false);
 });
 
+test('Código 080 Vulcan VGI4000 127V unlocks /guias/marca-vulcan/ with 3 active models and zero commission leak', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
 
+  assert.equal(PRODUCTS.length, 65);
+  const vgi = PRODUCTS.find((p) => p.code === '080');
+  assert.ok(vgi);
+  assert.equal(vgi.slug, 'gerador-inverter-vulcan-vgi4000-127v');
+  assert.equal(vgi.categorySlug, 'geradores-e-estacoes-de-energia');
+  assert.equal(vgi.brand, 'Vulcan');
+  assert.equal(vgi.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal(vgi.manualUrl, null);
+  assert.equal(vgi.price, 'R$ 5.095,00');
+  assert.equal(vgi.priceNum, 5095);
+  assert.equal(vgi.priceDate, '30/12/2026');
+  assert.equal(vgi.affiliateUrl, 'https://meli.la/1BRw9aA');
+  assert.ok(vgi.trustIndicators && vgi.trustIndicators.rows.length === 3);
+  assert.ok(vgi.specs && vgi.specs.length === 11);
+  assert.ok(vgi.safetyAlerts && vgi.safetyAlerts.length === 3);
+  assert.ok(vgi.customFaqs && vgi.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-inverter-vulcan-vgi4000-127v/'));
+  assert.equal(seo.title, 'Gerador Inverter Vulcan VGI4000 é Bom? Vale a Pena?');
+  assert.equal(seo.title.length, 51);
+  assert.equal(seo.description.length, 146);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/gerador-inverter-vulcan-vgi4000-127v/'
+  );
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.price, 5095);
+  assert.equal(offers.priceValidUntil, '2026-12-30');
+  assert.equal(offers.availability, 'https://schema.org/LimitedAvailability');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const vulcanGuide = GUIDE_BY_SLUG.get('marca-vulcan');
+  assert.ok(vulcanGuide);
+  const vulcanProducts = getProductsForBrandGuide(vulcanGuide);
+  assert.equal(vulcanProducts.length, 5);
+  assert.deepEqual(
+    vulcanProducts.map((p) => p.code).sort(),
+    ['010', '058', '080', '081', '082']
+  );
+  for (const vp of vulcanProducts) {
+    assert.equal(getBrandGuideForProduct(vp)?.slug, 'marca-vulcan');
+  }
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/gerador-inverter-vulcan-vgi4000-127v/'));
+  assert.ok(sitemap.includes('/guias/marca-vulcan/'));
+  assert.ok(llms.includes('/artigos/gerador-inverter-vulcan-vgi4000-127v/'));
+  assert.ok(llms.includes('/guias/marca-vulcan/'));
+
+  const serialized = JSON.stringify(vgi) + JSON.stringify(vulcanGuide);
+  assert.equal(serialized.includes('611,40'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 081 Vulcan VR620H 62cc 3HP joins rocadeiras-a-gasolina and /guias/marca-vulcan/ (4 active) with SKU 81828 and zero commission leak', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
+
+  assert.equal(PRODUCTS.length, 65);
+  const vr620 = PRODUCTS.find((p) => p.code === '081');
+  assert.ok(vr620);
+  assert.equal(vr620.slug, 'rocadeira-vulcan-vr620h-62cc');
+  assert.equal(vr620.categorySlug, 'rocadeiras-a-gasolina');
+  assert.equal(vr620.brand, 'Vulcan Trent');
+  assert.equal(vr620.sku, '81828');
+  assert.equal(vr620.availability, 'https://schema.org/InStock');
+  assert.equal(
+    vr620.manualUrl,
+    'https://vulcantrent.com.br/produto/rocadeira-lateral-gasolina-2t-62cc-30hp-profissional-vr620h-vulcan-trent/'
+  );
+  assert.equal(vr620.price, 'R$ 977,90');
+  assert.equal(vr620.priceNum, 977.9);
+  assert.equal(vr620.priceDate, '30/12/2026');
+  assert.equal(vr620.affiliateUrl, 'https://meli.la/1zruwWt');
+  assert.ok(vr620.trustIndicators && vr620.trustIndicators.rows.length === 3);
+  assert.ok(vr620.specs && vr620.specs.length === 13);
+  assert.ok(vr620.safetyAlerts && vr620.safetyAlerts.length === 3);
+  assert.ok(vr620.customFaqs && vr620.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-vulcan-vr620h-62cc/'));
+  assert.equal(seo.title, 'Roçadeira Vulcan VR620H é Boa? Vale a Pena?');
+  assert.equal(seo.title.length, 43);
+  assert.equal(seo.description.length, 146);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-vulcan-vr620h-62cc/');
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(productSchema.sku, '81828');
+  assert.equal(offers.price, 977.9);
+  assert.equal(offers.priceValidUntil, '2026-12-30');
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const vulcanGuide = GUIDE_BY_SLUG.get('marca-vulcan');
+  assert.ok(vulcanGuide);
+  assert.equal(getBrandGuideForProduct(vr620)?.slug, 'marca-vulcan');
+  assert.equal(getProductsForBrandGuide(vulcanGuide).length, 5);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/artigos/rocadeira-vulcan-vr620h-62cc/'));
+  assert.ok(llms.includes('/artigos/rocadeira-vulcan-vr620h-62cc/'));
+
+  const serialized = JSON.stringify(vr620);
+  assert.equal(serialized.includes('117,35'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
+
+test('Código 082 Vulcan SV260S creates /categorias/sopradores-de-folhas/ (12 categories) and strengthens /guias/marca-vulcan/ (5 active)', async () => {
+  const { GUIDE_BY_SLUG, getBrandGuideForProduct, getProductsForBrandGuide } = await import(
+    '../data/guides.ts'
+  );
+
+  assert.equal(CATEGORIES.length, 12);
+  assert.equal(PRODUCTS.length, 65);
+  const cat = CATEGORIES.find((c) => c.slug === 'sopradores-de-folhas');
+  assert.ok(cat);
+  assert.equal(cat.name, 'Sopradores de Folhas');
+  assert.equal(cat.fallbackCode, '082');
+  assert.equal(cat.fallbackUrl, 'https://meli.la/18UULXA');
+  assert.equal(getProductsByCategory('sopradores-de-folhas').length, 1);
+
+  const sv = PRODUCTS.find((p) => p.code === '082');
+  assert.ok(sv);
+  assert.equal(sv.slug, 'soprador-vulcan-sv260s-26cc');
+  assert.equal(sv.categorySlug, 'sopradores-de-folhas');
+  assert.equal(sv.brand, 'Vulcan');
+  assert.equal(sv.availability, 'https://schema.org/InStock');
+  assert.equal(sv.manualUrl, null);
+  assert.equal(sv.price, 'R$ 479,00');
+  assert.equal(sv.priceNum, 479);
+  assert.equal(sv.priceDate, '30/12/2026');
+  assert.equal(sv.affiliateUrl, 'https://meli.la/18UULXA');
+  assert.ok(sv.trustIndicators && sv.trustIndicators.rows.length === 3);
+  assert.ok(sv.specs && sv.specs.length === 11);
+  assert.ok(sv.safetyAlerts && sv.safetyAlerts.length === 3);
+  assert.ok(sv.customFaqs && sv.customFaqs.length === 4);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/soprador-vulcan-sv260s-26cc/'));
+  assert.equal(seo.title, 'Soprador Vulcan SV260S é Bom? Vale a Pena?');
+  assert.equal(seo.title.length, 42);
+  assert.equal(seo.description.length, 145);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(seo.description), false);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/soprador-vulcan-sv260s-26cc/');
+
+  const catSeo = getRouteSeoMeta(resolveRoute('/categorias/sopradores-de-folhas/'));
+  assert.equal(catSeo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(/\d{2}\/\d{2}\/\d{4}|preços? datad/i.test(catSeo.description), false);
+
+  const productSchema = seo.jsonLd[0] as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.price, 479);
+  assert.equal(offers.priceValidUntil, '2026-12-30');
+  assert.equal(offers.availability, 'https://schema.org/InStock');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+
+  const vulcanGuide = GUIDE_BY_SLUG.get('marca-vulcan');
+  assert.ok(vulcanGuide);
+  assert.equal(getBrandGuideForProduct(sv)?.slug, 'marca-vulcan');
+  assert.equal(getProductsForBrandGuide(vulcanGuide).length, 5);
+
+  const sitemap = generateSitemapXml();
+  const llms = generateLlmsTxt();
+  assert.ok(sitemap.includes('/categorias/sopradores-de-folhas/'));
+  assert.ok(sitemap.includes('/artigos/soprador-vulcan-sv260s-26cc/'));
+  assert.ok(llms.includes('/categorias/sopradores-de-folhas/'));
+  assert.ok(llms.includes('/artigos/soprador-vulcan-sv260s-26cc/'));
+
+  const serialized = JSON.stringify(sv) + JSON.stringify(cat);
+  assert.equal(serialized.includes('57,48'), false);
+  assert.equal(serialized.includes('12%'), false);
+  assert.equal(serialized.includes('[nao verificado]'), false);
+});
