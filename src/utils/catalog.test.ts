@@ -2043,5 +2043,57 @@ test('PRD Onda 4 30/12/2026: 4 brushcutter cluster closing guides + core legacy 
   }
 });
 
+test('PRD Vídeo YouTube 31/12/2026: Código 079 embeds SeYyeZYLSBo with VideoObject JSON-LD and sitemap lastmod 2026-12-31', async () => {
+  const { extractYouTubeVideoId, buildYouTubeEmbedUrl, buildYouTubeThumbnailUrl } = await import(
+    './youtube.ts'
+  );
+  assert.equal(extractYouTubeVideoId('https://youtu.be/SeYyeZYLSBo'), 'SeYyeZYLSBo');
+  assert.equal(extractYouTubeVideoId('https://www.youtube.com/watch?v=SeYyeZYLSBo'), 'SeYyeZYLSBo');
+  assert.equal(extractYouTubeVideoId('https://www.youtube-nocookie.com/embed/SeYyeZYLSBo'), 'SeYyeZYLSBo');
+  assert.equal(extractYouTubeVideoId('https://example.com/not-youtube'), null);
+  assert.equal(extractYouTubeVideoId(''), null);
+  assert.equal(
+    buildYouTubeEmbedUrl('SeYyeZYLSBo', true),
+    'https://www.youtube-nocookie.com/embed/SeYyeZYLSBo?autoplay=1&rel=0'
+  );
+  assert.equal(
+    buildYouTubeThumbnailUrl('SeYyeZYLSBo', 'hqdefault'),
+    'https://i.ytimg.com/vi/SeYyeZYLSBo/hqdefault.jpg'
+  );
+
+  const nakasaki = PRODUCTS.find((p) => p.code === '079')!;
+  assert.equal(nakasaki.videoYoutubeUrl, 'https://youtu.be/SeYyeZYLSBo');
+  assert.equal(nakasaki.videoUploadDate, '2026-12-31T10:30:51-03:00');
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-nakasaki-2t-78cc-3hp/'));
+  const videoSchema = seo.jsonLd.find(
+    (d) => (d as Record<string, unknown>)['@type'] === 'VideoObject'
+  ) as Record<string, unknown> | undefined;
+  assert.ok(videoSchema, 'Missing VideoObject JSON-LD on Código 079');
+  assert.equal(videoSchema.contentUrl, 'https://youtu.be/SeYyeZYLSBo');
+  assert.equal(videoSchema.embedUrl, 'https://www.youtube-nocookie.com/embed/SeYyeZYLSBo');
+  assert.equal(videoSchema.uploadDate, '2026-12-31T10:30:51-03:00');
+  assert.equal('duration' in videoSchema, false, 'Do not invent duration');
+  assert.deepEqual(videoSchema.thumbnailUrl, [
+    'https://i.ytimg.com/vi/SeYyeZYLSBo/maxresdefault.jpg',
+    'https://i.ytimg.com/vi/SeYyeZYLSBo/hqdefault.jpg',
+  ]);
+
+  const otherProduct = PRODUCTS.find((p) => p.code === '083')!;
+  const otherSeo = getRouteSeoMeta(resolveRoute(`/artigos/${otherProduct.slug}/`));
+  assert.equal(
+    otherSeo.jsonLd.some((d) => (d as Record<string, unknown>)['@type'] === 'VideoObject'),
+    false
+  );
+
+  const sitemap = generateSitemapXml();
+  assert.ok(
+    sitemap.includes(
+      '<loc>https://guiadositio.com.br/artigos/rocadeira-nakasaki-2t-78cc-3hp/</loc>\n    <lastmod>2026-12-31</lastmod>'
+    )
+  );
+});
+
+
 
 

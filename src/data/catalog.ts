@@ -46,6 +46,10 @@ export interface Product {
     editorNote: string;
     checkedDate: string;
   };
+  videoYoutubeUrl?: string;
+  videoTitle?: string;
+  videoDescription?: string;
+  videoUploadDate?: string;
 }
 
 export const CATEGORIES: Category[] = [
@@ -231,6 +235,11 @@ export const PRODUCTS: Product[] = [
     priceNum: 562,
     priceDate: '29/12/2026',
     affiliateUrl: 'https://meli.la/19YePnH',
+    videoYoutubeUrl: 'https://youtu.be/SeYyeZYLSBo',
+    videoTitle: 'Roçadeira Nakasaki 2T 78cc Vale a Pena? Análise Completa no ML',
+    videoDescription:
+      'Análise completa do anúncio da Roçadeira Lateral a Gasolina Nakasaki 2T no Mercado Livre: vendas, reputação da loja, ficha técnica, divergências e comentários reais de compradores.',
+    videoUploadDate: '2026-12-31T10:30:51-03:00',
     imageUrl:
       'https://http2.mlstatic.com/D_NQ_NP_2X_665420-MLB120778577088_112026-F-rocadeira-lateral-gasolina-nakasaki-2t-profissional-78cc-3hp.webp',
     summaryAnswer:

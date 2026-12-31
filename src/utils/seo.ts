@@ -14,6 +14,11 @@ import {
   getProductPath,
   type AppRoute,
 } from './routing.ts';
+import {
+  buildYouTubeEmbedUrl,
+  buildYouTubeThumbnailUrl,
+  extractYouTubeVideoId,
+} from './youtube.ts';
 
 export const INDEX_ROBOTS_DIRECTIVE =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -283,6 +288,33 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
             ],
           },
           buildFaqSchema(faqs),
+          ...(() => {
+            const videoId = extractYouTubeVideoId(product.videoYoutubeUrl);
+            if (!videoId || !product.videoYoutubeUrl) return [];
+            const parts = product.priceDate.split('/');
+            const fallbackUploadDate =
+              parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}T00:00:00-03:00` : '2026-12-31T00:00:00-03:00';
+            return [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'VideoObject',
+                name: product.videoTitle ?? product.seoTitle,
+                description: product.videoDescription ?? product.metaDescription,
+                thumbnailUrl: [
+                  buildYouTubeThumbnailUrl(videoId, 'maxresdefault'),
+                  buildYouTubeThumbnailUrl(videoId, 'hqdefault'),
+                ],
+                uploadDate: product.videoUploadDate ?? fallbackUploadDate,
+                contentUrl: product.videoYoutubeUrl,
+                embedUrl: buildYouTubeEmbedUrl(videoId, false),
+                publisher: {
+                  '@type': 'Organization',
+                  name: 'Guia do Sítio',
+                  url: SITE_ORIGIN,
+                },
+              },
+            ];
+          })(),
         ],
       };
     }

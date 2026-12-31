@@ -38,12 +38,16 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
     changefreq: 'monthly',
   }));
 
-  const productRoutes: RegisteredRoute[] = PRODUCTS.map((p) => ({
-    path: getProductPath(p.slug),
-    lastmod: AUDIT_LASTMOD,
-    priority: '0.8',
-    changefreq: 'weekly',
-  }));
+  const productRoutes: RegisteredRoute[] = PRODUCTS.map((p) => {
+    const videoDate = p.videoUploadDate?.slice(0, 10);
+    const lastmod = videoDate && videoDate > AUDIT_LASTMOD ? videoDate : AUDIT_LASTMOD;
+    return {
+      path: getProductPath(p.slug),
+      lastmod,
+      priority: '0.8',
+      changefreq: 'weekly',
+    };
+  });
 
   return [...staticRoutes, ...categoryRoutes, ...guideRoutes, ...productRoutes];
 }

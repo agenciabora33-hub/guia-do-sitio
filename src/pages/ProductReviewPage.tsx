@@ -23,6 +23,7 @@ import {
 import { renderInlineMarkdown } from '../utils/formatRichText';
 import { getCategoryPath, getGuidePath, getProductPath } from '../utils/routing';
 import { getProductFaqs } from '../utils/seo';
+import { LiteYouTubeEmbed } from '../components/LiteYouTubeEmbed';
 
 interface ProductReviewPageProps {
   slug: string;
@@ -219,6 +220,17 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             </a>
           </div>
         </section>
+      )}
+
+      {/* Vídeo de análise (Lite YouTube Embed — somente quando videoYoutubeUrl estiver preenchido) */}
+      {product.videoYoutubeUrl && (
+        <LiteYouTubeEmbed
+          videoUrl={product.videoYoutubeUrl}
+          title={product.videoTitle ?? product.seoTitle}
+          productLabel={
+            product.code === '079' ? 'Roçadeira Nakasaki 2T 78cc' : product.name
+          }
+        />
       )}
 
       {/* Quick decision blocks: Prós, Contras, Para quem é indicado, Quem não deve comprar */}
