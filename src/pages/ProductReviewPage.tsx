@@ -146,7 +146,7 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
           {product.trustIndicators && (
             <p className="text-xs font-medium text-[#4A4E47]">
               Por <strong className="text-[#1C1B18]">Cláudio Ribeiro</strong>, editor do Guia do
-              Sítio · Atualizado em {product.priceDate}
+              Sítio · Atualizado em {product.updatedAt ?? product.priceDate}
             </p>
           )}
         </div>
@@ -681,7 +681,11 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
           <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Voltar para {category ? category.name : 'a página inicial'}</span>
         </a>
-        <span>Revisão editorial: Cláudio Ribeiro · Coleta: {product.priceDate}</span>
+        <span>
+          {product.updatedAt
+            ? `Revisão editorial: Cláudio Ribeiro · Atualizado em ${product.updatedAt}`
+            : `Revisão editorial: Cláudio Ribeiro · Coleta: ${product.priceDate}`}
+        </span>
       </footer>
     </article>
   );

@@ -20,6 +20,7 @@ export interface Product {
   price: string;
   priceNum: number;
   priceDate: string;
+  updatedAt?: string;
   affiliateUrl: string;
   imageUrl: string;
   summaryAnswer: string;
@@ -233,7 +234,8 @@ export const PRODUCTS: Product[] = [
       'Análise da roçadeira lateral Nakasaki 2T 78cc (3/3,8 HP): vendas, loja Platinum, 1.579 avaliações e alertas sobre 75cc vs 78cc no Mercado Livre.',
     price: 'R$ 562,00',
     priceNum: 562,
-    priceDate: '29/12/2026',
+    priceDate: '30/12/2026',
+    updatedAt: '31/12/2026',
     affiliateUrl: 'https://meli.la/19YePnH',
     videoYoutubeUrl: 'https://youtu.be/SeYyeZYLSBo',
     videoTitle: 'Roçadeira Nakasaki 2T 78cc Vale a Pena? Análise Completa no ML',
@@ -243,7 +245,7 @@ export const PRODUCTS: Product[] = [
     imageUrl:
       'https://http2.mlstatic.com/D_NQ_NP_2X_665420-MLB120778577088_112026-F-rocadeira-lateral-gasolina-nakasaki-2t-profissional-78cc-3hp.webp',
     summaryAnswer:
-      'A Nakasaki 2T 78cc é uma roçadeira lateral a gasolina com lâmina de 3 pontas, carretel de nylon, tubo bipartido e cinto de sustentação, indicada para roçagens ocasionais de mato alto, capim grosso e acabamento em quintais, chácaras e pequenos sítios. É a 5ª mais vendida entre roçadeiras a combustão no Mercado Livre (+5 mil vendidos, 4,7/5 em 1.579 avaliações), comercializada por loja MercadoLíder Platinum (+100 mil vendas), mas exige atenção às inconsistências internas do anúncio (78cc vs 75cc, 3 HP vs 3,8 HP e óleo 2T não listado nos itens inclusos) e à ausência de manual oficial online.',
+      'A Nakasaki 2T 78cc é uma roçadeira lateral a gasolina com lâmina de 3 pontas, carretel de nylon, tubo bipartido e cinto de sustentação, indicada para roçagens ocasionais de mato alto, capim grosso e acabamento em quintais, chácaras e pequenos sítios. É a 5ª mais vendida entre roçadeiras a combustão no Mercado Livre (+5 mil vendidos, 4,7/5 em 1.585 avaliações), comercializada por loja MercadoLíder Platinum (+100 mil vendas), mas exige atenção às inconsistências internas do anúncio (78cc vs 75cc, 3 HP vs 3,8 HP e óleo 2T não listado nos itens inclusos) e à ausência de manual oficial online.',
     manualUrl: null,
     manualNote:
       '**Manual oficial em PDF não localizado publicamente** para a marca K Nakasaki nesta coleta — confira sempre o manual impresso enviado na caixa e a etiqueta de cilindrada no motor antes de abastecer. **Confronto direto com o anúncio do Mercado Livre em 29/12/2026:** (1) **78cc vs 75cc e 3 HP vs 3,8 HP** — o próprio anúncio contradiz a si mesmo entre título (78cc, 3 hp), ficha técnica (78cc, 3,8 hp) e lista de itens inclusos/comentário mais votado (75cc), algo recorrente em importações dessa linha; (2) **Conferir o óleo na caixa** — a descrição menciona "Lubrax incluso", mas a lista de Itens Inclusos não relaciona frasco de óleo 2T; confirme ao receber antes do primeiro uso e respeite a proporção indicada (1 L : 40 ml, API-TC); (3) **EPIs obrigatórios** — a lista de itens inclusos não menciona óculos, caneleira ou protetor auricular; providencie EPIs completos antes de operar.',
@@ -271,7 +273,7 @@ export const PRODUCTS: Product[] = [
     },
     pros: [
       'Altíssimo volume e nota no ML: +5 mil vendidos, 5ª mais vendida da categoria e 4,7/5 em 1.579 avaliações, com loja MercadoLíder Platinum (+100 mil vendas)',
-      'Preço de entrada competitivo (R$ 562,00 em 29/12/2026): 10x de R$ 56,20 sem juros, frete grátis e devolução grátis em 30 dias',
+      'Preço de entrada competitivo (R$ 562,00 em 30/12/2026): 10x de R$ 56,20 sem juros, frete grátis e devolução grátis em 30 dias',
       'Conjunto prático para iniciar: inclui lâmina de 3 pontas, carretel de nylon, cinto de sustentação, galão de mistura e kit de montagem, com tubo bipartido que facilita transporte e armazenamento',
       'Trava de gatilho e carburador tipo diafragma',
     ],
@@ -4259,12 +4261,15 @@ export function getCatalogStats(): {
   let latestKey = '';
   let latestLabel = '';
   for (const p of activeProducts) {
-    const parts = p.priceDate.split('/');
-    if (parts.length === 3) {
-      const isoKey = `${parts[2]}-${parts[1]}-${parts[0]}`;
-      if (isoKey > latestKey) {
-        latestKey = isoKey;
-        latestLabel = p.priceDate;
+    for (const candidate of [p.priceDate, p.updatedAt]) {
+      if (!candidate) continue;
+      const parts = candidate.split('/');
+      if (parts.length === 3) {
+        const isoKey = `${parts[2]}-${parts[1]}-${parts[0]}`;
+        if (isoKey > latestKey) {
+          latestKey = isoKey;
+          latestLabel = candidate;
+        }
       }
     }
   }

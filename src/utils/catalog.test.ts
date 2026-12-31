@@ -83,7 +83,7 @@ test('Honest JSON-LD schemas on Home and Product pages (zero fabricated ratings)
   const sampleProduct = resolveRoute('/artigos/gerador-toyama-tg3100cxr-bivolt/');
   const prodSeo = getRouteSeoMeta(sampleProduct);
   const prodTypes = prodSeo.jsonLd.map((s) => s['@type']);
-  assert.deepEqual(prodTypes, ['Product', 'BreadcrumbList', 'FAQPage']);
+  assert.deepEqual(prodTypes, ['Product', 'BreadcrumbList', 'Article', 'FAQPage']);
 
   const productSchema = prodSeo.jsonLd[0] as Record<string, unknown>;
   assert.equal('aggregateRating' in productSchema, false);
@@ -1036,7 +1036,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
   const stats = getCatalogStats();
   assert.equal(stats.totalProdutosAtivos, 68);
   assert.equal(stats.totalCategorias, 12);
-  assert.equal(stats.dataUltimaVerificacao, '30/12/2026');
+  assert.equal(stats.dataUltimaVerificacao, '31/12/2026');
 
   const seo = getRouteSeoMeta(resolveRoute('/sobre/'));
   assert.equal(seo.title, 'Sobre o Guia do Sítio | Cláudio Ribeiro');
@@ -1047,6 +1047,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 
   const about = seo.jsonLd[0] as Record<string, unknown>;
   assert.equal(about['@type'], 'AboutPage');
+  assert.equal(about.dateModified, '2026-12-31');
   const person = about.mainEntity as Record<string, unknown>;
   assert.equal(person['@type'], 'Person');
   assert.equal(person.name, 'Cláudio Ribeiro');
@@ -1055,7 +1056,11 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
   const breadcrumb = seo.jsonLd[1] as Record<string, unknown>;
   assert.equal(breadcrumb['@type'], 'BreadcrumbList');
 
-  assert.ok(generateSitemapXml().includes('<loc>https://guiadositio.com.br/sobre/</loc>'));
+  assert.ok(
+    generateSitemapXml().includes(
+      '<loc>https://guiadositio.com.br/sobre/</loc>\n    <lastmod>2026-12-31</lastmod>'
+    )
+  );
   assert.ok(generateLlmsTxt().includes('https://guiadositio.com.br/sobre/'));
 });
 
@@ -1345,7 +1350,9 @@ test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with sin
   assert.equal(nakasaki.availability, 'https://schema.org/InStock');
   assert.equal(nakasaki.manualUrl, null);
   assert.equal(nakasaki.price, 'R$ 562,00');
-  assert.equal(nakasaki.priceDate, '29/12/2026');
+  assert.equal(nakasaki.priceDate, '30/12/2026');
+  assert.equal(nakasaki.updatedAt, '31/12/2026');
+  assert.ok(nakasaki.summaryAnswer.includes('1.585 avaliações'));
   assert.equal(nakasaki.affiliateUrl, 'https://meli.la/19YePnH');
   assert.ok(nakasaki.trustIndicators && nakasaki.trustIndicators.rows.length === 3);
   assert.ok(nakasaki.specs && nakasaki.specs.length === 10);
@@ -1365,11 +1372,16 @@ test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with sin
   const productSchema = seo.jsonLd[0] as Record<string, unknown>;
   const offers = productSchema.offers as Record<string, unknown>;
   assert.equal(offers.price, 562);
-  assert.equal(offers.priceValidUntil, '2026-12-29');
+  assert.equal(offers.priceValidUntil, '2026-12-30');
   assert.equal(offers.availability, 'https://schema.org/InStock');
   assert.equal('aggregateRating' in productSchema, false);
   assert.equal('review' in productSchema, false);
   assert.equal('shippingDetails' in offers, false);
+  const articleSchema = seo.jsonLd.find(
+    (d) => (d as Record<string, unknown>)['@type'] === 'Article'
+  ) as Record<string, unknown> | undefined;
+  assert.ok(articleSchema, 'Missing Article JSON-LD on Código 079');
+  assert.equal(articleSchema.dateModified, '2026-12-31');
 
   const redirects = fs.readFileSync('public/_redirects', 'utf-8');
   assert.ok(

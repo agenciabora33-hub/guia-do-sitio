@@ -1,4 +1,4 @@
-import { CATEGORIES, PRODUCTS } from '../data/catalog.ts';
+import { CATEGORIES, PRODUCTS, getCatalogStats } from '../data/catalog.ts';
 import { GUIDES } from '../data/guides.ts';
 import { SITE_ORIGIN, getCategoryPath, getGuidePath, getProductPath } from './routing.ts';
 
@@ -11,11 +11,19 @@ export interface RegisteredRoute {
   changefreq: 'weekly' | 'monthly';
 }
 
+function brDateToIso(dateBr?: string): string | undefined {
+  if (!dateBr) return undefined;
+  const parts = dateBr.split('/');
+  return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : undefined;
+}
+
 export function getRegisteredRoutes(): RegisteredRoute[] {
+  const portalReviewIso = brDateToIso(getCatalogStats().dataUltimaVerificacao);
+  const sobreLastmod = portalReviewIso && portalReviewIso > AUDIT_LASTMOD ? portalReviewIso : AUDIT_LASTMOD;
   const staticRoutes: RegisteredRoute[] = [
     { path: '/', lastmod: AUDIT_LASTMOD, priority: '1.0', changefreq: 'weekly' },
     { path: '/links/', lastmod: AUDIT_LASTMOD, priority: '0.8', changefreq: 'weekly' },
-    { path: '/sobre/', lastmod: AUDIT_LASTMOD, priority: '0.6', changefreq: 'monthly' },
+    { path: '/sobre/', lastmod: sobreLastmod, priority: '0.6', changefreq: 'monthly' },
     { path: '/como-avaliamos/', lastmod: AUDIT_LASTMOD, priority: '0.7', changefreq: 'monthly' },
     { path: '/para-ias/', lastmod: AUDIT_LASTMOD, priority: '0.6', changefreq: 'monthly' },
     { path: '/politica-de-privacidade/', lastmod: AUDIT_LASTMOD, priority: '0.4', changefreq: 'monthly' },
@@ -39,8 +47,10 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
   }));
 
   const productRoutes: RegisteredRoute[] = PRODUCTS.map((p) => {
-    const videoDate = p.videoUploadDate?.slice(0, 10);
-    const lastmod = videoDate && videoDate > AUDIT_LASTMOD ? videoDate : AUDIT_LASTMOD;
+    const candidates = [AUDIT_LASTMOD, p.videoUploadDate?.slice(0, 10), brDateToIso(p.updatedAt)].filter(
+      (d): d is string => Boolean(d)
+    );
+    const lastmod = candidates.sort().at(-1) ?? AUDIT_LASTMOD;
     return {
       path: getProductPath(p.slug),
       lastmod,

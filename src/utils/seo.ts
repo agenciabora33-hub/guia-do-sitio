@@ -1,6 +1,7 @@
 import {
   CATEGORY_BY_SLUG,
   PRODUCT_BY_SLUG,
+  getCatalogStats,
   getCategoryFirstImage,
   getProductsByCategory,
   type Product,
@@ -41,6 +42,11 @@ export interface FaqItem {
 }
 
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/brand/og-share.jpg`;
+
+function brDateToIso(dateBr: string, fallback = '2026-12-30'): string {
+  const parts = dateBr.split('/');
+  return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : fallback;
+}
 
 export const HOME_FAQS: FaqItem[] = [
   {
@@ -287,6 +293,23 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
                 : [{ '@type': 'ListItem', position: 2, name: product.name, item: canonical }]),
             ],
           },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: product.h1Title ?? product.name,
+            description: product.metaDescription,
+            author: {
+              '@type': 'Person',
+              name: 'Cláudio Ribeiro',
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'Guia do Sítio',
+              url: SITE_ORIGIN,
+            },
+            dateModified: brDateToIso(product.updatedAt ?? product.priceDate),
+            mainEntityOfPage: canonical,
+          },
           buildFaqSchema(faqs),
           ...(() => {
             const videoId = extractYouTubeVideoId(product.videoYoutubeUrl);
@@ -391,6 +414,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           name: 'Sobre o Guia do Sítio',
           url: canonical,
           inLanguage: 'pt-BR',
+          dateModified: brDateToIso(getCatalogStats().dataUltimaVerificacao),
           description:
             'Portal independente de análise documental e guias práticos para equipamentos rurais no Brasil, com links verificados do Mercado Livre.',
           mainEntity: {
