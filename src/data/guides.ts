@@ -819,9 +819,9 @@ export const GUIDES: EditorialGuide[] = [
     kind: 'tech',
     title: 'Roçadeira 43cc ou 52cc: Como Dimensionar para o Sítio',
     shortTitle: 'Roçadeira 43cc ou 52cc',
-    seoTitle: 'Roçadeira 43cc ou 52cc: Como Dimensionar para o Sítio',
+    seoTitle: 'Roçadeira 43cc ou 52cc? Qual Escolher para o Sítio',
     metaDescription:
-      'Entenda a diferença técnica entre roçadeiras 43cc e 52cc: peso, torque, vegetação, consumo e critérios práticos para escolher sem erro no sítio.',
+      'Entenda roçadeiras 43cc e 52cc na prática: peso, consumo, força no mato grosso e qual cilindrada faz sentido para o tamanho do terreno.',
     summaryAnswer:
       'A escolha entre 43cc e 52cc depende principalmente da densidade da vegetação e do tempo contínuo de operação. Motores na faixa de 41,5cc a 43cc tendem a equilibrar peso menor e ergonomia para manutenção periódica de quintais e chácaras, enquanto motores de 52cc entregam reserva de torque para capim fechado, braquiária e uso frequente com lâmina metálica.',
     updatedAt: '30/12/2026',
@@ -1929,6 +1929,89 @@ export const GUIDES: EditorialGuide[] = [
       },
     ],
   },
+  {
+    slug: 'bomba-submersa-caneta-ou-periferica',
+    kind: 'tech',
+    title: 'Bomba Submersa Caneta ou Periférica: Qual Usar no Poço do Sítio',
+    shortTitle: 'Bomba Caneta ou Periférica',
+    seoTitle: 'Bomba Caneta ou Periférica? Qual Usar no Poço do Sítio',
+    metaDescription:
+      'Entenda quando usar bomba submersa caneta ou periférica no poço ou cisterna: profundidade, vazão, altura MCA e cuidados antes de comprar.',
+    summaryAnswer:
+      'A bomba submersa tipo caneta trabalha mergulhada dentro de poços tubulares estreitos e vence profundidades maiores com boa eficiência. Já a bomba periférica ou de superfície fica fora da água e depende do limite físico de sucção (em geral até cerca de 7 a 8 metros de desnível).',
+    updatedAt: '01/01/2027',
+    readingTime: '6 min de leitura',
+    relatedCategorySlugs: ['bombas-submersas', 'bombas-pressurizadoras'],
+    relatedGuideSlugs: ['marca-vonder'],
+    sections: [
+      {
+        heading: 'Quando escolher bomba submersa caneta ou periférica',
+        paragraphs: [
+          'A definição começa pela profundidade da lâmina de água e pelo diâmetro interno do poço. Em poços tubulares ou artesianos estreitos (2,5", 3" ou 4"), onde o nível dinâmico fica abaixo de 7 a 8 metros, a bomba submersa tipo caneta empurra a coluna de água de baixo para cima sem sofrer limitação atmosférica de sucção.',
+          'Em cisternas rasas, caixas térreas ou poços caipiras com desnível curto, bombas externas periféricas facilitam acesso para manutenção — desde que a tubulação de sucção tenha boa vedação, válvula de pé e abrigo contra sol e chuva.',
+        ],
+        table: {
+          caption: 'Comparativo técnico: bomba submersa caneta e bomba periférica',
+          headers: ['Critério', 'Bomba submersa caneta', 'Bomba periférica de superfície'],
+          rows: [
+            [
+              'Limite de profundidade',
+              'Opera submersa empurrando a água; indicada para poços profundos.',
+              'Limitada pela sucção atmosférica em desníveis curtos (até ~7–8 m).',
+            ],
+            [
+              'Bitola e instalação',
+              'Diâmetro externo em polegadas precisa entrar com folga no poço.',
+              'Instalada fora da água, exigindo escorva inicial e abrigo.',
+            ],
+            [
+              'Proteção contra trabalho a seco',
+              'Exige nível mínimo, cabo de aço de sustentação e proteção elétrica.',
+              'Exige válvula de pé vedada para não perder escorva e puxar ar.',
+            ],
+            [
+              'Ruído no uso',
+              'Silenciosa na superfície por operar abaixo do nível da água.',
+              'Gera ruído audível próximo ao local onde fica instalada.',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Checklist antes de comprar sua bomba',
+        paragraphs: [
+          'Antes de fechar o pedido, confira sempre a curva manométrica (mca) e a tensão elétrica (127V ou 220V) da propriedade:',
+        ],
+        bullets: [
+          '**Meça o poço:** confirme diâmetro interno do revestimento, nível estático/dinâmico e distância até a caixa d’água.',
+          '**Some as perdas de carga:** curvas, registros e trechos horizontais entram no cálculo de metros de coluna de água (mca).',
+          '**Segurança na descida:** nunca suspenda uma bomba submersa apenas pelo cabo elétrico; use cabo de aço ou corda náutica adequada.',
+        ],
+        productSlugs: [
+          'bomba-submersa-caneta-jst2-1-4hp',
+          'bomba-submersivel-tohwpef-1200w-boia',
+          'bomba-submersa-megbombas-2100-inox',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Uma bomba caneta pode rodar fora da água para teste?',
+        answer:
+          'Não. Bombas submersas dependem da água para arrefecimento e lubrificação interna; ligar a seco pode danificar o motor em segundos.',
+      },
+      {
+        question: 'O que significa altura manométrica (mca)?',
+        answer:
+          'É a altura total equivalente que a bomba consegue elevar a água, somando o desnível vertical e as perdas por atrito em tubos, curvas e registros.',
+      },
+      {
+        question: 'Preciso de cabo de aço ou corda náutica para sustentar a bomba?',
+        answer:
+          'Sim. Nunca suspenda a bomba submersa pelo cabo elétrico; utilize cabo de aço ou corda apropriada conforme orientação do fabricante.',
+      },
+    ],
+  },
 ];
 
 export const GUIDE_BY_SLUG = new Map<string, EditorialGuide>(GUIDES.map((g) => [g.slug, g]));
@@ -1953,6 +2036,9 @@ export function getTechGuideForCategory(categorySlug: string): EditorialGuide | 
   }
   if (categorySlug === 'motosserras-a-gasolina') {
     return GUIDE_BY_SLUG.get('motosserra-uso-leve-ou-profissional') ?? null;
+  }
+  if (categorySlug === 'bombas-submersas') {
+    return GUIDE_BY_SLUG.get('bomba-submersa-caneta-ou-periferica') ?? null;
   }
   return null;
 }

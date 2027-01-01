@@ -19,6 +19,9 @@ export interface Product {
   metaDescription: string;
   price: string;
   priceNum: number;
+  originalPrice?: string;
+  discountPercent?: number;
+  couponText?: string;
   priceDate: string;
   updatedAt?: string;
   affiliateUrl: string;
@@ -167,9 +170,9 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'sopradores-de-folhas',
     name: 'Sopradores de Folhas',
-    shortDesc: 'Sopradores portáteis a gasolina para varrer folhas secas, restos de grama, pátios, calçadas e áreas verdes em sítios e chácaras.',
+    shortDesc: 'Sopradores de folhas a gasolina e a bateria para limpeza de pátios, chácaras e sítios.',
     seoTitle: 'Sopradores de Folhas: Guia de Compra | Guia do Sítio',
-    metaDescription: 'Guia de sopradores de folhas para sítios e chácaras: velocidade de ar, vazão real, autonomia, consumo e alertas de ficha técnica.',
+    metaDescription: 'Guia de sopradores de folhas a gasolina e a bateria para sítios e chácaras: velocidade de ar, vazão real, autonomia e alertas de ficha.',
     fallbackCode: '082',
     fallbackUrl: 'https://meli.la/18UULXA',
     techGuideSlug: 'soprador-de-folhas-como-escolher',
@@ -183,8 +186,8 @@ export const PRODUCTS: Product[] = [
     categorySlug: 'rocadeiras-a-gasolina',
     brand: 'Genérica / Kit Multifuncional',
     name: 'Roçadeira 2T a Gasolina Aparador + Motopoda',
-    seoTitle: 'Roçadeira 2T Aparador Motopoda é Boa? Análise',
-    metaDescription: 'Análise da roçadeira 2 tempos com aparador e motopoda: divergências de cilindrada, cuidados de montagem e preço de R$ 757,15.',
+    seoTitle: 'Roçadeira 2T com Motopoda e Aparador Vale a Pena?',
+    metaDescription: 'Análise da roçadeira multifuncional 2 tempos com aparador e motopoda: limites práticos, segurança, avaliações reais e o que conferir antes.',
     price: 'R$ 757,15',
     priceNum: 757.15,
     priceDate: '20/12/2026',
@@ -428,8 +431,8 @@ export const PRODUCTS: Product[] = [
     categorySlug: 'motosserras-a-gasolina',
     brand: 'STIHL',
     name: 'Motosserra a Gasolina Stihl MS 162',
-    seoTitle: 'Motosserra Stihl MS 162 é Boa? Análise e Manual',
-    metaDescription: 'Análise da motosserra Stihl MS 162 (30,1cc, 1,3 kW) com manual oficial em PDF, dados de registro no IBAMA e preço de R$ 1.299,90.',
+    seoTitle: 'Motosserra Stihl MS 162 é Boa? Manual e Avaliações',
+    metaDescription: 'Vale a pena comprar a motosserra Stihl MS 162? Confira ficha técnica, manual oficial, relatos reais de donos e cuidados com o vendedor.',
     price: 'R$ 1.299,90',
     priceNum: 1299.9,
     priceDate: '20/12/2026',
@@ -871,9 +874,9 @@ export const PRODUCTS: Product[] = [
     h1Title: 'Gerador Toyama TG3100CXR 3,1kW é Bom? Análise Completa para Sítio e Emergências',
     sku: '201-025',
     availability: 'https://schema.org/InStock',
-    seoTitle: 'Gerador Toyama TG3100CXR é Bom? Vale a Pena?',
+    seoTitle: 'Gerador Toyama TG3100CXR 3,1kW é Bom? Vale a Pena?',
     metaDescription:
-      'Análise do gerador Toyama TG3100CXR 3,1kW bivolt com AVR: vendas, reputação da loja, 2.910 avaliações, manual oficial e erros na ficha do Mercado Livre.',
+      'Veja se o gerador Toyama TG3100CXR 3,1 kW dá conta de geladeira e bomba: ficha conferida, manual, avaliações reais e cuidados na compra.',
     price: 'R$ 1.699,00',
     priceNum: 1699.0,
     priceDate: '28/12/2026',
@@ -1145,9 +1148,9 @@ export const PRODUCTS: Product[] = [
     name: 'Gerador a Gasolina Tekna GT3500FB 6,5HP 3,1kVA Bivolt',
     h1Title: 'Gerador Tekna GT3500FB 3,1kVA é Bom? Análise Completa para Sítio e Backup',
     availability: 'https://schema.org/InStock',
-    seoTitle: 'Gerador Tekna GT3500FB é Bom? Vale a Pena?',
+    seoTitle: 'Gerador Tekna GT3500FB é Bom? Manual PDF e Análise',
     metaDescription:
-      'Análise do gerador Tekna GT3500FB 3,1kVA bivolt 6,5HP: vendas, loja, 574 avaliações reais, alertas do manual oficial e divergências no Mercado Livre.',
+      'Análise do gerador Tekna GT3500FB bivolt: potência real, acesso ao manual em PDF, avaliações no Mercado Livre e alertas antes da compra.',
     price: 'R$ 1.849,48',
     priceNum: 1849.48,
     priceDate: '28/12/2026',
@@ -1917,8 +1920,8 @@ export const PRODUCTS: Product[] = [
     categorySlug: 'cortadores-e-tratores-de-grama',
     brand: 'Tekna',
     name: 'Cortador de Grama Tekna T430G40R 4 HP com Recolhedor',
-    seoTitle: 'Cortador Tekna T430G40R 4 HP é Bom? Análise',
-    metaDescription: 'Análise do cortador a gasolina Tekna T430G40R (4 HP, 4T, com recolhedor): perfil indicado, cuidados e preço de R$ 1.328,40.',
+    seoTitle: 'Cortador de Grama Tekna T430G40R é Bom? Análise',
+    metaDescription: 'Análise do cortador a gasolina Tekna T430G40R 4 HP: área indicada, ficha conferida, elogios, reclamações e referência atualizada no ML.',
     price: 'R$ 1.328,40',
     priceNum: 1328.4,
     priceDate: '20/12/2026',
@@ -2787,8 +2790,8 @@ export const PRODUCTS: Product[] = [
     gtin13: '7899624830253',
     name: 'Roçadeira a Gasolina Branco BR-52G 52cc',
     h1Title: 'Roçadeira Branco BR-52G 52cc é Boa? Análise para Sítio e Chácara',
-    seoTitle: 'Roçadeira Branco BR-52G 52cc é Boa? Vale a Pena?',
-    metaDescription: 'Análise da roçadeira Branco BR-52G 52cc (2,0 cv): ficha oficial, divergências no anúncio, relatos reais e para qual tamanho de sítio vale a pena.',
+    seoTitle: 'Roçadeira Branco BR 52G é Boa? Análise e Ficha Real',
+    metaDescription: 'A roçadeira Branco BR 52G 52cc vale a pena no sítio? Confira potência, consumo, reputação da marca e alertas reais de compradores no ML.',
     price: 'R$ 669,00',
     priceNum: 669.0,
     priceDate: '27/12/2026',
@@ -3463,8 +3466,8 @@ export const PRODUCTS: Product[] = [
     brand: 'Truerza',
     availability: 'https://schema.org/InStock',
     categorySlug: 'rocadeiras-a-gasolina',
-    seoTitle: 'Roçadeira Truerza 52cc 4 Tempos é Boa? Vale a Pena?',
-    metaDescription: 'Análise da roçadeira a gasolina 4 tempos Truerza 52cc: relatos de 295 avaliações, erro grave de óleo na ficha do ML e para qual uso vale a pena.',
+    seoTitle: 'Roçadeira Truerza 52cc 4T é Boa? Marca e Análise',
+    metaDescription: 'A marca Truerza é boa? Análise da roçadeira 52cc 4 tempos: ficha do anúncio, pontos positivos, alertas reais e cuidados antes de comprar.',
     summaryAnswer: 'A roçadeira a gasolina Truerza 52cc 4 tempos é uma opção de entrada (R$ 677,87 em 27/12/2026, em 10x sem juros) voltada para manutenção leve de jardins, chácaras e quintais para quem quer evitar mistura de óleo 2T na gasolina e busca menor ruído. Apesar do preço atraente e do kit cheio de acessórios (+1.000 vendidos), não há manual oficial público, o anúncio traz um erro grave na capacidade de óleo (1 L) e compradores relatam que a força real não acompanha o disco de vídea de 40 dentes incluso.',
     imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_698778-MLB123941642717_122026-F.webp',
     price: 'R$ 677,87',
@@ -3640,8 +3643,8 @@ export const PRODUCTS: Product[] = [
     sku: '41372000320',
     availability: 'https://schema.org/InStock',
     categorySlug: 'rocadeiras-a-gasolina',
-    seoTitle: 'Roçadeira Stihl FS 85 é Boa? Vale a Pena?',
-    metaDescription: 'Análise técnica da roçadeira Stihl FS 85 (25,4 cc, 1,3 cv, 5,2 kg) para sítios e chácaras: manual oficial, divergências no anúncio e avaliações reais.',
+    seoTitle: 'Roçadeira Stihl FS 85 é Boa? Ficha, Manual e Uso',
+    metaDescription: 'Confira se a roçadeira Stihl FS 85 vale a pena para chácara e sítio: motor 2T, peso, manual oficial e avaliações reais de compradores no ML.',
     summaryAnswer: 'A Stihl FS 85 é uma roçadeira a gasolina de 25,4 cc, 2 tempos, 1,3 cv (0,95 kW) e 5,2 kg, com eixo rígido, voltada para manutenção de jardins residenciais, sítios, capim alto, macegas e ervas daninhas pouco densas. O anúncio no Mercado Livre combina 4,8/5 em 85 avaliações, vendedor MercadoLíder Gold e 2 anos de garantia de fábrica declarados, mas traz divergências na ficha técnica (como tanque de óleo: 1 mL e comprimento 2 m) que exigem conferência antes da compra.',
     imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_2X_937340-MLA115540714092_082026-F.webp',
     price: 'R$ 1.833,50',

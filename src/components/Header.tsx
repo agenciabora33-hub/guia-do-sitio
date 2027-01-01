@@ -120,17 +120,17 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           </div>
 
           <a
-            href="/#destaques"
+            href="/guias/"
             onClick={(e) => {
-              if (currentPath === '/') {
-                e.preventDefault();
-                document.getElementById('destaques')?.scrollIntoView({ behavior: 'smooth' });
-              } else {
-                e.preventDefault();
-                handleLinkClick('/links/');
-              }
+              e.preventDefault();
+              handleLinkClick('/guias/');
             }}
-            className="whitespace-nowrap text-sm font-semibold text-[#1C1B18] transition-colors hover:text-[#1E4D2B] no-underline"
+            aria-current={currentPath === '/guias/' ? 'page' : undefined}
+            className={`whitespace-nowrap text-sm font-semibold transition-colors no-underline ${
+              currentPath === '/guias/'
+                ? 'font-bold text-[#1E4D2B]'
+                : 'text-[#1C1B18] hover:text-[#1E4D2B]'
+            }`}
           >
             Guias
           </a>
@@ -249,6 +249,16 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             </div>
 
             <div className="border-t border-[#E6E6DF] pt-3 flex flex-col gap-1">
+              <a
+                href="/guias/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick('/guias/');
+                }}
+                className="rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#1C1B18] hover:bg-white no-underline"
+              >
+                Guias Técnicos e de Marca
+              </a>
               <a
                 href="/como-avaliamos/"
                 onClick={(e) => {

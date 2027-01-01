@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 9 + 12 + 23 + 68); // 112 total active indexable routes
+  assert.equal(routes.length, 10 + 12 + 24 + 68); // 114 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -108,12 +108,12 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   const sitemap = generateSitemapXml();
   const routes = getRegisteredRoutes();
   assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length);
-  assert.ok(sitemap.includes('<lastmod>2026-12-30</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2027-01-01</lastmod>'));
   assert.equal(sitemap.includes('gerador-inteligente-24v-1800w-caminhao-motorhome'), false);
   assert.equal(sitemap.includes('central-cerca-eletrica-ecr-18-plus-jfl'), false);
 
   const llms = generateLlmsTxt();
-  assert.ok(llms.includes('30 de Dezembro de 2026'));
+  assert.ok(llms.includes('01 de Janeiro de 2027'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
   assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
@@ -350,8 +350,8 @@ test('Código 061 Branco BR-52G 52cc joins rocadeiras-a-gasolina with 3 official
   assert.equal(branco.showWhereToBuyBlock, true);
 
   const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-branco-br-52g/'));
-  assert.equal(seo.title, 'Roçadeira Branco BR-52G 52cc é Boa? Vale a Pena?');
-  assert.equal(seo.title.length, 48);
+  assert.equal(seo.title, 'Roçadeira Branco BR 52G é Boa? Análise e Ficha Real');
+  assert.equal(seo.title.length, 51);
   assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-branco-br-52g/');
 
   const productSchema = seo.jsonLd[0] as Record<string, unknown>;
@@ -702,8 +702,8 @@ test('Código 070 Truerza 52cc 4 Tempos joins rocadeiras-a-gasolina with manualU
   assert.equal(truerza.showWhereToBuyBlock, true);
 
   const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-truerza-52cc-4-tempos/'));
-  assert.equal(seo.title, 'Roçadeira Truerza 52cc 4 Tempos é Boa? Vale a Pena?');
-  assert.equal(seo.title.length, 51);
+  assert.equal(seo.title, 'Roçadeira Truerza 52cc 4T é Boa? Marca e Análise');
+  assert.equal(seo.title.length, 48);
   assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-truerza-52cc-4-tempos/');
 
   const sitemap = generateSitemapXml();
@@ -783,8 +783,8 @@ test('Código 072 Stihl FS 85 joins rocadeiras-a-gasolina with InStock, sku, 3 o
   assert.equal(fs85.showWhereToBuyBlock, true);
 
   const seo = getRouteSeoMeta(resolveRoute('/artigos/rocadeira-stihl-fs-85/'));
-  assert.equal(seo.title, 'Roçadeira Stihl FS 85 é Boa? Vale a Pena?');
-  assert.equal(seo.title.length, 41);
+  assert.equal(seo.title, 'Roçadeira Stihl FS 85 é Boa? Ficha, Manual e Uso');
+  assert.equal(seo.title.length, 48);
   assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/rocadeira-stihl-fs-85/');
 
   const productSchema = seo.jsonLd[0] as Record<string, unknown>;
@@ -891,7 +891,7 @@ test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-120/'));
-  assert.ok(sitemap.includes('<lastmod>2026-12-30</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2027-01-01</lastmod>'));
   assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-120/'));
 
   const serialized = JSON.stringify(fs120);
@@ -912,7 +912,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     getTechGuideForCategory,
   } = await import('../data/guides.ts');
 
-  assert.equal(GUIDES.length, 23);
+  assert.equal(GUIDES.length, 24);
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   const inactiveCodes = new Set(['024', '035', '042']);
@@ -970,7 +970,7 @@ test('Priority guides (4), discreet related models, llms.txt and robots.txt meet
     }
   }
 
-  assert.ok(llms.includes('## Guias Técnicos e de Marca (23)'));
+  assert.ok(llms.includes('## Guias Técnicos e de Marca (24)'));
   assert.ok(llms.includes('## Catálogo Completo e Sitemap'));
   assert.ok(llms.includes('https://guiadositio.com.br/sitemap.xml'));
 
@@ -1058,7 +1058,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 
   assert.ok(
     generateSitemapXml().includes(
-      '<loc>https://guiadositio.com.br/sobre/</loc>\n    <lastmod>2026-12-31</lastmod>'
+      '<loc>https://guiadositio.com.br/sobre/</loc>\n    <lastmod>2027-01-01</lastmod>'
     )
   );
   assert.ok(generateLlmsTxt().includes('https://guiadositio.com.br/sobre/'));
@@ -1086,7 +1086,7 @@ test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with tru
   assert.ok(tg.customFaqs && tg.customFaqs.length === 5);
 
   const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-toyama-tg3100cxr-bivolt/'));
-  assert.equal(seo.title, 'Gerador Toyama TG3100CXR é Bom? Vale a Pena?');
+  assert.equal(seo.title, 'Gerador Toyama TG3100CXR 3,1kW é Bom? Vale a Pena?');
   assert.ok(seo.description.length <= 155);
   assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
   assert.equal(seo.canonical, 'https://guiadositio.com.br/artigos/gerador-toyama-tg3100cxr-bivolt/');
@@ -1191,8 +1191,8 @@ test('Código 076 Tekna GT3500FB unlocks /guias/marca-tekna/ with trustIndicator
   assert.ok(tekna.customFaqs && tekna.customFaqs.length === 5);
 
   const seo = getRouteSeoMeta(resolveRoute('/artigos/gerador-tekna-gt3500fb-bivolt/'));
-  assert.equal(seo.title, 'Gerador Tekna GT3500FB é Bom? Vale a Pena?');
-  assert.equal(seo.description.length, 149);
+  assert.equal(seo.title, 'Gerador Tekna GT3500FB é Bom? Manual PDF e Análise');
+  assert.equal(seo.description.length, 136);
   assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
   assert.equal(
     seo.canonical,
@@ -2101,9 +2101,60 @@ test('PRD Vídeo YouTube 31/12/2026: Código 079 embeds SeYyeZYLSBo with VideoOb
   const sitemap = generateSitemapXml();
   assert.ok(
     sitemap.includes(
-      '<loc>https://guiadositio.com.br/artigos/rocadeira-nakasaki-2t-78cc-3hp/</loc>\n    <lastmod>2026-12-31</lastmod>'
+      '<loc>https://guiadositio.com.br/artigos/rocadeira-nakasaki-2t-78cc-3hp/</loc>\n    <lastmod>2027-01-01</lastmod>'
     )
   );
+});
+
+test('PRD 01/01/2027: /guias/ index, bomba guide, sopradores copy, legacy 301s, and Top 10 GSC CTR meta', async () => {
+  const fs = await import('node:fs');
+  const guiasRoute = resolveRoute('/guias/');
+  assert.equal(guiasRoute.kind, 'guias-index');
+  const guiasSeo = getRouteSeoMeta(guiasRoute);
+  assert.equal(guiasSeo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(guiasSeo.canonical, 'https://guiadositio.com.br/guias/');
+  assert.ok(guiasSeo.title.length <= 60);
+  assert.ok(guiasSeo.description.length >= 135 && guiasSeo.description.length <= 155);
+
+  const bombaRoute = resolveRoute('/guias/bomba-submersa-caneta-ou-periferica/');
+  assert.equal(bombaRoute.kind, 'guide');
+
+  const sopradores = CATEGORIES.find((c) => c.slug === 'sopradores-de-folhas');
+  assert.ok(sopradores?.shortDesc.includes('a gasolina e a bateria'));
+
+  const redirects = fs.readFileSync('public/_redirects', 'utf-8');
+  for (const rule of [
+    '/agua-e-pressurizacao /categorias/bombas-pressurizadoras/ 301',
+    '/agua-e-pressurizacao/ /categorias/bombas-pressurizadoras/ 301',
+    '/cerca-e-energia /categorias/cerca-eletrica-rural/ 301',
+    '/cerca-e-energia/ /categorias/cerca-eletrica-rural/ 301',
+    '/comparativo-equipamentos-rurais /guias/ 301',
+    '/comparativo-equipamentos-rurais/ /guias/ 301',
+  ]) {
+    assert.ok(redirects.includes(rule), `Missing redirect: ${rule}`);
+  }
+
+  const top10 = [
+    '/guias/bomba-submersa-caneta-ou-periferica/',
+    '/artigos/gerador-tekna-gt3500fb-bivolt/',
+    '/artigos/gerador-toyama-tg3100cxr-bivolt/',
+    '/artigos/rocadeira-branco-br-52g/',
+    '/artigos/cortador-grama-tekna-t430g40r-4hp/',
+    '/artigos/motosserra-a-gasolina-stihl-ms-162/',
+    '/artigos/rocadeira-2t-aparador-motopoda/',
+    '/artigos/rocadeira-truerza-52cc-4-tempos/',
+    '/guias/rocadeira-43cc-ou-52cc/',
+    '/artigos/rocadeira-stihl-fs-85/',
+  ];
+  for (const url of top10) {
+    const seo = getRouteSeoMeta(resolveRoute(url));
+    assert.ok(seo.title.length <= 60, `Title > 60 on ${url}: ${seo.title.length}`);
+    assert.ok(
+      seo.description.length >= 135 && seo.description.length <= 155,
+      `Desc out of 135-155 on ${url}: ${seo.description.length}`
+    );
+    assert.equal(/preços?\s+datad/i.test(seo.description), false);
+  }
 });
 
 

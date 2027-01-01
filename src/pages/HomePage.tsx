@@ -15,7 +15,7 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-// Highlight one representative model per category (cards with real .webp photos and 20/12/2026 prices)
+// Highlight one representative model per category (cards with real .webp photos and current verified prices)
 const FEATURED_PRODUCTS = CATEGORIES.map((cat) =>
   PRODUCTS.find((p) => p.categorySlug === cat.slug)
 ).filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -68,6 +68,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
             >
               Ver catálogo completo ({PRODUCTS.length})
             </a>
+
+            <a
+              href="/guias/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/guias/');
+              }}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E6E6DF] bg-white px-5 py-3 text-sm font-semibold text-[#1C1B18] transition-colors hover:border-[#1E4D2B] hover:text-[#1E4D2B] no-underline"
+            >
+              Guias técnicos e de marca
+            </a>
           </div>
         </div>
 
@@ -105,7 +116,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       >
         <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#1E4D2B]">
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Busca rápida nos {PRODUCTS.length} modelos ativos</span>
+          <span>Busca rápida nos {PRODUCTS.length} modelos ativos e guias</span>
         </div>
         <SearchCatalog onNavigate={onNavigate} />
       </section>
@@ -169,7 +180,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Catalog Highlights (real .webp photos + dated 20/12/2026 prices) */}
+      {/* Catalog Highlights (real .webp photos + verified consultation dates) */}
       <section id="destaques" aria-labelledby="destaques-heading" className="space-y-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1.5">

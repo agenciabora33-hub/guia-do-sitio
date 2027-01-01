@@ -120,7 +120,22 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
 
           <p className="text-base leading-[1.65] text-[#323630]">{product.summaryAnswer}</p>
 
-          <div className="rounded-xl bg-[#FEF6EE] px-4 py-3 border border-[#E6E6DF]">
+          <div className="rounded-xl bg-[#FEF6EE] px-4 py-3 border border-[#E6E6DF] space-y-1">
+            {(product.originalPrice || product.discountPercent || product.couponText) && (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {product.originalPrice && (
+                  <span className="tabular-nums text-[#6B6F68] line-through">
+                    {product.originalPrice}
+                  </span>
+                )}
+                {typeof product.discountPercent === 'number' && product.discountPercent > 0 && (
+                  <span className="font-bold text-[#C85A17]">-{product.discountPercent}%</span>
+                )}
+                {product.couponText && (
+                  <span className="font-semibold text-[#1E4D2B]">{product.couponText}</span>
+                )}
+              </div>
+            )}
             <p className="tabular-nums text-sm leading-snug text-[#1C1B18] sm:text-base">
               <strong className="font-display text-xl font-extrabold text-[#1E4D2B]">
                 {product.price}
@@ -131,16 +146,20 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             </p>
           </div>
 
-          <div className="pt-1">
+          <div className="space-y-1.5 pt-1">
             <a
               href={product.affiliateUrl}
               target="_blank"
               rel="nofollow sponsored noopener"
+              aria-label={`Ver valor atual de ${product.name} no Mercado Livre`}
               className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3.5 text-base font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] sm:w-auto no-underline"
             >
               <span>Valor Atual no Mercado Livre</span>
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
+            <p className="text-xs text-[#6B6F68]">
+              Link de afiliado Mercado Livre · sem custo extra
+            </p>
           </div>
 
           {product.trustIndicators && (
@@ -209,15 +228,21 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
               Referência: <strong className="text-[#1C1B18]">{product.price}</strong> em{' '}
               {product.priceDate} (sujeito a alteração).
             </p>
-            <a
-              href={product.affiliateUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
-            >
-              <span>Valor Atual no Mercado Livre</span>
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
+            <div className="flex flex-col items-start gap-1 sm:items-end">
+              <a
+                href={product.affiliateUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                aria-label={`Ver valor atual de ${product.name} no Mercado Livre`}
+                className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
+              >
+                <span>Valor Atual no Mercado Livre</span>
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+              <p className="text-xs text-[#6B6F68]">
+                Link de afiliado Mercado Livre · sem custo extra
+              </p>
+            </div>
           </div>
         </section>
       )}
@@ -476,15 +501,21 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
             Referência: <strong className="text-[#1C1B18]">{product.price}</strong> em{' '}
             {product.priceDate} (sujeito a alteração).
           </p>
-          <a
-            href={product.affiliateUrl}
-            target="_blank"
-            rel="nofollow sponsored noopener"
-            className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
-          >
-            <span>Valor Atual no Mercado Livre</span>
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
+          <div className="flex flex-col items-start gap-1 sm:items-end">
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              aria-label={`Ver valor atual de ${product.name} no Mercado Livre`}
+              className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
+            >
+              <span>Valor Atual no Mercado Livre</span>
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+            <p className="text-xs text-[#6B6F68]">
+              Link de afiliado Mercado Livre · sem custo extra
+            </p>
+          </div>
         </div>
       </section>
 
@@ -656,15 +687,21 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
               {product.priceDate} — confirme valor, estoque e garantia na nota fiscal no anúncio.
             </p>
           </div>
-          <a
-            href={product.affiliateUrl}
-            target="_blank"
-            rel="nofollow sponsored noopener"
-            className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
-          >
-            <span>Valor Atual no Mercado Livre</span>
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
+          <div className="flex flex-col items-start gap-1 sm:items-end">
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              aria-label={`Ver valor atual de ${product.name} no Mercado Livre`}
+              className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#A64810] no-underline"
+            >
+              <span>Valor Atual no Mercado Livre</span>
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+            <p className="text-xs text-[#6B6F68]">
+              Link de afiliado Mercado Livre · sem custo extra
+            </p>
+          </div>
         </section>
       )}
 

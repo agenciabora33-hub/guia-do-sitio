@@ -368,7 +368,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               name: 'Guia do Sítio',
               url: SITE_ORIGIN,
             },
-            dateModified: '2026-12-30',
+            dateModified: brDateToIso(guide.updatedAt, '2027-01-01'),
             mainEntityOfPage: canonical,
           },
           {
@@ -383,6 +383,36 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
         ],
       };
     }
+  }
+
+  if (route.kind === 'guias-index') {
+    return {
+      title: 'Guias Técnicos e de Marca | Guia do Sítio',
+      description:
+        'Consulte todos os guias técnicos e de marca do Guia do Sítio: escolha de roçadeiras, mistura 2T, motosserras, bombas de poço e panoramas de fabricantes.',
+      canonical,
+      ogType: 'website',
+      image: DEFAULT_OG_IMAGE,
+      robots: INDEX_ROBOTS_DIRECTIVE,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Guias Técnicos e de Marca',
+          description:
+            'Central de guias técnicos e panoramas de marca do Guia do Sítio com base em manuais oficiais e critérios práticos para uso rural.',
+          url: canonical,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Guias', item: canonical },
+          ],
+        },
+      ],
+    };
   }
 
   if (route.kind === 'links') {

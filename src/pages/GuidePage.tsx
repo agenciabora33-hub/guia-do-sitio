@@ -198,12 +198,16 @@ function GuideProductCard({
                 href={product.affiliateUrl}
                 target="_blank"
                 rel="nofollow sponsored noopener"
+                aria-label={`Ver valor atual de ${product.name} no Mercado Livre`}
                 className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#C85A17] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#A64810] no-underline"
               >
                 <span>Valor Atual no Mercado Livre</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
+            <p className="text-[11px] text-[#6B6F68]">
+              Link de afiliado Mercado Livre · sem custo extra
+            </p>
           </div>
         </div>
       </div>
@@ -219,14 +223,16 @@ function GuideProductCard({
             e.preventDefault();
             onNavigate(prodPath);
           }}
-          className="flex aspect-square w-full items-center justify-center rounded-xl border border-[#E6E6DF] bg-white p-2 no-underline"
+          className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-[#E6E6DF] bg-[#F7F7F2]/60 p-3 no-underline"
         >
           <img
             src={product.imageUrl}
             alt={product.name}
+            width={400}
+            height={300}
             loading="lazy"
             decoding="async"
-            className="h-full w-full rounded-lg object-contain"
+            className="h-full w-full rounded-lg bg-white object-contain"
           />
         </a>
 
@@ -274,11 +280,15 @@ function GuideProductCard({
             href={product.affiliateUrl}
             target="_blank"
             rel="nofollow sponsored noopener"
+            aria-label={`Ver valor atual de ${product.name} no Mercado Livre`}
             className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#C85A17] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#A64810] no-underline"
           >
             <span>Valor Atual no Mercado Livre</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
+          <p className="text-center text-[11px] text-[#6B6F68]">
+            Link de afiliado Mercado Livre · sem custo extra
+          </p>
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { CATEGORIES, PRODUCTS, getCatalogStats } from '../data/catalog.ts';
 import { GUIDES } from '../data/guides.ts';
 import { SITE_ORIGIN, getCategoryPath, getGuidePath, getProductPath } from './routing.ts';
 
-export const AUDIT_LASTMOD = '2026-12-30';
+export const AUDIT_LASTMOD = '2027-01-01';
 
 export interface RegisteredRoute {
   path: string;
@@ -22,6 +22,7 @@ export function getRegisteredRoutes(): RegisteredRoute[] {
   const sobreLastmod = portalReviewIso && portalReviewIso > AUDIT_LASTMOD ? portalReviewIso : AUDIT_LASTMOD;
   const staticRoutes: RegisteredRoute[] = [
     { path: '/', lastmod: AUDIT_LASTMOD, priority: '1.0', changefreq: 'weekly' },
+    { path: '/guias/', lastmod: AUDIT_LASTMOD, priority: '0.9', changefreq: 'weekly' },
     { path: '/links/', lastmod: AUDIT_LASTMOD, priority: '0.8', changefreq: 'weekly' },
     { path: '/sobre/', lastmod: sobreLastmod, priority: '0.6', changefreq: 'monthly' },
     { path: '/como-avaliamos/', lastmod: AUDIT_LASTMOD, priority: '0.7', changefreq: 'monthly' },
@@ -91,7 +92,7 @@ export function generateLlmsTxt(): string {
 
 > Portal editorial brasileiro de análises técnicas independentes para equipamentos de sítios, chácaras e pequenas propriedades rurais. Editor responsável: Cláudio Ribeiro (@guiadositio).
 
-Atualizado em: 30 de Dezembro de 2026
+Atualizado em: 01 de Janeiro de 2027
 Arquitetura plana: Home -> /categorias/<slug>/ -> /artigos/<slug>/
 Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem custo extra para você.
 
@@ -116,6 +117,7 @@ ${productLines}
 
 ## Catálogo Completo e Sitemap
 
+- [Guias Técnicos e de Marca](${SITE_ORIGIN}/guias/)
 - [Catálogo Completo](${SITE_ORIGIN}/links/)
 - [Sitemap XML](${SITE_ORIGIN}/sitemap.xml)
 - [Como Avaliamos](${SITE_ORIGIN}/como-avaliamos/)

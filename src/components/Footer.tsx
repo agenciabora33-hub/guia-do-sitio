@@ -84,6 +84,18 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2 text-sm text-[#E6ECE7]">
               <li>
                 <a
+                  href="/guias/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/guias/');
+                  }}
+                  className="no-underline hover:text-white hover:underline underline-offset-4"
+                >
+                  Guias Técnicos e de Marca
+                </a>
+              </li>
+              <li>
+                <a
                   href="/links/"
                   onClick={(e) => {
                     e.preventDefault();

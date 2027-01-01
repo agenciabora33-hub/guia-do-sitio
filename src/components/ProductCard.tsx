@@ -1,13 +1,14 @@
-import { ArrowRight, FileText } from 'lucide-react';
+import { ArrowRight, FileText, Tag } from 'lucide-react';
 import type { Product } from '../data/catalog';
 import { getProductPath } from '../utils/routing';
 
 interface ProductCardProps {
   product: Product;
   onNavigate: (path: string) => void;
+  eager?: boolean;
 }
 
-export function ProductCard({ product, onNavigate }: ProductCardProps) {
+export function ProductCard({ product, onNavigate, eager = false }: ProductCardProps) {
   const href = getProductPath(product.slug);
 
   return (
@@ -20,13 +21,15 @@ export function ProductCard({ product, onNavigate }: ProductCardProps) {
         }}
         className="block bg-white p-4 pb-2 no-underline"
       >
-        <div className="flex h-44 w-full items-center justify-center rounded-xl bg-white">
+        <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-[#F7F7F2]/60 p-3">
           <img
             src={product.imageUrl}
             alt={product.name}
-            loading="lazy"
+            width={400}
+            height={300}
+            loading={eager ? 'eager' : 'lazy'}
             decoding="async"
-            className="h-full w-full rounded-xl object-contain"
+            className="h-full w-full rounded-lg bg-white object-contain"
           />
         </div>
       </a>
@@ -62,12 +65,32 @@ export function ProductCard({ product, onNavigate }: ProductCardProps) {
         </p>
 
         <div className="mt-auto space-y-3 border-t border-[#F2F2EC] pt-3">
-          <p className="tabular-nums text-sm text-[#1C1B18]">
-            <strong className="font-display text-lg font-extrabold text-[#1E4D2B]">
-              {product.price}
-            </strong>{' '}
-            <span className="text-xs text-[#4A4E47]">em {product.priceDate}</span>
-          </p>
+          <div className="space-y-1">
+            {(product.originalPrice || product.discountPercent || product.couponText) && (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {product.originalPrice && (
+                  <span className="tabular-nums text-[#6B6F68] line-through">
+                    {product.originalPrice}
+                  </span>
+                )}
+                {typeof product.discountPercent === 'number' && product.discountPercent > 0 && (
+                  <span className="font-bold text-[#C85A17]">-{product.discountPercent}%</span>
+                )}
+                {product.couponText && (
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#1E4D2B]">
+                    <Tag className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>{product.couponText}</span>
+                  </span>
+                )}
+              </div>
+            )}
+            <p className="tabular-nums text-sm text-[#1C1B18]">
+              <strong className="font-display text-lg font-extrabold text-[#1E4D2B]">
+                {product.price}
+              </strong>{' '}
+              <span className="text-xs text-[#4A4E47]">em {product.priceDate}</span>
+            </p>
+          </div>
 
           <a
             href={href}

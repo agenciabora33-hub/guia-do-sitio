@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES, CATEGORY_BY_SLUG, getProductsByCategory } from '../data/catalog';
 import { getTechGuidesForCategory } from '../data/guides';
@@ -20,7 +20,7 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
   const otherCategories = CATEGORIES.filter((c) => c.slug !== category.slug);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:py-12">
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <nav aria-label="Caminho de navegação" className="flex flex-wrap items-center gap-1.5 text-sm text-[#4A4E47]">
         <a
           href="/"
@@ -48,16 +48,6 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            href={category.fallbackUrl}
-            target="_blank"
-            rel="nofollow sponsored noopener"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#A64810] no-underline"
-          >
-            <span>Valor Atual no Mercado Livre</span>
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
-
           <a
             href="/"
             onClick={(e) => {
@@ -120,9 +110,21 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
         </aside>
       )}
 
-      <section aria-label={`Modelos em ${category.name}`} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.slug} product={product} onNavigate={onNavigate} />
+      <section
+        aria-label={`Modelos em ${category.name}`}
+        className={
+          products.length <= 2
+            ? 'mx-auto grid max-w-4xl gap-6 sm:grid-cols-2'
+            : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
+        }
+      >
+        {products.map((product, idx) => (
+          <ProductCard
+            key={product.slug}
+            product={product}
+            onNavigate={onNavigate}
+            eager={idx < 4}
+          />
         ))}
       </section>
 

@@ -38,6 +38,12 @@
 /cerca-energia /categorias/cerca-eletrica-rural/ 301
 /cerca-energia/ /categorias/cerca-eletrica-rural/ 301
 /cerca-energia/* /categorias/cerca-eletrica-rural/ 301
+/agua-e-pressurizacao /categorias/bombas-pressurizadoras/ 301
+/agua-e-pressurizacao/ /categorias/bombas-pressurizadoras/ 301
+/cerca-e-energia /categorias/cerca-eletrica-rural/ 301
+/cerca-e-energia/ /categorias/cerca-eletrica-rural/ 301
+/comparativo-equipamentos-rurais /guias/ 301
+/comparativo-equipamentos-rurais/ /guias/ 301
 /pilares/manutencao /categorias/rocadeiras-a-gasolina/ 301
 /pilares/manutencao/ /categorias/rocadeiras-a-gasolina/ 301
 /pilares/pulverizacao /categorias/pulverizadores-rurais/ 301

@@ -14,6 +14,7 @@ export type AppRoute =
   | { kind: 'category'; slug: string; path: string }
   | { kind: 'product'; slug: string; path: string }
   | { kind: 'guide'; slug: string; path: string }
+  | { kind: 'guias-index'; path: '/guias/' }
   | { kind: 'links'; path: '/links/' }
   | { kind: 'sobre'; path: '/sobre/' }
   | { kind: 'como-avaliamos'; path: '/como-avaliamos/' }
@@ -32,6 +33,7 @@ export function resolveRoute(pathname: string): AppRoute {
   const path = normalizePath(pathname);
 
   if (path === '/') return { kind: 'home', path: '/' };
+  if (path === '/guias/') return { kind: 'guias-index', path: '/guias/' };
   if (path === '/links/') return { kind: 'links', path: '/links/' };
   if (path === '/sobre/') return { kind: 'sobre', path: '/sobre/' };
   if (path === '/como-avaliamos/') return { kind: 'como-avaliamos', path: '/como-avaliamos/' };

@@ -41,7 +41,7 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
         </h1>
         <p className="max-w-3xl text-base leading-[1.65] text-[#4A4E47]">
           Filtre por categoria ou busque por marca e modelo para acessar cada análise com foto real,
-          manual verificado e preço datado de 20/12/2026.
+          manual verificado e preço de referência com a data real de consulta exibida em cada modelo.
         </p>
       </header>
 
@@ -108,9 +108,20 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
           Nenhum equipamento encontrado para os filtros atuais.
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} onNavigate={onNavigate} />
+        <div
+          className={
+            filteredProducts.length <= 2
+              ? 'grid max-w-4xl gap-6 sm:grid-cols-2'
+              : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
+          }
+        >
+          {filteredProducts.map((product, idx) => (
+            <ProductCard
+              key={product.slug}
+              product={product}
+              onNavigate={onNavigate}
+              eager={idx < 4}
+            />
           ))}
         </div>
       )}

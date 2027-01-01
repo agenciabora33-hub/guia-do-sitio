@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
-import { getCategoryPath, getProductPath } from '../utils/routing';
+import { GUIDES } from '../data/guides';
+import { getCategoryPath, getGuidePath, getProductPath } from '../utils/routing';
 
 interface SearchCatalogProps {
   compact?: boolean;
@@ -10,7 +11,7 @@ interface SearchCatalogProps {
 }
 
 interface SearchHit {
-  type: 'Análise de modelo' | 'Categoria';
+  type: 'Produto' | 'Guia Técnico' | 'Marca' | 'Categoria';
   title: string;
   subtitle: string;
   path: string;
@@ -35,11 +36,14 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
 
     const hits: SearchHit[] = [];
 
+    // 1. Produtos ativos e artigos individuais (/artigos/<slug>/)
     for (const p of PRODUCTS) {
-      const hay = normalizeText(`${p.name} ${p.brand} ${p.categorySlug} ${p.summaryAnswer}`);
+      const hay = normalizeText(
+        `${p.name} ${p.h1Title ?? ''} ${p.brand} ${p.categorySlug} ${p.slug} ${p.summaryAnswer}`
+      );
       if (hay.includes(q)) {
         hits.push({
-          type: 'Análise de modelo',
+          type: 'Produto',
           title: p.name,
           subtitle: `${p.price} em ${p.priceDate}`,
           path: getProductPath(p.slug),
@@ -48,6 +52,22 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
       }
     }
 
+    // 2. Guias técnicos e guias de marca (/guias/<slug>/)
+    for (const g of GUIDES) {
+      const hay = normalizeText(
+        `${g.title} ${g.shortTitle} ${g.slug} ${g.metaDescription} ${g.brandMatch ?? ''}`
+      );
+      if (hay.includes(q)) {
+        hits.push({
+          type: g.kind === 'brand' ? 'Marca' : 'Guia Técnico',
+          title: g.shortTitle,
+          subtitle: g.title,
+          path: getGuidePath(g.slug),
+        });
+      }
+    }
+
+    // 3. Categorias (/categorias/<slug>/)
     for (const c of CATEGORIES) {
       const hay = normalizeText(`${c.name} ${c.shortDesc}`);
       if (hay.includes(q)) {
@@ -60,7 +80,7 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
       }
     }
 
-    return hits.slice(0, 6);
+    return hits.slice(0, 8);
   }, [trimmedQuery]);
 
   const handleSelect = (path: string) => {
@@ -79,8 +99,8 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar equipamento, marca ou categoria (ex.: Stihl, Toyama, Komeco, bomba, cerca)..."
-          aria-label="Buscar equipamento, marca ou categoria"
+          placeholder="Buscar produto, marca, guia técnico ou categoria (ex.: Stihl, Toyama, 2T, bomba)..."
+          aria-label="Buscar produto, marca, guia técnico ou categoria"
           className={`w-full rounded-xl border border-[#E6E6DF] bg-white pl-10 pr-4 text-[#1C1B18] placeholder:text-[#6B6F68] focus:border-[#1E4D2B] focus:outline-none focus:ring-2 focus:ring-[#1E4D2B]/15 ${
             compact ? 'min-h-[44px] text-sm' : 'min-h-[50px] text-base'
           }`}
@@ -97,7 +117,7 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
             <>
               <ul className="divide-y divide-[#F2F2EC]">
                 {results.map((hit) => (
-                  <li key={hit.path}>
+                  <li key={`${hit.type}-${hit.path}`}>
                     <a
                       href={hit.path}
                       onClick={(e) => {
@@ -118,7 +138,13 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
                           />
                         )}
                         <div className="min-w-0">
-                          <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#1E4D2B]">
+                          <span
+                            className={`inline-block text-[11px] font-semibold uppercase tracking-wide ${
+                              hit.type === 'Marca'
+                                ? 'text-[#C85A17]'
+                                : 'text-[#1E4D2B]'
+                            }`}
+                          >
                             {hit.type}
                           </span>
                           <span className="block truncate text-sm font-bold text-[#1C1B18]">
@@ -135,7 +161,8 @@ export function SearchCatalog({ compact = false, onNavigate, onResultClick }: Se
                 ))}
               </ul>
               <p className="border-t border-[#F2F2EC] px-3 pt-2 pb-1 text-xs text-[#4A4E47]">
-                Mostrando até 6 correspondências para &ldquo;{trimmedQuery}&rdquo;.
+                Mostrando até 8 correspondências em produtos, guias e categorias para &ldquo;
+                {trimmedQuery}&rdquo;.
               </p>
             </>
           )}

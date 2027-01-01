@@ -20,7 +20,7 @@ const CRITERIA = [
   {
     icon: ShieldCheck,
     title: 'Preço real com data',
-    text: 'Cada produto exibe o preço observado na coleta de 20/12/2026 junto ao botão Valor Atual no Mercado Livre para confirmação imediata de valor, estoque e frete.',
+    text: 'Cada produto exibe o preço observado na data exata de consulta exibida junto ao valor de cada modelo e ao botão Valor Atual no Mercado Livre para confirmação imediata de valor, estoque e frete.',
   },
   {
     icon: Ban,
@@ -51,7 +51,7 @@ export function MethodologyPage({ onNavigate }: MethodologyPageProps) {
 
       <header className="space-y-3 border-b border-[#E6E6DF] pb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#C85A17]">
-          Metodologia editorial · Atualizada em 26/12/2026
+          Metodologia editorial · Revisada em 01/01/2027
         </p>
         <h1 className="font-display text-3xl font-extrabold leading-[1.15] text-[#1C1B18] sm:text-4xl">
           Como Avaliamos os Equipamentos
