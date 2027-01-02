@@ -36,7 +36,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       <header className="space-y-3 border-b border-[#E6E6DF] pb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#C85A17]">
-          Identidade editorial · guiadositio.com.br · Revisado em 01/01/2027
+          Identidade editorial · guiadositio.com.br · Revisado em 02/01/2027
         </p>
         <h1 className="font-display text-3xl font-extrabold leading-[1.15] text-[#1C1B18] sm:text-4xl">
           Sobre o Guia do Sítio

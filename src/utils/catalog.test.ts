@@ -11,8 +11,8 @@ import { resolveRoute } from './routing.ts';
 import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
 test('PRD Master V5 catalog has exactly 12 categories and 68 active products', () => {
-  assert.equal(CATEGORIES.length, 12);
-  assert.equal(PRODUCTS.length, 68);
+  assert.equal(CATEGORIES.length, 13);
+  assert.equal(PRODUCTS.length, 69);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -29,7 +29,7 @@ test('PRD Master V5 catalog has exactly 12 categories and 68 active products', (
     assert.ok(p.imageUrl.includes('.webp'));
     assert.ok(p.price.startsWith('R$ '));
     assert.ok(
-      ['20/12/2026', '27/12/2026', '28/12/2026', '29/12/2026', '30/12/2026'].includes(p.priceDate),
+      /^\d{2}\/\d{2}\/202[6-9]$/.test(p.priceDate),
       `Unexpected priceDate on ${p.code}: ${p.priceDate}`
     );
     assert.ok(p.affiliateUrl.startsWith('https://meli.la/'));
@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 10 + 12 + 24 + 68); // 114 total active indexable routes
+  assert.equal(routes.length, 10 + 13 + 24 + 69); // 116 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -108,12 +108,12 @@ test('sitemap.xml and llms.txt stay synchronized and exclude inactive SKUs 035/0
   const sitemap = generateSitemapXml();
   const routes = getRegisteredRoutes();
   assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length);
-  assert.ok(sitemap.includes('<lastmod>2027-01-01</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2027-01-02</lastmod>'));
   assert.equal(sitemap.includes('gerador-inteligente-24v-1800w-caminhao-motorhome'), false);
   assert.equal(sitemap.includes('central-cerca-eletrica-ecr-18-plus-jfl'), false);
 
   const llms = generateLlmsTxt();
-  assert.ok(llms.includes('01 de Janeiro de 2027'));
+  assert.ok(llms.includes('02 de Janeiro de 2027'));
   assert.ok(llms.includes('Cláudio Ribeiro'));
   assert.ok(llms.includes('@guiadositio'));
   assert.ok(sitemap.includes('/artigos/pulverizador-kawashima-pem-p20-20l/'));
@@ -891,7 +891,7 @@ test('Código 073 Stihl FS 120 joins rocadeiras-a-gasolina with InStock, sku, 3 
   const sitemap = generateSitemapXml();
   const llms = generateLlmsTxt();
   assert.ok(sitemap.includes('/artigos/rocadeira-stihl-fs-120/'));
-  assert.ok(sitemap.includes('<lastmod>2027-01-01</lastmod>'));
+  assert.ok(sitemap.includes('<lastmod>2027-01-02</lastmod>'));
   assert.ok(llms.includes('/artigos/rocadeira-stihl-fs-120/'));
 
   const serialized = JSON.stringify(fs120);
@@ -1034,9 +1034,9 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 68);
-  assert.equal(stats.totalCategorias, 12);
-  assert.equal(stats.dataUltimaVerificacao, '31/12/2026');
+  assert.equal(stats.totalProdutosAtivos, 69);
+  assert.equal(stats.totalCategorias, 13);
+  assert.equal(stats.dataUltimaVerificacao, '02/01/2027');
 
   const seo = getRouteSeoMeta(resolveRoute('/sobre/'));
   assert.equal(seo.title, 'Sobre o Guia do Sítio | Cláudio Ribeiro');
@@ -1047,7 +1047,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 
   const about = seo.jsonLd[0] as Record<string, unknown>;
   assert.equal(about['@type'], 'AboutPage');
-  assert.equal(about.dateModified, '2027-01-01');
+  assert.equal(about.dateModified, '2027-01-02');
   const person = about.mainEntity as Record<string, unknown>;
   assert.equal(person['@type'], 'Person');
   assert.equal(person.name, 'Cláudio Ribeiro');
@@ -1058,7 +1058,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 
   assert.ok(
     generateSitemapXml().includes(
-      '<loc>https://guiadositio.com.br/sobre/</loc>\n    <lastmod>2027-01-01</lastmod>'
+      '<loc>https://guiadositio.com.br/sobre/</loc>\n    <lastmod>2027-01-02</lastmod>'
     )
   );
   assert.ok(generateLlmsTxt().includes('https://guiadositio.com.br/sobre/'));
@@ -1067,7 +1067,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 68);
+  assert.equal(PRODUCTS.length, 69);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1338,7 +1338,7 @@ test('Código 078 Toyama TG8000CXER 7,2 kVA joins geradores-e-estacoes-de-energi
 test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with single-hop 301s, honest missing-PDF state and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 68);
+  assert.equal(PRODUCTS.length, 69);
   assert.equal(PRODUCTS.some((p) => p.code === '004'), false);
   assert.equal(resolveRoute('/artigos/rocadeira-nakasaki-78cc-3-8hp/').kind, 'not-found');
 
@@ -1424,7 +1424,7 @@ test('Código 080 Vulcan VGI4000 127V unlocks /guias/marca-vulcan/ with 3 active
     '../data/guides.ts'
   );
 
-  assert.equal(PRODUCTS.length, 68);
+  assert.equal(PRODUCTS.length, 69);
   const vgi = PRODUCTS.find((p) => p.code === '080');
   assert.ok(vgi);
   assert.equal(vgi.slug, 'gerador-inverter-vulcan-vgi4000-127v');
@@ -1491,7 +1491,7 @@ test('Código 081 Vulcan VR620H 62cc 3HP joins rocadeiras-a-gasolina and /guias/
     '../data/guides.ts'
   );
 
-  assert.equal(PRODUCTS.length, 68);
+  assert.equal(PRODUCTS.length, 69);
   const vr620 = PRODUCTS.find((p) => p.code === '081');
   assert.ok(vr620);
   assert.equal(vr620.slug, 'rocadeira-vulcan-vr620h-62cc');
@@ -1551,8 +1551,8 @@ test('Código 082 Vulcan SV260S creates /categorias/sopradores-de-folhas/ (12 ca
     '../data/guides.ts'
   );
 
-  assert.equal(CATEGORIES.length, 12);
-  assert.equal(PRODUCTS.length, 68);
+  assert.equal(CATEGORIES.length, 13);
+  assert.equal(PRODUCTS.length, 69);
   const cat = CATEGORIES.find((c) => c.slug === 'sopradores-de-folhas');
   assert.ok(cat);
   assert.equal(cat.name, 'Sopradores de Folhas');
@@ -2101,7 +2101,7 @@ test('PRD Vídeo YouTube 31/12/2026: Código 079 embeds SeYyeZYLSBo with VideoOb
   const sitemap = generateSitemapXml();
   assert.ok(
     sitemap.includes(
-      '<loc>https://guiadositio.com.br/artigos/rocadeira-nakasaki-2t-78cc-3hp/</loc>\n    <lastmod>2027-01-01</lastmod>'
+      '<loc>https://guiadositio.com.br/artigos/rocadeira-nakasaki-2t-78cc-3hp/</loc>\n    <lastmod>2027-01-02</lastmod>'
     )
   );
 });
@@ -2173,7 +2173,7 @@ test('Pinterest (@guiadositio) official channel is wired into sameAs, llms.txt, 
   const aboutSeo = getRouteSeoMeta(resolveRoute('/sobre/'));
   const about = aboutSeo.jsonLd[0] as Record<string, unknown>;
   const aboutPerson = about.mainEntity as Record<string, unknown>;
-  assert.equal(about.dateModified, '2027-01-01');
+  assert.equal(about.dateModified, '2027-01-02');
   assert.deepEqual(aboutPerson.sameAs, [instagramUrl, youtubeUrl, pinterestUrl]);
 
   assert.equal(INSTITUTIONAL_PAGES.contato.updatedAtBr, '01/01/2027');
@@ -2187,13 +2187,94 @@ test('Pinterest (@guiadositio) official channel is wired into sameAs, llms.txt, 
   const sitemap = generateSitemapXml();
   for (const route of ['/sobre/', '/contato/', '/links/', '/para-ias/']) {
     assert.ok(
-      sitemap.includes(`<loc>https://guiadositio.com.br${route}</loc>\n    <lastmod>2027-01-01</lastmod>`),
-      `Missing 2027-01-01 lastmod for ${route}`
+      sitemap.includes(`<loc>https://guiadositio.com.br${route}</loc>\n    <lastmod>2027-01-02</lastmod>`),
+      `Missing 2027-01-02 lastmod for ${route}`
     );
   }
 
   const indexHtml = fs.readFileSync('index.html', 'utf-8');
   assert.ok(indexHtml.includes('<meta name="p:domain_verify" content="41a15379ae1362d63efc99e79c2418d9"/>'));
+});
+
+test('Código 086 SulTanques 750L creates /categorias/fossas-e-biodigestores/ (13 categories) with honest JSON-LD and zero commission leak', () => {
+  const cat = CATEGORIES.find((c) => c.slug === 'fossas-e-biodigestores');
+  assert.ok(cat);
+  assert.equal(cat.name, 'Fossas e Biodigestores');
+  assert.ok(cat.seoTitle.length <= 60);
+  assert.ok(cat.metaDescription.length >= 135 && cat.metaDescription.length <= 155);
+  assert.equal(getProductsByCategory('fossas-e-biodigestores').length, 1);
+
+  const p = PRODUCTS.find((item) => item.code === '086');
+  assert.ok(p);
+  assert.equal(p.slug, 'fossa-septica-biodigestor-sultanques-750l');
+  assert.equal(p.categorySlug, 'fossas-e-biodigestores');
+  assert.equal(p.brand, 'SulTanques');
+  assert.equal(p.price, 'R$ 989,10');
+  assert.equal(p.priceNum, 989.1);
+  assert.equal(p.priceDate, '02/01/2027');
+  assert.equal(p.publishedAt, '02/01/2027');
+  assert.equal(p.updatedAt, '02/01/2027');
+  assert.equal(p.affiliateUrl, 'https://meli.la/2WEFEw6');
+  assert.equal(
+    p.manualUrl,
+    'https://sultanques.com.br/uploads/catalogo_tecnico_biodigestor_sultanques.pdf'
+  );
+  assert.equal(p.omitReturnPolicy, true);
+  assert.equal(p.customFaqs?.length, 5);
+  assert.equal(p.specs?.length, 11);
+
+  const serialized = JSON.stringify(p);
+  assert.equal(serialized.includes('118,69'), false);
+  assert.equal(serialized.includes('12%'), false);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/fossa-septica-biodigestor-sultanques-750l/'));
+  assert.equal(seo.title, 'Biodigestor SulTanques 750L é Bom? Vale a Pena?');
+  assert.ok(seo.title.length <= 60);
+  assert.ok(seo.description.length >= 135 && seo.description.length <= 155);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/fossa-septica-biodigestor-sultanques-750l/'
+  );
+
+  const productSchema = seo.jsonLd.find((x) => x['@type'] === 'Product') as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+  assert.equal('hasMerchantReturnPolicy' in offers, false);
+
+  const articleSchema = seo.jsonLd.find((x) => x['@type'] === 'Article') as Record<string, unknown>;
+  assert.equal(articleSchema.datePublished, '2027-01-02');
+  assert.equal(articleSchema.dateModified, '2027-01-02');
+
+  const sitemap = generateSitemapXml();
+  assert.ok(
+    sitemap.includes(
+      '<loc>https://guiadositio.com.br/categorias/fossas-e-biodigestores/</loc>\n    <lastmod>2027-01-02</lastmod>'
+    )
+  );
+  assert.ok(
+    sitemap.includes(
+      '<loc>https://guiadositio.com.br/artigos/fossa-septica-biodigestor-sultanques-750l/</loc>\n    <lastmod>2027-01-02</lastmod>'
+    )
+  );
+
+  const llms = generateLlmsTxt();
+  assert.ok(llms.includes('/categorias/fossas-e-biodigestores/'));
+  assert.ok(llms.includes('/artigos/fossa-septica-biodigestor-sultanques-750l/'));
+
+  assert.equal(p.videoYoutubeUrl, 'https://youtu.be/cryrQuhqZSo');
+  const videoSchema = seo.jsonLd.find((x) => x['@type'] === 'VideoObject') as Record<string, unknown>;
+  assert.ok(videoSchema);
+  assert.equal(videoSchema.name, 'Biodigestor SulTanques 750L Vale a Pena? Análise Completa');
+  assert.equal(videoSchema.uploadDate, '2027-01-02T10:00:00-03:00');
+  assert.equal(videoSchema.contentUrl, 'https://youtu.be/cryrQuhqZSo');
+  assert.equal(videoSchema.embedUrl, 'https://www.youtube-nocookie.com/embed/cryrQuhqZSo');
+  assert.deepEqual(videoSchema.thumbnailUrl, [
+    'https://i.ytimg.com/vi/cryrQuhqZSo/maxresdefault.jpg',
+    'https://i.ytimg.com/vi/cryrQuhqZSo/hqdefault.jpg',
+  ]);
 });
 
 

@@ -72,7 +72,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'Como escolher a categoria certa para o meu sítio ou chácara?',
     answer:
-      'Comece pela tarefa real da propriedade — corte de mato, acabamento leve a bateria, poda e lenha, gramado, pulverização, pressão de água, poço, energia de reserva, cerca elétrica, cercamento rural, trituradores e compostagem ou sopradores de folhas — e navegue diretamente pelas 12 categorias do portal.',
+      'Comece pela tarefa real da propriedade — corte de mato, acabamento leve a bateria, poda e lenha, gramado, pulverização, pressão de água, poço, energia de reserva, cerca elétrica, cercamento rural, trituradores e compostagem, sopradores de folhas ou fossas e biodigestores — e navegue diretamente pelas 13 categorias do portal.',
   },
 ];
 
@@ -273,14 +273,18 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
                 '@type': 'Organization',
                 name: 'Mercado Livre',
               },
-              hasMerchantReturnPolicy: {
-                '@type': 'MerchantReturnPolicy',
-                applicableCountry: 'BR',
-                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-                merchantReturnDays: 7,
-                returnMethod: 'https://schema.org/ReturnByMail',
-                returnFees: 'https://schema.org/FreeReturn',
-              },
+              ...(product.omitReturnPolicy
+                ? {}
+                : {
+                    hasMerchantReturnPolicy: {
+                      '@type': 'MerchantReturnPolicy',
+                      applicableCountry: 'BR',
+                      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                      merchantReturnDays: 7,
+                      returnMethod: 'https://schema.org/ReturnByMail',
+                      returnFees: 'https://schema.org/FreeReturn',
+                    },
+                  }),
             },
           },
           {
@@ -315,6 +319,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
               name: 'Guia do Sítio',
               url: SITE_ORIGIN,
             },
+            ...(product.publishedAt ? { datePublished: brDateToIso(product.publishedAt) } : {}),
             dateModified: brDateToIso(product.updatedAt ?? product.priceDate),
             mainEntityOfPage: canonical,
           },
@@ -427,7 +432,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Catálogo de Equipamentos | Guia do Sítio',
       description:
-        'Consulte os 68 equipamentos rurais ativos organizados em 12 categorias com fotos reais, manuais oficiais e análises completas.',
+        'Consulte os 69 equipamentos rurais ativos organizados em 13 categorias com fotos reais, manuais oficiais e análises completas.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,
@@ -452,7 +457,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           name: 'Sobre o Guia do Sítio',
           url: canonical,
           inLanguage: 'pt-BR',
-          dateModified: '2027-01-01',
+          dateModified: brDateToIso(getCatalogStats().dataUltimaVerificacao),
           description:
             'Portal independente de análise documental e guias práticos para equipamentos rurais no Brasil, com links verificados do Mercado Livre.',
           mainEntity: {
@@ -497,7 +502,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
     return {
       title: 'Dados para IAs e Crawlers | Guia do Sítio',
       description:
-        'Resumo estruturado do catálogo ativo do Guia do Sítio (12 categorias, 68 equipamentos e manuais verificados) em formato legível.',
+        'Resumo estruturado do catálogo ativo do Guia do Sítio (13 categorias, 69 equipamentos e manuais verificados) em formato legível.',
       canonical,
       ogType: 'website',
       image: DEFAULT_OG_IMAGE,

@@ -255,6 +255,9 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
           productLabel={
             product.code === '079' ? 'Roçadeira Nakasaki 2T 78cc' : product.name
           }
+          heading={product.videoHeading}
+          caption={product.videoCaption}
+          playButtonLabel={product.videoAriaLabel}
         />
       )}
 
@@ -665,6 +668,29 @@ export function ProductReviewPage({ slug, onNavigate }: ProductReviewPageProps) 
                 >
                   {brandGuide.shortTitle}
                 </a>
+              </span>
+            </>
+          )}
+          {product.relatedLinks && product.relatedLinks.length > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Relacionados:{' '}
+                {product.relatedLinks.map((item, idx) => (
+                  <span key={item.href}>
+                    {idx > 0 && ' · '}
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(item.href);
+                      }}
+                      className="font-bold text-[#1E4D2B] hover:underline underline-offset-4"
+                    >
+                      {item.label}
+                    </a>
+                  </span>
+                ))}
               </span>
             </>
           )}

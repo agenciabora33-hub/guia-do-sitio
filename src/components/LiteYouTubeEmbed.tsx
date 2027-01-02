@@ -12,6 +12,7 @@ interface LiteYouTubeEmbedProps {
   productLabel: string;
   heading?: string;
   caption?: string;
+  playButtonLabel?: string;
 }
 
 export const LiteYouTubeEmbed: React.FC<LiteYouTubeEmbedProps> = ({
@@ -20,6 +21,7 @@ export const LiteYouTubeEmbed: React.FC<LiteYouTubeEmbedProps> = ({
   productLabel,
   heading = 'Assista à análise completa do anúncio em vídeo',
   caption,
+  playButtonLabel,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoId = extractYouTubeVideoId(videoUrl);
@@ -66,7 +68,7 @@ export const LiteYouTubeEmbed: React.FC<LiteYouTubeEmbedProps> = ({
             <button
               type="button"
               onClick={() => setIsPlaying(true)}
-              aria-label={`Reproduzir vídeo de análise da ${productLabel}`}
+              aria-label={playButtonLabel ?? `Reproduzir vídeo de análise da ${productLabel}`}
               className="group relative block h-full w-full cursor-pointer overflow-hidden bg-[#1C1B18] text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1E4D2B]/40"
             >
               <img
@@ -97,7 +99,7 @@ export const LiteYouTubeEmbed: React.FC<LiteYouTubeEmbedProps> = ({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-semibold text-[#1E4D2B] underline decoration-[#1E4D2B]/40 underline-offset-4 hover:text-[#15371E]"
           >
-            <span>Abrir no YouTube (@Guia-Do-Sítio)</span>
+            <span>Assistir diretamente no YouTube (@Guia-Do-Sítio)</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         </p>

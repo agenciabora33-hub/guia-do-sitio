@@ -9,11 +9,11 @@ const isDist = process.argv.includes('--dist');
 const errors: string[] = [];
 
 // 1. Validate catalog dataset
-if (CATEGORIES.length !== 12) {
-  errors.push(`Esperadas 12 categorias ativas, encontradas ${CATEGORIES.length}.`);
+if (CATEGORIES.length !== 13) {
+  errors.push(`Esperadas 13 categorias ativas, encontradas ${CATEGORIES.length}.`);
 }
-if (PRODUCTS.length !== 68) {
-  errors.push(`Esperados 68 produtos ativos, encontrados ${PRODUCTS.length}.`);
+if (PRODUCTS.length !== 69) {
+  errors.push(`Esperados 69 produtos ativos, encontrados ${PRODUCTS.length}.`);
 }
 
 const inactiveCodes = new Set(['004', '024', '034', '035', '042']);
@@ -61,7 +61,7 @@ for (const p of PRODUCTS) {
   if (!p.imageUrl.startsWith('https://http2.mlstatic.com/') || !p.imageUrl.includes('.webp')) {
     errors.push(`Produto ${p.code}: imageUrl inválido ou não-.webp (${p.imageUrl}).`);
   }
-  if (!p.price.startsWith('R$ ') || !['20/12/2026', '27/12/2026', '28/12/2026', '29/12/2026', '30/12/2026'].includes(p.priceDate)) {
+  if (!p.price.startsWith('R$ ') || !/^\d{2}\/\d{2}\/202[6-9]$/.test(p.priceDate)) {
     errors.push(`Produto ${p.code}: preço/data inválido (${p.price} / ${p.priceDate}).`);
   }
   if (!p.affiliateUrl.startsWith('https://meli.la/')) {
@@ -239,7 +239,9 @@ if (isDist) {
       ) {
         errors.push(`dist/${rel}: offers.availability ausente no JSON-LD.`);
       }
-      if (!html.includes('hasMerchantReturnPolicy')) {
+      const articleSlug = rel.replace(/^artigos\//, '').replace(/\/index\.html$/, '');
+      const matchedProduct = PRODUCTS.find((item) => item.slug === articleSlug);
+      if (!matchedProduct?.omitReturnPolicy && !html.includes('hasMerchantReturnPolicy')) {
         errors.push(`dist/${rel}: offers.hasMerchantReturnPolicy ausente no JSON-LD.`);
       }
       if (html.includes('shippingDetails')) {

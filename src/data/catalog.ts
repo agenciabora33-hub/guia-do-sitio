@@ -54,6 +54,12 @@ export interface Product {
   videoTitle?: string;
   videoDescription?: string;
   videoUploadDate?: string;
+  videoHeading?: string;
+  videoCaption?: string;
+  videoAriaLabel?: string;
+  publishedAt?: string;
+  omitReturnPolicy?: boolean;
+  relatedLinks?: Array<{ href: string; label: string }>;
 }
 
 export const CATEGORIES: Category[] = [
@@ -176,6 +182,18 @@ export const CATEGORIES: Category[] = [
     fallbackCode: '082',
     fallbackUrl: 'https://meli.la/18UULXA',
     techGuideSlug: 'soprador-de-folhas-como-escolher',
+  },
+  {
+    slug: 'fossas-e-biodigestores',
+    name: 'Fossas e Biodigestores',
+    shortDesc:
+      'Equipamentos para tratamento de esgoto doméstico em propriedades rurais sem rede pública, avaliados por capacidade diária, norma técnica, cuidados de instalação e reputação do vendedor.',
+    seoTitle: 'Fossas e Biodigestores para Sítio e Chácara - Guia do Sítio',
+    metaDescription:
+      'Guias e análises de fossas sépticas biodigestoras para sítios, chácaras e áreas rurais sem rede de esgoto: capacidade, instalação e alertas.',
+    fallbackCode: '086',
+    fallbackUrl: 'https://meli.la/2WEFEw6',
+    techGuideSlug: 'bomba-submersa-caneta-ou-periferica',
   },
 ];
 
@@ -4230,6 +4248,162 @@ export const PRODUCTS: Product[] = [
         question: 'Qual é a garantia e onde encontrar peças de reposição?',
         answer:
           'A garantia de fábrica é de 90 dias. O jogo de manutenção e bicos (62.47.200.014) é vendido separadamente em assistências autorizadas e lojas de ferramentas.',
+      },
+    ],
+    showWhereToBuyBlock: true,
+  },
+  {
+    code: '086',
+    slug: 'fossa-septica-biodigestor-sultanques-750l',
+    categorySlug: 'fossas-e-biodigestores',
+    brand: 'SulTanques',
+    name: 'Fossa Séptica Biodigestor 750 Litros SulTanques',
+    h1Title: 'Fossa Séptica Biodigestor SulTanques 750L é Boa? Análise Completa',
+    seoTitle: 'Biodigestor SulTanques 750L é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise da fossa séptica biodigestora SulTanques 750L para sítios e chácaras: instalação, manual oficial, avaliações e cuidados no frete.',
+    price: 'R$ 989,10',
+    priceNum: 989.1,
+    priceDate: '02/01/2027',
+    publishedAt: '02/01/2027',
+    updatedAt: '02/01/2027',
+    sku: '01200023',
+    availability: 'https://schema.org/InStock',
+    omitReturnPolicy: true,
+    affiliateUrl: 'https://meli.la/2WEFEw6',
+    videoYoutubeUrl: 'https://youtu.be/cryrQuhqZSo',
+    videoTitle: 'Biodigestor SulTanques 750L Vale a Pena? Análise Completa',
+    videoDescription:
+      'Análise documental da fossa séptica biodigestora SulTanques 750L no Mercado Livre: indicadores de confiança do anúncio, regras de instalação do catálogo técnico em PDF, frete a combinar e alertas do Reclame Aqui.',
+    videoUploadDate: '2027-01-02T10:00:00-03:00',
+    videoHeading: 'Análise em vídeo: Biodigestor SulTanques 750L',
+    videoCaption:
+      'Assista em menos de 4 minutos aos indicadores de confiança do anúncio, cuidados obrigatórios do catálogo oficial e alertas antes de comprar.',
+    videoAriaLabel: 'Reproduzir vídeo: Biodigestor SulTanques 750L Vale a Pena?',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_606386-MLB122149495832_122026-O.webp',
+    summaryAnswer:
+      'A fossa séptica biodigestora SulTanques 750L é uma estação compacta em polietileno enterrável indicada para sítios, chácaras e residências rurais sem rede pública de esgoto, atendendo de 4 a 7 pessoas conforme o consumo diário de água. O equipamento dispensa caminhão limpa-fossa e tem 4,9/5 nas 8 avaliações do anúncio, mas exige atenção obrigatória ao frete a combinar (não grátis), ao vendedor terceiro e às regras de aterramento com solo-cimento do catálogo técnico.',
+    manualUrl: 'https://sultanques.com.br/uploads/catalogo_tecnico_biodigestor_sultanques.pdf',
+    manualNote:
+      '**Catálogo técnico oficial localizado** (PDF da fabricante). **O que o anúncio omite e o catálogo técnico exige na instalação:** (1) **Encher com água limpa durante o aterramento** — o biodigestor deve ser preenchido com água enquanto o solo lateral é compactado, evitando que a terra deforme ou amasse as paredes do reservatório; (2) **Solo-cimento 1:10 e folga de 30 cm** — a escavação deve deixar 30 cm ao redor e usar mistura de 1 parte de cimento para 10 de solo peneirado ou areia; (3) **Leito/caixa de secagem e distância máxima de 2 m** — o tubo entre o biodigestor e a caixa de secagem do lodo não deve ultrapassar 2 metros, sem curvas nem reduções; (4) **Tempo de maturação e cuidados químicos** — leva até 6 meses para atingir eficiência ótima; evite excesso de cloro, ácidos e solventes que prejudicam as bactérias responsáveis pelo tratamento, e nunca remova as peças e meios filtrantes internos; (5) **Gás gerado** — o catálogo esclarece que o volume de gás gerado em sistema doméstico desse porte não é suficiente para aproveitamento energético.',
+    thermometer:
+      'No **Mercado Livre (02/01/2027)**: **4,9/5 em 8 avaliações** e **2 comentários visíveis** (4/5: *"Bom bm resistente."* — 8 úteis; 5/5: *"Nota 10."* — 2 úteis). Sem reclamações visíveis na listagem. **Em fontes externas (Reclame Aqui):** no Detector de Site Confiável do Reclame Aqui (06/11/2026), o domínio **sultanques.com.br** recebeu **2/5 escudos** (sem reputação auditada; o CNPJ exibido **35.781.917/0001-55** — Sul Tanques Indústria e Comércio de Plásticos LTDA, Toledo/PR — constava como **Inativa**, e o site não apresentava certificado SSL ativo naquela checagem). Também há relatos pontuais de atraso/envio de NF em entregas de biodigestor da marca (14/12/2026 e 10/10/2024). **Recomendação prática:** antes de comprar, envie o CEP no campo de perguntas do anúncio, confirme valor/prazo do frete, emissão de nota fiscal e termos reais da garantia de 5 anos. Oferta registrada em 02/01/2027: **R$ 989,10** (em até **10x de R$ 98,91 sem juros**; sem cupom; **frete a combinar por CEP**).',
+    trustIndicators: {
+      checkedDate: '02/01/2027',
+      rows: [
+        {
+          label: 'Total de vendas do produto',
+          value: '+25 vendidos (novo; +50 disponíveis)',
+        },
+        {
+          label: 'Reputação e vendas da loja',
+          value:
+            'ZGS COMMERCE (Nova Santa Rosa, PR) — não é Loja Oficial e sem selo MercadoLíder exibido; +500 vendas, +50 produtos, Bom atendimento, Entrega no prazo',
+        },
+        {
+          label: 'Avaliações reais do produto',
+          value: '4,9 / 5 em 8 avaliações (2 comentários de texto)',
+        },
+      ],
+      editorNote:
+        'O produto tem excelente aceitação inicial (4,9/5, embora ainda com amostra pequena de 8 avaliações) e preço competitivo frente ao padrão de mercado para biodigestores de 750 L/dia. Os pontos que pedem cautela antes de fechar são logísticos e documentais: o anúncio é vendido por terceiro sem selo MercadoLíder, o frete não é grátis (a combinar por CEP), não exibe devolução grátis e o site institucional da fabricante teve ressalva cadastral no Detector do Reclame Aqui (06/11/2026). Confirme cotação do frete, nota fiscal e cobertura da garantia de 5 anos antes de finalizar.',
+    },
+    pros: [
+      'Dispensa caminhão limpa-fossa: extração periódica do lodo estabilizado por diferença de nível hidráulico (registro para caixa/leito de secagem)',
+      'Compacta e em polietileno impermeável: 1,67 m de altura por 89 cm de diâmetro, fácil de transportar e resistente à corrosão',
+      'Não precisa de aditivos ou bactérias iniciais: os próprios microrganismos do esgoto desenvolvem o tratamento (eficiência ótima em até 6 meses)',
+      'Garantia de fábrica anunciada de 5 anos e boa aprovação inicial (4,9/5 em 8 avaliações)',
+    ],
+    cons: [
+      'Frete a combinar (não grátis): o custo de transporte de um volume grande (1,67 m × 89 cm) pode alterar bastante o custo final dependendo do CEP',
+      'Vendedor terceiro sem selo MercadoLíder (ZGS COMMERCE, +500 vendas, não é Loja Oficial) e sem selo de devolução grátis exibido',
+      'Amostra pequena de avaliações (8 avaliações / 2 comentários no ML) e ressalvas externas no Reclame Aqui sobre o CNPJ vinculado ao domínio sultanques.com.br (2/5 escudos no Detector em 06/11/2026)',
+      'Exige obra complementar: precisa de caixa/leito de secagem para o lodo, registro, solo-cimento 1:10 e escavação com margem de 30 cm',
+    ],
+    bestFor:
+      'Sítios, chácaras e residências rurais sem rede de esgoto com 4 a 7 moradores (ou pequenos estabelecimentos comerciais de até ~15 pessoas) que queiram substituir fossa negra e evitar caminhão limpa-fossa.',
+    avoidIf:
+      'Propriedades com solo constantemente encharcado ou lençol freático muito raso sem projeto técnico, casas com alto volume diário de moradores acima da capacidade ou quem precisa de frete imediato grátis e compra apenas em Loja Oficial.',
+    safetyAlerts: [
+      {
+        title: 'Nunca enterre o biodigestor vazio',
+        text: 'Encha o tanque com **água limpa durante a compactação lateral** com mistura de **solo-cimento 1:10** e deixe folga de **30 cm** ao redor da escavação para evitar deformação das paredes.',
+      },
+      {
+        title: 'Frete a combinar, devolução e nota fiscal',
+        text: 'O anúncio não oferece frete grátis nem exibe selo de devolução grátis. Envie seu CEP nas perguntas antes de comprar para confirmar custo/prazo de transporte, **emissão de nota fiscal** e termos reais da garantia de 5 anos.',
+      },
+      {
+        title: 'Tubulação do lodo e cuidados químicos',
+        text: 'A tubulação até a caixa/leito de secagem não deve passar de **2 metros**, sem curvas nem reduções. Evite excesso de **cloro, ácidos e solventes** no esgoto e nunca retire os meios filtrantes internos.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'SulTanques / Fossa Séptica Biodigestor 750L (REF: 01200023)' },
+      {
+        label: 'Volume / Tratamento',
+        value: '750 Litros (750 L/dia em ficha técnica de revenda, norma ABNT NBR 17076/2024)',
+      },
+      { label: 'Material', value: 'Polietileno (plástico impermeável, uso externo/enterrado)' },
+      { label: 'Dimensões (A × D)', value: '1,67 m de altura × 89 cm de diâmetro' },
+      { label: 'Cor / Base', value: 'Preto / inclui base (tampa de inspeção com rosca)' },
+      {
+        label: 'Capacidade residencial',
+        value: 'Até 4 pessoas (alto padrão ~160 L/dia), 5 (médio ~130 L/dia) ou 7 (baixo ~100 L/dia)',
+      },
+      {
+        label: 'Capacidade comercial',
+        value: 'Até 15 pessoas (escritório/escola/comércio) ou 30 (restaurante, estimativa)',
+      },
+      {
+        label: 'Sistema de tratamento',
+        value: 'Reator anaeróbio de fluxo ascendente (sem necessidade de aditivos/bactérias)',
+      },
+      {
+        label: 'Itens inclusos no anúncio',
+        value: '1 biodigestor 750L (não inclui tubulação externa, registro nem caixa de secagem)',
+      },
+      {
+        label: 'Garantia anunciada',
+        value: '5 anos de fábrica (confirmar condições e emissão de NF com o vendedor)',
+      },
+      {
+        label: 'Envio / Devolução',
+        value: 'Entrega a combinar com o vendedor (Nova Santa Rosa, PR); devolução grátis não exibida',
+      },
+    ],
+    customFaqs: [
+      {
+        question: 'Quantas pessoas o biodigestor SulTanques 750L atende?',
+        answer:
+          'Em residências, atende de 4 pessoas (consumo alto, ~160 L/dia) a 7 pessoas (consumo econômico, ~100 L/dia). Em escritórios ou escolas, a estimativa é de até 15 pessoas.',
+      },
+      {
+        question: 'Precisa de caminhão limpa-fossa?',
+        answer:
+          'Não. O lodo estabilizado é retirado periodicamente (em média a cada 6 meses) abrindo o registro da própria tubulação de extração para uma caixa ou leito de secagem.',
+      },
+      {
+        question: 'Precisa jogar bactérias ou aditivos para começar?',
+        answer:
+          'Não. Segundo o catálogo técnico da SulTanques, os próprios microrganismos do esgoto doméstico desenvolvem o processo, atingindo eficiência ótima em até 6 meses.',
+      },
+      {
+        question: 'O frete deste anúncio é grátis?',
+        answer:
+          'Não. A entrega é a combinar com o vendedor (ZGS COMMERCE, de Nova Santa Rosa/PR) — envie o CEP antes de comprar para confirmar o valor total.',
+      },
+      {
+        question: 'Pode enterrar vazio?',
+        answer:
+          'Não. O catálogo técnico orienta encher o biodigestor com água limpa durante a compactação lateral com mistura de solo-cimento 1:10 para evitar deformações no tanque.',
+      },
+    ],
+    relatedLinks: [
+      { href: '/categorias/bombas-submersas/', label: 'Bombas Submersas' },
+      {
+        href: '/guias/bomba-submersa-caneta-ou-periferica/',
+        label: 'Bomba Submersa Caneta ou Periférica',
       },
     ],
     showWhereToBuyBlock: true,
