@@ -116,7 +116,7 @@ export const INSTITUTIONAL_PAGES: Record<InstitutionalSlug, InstitutionalPageDat
       'Fale com a equipe editorial do Guia do Sítio (Cláudio Ribeiro) para correções técnicas, dúvidas ou sugestões de pauta.',
     intro:
       'Encontrou alguma divergência de ficha, manual atualizado ou link fora do ar? Escreva para nossa equipe editorial.',
-    updatedAtBr: '26/12/2026',
+    updatedAtBr: '01/01/2027',
     sections: [
       {
         heading: 'Canais oficiais',
@@ -125,7 +125,9 @@ export const INSTITUTIONAL_PAGES: Record<InstitutionalSlug, InstitutionalPageDat
         ],
         bullets: [
           'E-mail editorial: contato@guiadositio.com.br',
-          'Instagram oficial: @guiadositio (https://www.instagram.com/guiadositio)',
+          'Instagram oficial: @guiadositio (https://www.instagram.com/guiadositio/)',
+          'YouTube oficial: @Guia-Do-Sítio (https://www.youtube.com/@Guia-Do-S%C3%ADtio)',
+          'Pinterest oficial: @guiadositio (https://br.pinterest.com/guiadositio/)',
           'Atendimento editorial: resposta em dias úteis para correções de fichas e manuais.',
         ],
       },

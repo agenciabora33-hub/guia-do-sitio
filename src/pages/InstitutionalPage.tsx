@@ -53,9 +53,27 @@ export function InstitutionalPage({ slug, onNavigate }: InstitutionalPageProps) 
             ))}
             {section.bullets && (
               <ul className="list-disc space-y-2 pl-5 text-base text-[#323630]">
-                {section.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
+                {section.bullets.map((b) => {
+                  const urlMatch = b.match(/^(.*?)\((https:\/\/[^)\s]+)\)(.*)$/);
+                  if (urlMatch) {
+                    const [, before, url, after] = urlMatch;
+                    return (
+                      <li key={b}>
+                        {before}(
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-[#1E4D2B] underline underline-offset-4 hover:text-[#C85A17] break-all"
+                        >
+                          {url}
+                        </a>
+                        ){after}
+                      </li>
+                    );
+                  }
+                  return <li key={b}>{b}</li>;
+                })}
               </ul>
             )}
           </section>

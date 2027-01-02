@@ -1047,7 +1047,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 
   const about = seo.jsonLd[0] as Record<string, unknown>;
   assert.equal(about['@type'], 'AboutPage');
-  assert.equal(about.dateModified, '2026-12-31');
+  assert.equal(about.dateModified, '2027-01-01');
   const person = about.mainEntity as Record<string, unknown>;
   assert.equal(person['@type'], 'Person');
   assert.equal(person.name, 'Cláudio Ribeiro');
@@ -2155,6 +2155,45 @@ test('PRD 01/01/2027: /guias/ index, bomba guide, sopradores copy, legacy 301s, 
     );
     assert.equal(/preços?\s+datad/i.test(seo.description), false);
   }
+});
+
+test('Pinterest (@guiadositio) official channel is wired into sameAs, llms.txt, contato, sitemap and index.html', async () => {
+  const fs = await import('node:fs');
+  const { INSTITUTIONAL_PAGES } = await import('../data/institutionalContent.ts');
+  const pinterestUrl = 'https://br.pinterest.com/guiadositio/';
+  const instagramUrl = 'https://www.instagram.com/guiadositio/';
+  const youtubeUrl = 'https://www.youtube.com/@Guia-Do-S%C3%ADtio';
+
+  const homeSeo = getRouteSeoMeta(resolveRoute('/'));
+  const org = homeSeo.jsonLd.find((x) => x['@type'] === 'Organization') as Record<string, unknown>;
+  const homePerson = homeSeo.jsonLd.find((x) => x['@type'] === 'Person') as Record<string, unknown>;
+  assert.deepEqual(org.sameAs, [instagramUrl, youtubeUrl, pinterestUrl]);
+  assert.deepEqual(homePerson.sameAs, [instagramUrl, youtubeUrl, pinterestUrl]);
+
+  const aboutSeo = getRouteSeoMeta(resolveRoute('/sobre/'));
+  const about = aboutSeo.jsonLd[0] as Record<string, unknown>;
+  const aboutPerson = about.mainEntity as Record<string, unknown>;
+  assert.equal(about.dateModified, '2027-01-01');
+  assert.deepEqual(aboutPerson.sameAs, [instagramUrl, youtubeUrl, pinterestUrl]);
+
+  assert.equal(INSTITUTIONAL_PAGES.contato.updatedAtBr, '01/01/2027');
+  assert.ok(INSTITUTIONAL_PAGES.contato.sections[0].bullets?.some((b) => b.includes(pinterestUrl)));
+
+  const llms = generateLlmsTxt();
+  assert.ok(llms.includes(`- Pinterest: ${pinterestUrl} (@guiadositio)`));
+  assert.ok(llms.includes(`- YouTube: ${youtubeUrl} (@Guia-Do-Sítio)`));
+  assert.ok(llms.includes(`- Instagram: ${instagramUrl} (@guiadositio)`));
+
+  const sitemap = generateSitemapXml();
+  for (const route of ['/sobre/', '/contato/', '/links/', '/para-ias/']) {
+    assert.ok(
+      sitemap.includes(`<loc>https://guiadositio.com.br${route}</loc>\n    <lastmod>2027-01-01</lastmod>`),
+      `Missing 2027-01-01 lastmod for ${route}`
+    );
+  }
+
+  const indexHtml = fs.readFileSync('index.html', 'utf-8');
+  assert.ok(indexHtml.includes('<meta name="p:domain_verify" content="41a15379ae1362d63efc99e79c2418d9"/>'));
 });
 
 

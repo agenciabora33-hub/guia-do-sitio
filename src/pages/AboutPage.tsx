@@ -36,7 +36,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       <header className="space-y-3 border-b border-[#E6E6DF] pb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#C85A17]">
-          Identidade editorial · guiadositio.com.br
+          Identidade editorial · guiadositio.com.br · Revisado em 01/01/2027
         </p>
         <h1 className="font-display text-3xl font-extrabold leading-[1.15] text-[#1C1B18] sm:text-4xl">
           Sobre o Guia do Sítio
@@ -240,12 +240,30 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Cláudio Ribeiro é o editor responsável pela curadoria técnica do Guia do Sítio e do
             perfil{' '}
             <a
-              href="https://www.instagram.com/guiadositio"
+              href="https://www.instagram.com/guiadositio/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-[#1E4D2B] underline underline-offset-4"
             >
-              @guiadositio
+              Instagram @guiadositio
+            </a>
+            , do canal{' '}
+            <a
+              href="https://www.youtube.com/@Guia-Do-S%C3%ADtio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#1E4D2B] underline underline-offset-4"
+            >
+              YouTube @Guia-Do-Sítio
+            </a>{' '}
+            e do perfil{' '}
+            <a
+              href="https://br.pinterest.com/guiadositio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#1E4D2B] underline underline-offset-4"
+            >
+              Pinterest @guiadositio
             </a>
             , além de{' '}
             <strong className="text-[#1C1B18]">
@@ -291,12 +309,21 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
         <a
-          href="https://www.instagram.com/guiadositio"
+          href="https://www.instagram.com/guiadositio/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#E6E6DF] bg-white px-5 py-2.5 text-sm font-bold text-[#1C1B18] hover:border-[#C85A17] hover:text-[#C85A17] no-underline"
         >
           <span>Instagram @guiadositio</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+        <a
+          href="https://br.pinterest.com/guiadositio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#E6E6DF] bg-white px-5 py-2.5 text-sm font-bold text-[#1C1B18] hover:border-[#C85A17] hover:text-[#C85A17] no-underline"
+        >
+          <span>Pinterest @guiadositio</span>
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
         <a

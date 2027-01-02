@@ -39,17 +39,65 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <p className="text-sm leading-[1.6] text-[#E6ECE7]">
               Editor responsável: <strong className="font-semibold text-white">Cláudio Ribeiro</strong>
-              <br />
-              Instagram:{' '}
-              <a
-                href="https://www.instagram.com/guiadositio"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-white underline underline-offset-4 hover:text-[#FEF6EE]"
-              >
-                @guiadositio
-              </a>
             </p>
+            <ul aria-label="Canais oficiais" className="space-y-2 text-sm text-[#E6ECE7]">
+              <li>
+                <a
+                  href="https://www.instagram.com/guiadositio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-[#E6ECE7] no-underline hover:text-white hover:underline underline-offset-4"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 fill-none stroke-current"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram: <strong className="font-semibold text-white">@guiadositio</strong></span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/@Guia-Do-S%C3%ADtio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-[#E6ECE7] no-underline hover:text-white hover:underline underline-offset-4"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                  </svg>
+                  <span>YouTube: <strong className="font-semibold text-white">@Guia-Do-Sítio</strong></span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://br.pinterest.com/guiadositio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-[#E6ECE7] no-underline hover:text-white hover:underline underline-offset-4"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M12.02 2C6.49 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-4.99 1.18-4.99s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.16-1.89 3.16-4.61 0-2.41-1.73-4.1-4.2-4.1-2.86 0-4.54 2.15-4.54 4.37 0 .87.33 1.79.75 2.3a.3.3 0 0 1 .07.29c-.08.32-.25 1-.28 1.14-.04.19-.15.23-.34.14-1.26-.59-2.05-2.43-2.05-3.91 0-3.18 2.31-6.11 6.67-6.11 3.5 0 6.22 2.5 6.22 5.83 0 3.48-2.19 6.28-5.24 6.28-1.02 0-1.98-.53-2.31-1.16l-.63 2.4c-.23.88-.84 1.98-1.25 2.65.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.54 2 12.02 2Z" />
+                  </svg>
+                  <span>Pinterest: <strong className="font-semibold text-white">@guiadositio</strong></span>
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div className="md:col-span-5 space-y-3">

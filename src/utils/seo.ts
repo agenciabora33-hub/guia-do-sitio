@@ -158,7 +158,11 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           name: 'Guia do Sítio',
           url: `${SITE_ORIGIN}/`,
           logo: `${SITE_ORIGIN}/images/brand/logo-site.png`,
-          sameAs: ['https://www.instagram.com/guiadositio'],
+          sameAs: [
+            'https://www.instagram.com/guiadositio/',
+            'https://www.youtube.com/@Guia-Do-S%C3%ADtio',
+            'https://br.pinterest.com/guiadositio/',
+          ],
         },
         {
           '@context': 'https://schema.org',
@@ -176,7 +180,11 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
             '@type': 'Organization',
             name: 'Guia do Sítio',
           },
-          sameAs: ['https://www.instagram.com/guiadositio'],
+          sameAs: [
+            'https://www.instagram.com/guiadositio/',
+            'https://www.youtube.com/@Guia-Do-S%C3%ADtio',
+            'https://br.pinterest.com/guiadositio/',
+          ],
         },
         buildFaqSchema(HOME_FAQS),
       ],
@@ -444,7 +452,7 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
           name: 'Sobre o Guia do Sítio',
           url: canonical,
           inLanguage: 'pt-BR',
-          dateModified: brDateToIso(getCatalogStats().dataUltimaVerificacao),
+          dateModified: '2027-01-01',
           description:
             'Portal independente de análise documental e guias práticos para equipamentos rurais no Brasil, com links verificados do Mercado Livre.',
           mainEntity: {
@@ -453,7 +461,11 @@ export function getRouteSeoMeta(route: AppRoute): RouteSeoMeta {
             jobTitle:
               'Editor responsável e parceiro afiliado autorizado pelo Programa de Afiliados do Mercado Livre',
             url: canonical,
-            sameAs: ['https://www.instagram.com/guiadositio'],
+            sameAs: [
+              'https://www.instagram.com/guiadositio/',
+              'https://www.youtube.com/@Guia-Do-S%C3%ADtio',
+              'https://br.pinterest.com/guiadositio/',
+            ],
           },
         },
         {

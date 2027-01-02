@@ -103,6 +103,11 @@ Transparência: Links deste site podem gerar comissão ao Guia do Sítio, sem cu
 - Metodologia completa: ${SITE_ORIGIN}/como-avaliamos/
 - Política de afiliados: ${SITE_ORIGIN}/politica-de-afiliados/
 
+## Canais Oficiais
+- Instagram: https://www.instagram.com/guiadositio/ (@guiadositio)
+- YouTube: https://www.youtube.com/@Guia-Do-S%C3%ADtio (@Guia-Do-Sítio)
+- Pinterest: https://br.pinterest.com/guiadositio/ (@guiadositio)
+
 ## Categorias Ativas (${CATEGORIES.length})
 
 ${catLines}

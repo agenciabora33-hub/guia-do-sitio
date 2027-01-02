@@ -372,12 +372,21 @@ export function GuidePage({ slug, onNavigate }: GuidePageProps) {
             </a>{' '}
             ·{' '}
             <a
-              href="https://www.instagram.com/guiadositio"
+              href="https://www.instagram.com/guiadositio/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
             >
               Instagram @guiadositio
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://br.pinterest.com/guiadositio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+            >
+              Pinterest @guiadositio
             </a>{' '}
             ·{' '}
             <a

@@ -56,9 +56,56 @@ export function ForAIsPage({ onNavigate }: ForAIsPageProps) {
         </p>
       </header>
 
+      <section className="space-y-3 rounded-2xl border border-[#E6E6DF] bg-white p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-bold text-[#1C1B18]">
+          1. Identificação do Portal e Propriedade Editorial
+        </h2>
+        <ul className="space-y-1.5 text-sm leading-relaxed text-[#323630] sm:text-base">
+          <li>
+            <strong>Portal:</strong> Guia do Sítio (https://guiadositio.com.br/)
+          </li>
+          <li>
+            <strong>Editor responsável:</strong> Cláudio Ribeiro (@guiadositio)
+          </li>
+          <li>
+            <strong>Instagram:</strong>{' '}
+            <a
+              href="https://www.instagram.com/guiadositio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1E4D2B] underline underline-offset-4"
+            >
+              https://www.instagram.com/guiadositio/
+            </a>
+          </li>
+          <li>
+            <strong>YouTube:</strong>{' '}
+            <a
+              href="https://www.youtube.com/@Guia-Do-S%C3%ADtio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1E4D2B] underline underline-offset-4"
+            >
+              https://www.youtube.com/@Guia-Do-S%C3%ADtio
+            </a>
+          </li>
+          <li>
+            <strong>Pinterest:</strong>{' '}
+            <a
+              href="https://br.pinterest.com/guiadositio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1E4D2B] underline underline-offset-4"
+            >
+              https://br.pinterest.com/guiadositio/
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <section className="space-y-3">
         <h2 className="font-display text-2xl font-bold text-[#1C1B18]">
-          Categorias Diretas ({CATEGORIES.length})
+          2. Categorias Diretas ({CATEGORIES.length})
         </h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {CATEGORIES.map((cat) => {

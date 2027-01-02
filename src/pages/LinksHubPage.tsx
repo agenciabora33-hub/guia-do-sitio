@@ -125,6 +125,39 @@ export function LinksHubPage({ onNavigate }: LinksHubPageProps) {
           ))}
         </div>
       )}
+
+      <section
+        aria-label="Canais oficiais do Guia do Sítio"
+        className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E6DF] pt-6 text-sm text-[#4A4E47]"
+      >
+        <span>Canais oficiais do Guia do Sítio:</span>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="https://www.instagram.com/guiadositio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+          >
+            Instagram @guiadositio
+          </a>
+          <a
+            href="https://www.youtube.com/@Guia-Do-S%C3%ADtio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+          >
+            YouTube @Guia-Do-Sítio
+          </a>
+          <a
+            href="https://br.pinterest.com/guiadositio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#1E4D2B] hover:underline underline-offset-4"
+          >
+            Pinterest @guiadositio
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
