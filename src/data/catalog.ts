@@ -4408,6 +4408,163 @@ export const PRODUCTS: Product[] = [
     ],
     showWhereToBuyBlock: true,
   },
+  {
+    code: '087',
+    slug: 'fossa-septica-biodigestor-fortlev-1500l',
+    categorySlug: 'fossas-e-biodigestores',
+    brand: 'Fortlev',
+    name: 'Fossa Séptica Biodigestor 1500L/Dia Fortlev Polietileno Preto',
+    h1Title: 'Fossa Séptica Biodigestor Fortlev 1500L/Dia é Boa? Vale a Pena?',
+    seoTitle: 'Biodigestor Fortlev 1500L é Bom? Vale a Pena?',
+    metaDescription:
+      'Análise do biodigestor Fortlev 1500L/dia em polietileno: ficha do manual, cloração, NBR 7229, avaliações reais e onde comprar com segurança.',
+    price: 'R$ 2.174,97',
+    priceNum: 2174.97,
+    originalPrice: 'R$ 2.718,90',
+    discountPercent: 20,
+    priceDate: '02/01/2027',
+    publishedAt: '02/01/2027',
+    updatedAt: '02/01/2027',
+    availability: 'https://schema.org/InStock',
+    omitReturnPolicy: true,
+    affiliateUrl: 'https://meli.la/2cFPFoJ',
+    imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_701481-MLA99992062379_112025-O.webp',
+    summaryAnswer:
+      'Indicada para residências, sítios, fazendas e pequenas instalações comerciais sem rede pública de esgoto que precisem de capacidade de tratamento de até 1.500 litros por dia em sistema fechado de polietileno. Antes de comprar, confirme o frete pelo seu CEP e planeje a escavação totalmente enterrada com solo-cimento 1:10, caixa de gordura na cozinha e leito de secagem de lodo, conforme o manual oficial da Fortlev.',
+    manualUrl:
+      'https://www.fortlev.com.br/wp-content/uploads/2024/03/9000003543-Manual-Biodigestor-Fortlev-1.500L_148x21cm.pdf',
+    extraManualLinks: [
+      {
+        url: 'https://www.fortlev.com.br/wp-content/uploads/2020/02/Manual-Catalogo-Tecnico-Biodigestor-Fortlev.pdf',
+        label: 'Catálogo Técnico Fortlev (PDF, 02/2020) ↗',
+      },
+      {
+        url: 'https://www.fortlev.com.br/produtos/meio-ambiente/biodigestor-1500l-esgoto-dia/',
+        label: 'Página oficial do produto Fortlev ↗',
+      },
+      {
+        url: 'https://www.fortlev.com.br/wp-content/uploads/2022/08/Manual_tecnico_fortlev_fossa_septica.pdf',
+        label: 'Manual Fossa Séptica Fortlev (PDF, 08/2022) ↗',
+      },
+      {
+        url: 'https://www.reclameaqui.com.br/empresa/fortlev/lista-reclamacoes/',
+        label: 'Reclame Aqui — Fortlev ↗',
+      },
+    ],
+    manualNote:
+      '**Manuais oficiais localizados** (Manual Biodigestor MAX 1.500L de 03/2024, Catálogo Técnico de 02/2020, Manual de Fossa Séptica de 08/2022 e página oficial da Fortlev). **Confronto direto Manual vs Anúncio:** (1) **Itens inclusos (omissão do anúncio)** — o anúncio não detalha os acessórios enviados; segundo o manual oficial Biodigestor MAX 1.500L (03/2024), acompanham o equipamento tubo de entrada DN 100, tampa ¼ de volta, tubo de descompactação 60 mm, saída de gás, joelho DN 75 e 1 registro de esfera união soldável 60 mm (recomenda-se confirmar com a loja Efizi se o lote enviado corresponde à versão MAX atualizada antes da compra); (2) **Eficiência (diferença entre manuais da marca)** — o catálogo técnico de 02/2020 informa remoção de até 80%, enquanto o manual de 03/2024 atualiza para até 89%, com eficiência mínima de 60% atingida entre 3 e 6 meses de operação; (3) **Instalação e recuos obrigatórios (NBR 7229 — ausentes no anúncio)** — deve ficar totalmente enterrado (nunca acima do solo ou semienterrado), com enchimento inicial de 300 L de água e solo-cimento 1:10, respeitando distâncias mínimas de 1,5 m de construções/limites/sumidouros, 3,0 m de árvores/rede pública e 15 m de poços freáticos e corpos d\'água, além de caixa de gordura na cozinha (óleos ≤ 50 mg/L) e leito de secagem sem curvas ou reduções no tubo de lodo; (4) **Manutenção periódica (ausente no anúncio)** — repor 1 pastilha de cloro de 200 g a cada 15 dias, extrair o lodo a cada 6 meses (neutralizando com 30% de cal virgem, conforme CONAMA 498/2020 — nunca usar em plantas comestíveis) e fazer limpeza interna com jato d\'água a cada 3 extrações sem remover o meio filtrante.',
+    thermometer:
+      'Avaliação geral no **Mercado Livre (02/01/2027)**: **4,8 / 5 em 881 avaliações** (**286 comentários reais**), com destaque para rapidez de obra frente à falta de mão de obra de alvenaria, leveza do equipamento e saídas separadas para lodo, gás e água filtrada. **Comentários reais representativos:** 5/5 (há 4 meses, 22 votos úteis): *"O filtro é mto bom, leve e fácil de instalar. Tem saída pra lodo, gás e água filtrada. Eu recomendo."* · 4/5 (há mais de 1 ano, 11 votos úteis): *"Optei por comprar uma fossa séptico pronta devido a rapidez para executar minha necessidade diante da dificuldade de encontrar pedreiro e encanador para trabalhar."* · 5/5 (há mais de 1 ano, 10 votos úteis): *"Sugestão de venda! deveria ser oferecido a caixa de sumidouro junto."* **Reputação externa — Reclame Aqui (Fortlev):** reputação **Boa**, nota **7,5/10** (últimos 6 meses), **79,2%** das reclamações resolvidas e **1º lugar em Sustentabilidade Residencial** (855 reclamações ativas no total da marca; o maior volume está na categoria Caixas D\'Água: 450 registros, sendo 214 por vazamento). Reclamações específicas isoladas de instalação do modelo 1500L em fóruns externos não foram verificadas além do escopo listado no anúncio e no Reclame Aqui. **Condição registrada em 02/01/2027:** **R$ 2.174,97** (**20% OFF** sobre R$ 2.718,90, sem cupom; **10x de R$ 217,50 sem juros**; menção no anúncio a até 12x sem juros / Mercado Parcelado — confirme o valor atual, o prazo e o frete pelo seu CEP diretamente no anúncio).',
+    trustIndicators: {
+      checkedDate: '02/01/2027',
+      rows: [
+        {
+          label: 'Vendas do produto',
+          value: "+1.000 vendidos — selo MAIS VENDIDO (5º em Caixas D'água), +50 disponíveis, produto novo",
+        },
+        {
+          label: 'Loja / Vendedor',
+          value:
+            'Efizi (Loja Oficial verificada no Mercado Livre) — +5 mil vendas, +3.300 seguidores, +500 produtos, Bom atendimento, Entrega no prazo (sem selo MercadoLíder exibido)',
+        },
+        {
+          label: 'Avaliações reais',
+          value: '4,8 / 5 em 881 avaliações (286 comentários reais)',
+        },
+        {
+          label: 'Frete, devolução e garantia',
+          value:
+            'Garantia de fábrica de 60 meses (5 anos). Frete depende de cálculo por CEP (não exibido se é grátis sem CEP). Devolução grátis não exibida na captura — aparece Compra Garantida do Mercado Livre.',
+        },
+      ],
+      editorNote:
+        'O volume de +1.000 vendas aliado à nota 4,8/5 em 881 avaliações e à venda via Loja Oficial (Efizi) dá forte previsibilidade de entrega e histórico real de uso. Como é um equipamento volumoso para obra rural, vale conferir o prazo e o custo de frete no CEP antes de fechar e já incluir no orçamento os itens complementares exigidos pela instalação (caixa de gordura, tubos, cimento e areia).',
+    },
+    pros: [
+      'Sistema 3 em 1 (reator, filtro anaeróbio patenteado e cloração integrada) segundo o manual oficial 03/2024',
+      'Remoção de até 89% de poluentes (versão do manual 03/2024; eficiência mínima de 60% estabiliza entre 3 e 6 meses)',
+      'Polietileno leve, facilitando transporte e posicionamento sem alvenaria pesada de fossa tradicional',
+      '60 meses (5 anos) de garantia de fábrica exibida no anúncio',
+      'Alta aprovação real no Mercado Livre (4,8/5 em 881 avaliações, +1.000 vendidos) e reputação Boa (7,5/10) da Fortlev no Reclame Aqui',
+    ],
+    cons: [
+      'Inclui base: Não — exige escavação totalmente enterrada e envelopamento em solo-cimento 1:10',
+      'Exige manutenção recorrente: 1 pastilha de cloro de 200 g a cada 15 dias e extração de lodo a cada 6 meses',
+      'Anúncio não detalha todos os itens inclusos na caixa nem informa frete/devolução grátis sem CEP',
+      'Requer caixa de gordura obrigatória na saída da cozinha e leito de secagem (não incluídos no anúncio)',
+    ],
+    bestFor:
+      'Residências, sítios, fazendas e instalações comerciais de pequeno porte sem rede coletora pública que buscam instalação mais rápida que alvenaria, com espaço para respeitar os recuos da NBR 7229.',
+    avoidIf:
+      'Quem pretende instalar o equipamento acima do solo ou semienterrado (proibido pelo manual), não dispõe de distância mínima de 15 m de poços freáticos e corpos d\'água, ou não pretende fazer a reposição quinzenal de cloro e a extração semestral de lodo.',
+    safetyAlerts: [
+      {
+        title: 'Instalação totalmente enterrada e solo-cimento 1:10',
+        text: 'Nunca instale acima do solo ou semienterrado. O manual oficial exige **enchimento inicial com 300 L de água** durante a instalação e envelopamento em **solo-cimento 1:10** com folga lateral de **0,30 m** (sob trânsito de veículos, exige laje de fechamento e escavação total de **2,08 m**).',
+      },
+      {
+        title: 'Recuos obrigatórios pela NBR 7229',
+        text: 'Respeite distâncias mínimas de **1,5 m** de construções, limites do terreno e sumidouros; **3,0 m** de árvores e rede pública; e **15 m** de poços freáticos e corpos d\'água. Instale **caixa de gordura** na saída da cozinha (óleos ≤ 50 mg/L) e leito de secagem sem curvas ou reduções no tubo de lodo.',
+      },
+      {
+        title: 'Manutenção periódica e manuseio do lodo',
+        text: 'Reponha **1 pastilha de cloro de 200 g a cada 15 dias**, extraia o lodo a cada **6 meses** (neutralizando com **30% de cal virgem**, conforme **CONAMA 498/2020** — nunca use em plantas comestíveis) e lave internamente com jato d\'água a cada 3 extrações sem remover o meio filtrante.',
+      },
+    ],
+    specs: [
+      { label: 'Marca / Modelo', value: 'Fortlev / Fossa Séptica Biodigestor 1500L/Dia' },
+      { label: 'Material / Cor', value: 'Polietileno / Preto' },
+      { label: 'Capacidade nominal', value: '1.500 L (também existe opção 700 L na linha)' },
+      { label: 'Dimensões / Orientação', value: '1,23 m diâmetro × 1,96 m altura (vertical)' },
+      { label: 'Adequado para exteriores', value: 'Sim (instalação totalmente enterrada)' },
+      { label: 'Inclui base / É cisterna', value: 'Não / Não' },
+      { label: 'Usos indicados', value: 'Residências, fazendas, sítios e instalações comerciais' },
+      { label: 'Garantia de fábrica', value: '60 meses (5 anos)' },
+      {
+        label: 'Eficiência (manual 03/2024)',
+        value: 'Até 89% de remoção de poluentes (80% no catálogo 02/2020)',
+      },
+      { label: 'Cloração (manual 03/2024)', value: '1 pastilha de 200 g de cloro a cada 15 dias' },
+      { label: 'Enchimento inicial', value: '300 L de água durante a instalação' },
+      { label: 'Mistura de aterro', value: 'Solo-cimento 1:10 (folga lateral de 0,30 m)' },
+      {
+        label: 'Escavação sob trânsito',
+        value: 'Exige laje de fechamento (escavação total 2,08 m)',
+      },
+    ],
+    customFaqs: [
+      {
+        question: 'A fossa séptica biodigestor Fortlev 1500L precisa ser enterrada?',
+        answer:
+          'Sim. Segundo o manual oficial da Fortlev, ela deve ser instalada totalmente enterrada — não pode ficar acima do solo nem semienterrada — com enchimento inicial de 300 L de água e aterro em solo-cimento 1:10.',
+      },
+      {
+        question: 'Qual a manutenção necessária no biodigestor Fortlev 1500L?',
+        answer:
+          'O manual indica colocar 1 pastilha de 200 g de cloro a cada 15 dias no dispositivo de cloração, extrair o lodo a cada 6 meses (neutralizado com 30% de cal virgem conforme a CONAMA 498/2020) e lavar internamente com jato d\'água a cada 3 extrações, sem remover o meio filtrante.',
+      },
+      {
+        question: 'Qual a distância mínima entre o biodigestor Fortlev 1500L e um poço d\'água?',
+        answer:
+          'Seguindo a NBR 7229 citada no manual da marca, mantenha no mínimo 15 m de poços freáticos e corpos d\'água, 3,0 m de árvores ou rede pública e 1,5 m de construções, limites do terreno e sumidouros.',
+      },
+      {
+        question: 'O anúncio inclui caixa de gordura, sumidouro ou base pronta?',
+        answer:
+          'Não. O anúncio informa Inclui base: Não e não inclui caixa de gordura nem sumidouro — esses itens precisam ser providenciados à parte na obra.',
+      },
+      {
+        question: 'Qual é a garantia do biodigestor Fortlev 1500L no Mercado Livre?',
+        answer:
+          'O anúncio exibe 60 meses (5 anos) de garantia de fábrica, vendido pela Loja Oficial Efizi, com proteção da Compra Garantida do Mercado Livre.',
+      },
+    ],
+    relatedLinks: [
+      { href: '/categorias/fossas-e-biodigestores/', label: 'Fossas e Biodigestores' },
+      { href: '/como-avaliamos/', label: 'Como avaliamos os equipamentos' },
+    ],
+    showWhereToBuyBlock: true,
+  },
 ];
 
 export const CATEGORY_BY_SLUG = new Map<string, Category>(CATEGORIES.map((c) => [c.slug, c]));

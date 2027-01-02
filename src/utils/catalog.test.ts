@@ -12,7 +12,7 @@ import { HOME_FAQS, INDEX_ROBOTS_DIRECTIVE, getRouteSeoMeta } from './seo.ts';
 
 test('PRD Master V5 catalog has exactly 12 categories and 68 active products', () => {
   assert.equal(CATEGORIES.length, 13);
-  assert.equal(PRODUCTS.length, 69);
+  assert.equal(PRODUCTS.length, 70);
 
   for (const cat of CATEGORIES) {
     assert.ok(cat.seoTitle.length <= 60, `Category title too long: ${cat.seoTitle}`);
@@ -55,7 +55,7 @@ test('Old 4 pillar routes and inactive SKUs 035/042 do not resolve to active pag
 
 test('All registered public routes are indexable with exact directives and <= 60 char titles', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 10 + 13 + 24 + 69); // 116 total active indexable routes
+  assert.equal(routes.length, 10 + 13 + 24 + 70); // 117 total active indexable routes
 
   for (const r of routes) {
     const resolved = resolveRoute(r.path);
@@ -1034,7 +1034,7 @@ test('Chainsaw guide /guias/motosserra-uso-leve-ou-profissional/ links all 6 act
 test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JSON-LD and compliant metadata', async () => {
   const { getCatalogStats } = await import('../data/catalog.ts');
   const stats = getCatalogStats();
-  assert.equal(stats.totalProdutosAtivos, 69);
+  assert.equal(stats.totalProdutosAtivos, 70);
   assert.equal(stats.totalCategorias, 13);
   assert.equal(stats.dataUltimaVerificacao, '02/01/2027');
 
@@ -1067,7 +1067,7 @@ test('/sobre/ uses dynamic catalog stats, AboutPage + Person + BreadcrumbList JS
 test('Código 074 Toyama TG3100CXR Bivolt replaces inactive Código 034 with trustIndicators, 301 redirect and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 69);
+  assert.equal(PRODUCTS.length, 70);
   assert.equal(PRODUCTS.some((p) => p.code === '034'), false);
   assert.equal(resolveRoute('/artigos/gerador-toyama-tg3100cxr-3-1kw/').kind, 'not-found');
 
@@ -1338,7 +1338,7 @@ test('Código 078 Toyama TG8000CXER 7,2 kVA joins geradores-e-estacoes-de-energi
 test('Código 079 Nakasaki 2T 78cc replaces inactive Código 004 (1->1) with single-hop 301s, honest missing-PDF state and zero commission leak', async () => {
   const fs = await import('node:fs');
 
-  assert.equal(PRODUCTS.length, 69);
+  assert.equal(PRODUCTS.length, 70);
   assert.equal(PRODUCTS.some((p) => p.code === '004'), false);
   assert.equal(resolveRoute('/artigos/rocadeira-nakasaki-78cc-3-8hp/').kind, 'not-found');
 
@@ -1424,7 +1424,7 @@ test('Código 080 Vulcan VGI4000 127V unlocks /guias/marca-vulcan/ with 3 active
     '../data/guides.ts'
   );
 
-  assert.equal(PRODUCTS.length, 69);
+  assert.equal(PRODUCTS.length, 70);
   const vgi = PRODUCTS.find((p) => p.code === '080');
   assert.ok(vgi);
   assert.equal(vgi.slug, 'gerador-inverter-vulcan-vgi4000-127v');
@@ -1491,7 +1491,7 @@ test('Código 081 Vulcan VR620H 62cc 3HP joins rocadeiras-a-gasolina and /guias/
     '../data/guides.ts'
   );
 
-  assert.equal(PRODUCTS.length, 69);
+  assert.equal(PRODUCTS.length, 70);
   const vr620 = PRODUCTS.find((p) => p.code === '081');
   assert.ok(vr620);
   assert.equal(vr620.slug, 'rocadeira-vulcan-vr620h-62cc');
@@ -1552,7 +1552,7 @@ test('Código 082 Vulcan SV260S creates /categorias/sopradores-de-folhas/ (12 ca
   );
 
   assert.equal(CATEGORIES.length, 13);
-  assert.equal(PRODUCTS.length, 69);
+  assert.equal(PRODUCTS.length, 70);
   const cat = CATEGORIES.find((c) => c.slug === 'sopradores-de-folhas');
   assert.ok(cat);
   assert.equal(cat.name, 'Sopradores de Folhas');
@@ -2202,7 +2202,7 @@ test('Código 086 SulTanques 750L creates /categorias/fossas-e-biodigestores/ (1
   assert.equal(cat.name, 'Fossas e Biodigestores');
   assert.ok(cat.seoTitle.length <= 60);
   assert.ok(cat.metaDescription.length >= 135 && cat.metaDescription.length <= 155);
-  assert.equal(getProductsByCategory('fossas-e-biodigestores').length, 1);
+  assert.equal(getProductsByCategory('fossas-e-biodigestores').length, 2);
 
   const p = PRODUCTS.find((item) => item.code === '086');
   assert.ok(p);
@@ -2275,6 +2275,95 @@ test('Código 086 SulTanques 750L creates /categorias/fossas-e-biodigestores/ (1
     'https://i.ytimg.com/vi/cryrQuhqZSo/maxresdefault.jpg',
     'https://i.ytimg.com/vi/cryrQuhqZSo/hqdefault.jpg',
   ]);
+});
+
+test('Código 087 Fortlev 1500L joins /categorias/fossas-e-biodigestores/ (70 active products, 117 routes) with honest JSON-LD and zero commission leak', () => {
+  const catProducts = getProductsByCategory('fossas-e-biodigestores');
+  assert.equal(catProducts.length, 2);
+  assert.deepEqual(
+    catProducts.map((item) => item.code),
+    ['086', '087']
+  );
+
+  const p = PRODUCTS.find((item) => item.code === '087');
+  assert.ok(p);
+  assert.equal(p.slug, 'fossa-septica-biodigestor-fortlev-1500l');
+  assert.equal(p.categorySlug, 'fossas-e-biodigestores');
+  assert.equal(p.brand, 'Fortlev');
+  assert.equal(p.price, 'R$ 2.174,97');
+  assert.equal(p.priceNum, 2174.97);
+  assert.equal(p.originalPrice, 'R$ 2.718,90');
+  assert.equal(p.discountPercent, 20);
+  assert.equal(p.priceDate, '02/01/2027');
+  assert.equal(p.publishedAt, '02/01/2027');
+  assert.equal(p.updatedAt, '02/01/2027');
+  assert.equal(p.affiliateUrl, 'https://meli.la/2cFPFoJ');
+  assert.equal(
+    p.imageUrl,
+    'https://http2.mlstatic.com/D_NQ_NP_701481-MLA99992062379_112025-O.webp'
+  );
+  assert.equal(
+    p.manualUrl,
+    'https://www.fortlev.com.br/wp-content/uploads/2024/03/9000003543-Manual-Biodigestor-Fortlev-1.500L_148x21cm.pdf'
+  );
+  assert.equal(p.extraManualLinks?.length, 4);
+  assert.equal(p.omitReturnPolicy, true);
+  assert.equal(p.videoYoutubeUrl, undefined);
+  assert.equal(p.customFaqs?.length, 5);
+  assert.equal(p.specs?.length, 13);
+
+  const serialized = JSON.stringify(p);
+  assert.equal(serialized.includes('261,00'), false);
+  assert.equal(serialized.includes('12%'), false);
+
+  const seo = getRouteSeoMeta(resolveRoute('/artigos/fossa-septica-biodigestor-fortlev-1500l/'));
+  assert.equal(seo.title, 'Biodigestor Fortlev 1500L é Bom? Vale a Pena?');
+  assert.ok(seo.title.length <= 60);
+  assert.ok(seo.description.length >= 135 && seo.description.length <= 155);
+  assert.equal(seo.robots, INDEX_ROBOTS_DIRECTIVE);
+  assert.equal(
+    seo.canonical,
+    'https://guiadositio.com.br/artigos/fossa-septica-biodigestor-fortlev-1500l/'
+  );
+
+  const productSchema = seo.jsonLd.find((x) => x['@type'] === 'Product') as Record<string, unknown>;
+  const offers = productSchema.offers as Record<string, unknown>;
+  assert.equal(offers.price, 2174.97);
+  assert.equal(offers.priceCurrency, 'BRL');
+  assert.equal(offers.url, 'https://meli.la/2cFPFoJ');
+  assert.equal('aggregateRating' in productSchema, false);
+  assert.equal('review' in productSchema, false);
+  assert.equal('shippingDetails' in offers, false);
+  assert.equal('hasMerchantReturnPolicy' in offers, false);
+  assert.equal(
+    seo.jsonLd.some((x) => x['@type'] === 'VideoObject'),
+    false
+  );
+
+  const articleSchema = seo.jsonLd.find((x) => x['@type'] === 'Article') as Record<string, unknown>;
+  assert.equal(articleSchema.datePublished, '2027-01-02');
+  assert.equal(articleSchema.dateModified, '2027-01-02');
+
+  const faqSchema = seo.jsonLd.find((x) => x['@type'] === 'FAQPage') as {
+    mainEntity: unknown[];
+  };
+  assert.ok(faqSchema);
+  assert.equal(faqSchema.mainEntity.length, 5);
+
+  const sitemap = generateSitemapXml();
+  assert.ok(
+    sitemap.includes(
+      '<loc>https://guiadositio.com.br/artigos/fossa-septica-biodigestor-fortlev-1500l/</loc>\n    <lastmod>2027-01-02</lastmod>'
+    )
+  );
+  assert.ok(
+    sitemap.includes(
+      '<loc>https://guiadositio.com.br/categorias/fossas-e-biodigestores/</loc>\n    <lastmod>2027-01-02</lastmod>'
+    )
+  );
+
+  const llms = generateLlmsTxt();
+  assert.ok(llms.includes('/artigos/fossa-septica-biodigestor-fortlev-1500l/'));
 });
 
 
