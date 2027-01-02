@@ -4428,6 +4428,15 @@ export const PRODUCTS: Product[] = [
     availability: 'https://schema.org/InStock',
     omitReturnPolicy: true,
     affiliateUrl: 'https://meli.la/2cFPFoJ',
+    videoYoutubeUrl: 'https://youtu.be/ETyWYEPvNxc',
+    videoTitle: 'Biodigestor Fortlev 1500L Vale a Pena? Análise Completa',
+    videoDescription:
+      'Análise direta da Fossa Séptica Biodigestor Fortlev 1500L/Dia em polietileno preto no Mercado Livre: indicadores reais de confiança, ficha técnica confrontada com o manual oficial e avaliações de compradores.',
+    videoUploadDate: '2027-01-02T10:00:00-03:00',
+    videoHeading: 'Análise em vídeo: Biodigestor Fortlev 1500L',
+    videoCaption:
+      'Assista no canal @Guia-Do-Sítio aos indicadores de confiança do anúncio, ficha técnica confrontada com o manual oficial e avaliações de compradores.',
+    videoAriaLabel: 'Reproduzir vídeo: Biodigestor Fortlev 1500L Vale a Pena? Análise Completa',
     imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_701481-MLA99992062379_112025-O.webp',
     summaryAnswer:
       'Indicada para residências, sítios, fazendas e pequenas instalações comerciais sem rede pública de esgoto que precisem de capacidade de tratamento de até 1.500 litros por dia em sistema fechado de polietileno. Antes de comprar, confirme o frete pelo seu CEP e planeje a escavação totalmente enterrada com solo-cimento 1:10, caixa de gordura na cozinha e leito de secagem de lodo, conforme o manual oficial da Fortlev.',

@@ -2308,7 +2308,7 @@ test('Código 087 Fortlev 1500L joins /categorias/fossas-e-biodigestores/ (70 ac
   );
   assert.equal(p.extraManualLinks?.length, 4);
   assert.equal(p.omitReturnPolicy, true);
-  assert.equal(p.videoYoutubeUrl, undefined);
+  assert.equal(p.videoYoutubeUrl, 'https://youtu.be/ETyWYEPvNxc');
   assert.equal(p.customFaqs?.length, 5);
   assert.equal(p.specs?.length, 13);
 
@@ -2335,10 +2335,16 @@ test('Código 087 Fortlev 1500L joins /categorias/fossas-e-biodigestores/ (70 ac
   assert.equal('review' in productSchema, false);
   assert.equal('shippingDetails' in offers, false);
   assert.equal('hasMerchantReturnPolicy' in offers, false);
-  assert.equal(
-    seo.jsonLd.some((x) => x['@type'] === 'VideoObject'),
-    false
-  );
+  const videoSchema = seo.jsonLd.find((x) => x['@type'] === 'VideoObject') as Record<string, unknown>;
+  assert.ok(videoSchema);
+  assert.equal(videoSchema.name, 'Biodigestor Fortlev 1500L Vale a Pena? Análise Completa');
+  assert.equal(videoSchema.uploadDate, '2027-01-02T10:00:00-03:00');
+  assert.equal(videoSchema.contentUrl, 'https://youtu.be/ETyWYEPvNxc');
+  assert.equal(videoSchema.embedUrl, 'https://www.youtube-nocookie.com/embed/ETyWYEPvNxc');
+  assert.deepEqual(videoSchema.thumbnailUrl, [
+    'https://i.ytimg.com/vi/ETyWYEPvNxc/maxresdefault.jpg',
+    'https://i.ytimg.com/vi/ETyWYEPvNxc/hqdefault.jpg',
+  ]);
 
   const articleSchema = seo.jsonLd.find((x) => x['@type'] === 'Article') as Record<string, unknown>;
   assert.equal(articleSchema.datePublished, '2027-01-02');
